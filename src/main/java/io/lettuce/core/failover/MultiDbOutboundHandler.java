@@ -1,7 +1,6 @@
 package io.lettuce.core.failover;
 
 import java.util.List;
-
 import io.lettuce.core.RedisCommandTimeoutException;
 import io.lettuce.core.protocol.CompleteableCommand;
 import io.lettuce.core.protocol.RedisCommand;
@@ -19,7 +18,6 @@ import io.netty.util.concurrent.GenericFutureListener;
  * @author Ali Takavci
  * @since 7.4
  */
-
 class MultiDbOutboundHandler extends ChannelOutboundHandlerAdapter {
 
     public final static String HANDLER_NAME = MultiDbOutboundHandler.class.getSimpleName() + "#0";
@@ -37,28 +35,10 @@ class MultiDbOutboundHandler extends ChannelOutboundHandlerAdapter {
 
     @Override
     public void write(ChannelHandlerContext ctx, Object msg, ChannelPromise promise) throws Exception {
-        if (circuitBreaker != null) {
-
-            if (msg instanceof RedisCommand<?, ?, ?>) {
-                promise.addListener(recorder(circuitBreaker.getGeneration(), (RedisCommand<?, ?, ?>) msg));
-            }
-
-            if (msg instanceof List) {
-                List<?> list = (List<?>) msg;
-                for (Object o : list) {
-                    if (o instanceof RedisCommand<?, ?, ?>) {
-                        promise.addListener(recorder(circuitBreaker.getGeneration(), (RedisCommand<?, ?, ?>) o));
-                    }
-                }
-            }
-        }
-        // Pass the write operation down the pipeline
-        super.write(ctx, msg, promise);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private GenericFutureListener<? extends Future<? super Void>> recorder(CircuitBreakerGeneration generation,
-            RedisCommand<?, ?, ?> command) {
+    private GenericFutureListener<? extends Future<? super Void>> recorder(CircuitBreakerGeneration generation, RedisCommand<?, ?, ?> command) {
         return future -> {
             // Record failure if write failed
             if (!future.isSuccess()) {
@@ -83,5 +63,4 @@ class MultiDbOutboundHandler extends ChannelOutboundHandlerAdapter {
             });
         }
     }
-
 }

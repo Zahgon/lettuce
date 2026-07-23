@@ -15,7 +15,9 @@ public class LettuceClassUtils {
         // No Instances.
     }
 
-    /** The CGLIB class separator character "$$" */
+    /**
+     * The CGLIB class separator character "$$"
+     */
     public static final String CGLIB_CLASS_SEPARATOR = "$$";
 
     /**
@@ -41,46 +43,16 @@ public class LettuceClassUtils {
         primitiveWrapperTypeMap.put(Void.class, void.class);
     }
 
-    /**
-     * Determine whether the {@link Class} identified by the supplied name is present and can be loaded. Will return
-     * {@code false} if either the class or one of its dependencies is not present or cannot be loaded.
-     *
-     * @param className the name of the class to check
-     * @return whether the specified class is present
-     */
     public static boolean isPresent(String className) {
-        try {
-            forName(className);
-            return true;
-        } catch (Throwable ex) {
-            // Class or one of its dependencies is not present...
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Loads a class using the {@link #getDefaultClassLoader()}.
-     *
-     * @param className
-     * @return
-     */
     public static Class<?> findClass(String className) {
-        try {
-            return forName(className, getDefaultClassLoader());
-        } catch (ClassNotFoundException e) {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Loads a class using the {@link #getDefaultClassLoader()}.
-     *
-     * @param className
-     * @return
-     * @throws ClassNotFoundException
-     */
     public static Class<?> forName(String className) throws ClassNotFoundException {
-        return forName(className, getDefaultClassLoader());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Class<?> forName(String className, ClassLoader classLoader) throws ClassNotFoundException {
@@ -121,35 +93,7 @@ public class LettuceClassUtils {
         return cl;
     }
 
-    /**
-     * Check if the right-hand side type may be assigned to the left-hand side type, assuming setting by reflection. Considers
-     * primitive wrapper classes as assignable to the corresponding primitive types.
-     *
-     * @param lhsType the target type
-     * @param rhsType the value type that should be assigned to the target type
-     * @return if the target type is assignable from the value type
-     */
     public static boolean isAssignable(Class<?> lhsType, Class<?> rhsType) {
-
-        LettuceAssert.notNull(lhsType, "Left-hand side type must not be null");
-        LettuceAssert.notNull(rhsType, "Right-hand side type must not be null");
-
-        if (lhsType.isAssignableFrom(rhsType)) {
-            return true;
-        }
-
-        if (lhsType.isPrimitive()) {
-            Class<?> resolvedPrimitive = primitiveWrapperTypeMap.get(rhsType);
-            if (lhsType == resolvedPrimitive) {
-                return true;
-            }
-        } else {
-            Class<?> resolvedWrapper = primitiveTypeToWrapperMap.get(rhsType);
-            if (resolvedWrapper != null && lhsType.isAssignableFrom(resolvedWrapper)) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

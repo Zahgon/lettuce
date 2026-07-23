@@ -55,17 +55,13 @@ class LockFreeSlidingTimeWindowMetrics implements CircuitBreakerMetrics {
 
     private static final long TIME_SLICE_DURATION_IN_NANOS = TimeUnit.SECONDS.toNanos(1);
 
-    private static final AtomicReferenceFieldUpdater<LockFreeSlidingTimeWindowMetrics, Node> HEAD = AtomicReferenceFieldUpdater
-            .newUpdater(LockFreeSlidingTimeWindowMetrics.class, Node.class, "headRef");
+    private static final AtomicReferenceFieldUpdater<LockFreeSlidingTimeWindowMetrics, Node> HEAD = AtomicReferenceFieldUpdater.newUpdater(LockFreeSlidingTimeWindowMetrics.class, Node.class, "headRef");
 
-    private static final AtomicReferenceFieldUpdater<LockFreeSlidingTimeWindowMetrics, Node> TAIL = AtomicReferenceFieldUpdater
-            .newUpdater(LockFreeSlidingTimeWindowMetrics.class, Node.class, "tailRef");
+    private static final AtomicReferenceFieldUpdater<LockFreeSlidingTimeWindowMetrics, Node> TAIL = AtomicReferenceFieldUpdater.newUpdater(LockFreeSlidingTimeWindowMetrics.class, Node.class, "tailRef");
 
-    private static final AtomicReferenceFieldUpdater<Node, TimeSlice> TIME_SLICE = AtomicReferenceFieldUpdater
-            .newUpdater(Node.class, TimeSlice.class, "timeSlice");
+    private static final AtomicReferenceFieldUpdater<Node, TimeSlice> TIME_SLICE = AtomicReferenceFieldUpdater.newUpdater(Node.class, TimeSlice.class, "timeSlice");
 
-    private static final AtomicReferenceFieldUpdater<Node, Node> NEXT = AtomicReferenceFieldUpdater.newUpdater(Node.class,
-            Node.class, "next");
+    private static final AtomicReferenceFieldUpdater<Node, Node> NEXT = AtomicReferenceFieldUpdater.newUpdater(Node.class, Node.class, "next");
 
     private final Clock clock;
 
@@ -83,18 +79,13 @@ class LockFreeSlidingTimeWindowMetrics implements CircuitBreakerMetrics {
         if (windowSize < 2) {
             throw new IllegalArgumentException("Window duration must be at least 2 second, got: " + windowSize);
         }
-
         long time = clock.monotonicTime();
-
         this.clock = clock;
         this.windowSize = windowSize;
-
         this.headRef = new Node(new TimeSlice(0, time, new PackedAggregation(), false), null);
         this.tailRef = headRef;
-
         for (int i = 1; i < this.windowSize; i++) {
             Node newNode = new Node(new TimeSlice(i, time, new PackedAggregation(), false), null);
-
             tailRef.next = newNode;
             tailRef = newNode;
         }
@@ -103,18 +94,14 @@ class LockFreeSlidingTimeWindowMetrics implements CircuitBreakerMetrics {
     private MetricsSnapshot record(Outcome outcome) {
         while (true) {
             advanceTimeSlice();
-
             Node tail = tailRef;
             TimeSlice current = tail.timeSlice;
-
             // The current time slice has been marked as processed, no further updates to it are allowed.
             if (current.processed) {
                 continue;
             }
-
             TimeSlice next = current.copy();
             next.record(outcome);
-
             // Updates stats in the current time slice.
             if (TIME_SLICE.compareAndSet(tail, current, next)) {
                 return snapshot(next);
@@ -124,39 +111,34 @@ class LockFreeSlidingTimeWindowMetrics implements CircuitBreakerMetrics {
 
     @Override
     public void recordSuccess() {
-        record(Outcome.SUCCESS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void recordFailure() {
-        record(Outcome.FAILURE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MetricsSnapshot getSnapshot() {
-        advanceTimeSlice();
-        return snapshot(tailRef.timeSlice);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void advanceTimeSlice() {
         while (true) {
             Node tail = tailRef;
             TimeSlice current = tail.timeSlice;
-
             long now = clock.monotonicTime();
             long elapsedTime = now - current.time;
-
             if (elapsedTime < TIME_SLICE_DURATION_IN_NANOS) {
                 return;
             }
-
             // This check is an optimization to avoid the below CAS.
             //
             // It can happen that the current time slice is already marked as processed by another thread, which
             // didn't manage it to actually advance the time slice.
             if (!current.processed) {
                 TimeSlice processed = new TimeSlice(current.second, current.time, current.stats, true);
-
                 // Mark the current time slice as processed so that no further updates are allowed.
                 if (TIME_SLICE.compareAndSet(tail, current, processed)) {
                     current = processed;
@@ -164,21 +146,17 @@ class LockFreeSlidingTimeWindowMetrics implements CircuitBreakerMetrics {
                     continue;
                 }
             }
-
             // The elapsed time slice can be larger than the window size, in which case we need to do
             // a full window advancement.
             long elapsedSlices = Math.min(elapsedTime / TIME_SLICE_DURATION_IN_NANOS, windowSize);
             long elapsedTimeInNextSlice = elapsedTime - (elapsedSlices * TIME_SLICE_DURATION_IN_NANOS);
-
             // This can happen when the elapsed time is larger than the time tracked by the window, so the time
             // slice will be relative to the current time. Basically, the next slice time will be the current time.
             if (elapsedTimeInNextSlice >= TIME_SLICE_DURATION_IN_NANOS) {
                 elapsedTimeInNextSlice = 0;
             }
-
             int nextSecond = (current.second + 1) % windowSize;
             long nextTime = now - (elapsedSlices - 1) * TIME_SLICE_DURATION_IN_NANOS - elapsedTimeInNextSlice;
-
             // Tries to advance the window to the next time slice, it can fail, as another thread might have already
             // done so. This is ok, as what is important is that the window is advanced. And all threads will exit once
             // the window is advanced to the current time.
@@ -190,37 +168,27 @@ class LockFreeSlidingTimeWindowMetrics implements CircuitBreakerMetrics {
         while (true) {
             Node head = headRef;
             Node headNext = head.next;
-
             Node tail = tailRef;
             Node tailNext = tail.next;
-
             if (head != headRef) {
                 continue;
             }
-
             if (tail != tailRef) {
                 continue;
             }
-
             TimeSlice headTimeSlice = head.timeSlice;
             TimeSlice tailTimeSlice = tail.timeSlice;
-
             int nextSecond = (tailTimeSlice.second + 1) % windowSize;
-
             // This guarantees that only one thread advances the time slice.
             // The time functions as a modification counter, helping us to avoid the ABA problem.
             if (second != nextSecond || time < tailTimeSlice.time) {
                 return;
             }
-
             if (tailNext == null) {
                 PackedAggregation nextStats = tailTimeSlice.stats.copy();
                 nextStats.discard(headTimeSlice.stats);
-
                 TimeSlice nextTimeSlice = new TimeSlice(nextSecond, time, nextStats, false);
-
                 Node nextNode = new Node(nextTimeSlice, null);
-
                 // We need to guarantee that the time slice has been moved, so no early exit is allowed if any of
                 // the last - 1 CAS operations fail. Also, no operations that can spuriously fail are allowed.
                 if (NEXT.compareAndSet(tail, null, nextNode)) {
@@ -259,13 +227,12 @@ class LockFreeSlidingTimeWindowMetrics implements CircuitBreakerMetrics {
         }
 
         public TimeSlice copy() {
-            return new TimeSlice(second, time, stats.copy(), processed);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void record(Outcome outcome) {
-            stats.record(outcome);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static class Node {
@@ -278,12 +245,10 @@ class LockFreeSlidingTimeWindowMetrics implements CircuitBreakerMetrics {
             TIME_SLICE.set(this, timeSlice);
             NEXT.set(this, next);
         }
-
     }
 
     private MetricsSnapshot snapshot(TimeSlice slice) {
         long successCalls = slice.stats.getNumberOfCalls() - slice.stats.getNumberOfFailedCalls();
         return new MetricsSnapshotImpl(successCalls, slice.stats.getNumberOfFailedCalls());
     }
-
 }

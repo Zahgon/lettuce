@@ -1,7 +1,6 @@
 package io.lettuce.core.masterreplica;
 
 import java.util.List;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.event.Event;
 import io.lettuce.core.models.role.RedisNodeDescription;
@@ -24,11 +23,10 @@ class MasterReplicaTopologyChangedEvent implements Event {
     }
 
     public RedisURI getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<RedisNodeDescription> getNodes() {
-        return nodes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

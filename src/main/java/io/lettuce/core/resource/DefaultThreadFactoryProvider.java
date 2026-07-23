@@ -1,7 +1,6 @@
 package io.lettuce.core.resource;
 
 import java.util.concurrent.ThreadFactory;
-
 import io.netty.util.concurrent.DefaultThreadFactory;
 
 /**
@@ -15,7 +14,6 @@ enum DefaultThreadFactoryProvider implements ThreadFactoryProvider {
 
     @Override
     public ThreadFactory getThreadFactory(String poolName) {
-        return new DefaultThreadFactory(poolName, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

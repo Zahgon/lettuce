@@ -4,7 +4,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.cluster.models.partitions.Partitions;
 import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
@@ -19,140 +18,34 @@ import io.lettuce.core.internal.LettuceLists;
  */
 public class TopologyComparators {
 
-    /**
-     * Sort partitions by a {@code fixedOrder} and by {@link RedisURI}. Nodes are sorted as provided in {@code fixedOrder}.
-     * {@link RedisURI RedisURIs}s not contained in {@code fixedOrder} are ordered after the fixed sorting and sorted wihin the
-     * block by comparing {@link RedisURI}.
-     *
-     * @param clusterNodes the sorting input
-     * @param fixedOrder the fixed order part
-     * @return List containing {@link RedisClusterNode}s ordered by {@code fixedOrder} and {@link RedisURI}
-     * @see #sortByUri(Iterable)
-     */
-    public static List<RedisClusterNode> predefinedSort(Iterable<RedisClusterNode> clusterNodes,
-            Iterable<RedisURI> fixedOrder) {
-
-        LettuceAssert.notNull(clusterNodes, "Cluster nodes must not be null");
-        LettuceAssert.notNull(fixedOrder, "Fixed order must not be null");
-
-        List<RedisURI> fixedOrderList = LettuceLists.newList(fixedOrder);
-        List<RedisClusterNode> withOrderSpecification = LettuceLists.newList(clusterNodes)//
-                .stream()//
-                .filter(redisClusterNode -> fixedOrderList.contains(redisClusterNode.getUri()))//
-                .collect(Collectors.toList());
-
-        List<RedisClusterNode> withoutSpecification = LettuceLists.newList(clusterNodes)//
-                .stream()//
-                .filter(redisClusterNode -> !fixedOrderList.contains(redisClusterNode.getUri()))//
-                .collect(Collectors.toList());
-
-        withOrderSpecification.sort(new PredefinedRedisClusterNodeComparator(fixedOrderList));
-        withoutSpecification.sort((o1, o2) -> RedisURIComparator.INSTANCE.compare(o1.getUri(), o2.getUri()));
-
-        withOrderSpecification.addAll(withoutSpecification);
-
-        return withOrderSpecification;
+    public static List<RedisClusterNode> predefinedSort(Iterable<RedisClusterNode> clusterNodes, Iterable<RedisURI> fixedOrder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sort partitions by RedisURI.
-     *
-     * @param clusterNodes
-     * @return List containing {@link RedisClusterNode}s ordered by {@link RedisURI}
-     */
     public static List<RedisClusterNode> sortByUri(Iterable<RedisClusterNode> clusterNodes) {
-
-        LettuceAssert.notNull(clusterNodes, "Cluster nodes must not be null");
-
-        List<RedisClusterNode> ordered = LettuceLists.newList(clusterNodes);
-        ordered.sort((o1, o2) -> RedisURIComparator.INSTANCE.compare(o1.getUri(), o2.getUri()));
-        return ordered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sort partitions by client count.
-     *
-     * @param clusterNodes
-     * @return List containing {@link RedisClusterNode}s ordered by client count
-     */
     public static List<RedisClusterNode> sortByClientCount(Iterable<RedisClusterNode> clusterNodes) {
-
-        LettuceAssert.notNull(clusterNodes, "Cluster nodes must not be null");
-
-        List<RedisClusterNode> ordered = LettuceLists.newList(clusterNodes);
-        ordered.sort(ClientCountComparator.INSTANCE);
-        return ordered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sort partitions by latency.
-     *
-     * @param clusterNodes
-     * @return List containing {@link RedisClusterNode}s ordered by latency
-     */
     public static List<RedisClusterNode> sortByLatency(Iterable<RedisClusterNode> clusterNodes) {
-
-        List<RedisClusterNode> ordered = LettuceLists.newList(clusterNodes);
-        ordered.sort(LatencyComparator.INSTANCE);
-        return ordered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if properties changed which are essential for cluster operations.
-     *
-     * @param o1 the first object to be compared.
-     * @param o2 the second object to be compared.
-     * @return {@code true} if {@code UPSTREAM} or {@code REPLICA} flags changed or the responsible slots changed.
-     */
     public static boolean isChanged(Partitions o1, Partitions o2) {
-
-        if (o1.size() != o2.size()) {
-            return true;
-        }
-
-        for (RedisClusterNode base : o2) {
-            if (!essentiallyEqualsTo(base, o1.getPartitionByNodeId(base.getNodeId()))) {
-                return true;
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check for {@code UPSTREAM} or {@code REPLICA} flags and whether the responsible slots changed.
-     *
-     * @param o1 the first object to be compared.
-     * @param o2 the second object to be compared.
-     * @return {@code true} if {@code UPSTREAM} or {@code REPLICA} flags changed or the responsible slots changed.
-     */
     static boolean essentiallyEqualsTo(RedisClusterNode o1, RedisClusterNode o2) {
-
-        if (o2 == null) {
-            return false;
-        }
-
-        if (!sameFlags(o1, o2, RedisClusterNode.NodeFlag.UPSTREAM)) {
-            return false;
-        }
-
-        if (!sameFlags(o1, o2, RedisClusterNode.NodeFlag.REPLICA)) {
-            return false;
-        }
-
-        if (!o1.hasSameSlotsAs(o2)) {
-            return false;
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean sameFlags(RedisClusterNode base, RedisClusterNode other, RedisClusterNode.NodeFlag flag) {
-
         if (base.is(flag)) {
             return other.is(flag);
         }
-
         return !other.is(flag);
     }
 
@@ -166,13 +59,8 @@ public class TopologyComparators {
 
         @Override
         public int compare(RedisClusterNode o1, RedisClusterNode o2) {
-
-            int index1 = fixedOrder.indexOf(o1.getUri());
-            int index2 = fixedOrder.indexOf(o2.getUri());
-
-            return Integer.compare(index1, index2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -185,27 +73,8 @@ public class TopologyComparators {
 
         @Override
         public int compare(RedisClusterNode o1, RedisClusterNode o2) {
-            if (o1 instanceof RedisClusterNodeSnapshot && o2 instanceof RedisClusterNodeSnapshot) {
-
-                RedisClusterNodeSnapshot w1 = (RedisClusterNodeSnapshot) o1;
-                RedisClusterNodeSnapshot w2 = (RedisClusterNodeSnapshot) o2;
-
-                if (w1.getLatencyNs() != null && w2.getLatencyNs() != null) {
-                    return w1.getLatencyNs().compareTo(w2.getLatencyNs());
-                }
-
-                if (w1.getLatencyNs() != null && w2.getLatencyNs() == null) {
-                    return -1;
-                }
-
-                if (w1.getLatencyNs() == null && w2.getLatencyNs() != null) {
-                    return 1;
-                }
-            }
-
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -218,27 +87,8 @@ public class TopologyComparators {
 
         @Override
         public int compare(RedisClusterNode o1, RedisClusterNode o2) {
-            if (o1 instanceof RedisClusterNodeSnapshot && o2 instanceof RedisClusterNodeSnapshot) {
-
-                RedisClusterNodeSnapshot w1 = (RedisClusterNodeSnapshot) o1;
-                RedisClusterNodeSnapshot w2 = (RedisClusterNodeSnapshot) o2;
-
-                if (w1.getConnectedClients() != null && w2.getConnectedClients() != null) {
-                    return w1.getConnectedClients().compareTo(w2.getConnectedClients());
-                }
-
-                if (w1.getConnectedClients() == null && w2.getConnectedClients() != null) {
-                    return 1;
-                }
-
-                if (w1.getConnectedClients() != null && w2.getConnectedClients() == null) {
-                    return -1;
-                }
-            }
-
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -250,20 +100,8 @@ public class TopologyComparators {
 
         @Override
         public int compare(RedisURI o1, RedisURI o2) {
-            String h1 = "";
-            String h2 = "";
-
-            if (o1 != null) {
-                h1 = o1.getHost() + ":" + o1.getPort();
-            }
-
-            if (o2 != null) {
-                h2 = o2.getHost() + ":" + o2.getPort();
-            }
-
-            return h1.compareToIgnoreCase(h2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -281,11 +119,10 @@ public class TopologyComparators {
 
             @Override
             void sort(Partitions partitions) {
-                partitions.getPartitions().sort(TopologyComparators.LatencyComparator.INSTANCE);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Do not sort.
          */
@@ -293,11 +130,10 @@ public class TopologyComparators {
 
             @Override
             void sort(Partitions partitions) {
-
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Randomize nodes.
          */
@@ -305,30 +141,15 @@ public class TopologyComparators {
 
             @Override
             void sort(Partitions partitions) {
-                Collections.shuffle(partitions.getPartitions());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        };
+        }
+        ;
 
         abstract void sort(Partitions partitions);
 
-        /**
-         * @return determine {@link SortAction} and fall back to {@link SortAction#BY_LATENCY} if sort action cannot be
-         *         resolved.
-         */
         static SortAction getSortAction() {
-
-            String sortAction = System.getProperty("io.lettuce.core.topology.sort", BY_LATENCY.name());
-
-            for (SortAction action : values()) {
-                if (sortAction.equalsIgnoreCase(action.name())) {
-                    return action;
-                }
-            }
-
-            return BY_LATENCY;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

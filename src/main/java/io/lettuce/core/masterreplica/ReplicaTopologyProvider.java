@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import reactor.core.publisher.Mono;
 import io.lettuce.core.RedisFuture;
 import io.lettuce.core.RedisURI;
@@ -53,15 +52,10 @@ class ReplicaTopologyProvider implements TopologyProvider {
     enum InfoPatterns {
 
         ROLE(Pattern.compile("^role\\:([a-z]+)$", Pattern.MULTILINE)),
-
         SLAVE(Pattern.compile("^slave(\\d+)\\:([a-zA-Z\\,\\=\\d\\.\\:\\-]+)$", Pattern.MULTILINE)),
-
         MASTER_HOST(Pattern.compile("^master_host\\:([a-zA-Z\\,\\=\\d\\.\\:\\-]+)$", Pattern.MULTILINE)),
-
         MASTER_PORT(Pattern.compile("^master_port\\:(\\d+)$", Pattern.MULTILINE)),
-
         IP(Pattern.compile("ip\\=([a-zA-Z\\d\\.\\:\\-]+)")),
-
         PORT(Pattern.compile("port\\=([\\d]+)"));
 
         private final Pattern pattern;
@@ -71,13 +65,12 @@ class ReplicaTopologyProvider implements TopologyProvider {
         }
 
         public Pattern getPattern() {
-            return pattern;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Matcher matcher(String input) {
-            return pattern.matcher(input);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static final InternalLogger logger = InternalLoggerFactory.getInstance(ReplicaTopologyProvider.class);
@@ -93,136 +86,79 @@ class ReplicaTopologyProvider implements TopologyProvider {
      * @param redisURI must not be {@code null}
      */
     public ReplicaTopologyProvider(StatefulRedisConnection<?, ?> connection, RedisURI redisURI) {
-
         LettuceAssert.notNull(connection, "Redis Connection must not be null");
         LettuceAssert.notNull(redisURI, "RedisURI must not be null");
-
         this.connection = connection;
         this.redisURI = redisURI;
     }
 
     @Override
     public List<RedisNodeDescription> getNodes() {
-
-        logger.debug("Performing topology lookup");
-
-        String info = connection.sync().info("replication");
-        try {
-            return getNodesFromInfo(info);
-        } catch (RuntimeException e) {
-            throw Exceptions.bubble(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<List<RedisNodeDescription>> getNodesAsync() {
-
-        logger.debug("Performing topology lookup");
-
-        RedisFuture<String> info = connection.async().info("replication");
-
-        try {
-            return Mono.fromCompletionStage(info).timeout(redisURI.getTimeout()).map(this::getNodesFromInfo).toFuture();
-        } catch (RuntimeException e) {
-            throw Exceptions.bubble(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<RedisNodeDescription> getNodesFromInfo(String info) {
-
-        List<RedisNodeDescription> result = new ArrayList<>();
-
-        RedisNodeDescription currentNodeDescription = getCurrentNodeDescription(info);
-
-        result.add(currentNodeDescription);
-
-        if (currentNodeDescription.getRole().isUpstream()) {
-            result.addAll(getReplicasFromInfo(info));
-        } else {
-            result.add(getMasterFromInfo(info));
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RedisNodeDescription getCurrentNodeDescription(String info) {
-
         Matcher matcher = InfoPatterns.ROLE.matcher(info);
-
         if (!matcher.find()) {
             throw new IllegalStateException("No role property in info " + info);
         }
-
         return getRedisNodeDescription(matcher);
     }
 
     private List<RedisNodeDescription> getReplicasFromInfo(String info) {
-
         List<RedisNodeDescription> replicas = new ArrayList<>();
-
         Matcher matcher = InfoPatterns.SLAVE.matcher(info);
         while (matcher.find()) {
-
             String group = matcher.group(2);
             String ip = getNested(InfoPatterns.IP, group, 1);
             String port = getNested(InfoPatterns.PORT, group, 1);
-
             replicas.add(new RedisMasterReplicaNode(ip, Integer.parseInt(port), redisURI, RedisInstance.Role.SLAVE));
         }
-
         return replicas;
     }
 
     private RedisNodeDescription getMasterFromInfo(String info) {
-
         Matcher masterHostMatcher = InfoPatterns.MASTER_HOST.matcher(info);
         Matcher masterPortMatcher = InfoPatterns.MASTER_PORT.matcher(info);
-
         boolean foundHost = masterHostMatcher.find();
         boolean foundPort = masterPortMatcher.find();
-
         if (!foundHost || !foundPort) {
             throw new IllegalStateException("Cannot resolve master from info " + info);
         }
-
         String host = masterHostMatcher.group(1);
         int port = Integer.parseInt(masterPortMatcher.group(1));
-
         return new RedisMasterReplicaNode(host, port, redisURI, RedisInstance.Role.UPSTREAM);
     }
 
     private String getNested(InfoPatterns pattern, String string, int group) {
-
         Matcher matcher = pattern.matcher(string);
         if (matcher.find()) {
             return matcher.group(group);
         }
-
-        throw new IllegalArgumentException(
-                "Cannot extract group " + group + " with pattern " + pattern.getPattern() + " from " + string);
-
+        throw new IllegalArgumentException("Cannot extract group " + group + " with pattern " + pattern.getPattern() + " from " + string);
     }
 
     private RedisNodeDescription getRedisNodeDescription(Matcher matcher) {
-
         String roleString = matcher.group(1);
         RedisInstance.Role role = null;
-
         if (RedisInstance.Role.MASTER.name().equalsIgnoreCase(roleString)) {
             role = RedisInstance.Role.UPSTREAM;
         }
-
-        if (RedisInstance.Role.SLAVE.name().equalsIgnoreCase(roleString)
-                | RedisInstance.Role.REPLICA.name().equalsIgnoreCase(roleString)) {
+        if (RedisInstance.Role.SLAVE.name().equalsIgnoreCase(roleString) | RedisInstance.Role.REPLICA.name().equalsIgnoreCase(roleString)) {
             role = RedisInstance.Role.REPLICA;
         }
-
         if (role == null) {
-            throw new IllegalStateException("Cannot resolve role " + roleString + " to " + RedisInstance.Role.UPSTREAM + " or "
-                    + RedisInstance.Role.REPLICA);
+            throw new IllegalStateException("Cannot resolve role " + roleString + " to " + RedisInstance.Role.UPSTREAM + " or " + RedisInstance.Role.REPLICA);
         }
-
         return new RedisMasterReplicaNode(redisURI.getHost(), redisURI.getPort(), redisURI, role);
     }
-
 }

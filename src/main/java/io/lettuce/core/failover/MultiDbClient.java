@@ -1,7 +1,6 @@
 package io.lettuce.core.failover;
 
 import java.util.Collection;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.api.BaseRedisClient;
@@ -20,53 +19,20 @@ import io.lettuce.core.resource.ClientResources;
 @Experimental
 public interface MultiDbClient extends BaseRedisClient {
 
-    /**
-     * Create a new MultiDbClient with the given database configurations.
-     *
-     * @param databaseConfigs the database configurations
-     * @return a new MultiDbClient
-     * @since 7.4
-     */
     static MultiDbClient create(Collection<DatabaseConfig> databaseConfigs) {
-        return new MultiDbClientImpl(databaseConfigs, MultiDbOptions.create());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new MultiDbClient with the given client resources and database configurations.
-     *
-     * @param resources the client resources
-     * @param databaseConfigs the database configurations
-     * @return a new MultiDbClient
-     * @since 7.4
-     */
     static MultiDbClient create(ClientResources resources, Collection<DatabaseConfig> databaseConfigs) {
-        return new MultiDbClientImpl(resources, databaseConfigs, MultiDbOptions.create());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new MultiDbClient with the given database configurations and multi-database options.
-     *
-     * @param databaseConfigs the database configurations
-     * @param multiDbOptions the multi-database options
-     * @return a new MultiDbClient
-     * @since 7.4
-     */
     static MultiDbClient create(Collection<DatabaseConfig> databaseConfigs, MultiDbOptions multiDbOptions) {
-        return new MultiDbClientImpl(databaseConfigs, multiDbOptions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new MultiDbClient with the given client resources, database configurations, and multi-database options.
-     *
-     * @param resources the client resources
-     * @param databaseConfigs the database configurations
-     * @param multiDbOptions the multi-database options
-     * @return a new MultiDbClient
-     * @since 7.4
-     */
-    static MultiDbClient create(ClientResources resources, Collection<DatabaseConfig> databaseConfigs,
-            MultiDbOptions multiDbOptions) {
-        return new MultiDbClientImpl(resources, databaseConfigs, multiDbOptions);
+    static MultiDbClient create(ClientResources resources, Collection<DatabaseConfig> databaseConfigs, MultiDbOptions multiDbOptions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,8 +120,7 @@ public interface MultiDbClient extends BaseRedisClient {
      * @return a {@link MultiDbConnectionFuture} that is notified with the pub/sub connection progress.
      * @since 7.4
      */
-    public <K, V> MultiDbConnectionFuture<StatefulRedisMultiDbPubSubConnection<K, V>> connectPubSubAsync(
-            RedisCodec<K, V> codec);
+    public <K, V> MultiDbConnectionFuture<StatefulRedisMultiDbPubSubConnection<K, V>> connectPubSubAsync(RedisCodec<K, V> codec);
 
     /**
      * Open asynchronously a new multi database pub/sub connection to a Redis server that treats keys and values as UTF-8
@@ -176,5 +141,4 @@ public interface MultiDbClient extends BaseRedisClient {
      * @return the multi-database options
      */
     MultiDbOptions getMultiDbOptions();
-
 }

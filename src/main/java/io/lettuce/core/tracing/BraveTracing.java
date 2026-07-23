@@ -23,7 +23,6 @@ import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
-
 import reactor.core.publisher.Mono;
 import brave.Span;
 import brave.propagation.TraceContextOrSamplingFlags;
@@ -73,33 +72,19 @@ public class BraveTracing implements Tracing {
      * @param builder the {@link BraveTracing.Builder}.
      */
     private BraveTracing(Builder builder) {
-
         LettuceAssert.notNull(builder.tracing, "Tracing must not be null");
         LettuceAssert.notNull(builder.serviceName, "Service name must not be null");
-
         this.tracingOptions = new BraveTracingOptions(builder.serviceName, builder.endpointCustomizer, builder.spanCustomizer);
         this.tracer = new BraveTracer(builder.tracing, this.tracingOptions, builder.includeCommandArgsInSpanTags);
         this.includeCommandArgsInSpanTags = builder.includeCommandArgsInSpanTags;
     }
 
-    /**
-     * Create a new {@link BraveTracing} instance.
-     *
-     * @param tracing must not be {@code null}.
-     * @return the {@link BraveTracing}.
-     */
     public static BraveTracing create(brave.Tracing tracing) {
-        return builder().tracing(tracing).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new {@link Builder} to build {@link BraveTracing}.
-     *
-     * @return a new instance of {@link Builder}.
-     * @since 5.2
-     */
     public static BraveTracing.Builder builder() {
-        return new BraveTracing.Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,151 +109,62 @@ public class BraveTracing implements Tracing {
         private Builder() {
         }
 
-        /**
-         * Sets the {@link Tracing}.
-         *
-         * @param tracing the Brave {@link brave.Tracing} object, must not be {@code null}.
-         * @return {@code this} {@link Builder}.
-         */
         public Builder tracing(brave.Tracing tracing) {
-
-            LettuceAssert.notNull(tracing, "Tracing must not be null!");
-
-            this.tracing = tracing;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the name used in the {@link zipkin2.Endpoint}.
-         *
-         * @param serviceName the name for the {@link zipkin2.Endpoint}, must not be {@code null}.
-         * @return {@code this} {@link Builder}.
-         */
         public Builder serviceName(String serviceName) {
-
-            LettuceAssert.notEmpty(serviceName, "Service name must not be null!");
-
-            this.serviceName = serviceName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Excludes command arguments from {@link Span} tags. Enabled by default.
-         *
-         * @return {@code this} {@link Builder}.
-         */
         public Builder excludeCommandArgsFromSpanTags() {
-            return includeCommandArgsInSpanTags(false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Controls the inclusion of command arguments in {@link Span} tags. Enabled by default.
-         *
-         * @param includeCommandArgsInSpanTags the flag to enable or disable the inclusion of command args in {@link Span} tags.
-         * @return {@code this} {@link Builder}.
-         */
         public Builder includeCommandArgsInSpanTags(boolean includeCommandArgsInSpanTags) {
-
-            this.includeCommandArgsInSpanTags = includeCommandArgsInSpanTags;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets an {@link zipkin2.Endpoint} customizer to customize the {@link zipkin2.Endpoint} through its
-         * {@link zipkin2.Endpoint.Builder}. The customizer is invoked before {@link zipkin2.Endpoint.Builder#build() building}
-         * the endpoint.
-         *
-         * @param endpointCustomizer must not be {@code null}.
-         * @return {@code this} {@link Builder}.
-         */
         public Builder endpointCustomizer(Consumer<zipkin2.Endpoint.Builder> endpointCustomizer) {
-
-            LettuceAssert.notNull(endpointCustomizer, "Endpoint customizer must not be null!");
-
-            this.endpointCustomizer = endpointCustomizer;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets an {@link brave.Span} customizer to customize the {@link brave.Span}. The customizer is invoked before
-         * {@link Span#finish()} finishing} the span.
-         *
-         * @param spanCustomizer must not be {@code null}.
-         * @return {@code this} {@link Builder}.
-         */
         public Builder spanCustomizer(Consumer<brave.Span> spanCustomizer) {
-
-            LettuceAssert.notNull(spanCustomizer, "Span customizer must not be null!");
-
-            this.spanCustomizer = (command, span) -> spanCustomizer.accept(span);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets an {@link brave.Span} customizer to customize the {@link brave.Span} based on the underlying
-         * {@link RedisCommand}. The customizer is invoked before {@link Span#finish()} finishing} the span.
-         *
-         * @param spanCustomizer must not be {@code null}.
-         * @return {@code this} {@link Builder}.
-         * @since 6.0
-         */
         public Builder spanCustomizer(BiConsumer<RedisCommand<Object, Object, Object>, brave.Span> spanCustomizer) {
-
-            LettuceAssert.notNull(spanCustomizer, "Span customizer must not be null!");
-
-            this.spanCustomizer = spanCustomizer;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return a new instance of {@link BraveTracing}
-         */
         public BraveTracing build() {
-
-            LettuceAssert.notNull(this.tracing, "Brave Tracing must not be null!");
-
-            return new BraveTracing(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Override
     public boolean isEnabled() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean includeCommandArgsInSpanTags() {
-        return includeCommandArgsInSpanTags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TracerProvider getTracerProvider() {
-        return () -> tracer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TraceContextProvider initialTraceContextProvider() {
-        return BraveTraceContextProvider.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Endpoint createEndpoint(SocketAddress socketAddress) {
-
-        zipkin2.Endpoint.Builder builder = zipkin2.Endpoint.newBuilder().serviceName(tracingOptions.serviceName);
-
-        if (socketAddress instanceof InetSocketAddress) {
-
-            InetSocketAddress inetSocketAddress = (InetSocketAddress) socketAddress;
-            builder.ip(inetSocketAddress.getAddress()).port(inetSocketAddress.getPort());
-
-            tracingOptions.customizeEndpoint(builder);
-
-            return new BraveEndpoint(builder.build());
-        }
-
-        tracingOptions.customizeEndpoint(builder);
-        return new BraveEndpoint(builder.build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,35 +186,20 @@ public class BraveTracing implements Tracing {
 
         @Override
         public Span nextSpan() {
-            return postProcessSpan(tracing.tracer().nextSpan());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Span nextSpan(TraceContext traceContext) {
-
-            if (!(traceContext instanceof BraveTraceContext)) {
-                return nextSpan();
-            }
-
-            BraveTraceContext braveTraceContext = BraveTraceContext.class.cast(traceContext);
-
-            if (braveTraceContext.traceContext == null) {
-                return nextSpan();
-            }
-
-            return postProcessSpan(
-                    tracing.tracer().nextSpan(TraceContextOrSamplingFlags.create(braveTraceContext.traceContext)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private Span postProcessSpan(brave.Span span) {
-
             if (span == null || span.isNoop()) {
                 return NoOpTracing.NoOpSpan.INSTANCE;
             }
-
             return new BraveSpan(span.kind(brave.Span.Kind.CLIENT), this.tracingOptions, includeCommandArgsInSpanTags);
         }
-
     }
 
     /**
@@ -340,98 +221,42 @@ public class BraveTracing implements Tracing {
 
         @Override
         public BraveSpan start(RedisCommand<?, ?, ?> command) {
-
-            span.name(command.getType().toString());
-
-            if (includeCommandArgsInSpanTags && command.getArgs() != null) {
-                span.tag("redis.args", command.getArgs().toCommandString());
-            }
-
-            if (command instanceof CompleteableCommand) {
-                CompleteableCommand<?> completeableCommand = (CompleteableCommand<?>) command;
-                completeableCommand.onComplete((o, throwable) -> {
-
-                    if (command.getOutput() != null) {
-
-                        String error = command.getOutput().getError();
-                        if (error != null) {
-                            span.tag("error", error);
-                        } else if (throwable != null) {
-                            span.tag("exception", throwable.toString());
-                            span.error(throwable);
-                        }
-                    }
-
-                    span.finish();
-                });
-            } else {
-                throw new IllegalArgumentException("Command " + command
-                        + " must implement CompleteableCommand to attach Span completion to command completion");
-            }
-
-            span.start();
-            this.tracingOptions.customizeSpan(command, span);
-
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BraveSpan name(String name) {
-
-            span.name(name);
-
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BraveSpan annotate(String value) {
-
-            span.annotate(value);
-
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BraveSpan tag(String key, String value) {
-
-            span.tag(key, value);
-
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BraveSpan error(Throwable throwable) {
-
-            span.error(throwable);
-
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BraveSpan remoteEndpoint(Endpoint endpoint) {
-
-            zipkin2.Endpoint zkEndpoint = BraveEndpoint.class.cast(endpoint).endpoint;
-
-            if (zkEndpoint.serviceName() != null) {
-                span.remoteServiceName(zkEndpoint.serviceName());
-            }
-
-            String ip = zkEndpoint.ipv6() != null ? zkEndpoint.ipv6() : zkEndpoint.ipv4();
-            span.remoteIpAndPort(ip, zkEndpoint.portAsInt());
-
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void finish() {
-
-            span.finish();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public brave.Span getSpan() {
-            return span;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -444,7 +269,6 @@ public class BraveTracing implements Tracing {
         public BraveEndpoint(zipkin2.Endpoint endpoint) {
             this.endpoint = endpoint;
         }
-
     }
 
     /**
@@ -459,9 +283,8 @@ public class BraveTracing implements Tracing {
         }
 
         public static BraveTraceContext create(brave.propagation.TraceContext traceContext) {
-            return new BraveTraceContext(traceContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     enum BraveTraceContextProvider implements TraceContextProvider {
@@ -470,34 +293,13 @@ public class BraveTracing implements Tracing {
 
         @Override
         public TraceContext getTraceContext() {
-
-            brave.Tracer tracer = brave.Tracing.currentTracer();
-
-            if (tracer != null) {
-
-                Span span = tracer.currentSpan();
-
-                if (span != null) {
-                    return new BraveTraceContext(span.context());
-                }
-            }
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Mono<TraceContext> getTraceContextLater() {
-
-            return Mono.deferContextual(Mono::justOrEmpty)
-                    .filter(it -> it.hasKey(Span.class) || it.hasKey(brave.propagation.TraceContext.class)).map(it -> {
-
-                        if (it.hasKey(Span.class)) {
-                            return new BraveTraceContext(it.get(Span.class).context());
-                        }
-
-                        return new BraveTraceContext(it.get(brave.propagation.TraceContext.class));
-                    });
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -514,22 +316,19 @@ public class BraveTracing implements Tracing {
 
         private final BiConsumer<RedisCommand<Object, Object, Object>, brave.Span> spanCustomizer;
 
-        BraveTracingOptions(String serviceName, Consumer<zipkin2.Endpoint.Builder> endpointCustomizer,
-                BiConsumer<RedisCommand<Object, Object, Object>, brave.Span> spanCustomizer) {
+        BraveTracingOptions(String serviceName, Consumer<zipkin2.Endpoint.Builder> endpointCustomizer, BiConsumer<RedisCommand<Object, Object, Object>, brave.Span> spanCustomizer) {
             this.serviceName = serviceName;
             this.endpointCustomizer = endpointCustomizer;
             this.spanCustomizer = spanCustomizer;
         }
 
         void customizeEndpoint(zipkin2.Endpoint.Builder builder) {
-            this.endpointCustomizer.accept(builder);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         void customizeSpan(RedisCommand<?, ?, ?> command, brave.Span span) {
-            this.spanCustomizer.accept((RedisCommand<Object, Object, Object>) command, span);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

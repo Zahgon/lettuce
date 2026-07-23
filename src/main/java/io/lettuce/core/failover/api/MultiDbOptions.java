@@ -1,7 +1,6 @@
 package io.lettuce.core.failover.api;
 
 import java.time.Duration;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -35,71 +34,32 @@ public class MultiDbOptions {
         this.delayInBetweenFailoverAttempts = builder.delayInBetweenFailoverAttempts;
     }
 
-    /**
-     * Returns whether automatic failback to higher-priority databases is supported.
-     *
-     * @return {@code true} if failback is supported
-     */
     public boolean isFailbackSupported() {
-        return failbackSupported;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the interval in milliseconds for checking if failed databases have recovered.
-     *
-     * @return the failback check interval in milliseconds
-     */
     public Duration getFailbackCheckInterval() {
-        return failbackCheckInterval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the initialization policy.
-     *
-     * @return the initialization policy
-     */
     public InitializationPolicy getInitializationPolicy() {
-        return initializationPolicy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the grace period duration that starts when a database is failed over from. During this grace period, no failbacks
-     * or failovers can trigger a switch back to that database until the duration ends.
-     *
-     * @return the grace period duration
-     */
     public Duration getGracePeriod() {
-        return gracePeriod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the delay between failover attempts when no healthy database is available.
-     * <p>
-     * When all databases are unhealthy and no failover target can be selected, the client will wait for this duration before
-     * retrying to find a healthy database.
-     *
-     * @return the delay between failover attempts
-     */
     public Duration getDelayInBetweenFailoverAttempts() {
-        return delayInBetweenFailoverAttempts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new builder for {@link MultiDbOptions}.
-     *
-     * @return a new builder instance
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a default {@link MultiDbOptions} with failback enabled and default check interval.
-     *
-     * @return a default options instance
-     */
     public static MultiDbOptions create() {
-        return builder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,18 +67,26 @@ public class MultiDbOptions {
      */
     public static class Builder {
 
-        /** Default interval in milliseconds for checking if failed databases have recovered. */
+        /**
+         * Default interval in milliseconds for checking if failed databases have recovered.
+         */
         private static final Duration FAILBACK_CHECK_INTERVAL_DEFAULT = Duration.ofSeconds(120);
 
         private static final Duration MAX_INTERVAL = Duration.ofMillis(Long.MAX_VALUE);
 
-        /** Default grace period duration. */
+        /**
+         * Default grace period duration.
+         */
         private static final Duration GRACE_PERIOD_DEFAULT = Duration.ofSeconds(60);
 
-        /** Default delay between failover attempts when no healthy database is available. */
+        /**
+         * Default delay between failover attempts when no healthy database is available.
+         */
         private static final Duration DELAY_IN_BETWEEN_FAILOVER_ATTEMPTS_DEFAULT = Duration.ofSeconds(12);
 
-        /** Whether automatic failback to higher-priority databases is supported. */
+        /**
+         * Whether automatic failback to higher-priority databases is supported.
+         */
         private boolean failbackSupported = true;
 
         private Duration failbackCheckInterval = FAILBACK_CHECK_INTERVAL_DEFAULT;
@@ -132,91 +100,28 @@ public class MultiDbOptions {
         private Builder() {
         }
 
-        /**
-         * Sets whether automatic failback to higher-priority databases is supported.
-         *
-         * @param failbackSupported {@code true} to enable failback
-         * @return this builder
-         */
         public Builder failbackSupported(boolean failbackSupported) {
-            this.failbackSupported = failbackSupported;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the interval in milliseconds for checking if failed databases have recovered.
-         *
-         * @param failbackCheckInterval the check interval in milliseconds
-         * @return this builder
-         */
         public Builder failbackCheckInterval(Duration failbackCheckInterval) {
-            LettuceAssert.isTrue(failbackCheckInterval.compareTo(MAX_INTERVAL) <= 0,
-                    "failbackCheckInterval must be less than max value of long in milliseconds.");
-            LettuceAssert.isTrue(failbackCheckInterval.toMillis() > 0,
-                    "failbackCheckInterval must be greater than 0, got: " + failbackCheckInterval);
-
-            this.failbackCheckInterval = failbackCheckInterval;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the grace period duration that starts when a database is failed over from. During this grace period, no
-         * failbacks or failovers can trigger a switch back to that database until the duration ends.
-         * <p>
-         * Defaults to 30 seconds. Set to 0 ms duration to disable grace period.
-         *
-         * @param gracePeriod the grace period duration in milliseconds
-         * @return this builder
-         */
         public Builder gracePeriod(Duration gracePeriod) {
-            this.gracePeriod = gracePeriod;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the delay between failover attempts when no healthy database is available.
-         * <p>
-         * When all databases are unhealthy and no failover target can be selected, the client will wait for this duration
-         * before retrying to find a healthy database.
-         * <p>
-         * Defaults to 12 seconds.
-         *
-         * @param delayInBetweenFailoverAttempts the delay between failover attempts
-         * @return this builder
-         * @throws IllegalArgumentException if the delay is zero or negative
-         */
         public Builder delayInBetweenFailoverAttempts(Duration delayInBetweenFailoverAttempts) {
-            LettuceAssert.notNull(delayInBetweenFailoverAttempts, "delayInBetweenFailoverAttempts must not be null");
-            LettuceAssert.isTrue(delayInBetweenFailoverAttempts.compareTo(MAX_INTERVAL) <= 0,
-                    "delayInBetweenFailoverAttempts must be less than max value of long in milliseconds.");
-            LettuceAssert.isTrue(delayInBetweenFailoverAttempts.toMillis() > 0,
-                    "delayInBetweenFailoverAttempts must be greater than 0, got: " + delayInBetweenFailoverAttempts);
-
-            this.delayInBetweenFailoverAttempts = delayInBetweenFailoverAttempts;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the initialization policy.
-         *
-         * @param initializationPolicy the initialization policy
-         * @return this builder
-         */
         public Builder initializationPolicy(InitializationPolicy initializationPolicy) {
-            LettuceAssert.notNull(initializationPolicy, "initializationPolicy must not be null");
-            this.initializationPolicy = initializationPolicy;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a new {@link MultiDbOptions} instance.
-         *
-         * @return a new options instance
-         */
         public MultiDbOptions build() {
-            return new MultiDbOptions(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

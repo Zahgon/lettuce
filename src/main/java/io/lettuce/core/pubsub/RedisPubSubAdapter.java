@@ -31,47 +31,46 @@ public class RedisPubSubAdapter<K, V> implements RedisPubSubListener<K, V> {
 
     @Override
     public void message(K channel, V message) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void message(K pattern, K channel, V message) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void subscribed(K channel, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void psubscribed(K pattern, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unsubscribed(K channel, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void punsubscribed(K pattern, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void smessage(K shardChannel, V message) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void ssubscribed(K shardChannel, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void sunsubscribed(K shardChannel, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

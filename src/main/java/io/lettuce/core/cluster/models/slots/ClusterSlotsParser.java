@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
 
@@ -25,54 +24,17 @@ public class ClusterSlotsParser {
      * Utility constructor.
      */
     private ClusterSlotsParser() {
-
     }
 
-    /**
-     * Parse the output of the Redis CLUSTER SLOTS command and convert it to a list of
-     * {@link io.lettuce.core.cluster.models.slots.ClusterSlotRange}
-     *
-     * @param clusterSlotsOutput output of CLUSTER SLOTS command
-     * @return List&gt;ClusterSlotRange&gt;
-     */
     public static List<ClusterSlotRange> parse(List<?> clusterSlotsOutput) {
-        List<ClusterSlotRange> result = new ArrayList<>();
-        Map<String, RedisClusterNode> nodeCache = new HashMap<>();
-
-        for (Object o : clusterSlotsOutput) {
-
-            if (!(o instanceof List)) {
-                continue;
-            }
-
-            List<?> range = (List<?>) o;
-            if (range.size() < 2) {
-                continue;
-            }
-
-            ClusterSlotRange clusterSlotRange = parseRange(range, nodeCache);
-            result.add(clusterSlotRange);
-        }
-
-        Collections.sort(result, new Comparator<ClusterSlotRange>() {
-
-            @Override
-            public int compare(ClusterSlotRange o1, ClusterSlotRange o2) {
-                return o1.getFrom() - o2.getFrom();
-            }
-
-        });
-
-        return Collections.unmodifiableList(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ClusterSlotRange parseRange(List<?> range, Map<String, RedisClusterNode> nodeCache) {
         Iterator<?> iterator = range.iterator();
-
         int from = Math.toIntExact(getLongFromIterator(iterator, 0));
         int to = Math.toIntExact(getLongFromIterator(iterator, 0));
         RedisClusterNode upstream = null;
-
         List<RedisClusterNode> replicas = new ArrayList<>();
         if (iterator.hasNext()) {
             upstream = getRedisClusterNode(iterator, nodeCache);
@@ -83,7 +45,6 @@ public class ClusterSlotsParser {
                 upstream.setSlots(new ArrayList<>(slots));
             }
         }
-
         while (iterator.hasNext()) {
             RedisClusterNode replica = getRedisClusterNode(iterator, nodeCache);
             if (replica != null && upstream != null) {
@@ -92,7 +53,6 @@ public class ClusterSlotsParser {
                 replicas.add(replica);
             }
         }
-
         return new ClusterSlotRange(from, to, upstream, Collections.unmodifiableList(replicas));
     }
 
@@ -112,15 +72,12 @@ public class ClusterSlotsParser {
             if (hostAndPortList.size() < 2) {
                 return null;
             }
-
             Iterator<?> hostAndPortIterator = hostAndPortList.iterator();
             String host = (String) hostAndPortIterator.next();
             int port = Math.toIntExact(getLongFromIterator(hostAndPortIterator, 0));
             String nodeId;
-
             if (hostAndPortIterator.hasNext()) {
                 nodeId = (String) hostAndPortIterator.next();
-
                 redisClusterNode = nodeCache.get(nodeId);
                 if (redisClusterNode == null) {
                     redisClusterNode = createNode(host, port);
@@ -152,12 +109,10 @@ public class ClusterSlotsParser {
             if (object instanceof String) {
                 return Long.parseLong((String) object);
             }
-
             if (object instanceof Number) {
                 return ((Number) object).longValue();
             }
         }
         return defaultValue;
     }
-
 }

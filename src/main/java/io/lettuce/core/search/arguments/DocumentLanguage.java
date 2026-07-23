@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search.arguments;
 
 import java.util.Locale;
@@ -149,29 +148,14 @@ public enum DocumentLanguage {
 
     @Override
     public String toString() {
-        return language;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the {@link DocumentLanguage} as a {@link Locale}
-     */
     public Locale getLocale() {
-        return locale;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve the {@link DocumentLanguage} for a given {@link Locale}.
-     * 
-     * @param locale the locale
-     * @return the {@link DocumentLanguage}
-     */
     public static DocumentLanguage getLanguage(Locale locale) {
-        for (DocumentLanguage language : DocumentLanguage.values()) {
-            if (language.getLocale().getLanguage().equals(locale.getLanguage())) {
-                return language;
-            }
-        }
-        throw new UnsupportedOperationException("No language found for locale: " + locale);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

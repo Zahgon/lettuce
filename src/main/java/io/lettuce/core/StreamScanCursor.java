@@ -11,11 +11,10 @@ public class StreamScanCursor extends ScanCursor {
     private long count;
 
     public long getCount() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCount(long count) {
-        this.count = count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

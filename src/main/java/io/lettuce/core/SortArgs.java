@@ -2,10 +2,8 @@ package io.lettuce.core;
 
 import static io.lettuce.core.protocol.CommandKeyword.*;
 import static io.lettuce.core.protocol.CommandType.*;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
 import io.lettuce.core.protocol.CommandKeyword;
@@ -42,198 +40,65 @@ public class SortArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link SortArgs} setting {@literal PATTERN}.
-         *
-         * @param pattern must not be {@code null}.
-         * @return new {@link SortArgs} with {@literal PATTERN} set.
-         * @see SortArgs#by(String)
-         */
         public static SortArgs by(String pattern) {
-            return new SortArgs().by(pattern);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SortArgs} setting {@literal LIMIT}.
-         *
-         * @param offset
-         * @param count
-         * @return new {@link SortArgs} with {@literal LIMIT} set.
-         * @see SortArgs#limit(long, long)
-         */
         public static SortArgs limit(long offset, long count) {
-            return new SortArgs().limit(offset, count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SortArgs} setting {@literal GET}.
-         *
-         * @param pattern must not be {@code null}.
-         * @return new {@link SortArgs} with {@literal GET} set.
-         * @see SortArgs#by(String)
-         */
         public static SortArgs get(String pattern) {
-            return new SortArgs().get(pattern);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SortArgs} setting {@literal ASC}.
-         *
-         * @return new {@link SortArgs} with {@literal ASC} set.
-         * @see SortArgs#asc()
-         */
         public static SortArgs asc() {
-            return new SortArgs().asc();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SortArgs} setting {@literal DESC}.
-         *
-         * @return new {@link SortArgs} with {@literal DESC} set.
-         * @see SortArgs#desc()
-         */
         public static SortArgs desc() {
-            return new SortArgs().desc();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SortArgs} setting {@literal ALPHA}.
-         *
-         * @return new {@link SortArgs} with {@literal ALPHA} set.
-         * @see SortArgs#alpha()
-         */
         public static SortArgs alpha() {
-            return new SortArgs().alpha();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Sort keys by an external list. Key names are obtained substituting the first occurrence of {@code *} with the actual
-     * value of the element in the list.
-     *
-     * @param pattern key name pattern.
-     * @return {@code this} {@link SortArgs}.
-     */
     public SortArgs by(String pattern) {
-
-        LettuceAssert.notNull(pattern, "Pattern must not be null");
-
-        this.by = pattern;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Limit the number of returned elements.
-     *
-     * @param offset
-     * @param count
-     * @return {@code this} {@link SortArgs}.
-     */
     public SortArgs limit(long offset, long count) {
-        return limit(Limit.create(offset, count));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Limit the number of returned elements.
-     *
-     * @param limit must not be {@code null}.
-     * @return {@code this} {@link SortArgs}.
-     */
     public SortArgs limit(Limit limit) {
-
-        LettuceAssert.notNull(limit, "Limit must not be null");
-
-        this.limit = limit;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve external keys during sort. {@literal GET} supports {@code #} and {@code *} wildcards.
-     *
-     * @param pattern must not be {@code null}.
-     * @return {@code this} {@link SortArgs}.
-     */
     public SortArgs get(String pattern) {
-
-        LettuceAssert.notNull(pattern, "Pattern must not be null");
-
-        if (get == null) {
-            get = new ArrayList<>();
-        }
-        get.add(pattern);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply numeric sort in ascending order.
-     *
-     * @return {@code this} {@link SortArgs}.
-     */
     public SortArgs asc() {
-        order = ASC;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply numeric sort in descending order.
-     *
-     * @return {@code this} {@link SortArgs}.
-     */
     public SortArgs desc() {
-        order = DESC;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply lexicographically sort.
-     *
-     * @return {@code this} {@link SortArgs}.
-     */
     public SortArgs alpha() {
-        alpha = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (by != null) {
-            args.add(BY);
-            args.add(by);
-        }
-
-        if (get != null) {
-            for (String pattern : get) {
-                args.add(GET);
-                args.add(pattern);
-            }
-        }
-
-        if (limit != null && limit.isLimited()) {
-            args.add(LIMIT);
-            args.add(limit.getOffset());
-            args.add(limit.getCount());
-        }
-
-        if (order != null) {
-            args.add(order);
-        }
-
-        if (alpha) {
-            args.add(ALPHA);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     <K, V> void build(CommandArgs<K, V> args, K store) {
-
-        build(args);
-
-        if (store != null) {
-            args.add(STORE);
-            args.addKey(store);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -24,7 +24,6 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicLong;
-
 import io.lettuce.core.RedisCommandInterruptedException;
 import io.lettuce.core.RedisFuture;
 import io.lettuce.core.internal.Exceptions;
@@ -37,92 +36,26 @@ import io.lettuce.core.internal.Exceptions;
 public class MultiNodeExecution {
 
     public static <T> T execute(Callable<T> function) {
-        try {
-            return function.call();
-        } catch (Exception e) {
-            throw Exceptions.bubble(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Aggregate (sum) results of the {@link RedisFuture}s.
-     *
-     * @param executions mapping of a key to the future
-     * @return future producing an aggregation result
-     */
     public static RedisFuture<Long> aggregateAsync(Map<?, ? extends CompletionStage<Long>> executions) {
-
-        return new PipelinedRedisFuture<>(executions, objectPipelinedRedisFuture -> {
-            AtomicLong result = new AtomicLong();
-            for (CompletionStage<Long> future : executions.values()) {
-                Long value = execute(() -> future.toCompletableFuture().get());
-                if (value != null) {
-                    result.getAndAdd(value);
-                }
-            }
-
-            return result.get();
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the result of the first {@link RedisFuture} and guarantee that all futures are finished.
-     *
-     * @param executions mapping of a key to the future
-     * @param <T> result type
-     * @return future returning the first result.
-     */
     public static <T> RedisFuture<T> firstOfAsync(Map<?, ? extends CompletionStage<T>> executions) {
-
-        return new PipelinedRedisFuture<>(executions, objectPipelinedRedisFuture -> {
-            // make sure, that all futures are executed before returning the result.
-            for (CompletionStage<T> future : executions.values()) {
-                execute(() -> future.toCompletableFuture().get());
-            }
-            for (CompletionStage<T> future : executions.values()) {
-                return execute(() -> future.toCompletableFuture().get());
-            }
-            return null;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the result of the last {@link RedisFuture} and guarantee that all futures are finished.
-     *
-     * @param executions mapping of a key to the future
-     * @param <T> result type
-     * @return future returning the first result.
-     */
     public static <T> RedisFuture<T> lastOfAsync(Map<?, ? extends CompletionStage<T>> executions) {
-
-        return new PipelinedRedisFuture<>(executions, objectPipelinedRedisFuture -> {
-            // make sure, that all futures are executed before returning the result.
-            T result = null;
-            for (CompletionStage<T> future : executions.values()) {
-                result = execute(() -> future.toCompletableFuture().get());
-            }
-            return result;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns always {@literal OK} and guarantee that all futures are finished.
-     *
-     * @param executions mapping of a key to the future
-     * @return future returning the first result.
-     */
     public static RedisFuture<String> alwaysOkOfAsync(Map<?, ? extends CompletionStage<String>> executions) {
-
-        return new PipelinedRedisFuture<>(executions, objectPipelinedRedisFuture -> {
-
-            synchronize(executions);
-
-            return "OK";
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void synchronize(Map<?, ? extends CompletionStage<String>> executions) {
-
         // make sure, that all futures are executed before returning the result.
         for (CompletionStage<String> future : executions.values()) {
             try {
@@ -135,5 +68,4 @@ public class MultiNodeExecution {
             }
         }
     }
-
 }

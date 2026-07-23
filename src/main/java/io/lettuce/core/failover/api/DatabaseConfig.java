@@ -49,117 +49,51 @@ public class DatabaseConfig {
         this.redisURI = new ImmutableRedisURI(builder.redisURI);
         this.weight = builder.weight;
         this.clientOptions = builder.clientOptions;
-        this.circuitBreakerConfig = builder.circuitBreakerConfig != null ? builder.circuitBreakerConfig
-                : CircuitBreakerConfig.DEFAULT;
+        this.circuitBreakerConfig = builder.circuitBreakerConfig != null ? builder.circuitBreakerConfig : CircuitBreakerConfig.DEFAULT;
         this.healthCheckStrategySupplier = builder.healthCheckStrategySupplier;
     }
 
-    /**
-     * Get the Redis URI.
-     *
-     * @return the Redis URI
-     */
     public RedisURI getRedisURI() {
-        return redisURI;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the weight for database/endpoint priority.
-     *
-     * @return the weight
-     */
     public float getWeight() {
-        return weight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the client options.
-     *
-     * @return the client options
-     */
     public ClientOptions getClientOptions() {
-        return clientOptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the circuit breaker configuration.
-     *
-     * @return the circuit breaker configuration
-     */
     public CircuitBreakerConfig getCircuitBreakerConfig() {
-        return circuitBreakerConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the health check strategy supplier.
-     *
-     * @return the health check strategy supplier, can be {@code null}
-     */
     public HealthCheckStrategySupplier getHealthCheckStrategySupplier() {
-        return healthCheckStrategySupplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (!(o instanceof DatabaseConfig))
-            return false;
-
-        DatabaseConfig that = (DatabaseConfig) o;
-
-        if (Float.compare(that.weight, weight) != 0)
-            return false;
-        if (!redisURI.equals(that.redisURI))
-            return false;
-        if (!clientOptions.equals(that.clientOptions))
-            return false;
-        if (circuitBreakerConfig != null ? !circuitBreakerConfig.equals(that.circuitBreakerConfig)
-                : that.circuitBreakerConfig != null)
-            return false;
-        return healthCheckStrategySupplier.equals(that.healthCheckStrategySupplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = redisURI.hashCode();
-        result = 31 * result + (weight != +0.0f ? Float.floatToIntBits(weight) : 0);
-        result = 31 * result + (circuitBreakerConfig != null ? circuitBreakerConfig.hashCode() : 0);
-        result = 31 * result + healthCheckStrategySupplier.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "DatabaseConfig{" + "redisURI=" + redisURI + ", weight=" + weight + ", clientOptions=" + clientOptions
-                + ", circuitBreakerConfig=" + circuitBreakerConfig + ", healthCheckStrategySupplier="
-                + healthCheckStrategySupplier + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new {@link Builder} to construct {@link DatabaseConfig}.
-     *
-     * @param redisURI the Redis URI, must not be {@code null}
-     * @return a new {@link Builder}
-     * @since 7.4
-     */
     public static Builder builder(RedisURI redisURI) {
-        LettuceAssert.notNull(redisURI, "RedisURI must not be null");
-        return new Builder(redisURI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a {@link Builder} initialized with this {@link DatabaseConfig}'s settings.
-     *
-     * @return a new {@link Builder} initialized with this {@link DatabaseConfig}'s settings
-     * @since 7.4
-     */
     public Builder mutate() {
-        Builder builder = new Builder(this.redisURI);
-        builder.weight = this.weight;
-        builder.circuitBreakerConfig = this.circuitBreakerConfig;
-        builder.healthCheckStrategySupplier = this.healthCheckStrategySupplier;
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,61 +117,29 @@ public class DatabaseConfig {
             this.redisURI = redisURI;
         }
 
-        /**
-         * Set the weight for database/endpoint priority. Defaults to {@code 1.0}.
-         *
-         * @param weight the weight, must be greater than 0
-         * @return {@code this} builder
-         */
         public Builder weight(float weight) {
-            LettuceAssert.isTrue(weight > 0, "Weight must be greater than 0");
-            this.weight = weight;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder clientOptions(ClientOptions clientOptions) {
-            this.clientOptions = MultiDbClientOptions.from(clientOptions);
-
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the circuit breaker configuration.
-         *
-         * @param circuitBreakerConfig the circuit breaker configuration, can be {@code null} to use defaults
-         * @return {@code this} builder
-         */
         public Builder circuitBreakerConfig(CircuitBreakerConfig circuitBreakerConfig) {
-            this.circuitBreakerConfig = circuitBreakerConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the health check strategy supplier. Defaults to {@link PingStrategy#DEFAULT}.
-         *
-         * @param healthCheckStrategySupplier the health check strategy supplier, use
-         *        {@link HealthCheckStrategySupplier#NO_HEALTH_CHECK} to disable health checks, must not be {@code null}
-         * @return {@code this} builder
-         */
         public Builder healthCheckStrategySupplier(HealthCheckStrategySupplier healthCheckStrategySupplier) {
-            LettuceAssert.notNull(healthCheckStrategySupplier, "HealthCheckStrategySupplier must not be null");
-            this.healthCheckStrategySupplier = healthCheckStrategySupplier;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Build a new {@link DatabaseConfig} instance.
-         *
-         * @return a new {@link DatabaseConfig}
-         */
         public DatabaseConfig build() {
-            return new DatabaseConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static class MultiDbClientOptions extends ClientOptions {
 
-            private static final MaintNotificationsConfig DEFAULT_MAINT_NOTIFICATIONS_CONFIG = MaintNotificationsConfig
-                    .disabled();
+            private static final MaintNotificationsConfig DEFAULT_MAINT_NOTIFICATIONS_CONFIG = MaintNotificationsConfig.disabled();
 
             protected MultiDbClientOptions(ClientOptions original) {
                 super(original);
@@ -245,19 +147,12 @@ public class DatabaseConfig {
 
             @Override
             public MaintNotificationsConfig getMaintNotificationsConfig() {
-                if (super.getMaintNotificationsConfig() == MAINT_NOTIFICATIONS_CONFIG_INITIAL) {
-                    return DEFAULT_MAINT_NOTIFICATIONS_CONFIG;
-                }
-
-                return super.getMaintNotificationsConfig();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             static ClientOptions from(ClientOptions clientOptions) {
-                return new MultiDbClientOptions(clientOptions);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
-
 }

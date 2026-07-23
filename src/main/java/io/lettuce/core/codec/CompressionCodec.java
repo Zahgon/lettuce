@@ -9,7 +9,6 @@ import java.util.zip.DeflaterOutputStream;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 import java.util.zip.InflaterInputStream;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -23,20 +22,9 @@ public abstract class CompressionCodec {
     private CompressionCodec() {
     }
 
-    /**
-     * A {@link RedisCodec} that compresses values from a delegating {@link RedisCodec}.
-     *
-     * @param delegate codec used for key-value encoding/decoding, must not be {@code null}.
-     * @param compressionType the compression type, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return Value-compressing codec.
-     */
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public static <K, V> RedisCodec<K, V> valueCompressor(RedisCodec<K, V> delegate, CompressionType compressionType) {
-        LettuceAssert.notNull(delegate, "RedisCodec must not be null");
-        LettuceAssert.notNull(compressionType, "CompressionType must not be null");
-        return (RedisCodec) new CompressingValueCodecWrapper((RedisCodec) delegate, compressionType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class CompressingValueCodecWrapper implements RedisCodec<Object, Object> {
@@ -52,57 +40,44 @@ public abstract class CompressionCodec {
 
         @Override
         public Object decodeKey(ByteBuffer bytes) {
-            return delegate.decodeKey(bytes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object decodeValue(ByteBuffer bytes) {
-            try {
-                return delegate.decodeValue(decompress(bytes));
-            } catch (IOException e) {
-                throw new IllegalStateException(e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ByteBuffer encodeKey(Object key) {
-            return delegate.encodeKey(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ByteBuffer encodeValue(Object value) {
-            try {
-                return compress(delegate.encodeValue(value));
-            } catch (IOException e) {
-                throw new IllegalStateException(e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private ByteBuffer compress(ByteBuffer source) throws IOException {
             if (source.remaining() == 0) {
                 return source;
             }
-
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream(source.remaining() / 2);
             OutputStream compressor = null;
-
             try {
                 try (ByteBufferInputStream sourceStream = new ByteBufferInputStream(source)) {
                     if (compressionType == CompressionType.GZIP) {
                         compressor = new GZIPOutputStream(outputStream);
                     }
-
                     if (compressionType == CompressionType.DEFLATE) {
                         compressor = new DeflaterOutputStream(outputStream);
                     }
                     copy(sourceStream, compressor);
                 } finally {
-
                     if (compressor != null) {
                         compressor.close();
                     }
                 }
-
                 return ByteBuffer.wrap(outputStream.toByteArray());
             } finally {
                 outputStream.close();
@@ -113,34 +88,27 @@ public abstract class CompressionCodec {
             if (source.remaining() == 0) {
                 return source;
             }
-
             InputStream decompressor = null;
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream(source.remaining() * 2);
-
             try {
-                try (ByteBufferInputStream sourceStream = new ByteBufferInputStream(source);) {
-
+                try (ByteBufferInputStream sourceStream = new ByteBufferInputStream(source)) {
                     if (compressionType == CompressionType.GZIP) {
                         decompressor = new GZIPInputStream(sourceStream);
                     }
-
                     if (compressionType == CompressionType.DEFLATE) {
                         decompressor = new InflaterInputStream(sourceStream);
                     }
-
                     copy(decompressor, outputStream);
                 } finally {
                     if (decompressor != null) {
                         decompressor.close();
                     }
                 }
-
                 return ByteBuffer.wrap(outputStream.toByteArray());
             } finally {
                 outputStream.close();
             }
         }
-
     }
 
     /**
@@ -168,7 +136,7 @@ public abstract class CompressionCodec {
     }
 
     public enum CompressionType {
-        GZIP, DEFLATE;
-    }
 
+        GZIP, DEFLATE
+    }
 }

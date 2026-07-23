@@ -4,7 +4,6 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-
 import io.lettuce.core.dynamic.support.*;
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.internal.LettuceClassUtils;
@@ -17,8 +16,7 @@ import io.lettuce.core.internal.LettuceClassUtils;
  */
 public class Parameter {
 
-    private final ParameterNameDiscoverer discoverer = new CompositeParameterNameDiscoverer(
-            new StandardReflectionParameterNameDiscoverer(), new AnnotationParameterNameDiscoverer());
+    private final ParameterNameDiscoverer discoverer = new CompositeParameterNameDiscoverer(new StandardReflectionParameterNameDiscoverer(), new AnnotationParameterNameDiscoverer());
 
     private final Method method;
 
@@ -37,17 +35,14 @@ public class Parameter {
     private final List<Annotation> annotations;
 
     public Parameter(Method method, int parameterIndex) {
-
         this.method = method;
         this.parameterIndex = parameterIndex;
         this.methodParameter = new MethodParameter(method, parameterIndex);
         this.methodParameter.initParameterNameDiscovery(discoverer);
         this.name = methodParameter.getParameterName();
         this.typeInformation = ClassTypeInformation.fromMethodParameter(method, parameterIndex);
-
         Annotation[] annotations = method.getParameterAnnotations()[parameterIndex];
         List<Annotation> allAnnotations = new ArrayList<>(annotations.length);
-
         for (Annotation annotation : annotations) {
             this.annotationCache.put(annotation.getClass(), annotation);
             allAnnotations.add(annotation);
@@ -55,95 +50,40 @@ public class Parameter {
         this.annotations = Collections.unmodifiableList(allAnnotations);
     }
 
-    /**
-     * Return the parameter annotation of the given type, if available.
-     *
-     * @param annotationType the annotation type to look for
-     * @return the annotation object, or {@code null} if not found
-     */
     @SuppressWarnings("unchecked")
     public <A extends Annotation> A findAnnotation(Class<A> annotationType) {
-
-        if (absentCache.contains(annotationType)) {
-            return null;
-        }
-
-        A result = (A) annotationCache.computeIfAbsent(annotationType,
-                key -> methodParameter.getParameterAnnotation(annotationType));
-
-        if (result == null) {
-            absentCache.add(annotationType);
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return all parameter annotations.
-     *
-     * @return the {@link List} of annotation objects.
-     */
     public List<? extends Annotation> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the parameter index.
-     */
     public int getParameterIndex() {
-        return parameterIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the parameter type.
-     */
     public Class<?> getParameterType() {
-        return method.getParameterTypes()[parameterIndex];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the parameter {@link TypeInformation}.
-     */
     public TypeInformation<?> getTypeInformation() {
-        return typeInformation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check whether the parameter is assignable to {@code target}.
-     *
-     * @param target must not be {@code null}.
-     * @return
-     */
     public boolean isAssignableTo(Class<?> target) {
-
-        LettuceAssert.notNull(target, "Target type must not be null");
-
-        return LettuceClassUtils.isAssignable(target, getParameterType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return {@code true} if the parameter is a special parameter.
-     */
     public boolean isSpecialParameter() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return {@code true} if the {@link Parameter} can be bound to a command.
-     */
     boolean isBindable() {
-        return !isSpecialParameter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the parameter name or {@code null} if not available.
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

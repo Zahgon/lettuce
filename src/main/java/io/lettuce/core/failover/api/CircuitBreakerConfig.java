@@ -6,7 +6,6 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.TimeoutException;
-
 import io.lettuce.core.RedisCommandTimeoutException;
 import io.lettuce.core.RedisConnectionException;
 import io.lettuce.core.annotations.Experimental;
@@ -30,18 +29,14 @@ public class CircuitBreakerConfig {
 
     private final static int DEFAULT_METRICS_WINDOW_SIZE = 2;
 
-    private final static Set<Class<? extends Throwable>> DEFAULT_TRACKED_EXCEPTIONS = new HashSet<>(Arrays.asList(
-
-            // Connection failures
-            RedisConnectionException.class, // Connection establishment failures
-            IOException.class, // Network I/O failures (includes ClosedChannelException)
-            ConnectException.class, // Connection refused, etc.
-
-            // Timeout failures
-            RedisCommandTimeoutException.class, // Command execution timeout
-            TimeoutException.class // Generic timeout
-
-    ));
+    private final static Set<Class<? extends Throwable>> DEFAULT_TRACKED_EXCEPTIONS = new HashSet<>(Arrays.asList(// Connection failures
+    // Connection establishment failures
+    RedisConnectionException.class, // Network I/O failures (includes ClosedChannelException)
+    IOException.class, // Connection refused, etc.
+    ConnectException.class, // Timeout failures
+    // Command execution timeout
+    RedisCommandTimeoutException.class, // Generic timeout
+    TimeoutException.class));
 
     public static final CircuitBreakerConfig DEFAULT = builder().build();
 
@@ -65,56 +60,29 @@ public class CircuitBreakerConfig {
         this.metricsWindowSize = builder.metricsWindowSize;
     }
 
-    /**
-     * Create a new builder for {@link CircuitBreakerConfig}.
-     *
-     * @return a new builder
-     * @since 7.4
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the set of exception classes that are tracked for circuit breaker metrics.
-     *
-     * @return the set of tracked exception classes
-     */
     public Set<Class<? extends Throwable>> getTrackedExceptions() {
-        return trackedExceptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the failure rate threshold percentage (0-100).
-     *
-     * @return the failure rate threshold
-     */
     public float getFailureRateThreshold() {
-        return failureThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the minimum number of failures required before the circuit breaker can open.
-     *
-     * @return the minimum number of failures
-     */
     public int getMinimumNumberOfFailures() {
-        return minimumNumberOfFailures;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the metrics window size in seconds.
-     *
-     * @return the metrics window size
-     */
     public int getMetricsWindowSize() {
-        return metricsWindowSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "CircuitBreakerConfig{" + "trackedExceptions=" + trackedExceptions + ", failureThreshold=" + failureThreshold
-                + ", minimumNumberOfFailures=" + minimumNumberOfFailures + ", metricsWindowSize=" + metricsWindowSize + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,111 +103,34 @@ public class CircuitBreakerConfig {
         private Builder() {
         }
 
-        /**
-         * Set the failure rate threshold percentage (0-100). The circuit breaker will open when the failure rate exceeds this
-         * threshold.
-         *
-         * @param failureThreshold the failure rate threshold percentage, must be >= 0
-         * @return {@code this} builder
-         */
         public Builder failureRateThreshold(float failureThreshold) {
-            this.failureThreshold = failureThreshold;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the minimum number of failures required before the circuit breaker can open. This prevents the circuit from
-         * opening due to a small number of failures.
-         *
-         * @param minimumNumberOfFailures the minimum number of failures, must be >= 0
-         * @return {@code this} builder
-         */
         public Builder minimumNumberOfFailures(int minimumNumberOfFailures) {
-            this.minimumNumberOfFailures = minimumNumberOfFailures;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the exceptions to track for circuit breaker metrics. Only these exceptions (and their subclasses) will be counted
-         * as failures. This replaces any previously configured tracked exceptions.
-         *
-         * @param trackedExceptions the set of exception classes to track, must not be {@code null}
-         * @return {@code this} builder
-         */
         public Builder trackedExceptions(Set<Class<? extends Throwable>> trackedExceptions) {
-            LettuceAssert.notNull(trackedExceptions, "Tracked exceptions must not be null");
-            this.trackedExceptions = trackedExceptions;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Add one or more exception classes to track for circuit breaker metrics. Only these exceptions (and their subclasses)
-         * will be counted as failures. This adds to the existing tracked exceptions.
-         *
-         * @param exceptionClasses one or more exception classes to track, must not be {@code null} and must not contain
-         *        {@code null} elements
-         * @return {@code this} builder
-         * @since 7.4
-         */
         @SafeVarargs
         public final Builder addTrackedExceptions(Class<? extends Throwable>... exceptionClasses) {
-            LettuceAssert.notNull(exceptionClasses, "Exception classes must not be null");
-            LettuceAssert.noNullElements(exceptionClasses, "Exception classes must not contain null elements");
-            LettuceAssert.notEmpty(exceptionClasses, "Exception classes must contain at least one element");
-
-            // Ensure we have a mutable copy
-            if (this.trackedExceptions == DEFAULT_TRACKED_EXCEPTIONS) {
-                this.trackedExceptions = new HashSet<>(DEFAULT_TRACKED_EXCEPTIONS);
-            }
-
-            this.trackedExceptions.addAll(Arrays.asList(exceptionClasses));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Remove one or more exception classes from the tracked exceptions for circuit breaker metrics.
-         *
-         * @param exceptionClasses one or more exception classes to remove, must not be {@code null} and must not contain
-         *        {@code null} elements
-         * @return {@code this} builder
-         * @since 7.4
-         */
         @SafeVarargs
         public final Builder removeTrackedExceptions(Class<? extends Throwable>... exceptionClasses) {
-            LettuceAssert.notNull(exceptionClasses, "Exception classes must not be null");
-            LettuceAssert.noNullElements(exceptionClasses, "Exception classes must not contain null elements");
-            LettuceAssert.notEmpty(exceptionClasses, "Exception classes must contain at least one element");
-
-            // Ensure we have a mutable copy
-            if (this.trackedExceptions == DEFAULT_TRACKED_EXCEPTIONS) {
-                this.trackedExceptions = new HashSet<>(DEFAULT_TRACKED_EXCEPTIONS);
-            }
-
-            Arrays.asList(exceptionClasses).forEach(this.trackedExceptions::remove);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the metrics window size in seconds. Metrics are collected over this time window.
-         *
-         * @param metricsWindowSize the metrics window size in seconds, must be >= 2
-         * @return {@code this} builder
-         */
         public Builder metricsWindowSize(int metricsWindowSize) {
-            LettuceAssert.isTrue(metricsWindowSize >= 2, "Metrics window size must be at least 2 seconds");
-            this.metricsWindowSize = metricsWindowSize;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Build a new {@link CircuitBreakerConfig} instance.
-         *
-         * @return a new {@link CircuitBreakerConfig}
-         */
         public CircuitBreakerConfig build() {
-            return new CircuitBreakerConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

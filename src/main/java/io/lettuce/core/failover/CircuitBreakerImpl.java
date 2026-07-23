@@ -4,11 +4,9 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
-
 import io.lettuce.core.internal.LettuceAssert;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import io.lettuce.core.failover.api.CircuitBreakerConfig;
 import io.lettuce.core.failover.api.CircuitBreakerStateChangeEvent;
 import io.lettuce.core.failover.api.CircuitBreakerStateListener;
@@ -45,122 +43,59 @@ class CircuitBreakerImpl implements CircuitBreaker {
      */
     public CircuitBreakerImpl(CircuitBreakerConfig config) {
         LettuceAssert.notNull(config, "CircuitBreakerConfig must not be null");
-
         this.id = Integer.toString(hashCode());
         this.config = config;
         this.trackedExceptions = new HashSet<>(config.getTrackedExceptions());
-        this.stateRef = new AtomicReference<>(new CircuitBreakerStateHolder(this,
-                MetricsFactory.createDefaultMetrics(config.getMetricsWindowSize()), State.CLOSED));
+        this.stateRef = new AtomicReference<>(new CircuitBreakerStateHolder(this, MetricsFactory.createDefaultMetrics(config.getMetricsWindowSize()), State.CLOSED));
     }
 
-    /**
-     * Get the ID for this circuit breaker.
-     *
-     * @return the ID
-     */
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get a snapshot of the current metrics within the time window. Use the snapshot to access success count, failure count,
-     * total count, and failure rate.
-     *
-     * @return an immutable snapshot of current metrics
-     */
     @Override
     public MetricsSnapshot getSnapshot() {
-        return stateRef.get().metrics.getSnapshot();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CircuitBreakerGeneration getGeneration() {
-        return stateRef.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        CircuitBreakerStateHolder current = stateRef.get();
-        return "CircuitBreaker{" + "state=" + current.state + ", metrics=" + current.metrics + ", config=" + config + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isCircuitBreakerTrackedException(Throwable throwable) {
-        Class<? extends Throwable> errorClass = throwable.getClass();
-        for (Class<? extends Throwable> trackedException : trackedExceptions) {
-            if (trackedException.isAssignableFrom(errorClass)) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void recordResult(CircuitBreakerStateHolder generation, Throwable error) {
-        if (error != null && isCircuitBreakerTrackedException(error)) {
-            recordFailure(generation);
-        } else {
-            recordSuccess(generation);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void recordFailure(CircuitBreakerStateHolder state) {
-        state.metrics.recordFailure();
-        evaluateMetrics(state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void recordSuccess(CircuitBreakerStateHolder state) {
-        state.metrics.recordSuccess();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * ONLY FOR THE PURPOSE OF TESTING. Evaluate the current metrics to determine if the circuit breaker should transition to a
-     * new state.
-     *
-     * <p>
-     * This method checks the failure rate and failure count against the configured thresholds. If the thresholds are met, the
-     * circuit breaker transitions to the OPEN state. Metrics are reset when the state changes.
-     * </p>
-     *
-     * @return an immutable snapshot of current metrics
-     */
     MetricsSnapshot evaluateMetrics() {
-        return evaluateMetrics(stateRef.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Evaluate the current metrics to determine if the circuit breaker should transition to a new state.
-     *
-     * <p>
-     * This method checks the failure rate and failure count against the configured thresholds. If the thresholds are met, the
-     * circuit breaker transitions to the OPEN state. Metrics are reset when the state changes.
-     * </p>
-     *
-     * @return an immutable snapshot of current metrics
-     */
     MetricsSnapshot evaluateMetrics(CircuitBreakerStateHolder current) {
-        MetricsSnapshot snapshot = current.metrics.getSnapshot();
-        boolean evaluationResult = snapshot.getFailureRate() >= config.getFailureRateThreshold()
-                && snapshot.getFailureCount() >= config.getMinimumNumberOfFailures();
-        if (evaluationResult) {
-            stateTransitionTo(State.OPEN);
-        }
-        return snapshot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * ONLY FOR THE PURPOSE OF TESTING. Switch the circuit breaker to the specified state. This method is used to force the
-     * circuit breaker to a specific state.
-     *
-     * <p>
-     * This method does not evaluate the metrics to determine if the state transition is valid. It simply transitions to the
-     * specified state. Metrics are reset when the state changes.
-     * </p>
-     *
-     * @param newState the target state
-     */
     @Override
     public void transitionTo(State newState) {
-        stateTransitionTo(newState);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,17 +112,13 @@ class CircuitBreakerImpl implements CircuitBreaker {
     private void stateTransitionTo(State newState) {
         while (true) {
             CircuitBreakerStateHolder current = stateRef.get();
-
             // No transition needed if already in target state
             if (current.state == newState) {
                 return;
             }
-
             // Always create fresh metrics on state transition
             CircuitBreakerMetrics nextMetrics = MetricsFactory.createDefaultMetrics(config.getMetricsWindowSize());
-
             CircuitBreakerStateHolder next = new CircuitBreakerStateHolder(this, nextMetrics, newState);
-
             // Atomically swap if current state hasn't changed
             if (stateRef.compareAndSet(current, next)) {
                 if (log.isInfoEnabled()) {
@@ -200,39 +131,24 @@ class CircuitBreakerImpl implements CircuitBreaker {
         }
     }
 
-    /**
-     * Get the current state of the circuit breaker.
-     *
-     * @return the current state
-     */
     @Override
     public State getCurrentState() {
-        return stateRef.get().state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isClosed() {
-        return getCurrentState().isClosed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a listener for circuit breaker state change events.
-     *
-     * @param listener the listener to add, must not be {@code null}
-     */
     @Override
     public void addListener(CircuitBreakerStateListener listener) {
-        listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove a listener for circuit breaker state change events.
-     *
-     * @param listener the listener to remove, must not be {@code null}
-     */
     @Override
     public void removeListener(CircuitBreakerStateListener listener) {
-        listeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -255,7 +171,7 @@ class CircuitBreakerImpl implements CircuitBreaker {
 
     @Override
     public void close() {
-        listeners.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -280,13 +196,7 @@ class CircuitBreakerImpl implements CircuitBreaker {
 
         @Override
         public void recordResult(Throwable error) {
-            CircuitBreakerGeneration current = circuitBreaker.getGeneration();
-            if (current != this) {
-                return;
-            }
-            circuitBreaker.recordResult(this, error);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

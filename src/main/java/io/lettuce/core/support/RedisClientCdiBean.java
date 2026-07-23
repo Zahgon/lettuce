@@ -2,11 +2,9 @@ package io.lettuce.core.support;
 
 import java.lang.annotation.Annotation;
 import java.util.Set;
-
 import javax.enterprise.context.spi.CreationalContext;
 import javax.enterprise.inject.spi.Bean;
 import javax.enterprise.inject.spi.BeanManager;
-
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.resource.ClientResources;
@@ -27,34 +25,22 @@ import io.lettuce.core.resource.ClientResources;
  */
 class RedisClientCdiBean extends AbstractCdiBean<RedisClient> {
 
-    RedisClientCdiBean(Bean<RedisURI> redisURIBean, Bean<ClientResources> clientResourcesBean, BeanManager beanManager,
-            Set<Annotation> qualifiers, String name) {
+    RedisClientCdiBean(Bean<RedisURI> redisURIBean, Bean<ClientResources> clientResourcesBean, BeanManager beanManager, Set<Annotation> qualifiers, String name) {
         super(redisURIBean, clientResourcesBean, beanManager, qualifiers, name);
     }
 
     @Override
     public Class<?> getBeanClass() {
-        return RedisClient.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisClient create(CreationalContext<RedisClient> creationalContext) {
-
-        CreationalContext<RedisURI> uriCreationalContext = beanManager.createCreationalContext(redisURIBean);
-        RedisURI redisURI = (RedisURI) beanManager.getReference(redisURIBean, RedisURI.class, uriCreationalContext);
-
-        if (clientResourcesBean != null) {
-            ClientResources clientResources = (ClientResources) beanManager.getReference(clientResourcesBean,
-                    ClientResources.class, uriCreationalContext);
-            return RedisClient.create(clientResources, redisURI);
-        }
-
-        return RedisClient.create(redisURI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void destroy(RedisClient instance, CreationalContext<RedisClient> creationalContext) {
-        instance.shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.output;
 
 import java.util.List;
@@ -46,31 +45,16 @@ import java.util.Set;
  */
 public abstract class ComplexData {
 
-    /**
-     * Store a <code>long</code> value in the underlying data structure
-     *
-     * @param value the value to store
-     */
     public void store(long value) {
-        storeObject(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Store a <code>double</code> value in the underlying data structure
-     *
-     * @param value the value to store
-     */
     public void store(double value) {
-        storeObject(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Store a <code>boolean</code> value in the underlying data structure
-     *
-     * @param value the value to store
-     */
     public void store(boolean value) {
-        storeObject(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,73 +66,30 @@ public abstract class ComplexData {
     public abstract void storeObject(Object value);
 
     public void store(String value) {
-        storeObject(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the aggregate data in a {@link List} form. If the underlying implementation could not convert the data structure
-     * to a {@link List} then an {@link UnsupportedOperationException} would be thrown.
-     *
-     * @return a {@link List} of {@link Object} values
-     */
     public List<Object> getDynamicList() {
-        throw new UnsupportedOperationException("The type of data stored in this dynamic object is not a list");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the aggregate data in a {@link Set} form. If the underlying implementation could not convert the data structure
-     * to a {@link Set} then an {@link UnsupportedOperationException} would be thrown.
-     *
-     * @return a {@link Set} of {@link Object} values
-     */
     public Set<Object> getDynamicSet() {
-        throw new UnsupportedOperationException("The type of data stored in this dynamic object is not a set");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the aggregate data in a {@link Map} form. If the underlying implementation could not convert the data structure
-     * to a {@link Map} then an {@link UnsupportedOperationException} would be thrown.
-     *
-     * @return a {@link Map} of {@link Object} values
-     */
     public Map<Object, Object> getDynamicMap() {
-        throw new UnsupportedOperationException("The type of data stored in this dynamic object is not a map");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if the underlying data structure is a {@link Map}
-     * <p>
-     * Does not mean that calling {@link #getDynamicMap()} would not throw an exception. Implementations might decide to return
-     * a representation of the data as a map, even if the underlying data structure is not a map.
-     *
-     * @return true if the underlying data structure is a {@link Map}
-     */
     public boolean isMap() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if the underlying data structure is a {@link Set}
-     * <p>
-     * Does not mean that calling {@link #getDynamicSet()} would not throw an exception. Implementations might decide to return
-     * a representation of the data as a set, even if the underlying data structure is not a set.
-     *
-     * @return true if the underlying data structure is a {@link Set}
-     */
     public boolean isSet() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if the underlying data structure is a {@link List}
-     * <p>
-     * Does not mean that calling {@link #getDynamicList()} would not throw an exception. Implementations might decide to return
-     * a representation of the data as a list, even if the underlying data structure is not a list.
-     *
-     * @return true if the underlying data structure is a {@link List}
-     */
     public boolean isList() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

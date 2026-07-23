@@ -1,12 +1,10 @@
 package io.lettuce.core.pubsub;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.protocol.CommandArgs;
 
 /**
- *
  * Command args for Pub/Sub connections. This implementation hides the first key as PubSub keys are not keys from the key-space.
  *
  * @author Mark Paluch
@@ -21,13 +19,8 @@ class PubSubCommandArgs<K, V> extends CommandArgs<K, V> {
         super(codec);
     }
 
-    /**
-     *
-     * @return always {@code null}.
-     */
     @Override
     public ByteBuffer getFirstEncodedKey() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

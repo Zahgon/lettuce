@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.output;
 
 import java.util.ArrayList;
@@ -32,24 +31,21 @@ public class SetComplexData extends ComplexData {
 
     @Override
     public void storeObject(Object value) {
-        data.add(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Object> getDynamicSet() {
-        return Collections.unmodifiableSet(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Object> getDynamicList() {
-        List<Object> list = new ArrayList<>(data.size());
-        list.addAll(data);
-        return Collections.unmodifiableList(list);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSet() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

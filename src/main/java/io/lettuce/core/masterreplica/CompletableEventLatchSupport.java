@@ -16,12 +16,10 @@ import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 abstract class CompletableEventLatchSupport<T, V> {
 
     @SuppressWarnings("rawtypes")
-    private static final AtomicIntegerFieldUpdater<CompletableEventLatchSupport> NOTIFICATIONS_UPDATER = AtomicIntegerFieldUpdater
-            .newUpdater(CompletableEventLatchSupport.class, "notifications");
+    private static final AtomicIntegerFieldUpdater<CompletableEventLatchSupport> NOTIFICATIONS_UPDATER = AtomicIntegerFieldUpdater.newUpdater(CompletableEventLatchSupport.class, "notifications");
 
     @SuppressWarnings("rawtypes")
-    private static final AtomicIntegerFieldUpdater<CompletableEventLatchSupport> GATE_UPDATER = AtomicIntegerFieldUpdater
-            .newUpdater(CompletableEventLatchSupport.class, "gate");
+    private static final AtomicIntegerFieldUpdater<CompletableEventLatchSupport> GATE_UPDATER = AtomicIntegerFieldUpdater.newUpdater(CompletableEventLatchSupport.class, "gate");
 
     private static final int GATE_OPEN = 0;
 
@@ -50,110 +48,68 @@ abstract class CompletableEventLatchSupport<T, V> {
     }
 
     public final int getExpectedCount() {
-        return expectedCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Notification callback method accepting a connection for a value. Triggers emission if the gate is open and the current
-     * call to this method is the last expected notification.
-     */
     public final void accept(T value) {
-
-        if (GATE_UPDATER.get(this) == GATE_CLOSED) {
-            onDrop(value);
-            return;
-        }
-
-        onAccept(value);
-        onNotification();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Notification callback method accepting a connection error. Triggers emission if the gate is open and the current call to
-     * this method is the last expected notification.
-     */
     public final void accept(Throwable throwable) {
-
-        if (GATE_UPDATER.get(this) == GATE_CLOSED) {
-            onDrop(throwable);
-            return;
-        }
-
-        onError(throwable);
-        onNotification();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void onNotification() {
-
         if (NOTIFICATIONS_UPDATER.incrementAndGet(this) == expectedCount) {
-
             ScheduledFuture<?> timeoutScheduleFuture = this.timeoutScheduleFuture;
             this.timeoutScheduleFuture = null;
-
             if (timeoutScheduleFuture != null) {
                 timeoutScheduleFuture.cancel(false);
             }
-
             emit();
         }
     }
 
     private void emit() {
-
         if (GATE_UPDATER.compareAndSet(this, GATE_OPEN, GATE_CLOSED)) {
-
             onEmit(new Emission<V>() {
 
                 @Override
                 public void success(V value) {
-                    selfFuture.complete(value);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public void error(Throwable exception) {
-                    selfFuture.completeExceptionally(exception);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             });
         }
     }
 
     // Callback hooks
-
     protected void onAccept(T value) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void onError(Throwable value) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void onDrop(T value) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void onDrop(Throwable value) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void onEmit(Emission<V> emission) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve a {@link CompletionStage} that is notified upon completion or timeout.
-     *
-     * @param timeout
-     * @param timeoutExecutor
-     * @return
-     */
     public final CompletionStage<V> getOrTimeout(Duration timeout, ScheduledExecutorService timeoutExecutor) {
-
-        if (GATE_UPDATER.get(this) == GATE_OPEN && timeoutScheduleFuture == null) {
-            this.timeoutScheduleFuture = timeoutExecutor.schedule(this::emit, timeout.toNanos(), TimeUnit.NANOSECONDS);
-        }
-
-        return selfFuture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,7 +132,5 @@ abstract class CompletableEventLatchSupport<T, V> {
          * @param exception the error to emit.
          */
         void error(Throwable exception);
-
     }
-
 }

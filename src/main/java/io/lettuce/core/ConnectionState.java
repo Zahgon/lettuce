@@ -20,7 +20,6 @@
 package io.lettuce.core;
 
 import java.util.List;
-
 import io.lettuce.core.protocol.ProtocolVersion;
 
 /**
@@ -43,122 +42,76 @@ public class ConnectionState {
 
     private volatile ConnectionMetadata connectionMetadata = new ConnectionMetadata();
 
-    /**
-     * Applies settings from {@link RedisURI}.
-     *
-     * @param redisURI the URI to apply the client name and authentication.
-     */
     public void apply(RedisURI redisURI) {
-
-        connectionMetadata.apply(redisURI);
-        setCredentialsProvider(redisURI.getCredentialsProvider());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void apply(ConnectionMetadata metadata) {
-        this.connectionMetadata.apply(metadata);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ConnectionMetadata getConnectionMetadata() {
-        return connectionMetadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the negotiated {@link ProtocolVersion}.
-     *
-     * @return the negotiated {@link ProtocolVersion} once the connection is established.
-     */
     public ProtocolVersion getNegotiatedProtocolVersion() {
-        return handshakeResponse != null ? handshakeResponse.getNegotiatedProtocolVersion() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the client connection id. Only available when using {@link ProtocolVersion#RESP3}.
-     *
-     * @return the client connection id. Can be {@code null} if Redis uses RESP2.
-     */
     public Long getConnectionId() {
-        return handshakeResponse != null ? handshakeResponse.getConnectionId() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the Redis server version. Only available when using {@link ProtocolVersion#RESP3}.
-     *
-     * @return the Redis server version.
-     */
     public String getRedisVersion() {
-        return handshakeResponse != null ? handshakeResponse.getRedisVersion() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the Redis server mode. Only available when using {@link ProtocolVersion#RESP3}.
-     *
-     * @return the Redis server mode.
-     */
     public String getMode() {
-        return handshakeResponse != null ? handshakeResponse.getMode() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the Redis server role. Only available when using {@link ProtocolVersion#RESP3}.
-     *
-     * @return the Redis server role.
-     */
     public String getRole() {
-        return handshakeResponse != null ? handshakeResponse.getRole() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setHandshakeResponse(HandshakeResponse handshakeResponse) {
-        this.handshakeResponse = handshakeResponse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets username/password state based on the argument count from an {@code AUTH} command.
-     *
-     * @param args
-     */
     protected void setUserNamePassword(List<char[]> args) {
-
-        if (args.isEmpty()) {
-            return;
-        }
-
-        if (args.size() > 1) {
-            this.credentialsProvider = new StaticCredentialsProvider(new String(args.get(0)), args.get(1));
-        } else {
-            this.credentialsProvider = new StaticCredentialsProvider(null, args.get(0));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setCredentialsProvider(RedisCredentialsProvider credentialsProvider) {
-        this.credentialsProvider = credentialsProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RedisCredentialsProvider getCredentialsProvider() {
-        return credentialsProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setDb(int db) {
-        this.db = db;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int getDb() {
-        return db;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setReadOnly(boolean readOnly) {
-        this.readOnly = readOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isReadOnly() {
-        return readOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setClientName(String clientName) {
-        this.connectionMetadata.setClientName(clientName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String getClientName() {
-        return connectionMetadata.getClientName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,8 +129,7 @@ public class ConnectionState {
 
         private final String role;
 
-        public HandshakeResponse(ProtocolVersion negotiatedProtocolVersion, Long connectionId, String redisVersion, String mode,
-                String role) {
+        public HandshakeResponse(ProtocolVersion negotiatedProtocolVersion, Long connectionId, String redisVersion, String mode, String role) {
             this.negotiatedProtocolVersion = negotiatedProtocolVersion;
             this.connectionId = connectionId;
             this.redisVersion = redisVersion;
@@ -186,25 +138,23 @@ public class ConnectionState {
         }
 
         public ProtocolVersion getNegotiatedProtocolVersion() {
-            return negotiatedProtocolVersion;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Long getConnectionId() {
-            return connectionId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getRedisVersion() {
-            return redisVersion;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getMode() {
-            return mode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getRole() {
-            return role;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

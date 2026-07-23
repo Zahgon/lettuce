@@ -37,85 +37,45 @@ public class Suggestion<V> {
     }
 
     void setScore(Double score) {
-        this.score = score;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setPayload(V payload) {
-        this.payload = payload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the suggestion string.
-     *
-     * @return the suggestion value
-     */
     public V getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the suggestion score.
-     *
-     * @return the suggestion score, or {@code null} if not available
-     */
     public Double getScore() {
-        return score;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the suggestion payload.
-     *
-     * @return the suggestion payload, or {@code null} if not available
-     */
     public V getPayload() {
-        return payload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if this suggestion has a score.
-     *
-     * @return {@code true} if the suggestion has a score
-     */
     public boolean hasScore() {
-        return score != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if this suggestion has a payload.
-     *
-     * @return {@code true} if the suggestion has a payload
-     */
     public boolean hasPayload() {
-        return payload != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (o == null || getClass() != o.getClass())
-            return false;
-        Suggestion<?> that = (Suggestion<?>) o;
-        return Objects.equals(value, that.value) && Objects.equals(score, that.score) && Objects.equals(payload, that.payload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(value, score, payload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder("Suggestion{");
-        sb.append("value=").append(value);
-        if (score != null) {
-            sb.append(", score=").append(score);
-        }
-        if (payload != null) {
-            sb.append(", payload=").append(payload);
-        }
-        sb.append('}');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

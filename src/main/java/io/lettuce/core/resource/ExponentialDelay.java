@@ -51,7 +51,6 @@ class ExponentialDelay extends Delay {
     private final TimeUnit targetTimeUnit;
 
     ExponentialDelay(Duration lower, Duration upper, int powersOf, TimeUnit targetTimeUnit) {
-
         this.lower = lower;
         this.upper = upper;
         this.powersOf = powersOf;
@@ -60,46 +59,22 @@ class ExponentialDelay extends Delay {
 
     @Override
     public Duration createDelay(long attempt) {
-
-        long delay;
-        if (attempt <= 0) { // safeguard against underflow
-            delay = 0;
-        } else if (powersOf == 2) {
-            delay = calculatePowerOfTwo(attempt);
-        } else {
-            delay = calculateAlternatePower(attempt);
-        }
-
-        return applyBounds(Duration.ofNanos(targetTimeUnit.toNanos(delay)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply bounds to the given {@code delay}.
-     *
-     * @param delay the delay
-     * @return the delay normalized to its lower and upper bounds.
-     */
     protected Duration applyBounds(Duration delay) {
-        return applyBounds(delay, lower, upper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private long calculateAlternatePower(long attempt) {
-
         // round will cap at Long.MAX_VALUE and pow should prevent overflows
-        double step = Math.pow(powersOf, attempt - 1); // attempt > 0
+        // attempt > 0
+        double step = Math.pow(powersOf, attempt - 1);
         return Math.round(step);
     }
 
     // fastpath with bitwise operator
     protected static long calculatePowerOfTwo(long attempt) {
-
-        if (attempt <= 0) { // safeguard against underflow
-            return 0L;
-        } else if (attempt >= 63) { // safeguard against overflow in the bitshift operation
-            return Long.MAX_VALUE - 1;
-        } else {
-            return 1L << (attempt - 1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

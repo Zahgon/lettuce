@@ -50,24 +50,18 @@ public class TokenBasedRedisCredentialsProvider implements RedisCredentialsProvi
     }
 
     private void init() {
-
         TokenListener listener = new TokenListener() {
 
             @Override
             public void onTokenRenewed(Token token) {
-                String username = token.getUser();
-                char[] pass = token.getValue().toCharArray();
-                RedisCredentials credentials = RedisCredentials.just(username, pass);
-                credentialsSink.tryEmitNext(credentials);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void onError(Exception exception) {
-                log.error("Token renew failed!", exception);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         };
-
         try {
             tokenManager.start(listener, false);
         } catch (Exception e) {
@@ -77,61 +71,31 @@ public class TokenBasedRedisCredentialsProvider implements RedisCredentialsProvi
         }
     }
 
-    /**
-     * Resolve the latest available credentials as a Mono.
-     * <p>
-     * This method returns a Mono that emits the most recent set of Redis credentials. The Mono will complete once the
-     * credentials are emitted. If no credentials are available at the time of subscription, the Mono will wait until
-     * credentials are available.
-     *
-     * @return a Mono that emits the latest Redis credentials
-     */
     @Override
     public Mono<RedisCredentials> resolveCredentials() {
-
-        return credentialsSink.asFlux().next();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Expose the Flux for all credential updates.
-     * <p>
-     * This method returns a Flux that emits all updates to the Redis credentials. Subscribers will receive the latest
-     * credentials whenever they are updated. The Flux will continue to emit updates until the provider is shut down.
-     *
-     * @return a Flux that emits all updates to the Redis credentials
-     */
     @Override
     public Flux<RedisCredentials> credentials() {
-
-        return credentialsSink.asFlux().onBackpressureLatest(); // Provide a continuous stream of credentials
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean supportsStreaming() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Stop the credentials provider and clean up resources.
-     * <p>
-     * This method stops the TokenManager and completes the credentials sink, ensuring that all resources are properly released.
-     * It should be called when the credentials provider is no longer needed.
-     */
     @Override
     public void close() {
-        credentialsSink.tryEmitComplete();
-        tokenManager.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TokenBasedRedisCredentialsProvider create(TokenAuthConfig tokenAuthConfig) {
-        return create(new TokenManager(tokenAuthConfig.getIdentityProviderConfig().getProvider(),
-                tokenAuthConfig.getTokenManagerConfig()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TokenBasedRedisCredentialsProvider create(TokenManager tokenManager) {
-        TokenBasedRedisCredentialsProvider credentialManager = new TokenBasedRedisCredentialsProvider(tokenManager);
-        credentialManager.init();
-        return credentialManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -48,60 +48,25 @@ public class CopyArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link CopyArgs} and sets {@literal DB}.
-         *
-         * @return new {@link CopyArgs} with {@literal DB} set.
-         */
         public static CopyArgs destinationDb(long destinationDb) {
-            return new CopyArgs().destinationDb(destinationDb);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link CopyArgs} and sets {@literal REPLACE}.
-         *
-         * @return new {@link CopyArgs} with {@literal REPLACE} set.
-         */
         public static CopyArgs replace(boolean replace) {
-            return new CopyArgs().replace(replace);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Specify an alternative logical database index for the destination key.
-     *
-     * @param destinationDb logical database index to apply for {@literal DB}.
-     * @return {@code this}.
-     */
     public CopyArgs destinationDb(long destinationDb) {
-
-        this.destinationDb = destinationDb;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Hint redis to remove the destination key before copying the value to it.
-     *
-     * @param replace remove destination key before copying the value {@literal REPLACE}.
-     * @return {@code this}.
-     */
     public CopyArgs replace(boolean replace) {
-
-        this.replace = replace;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (destinationDb != null) {
-            args.add(CommandKeyword.DB).add(destinationDb);
-        }
-
-        if (replace) {
-            args.add(CommandKeyword.REPLACE);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

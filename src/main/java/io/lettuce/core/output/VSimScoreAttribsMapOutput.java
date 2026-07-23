@@ -10,7 +10,6 @@ import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.vector.VSimScoreAttribs;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import java.nio.ByteBuffer;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -26,11 +25,13 @@ public final class VSimScoreAttribsMapOutput<K, V> extends CommandOutput<K, V, M
 
     private static final InternalLogger LOG = InternalLoggerFactory.getInstance(VSimScoreAttribsMapOutput.class);
 
-    private boolean outputError = false; // retained for structural errors; not used for per-entry malformed scores.
+    // retained for structural errors; not used for per-entry malformed scores.
+    private boolean outputError = false;
 
     private boolean skipCurrentEntry = false;
 
     private enum State {
+
         KEY, SCORE, ATTRIBS
     }
 
@@ -48,68 +49,22 @@ public final class VSimScoreAttribsMapOutput<K, V> extends CommandOutput<K, V, M
 
     @Override
     public void multi(int count) {
-        if (output == null) {
-            output = new LinkedHashMap<>(Math.max(1, count / 2), 1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(ByteBuffer bytes) {
-        if (outputError) {
-            return;
-        }
-        switch (state) {
-            case KEY:
-                pendingKey = (bytes == null) ? null : codec.decodeValue(bytes);
-                state = State.SCORE;
-                return;
-            case SCORE:
-                try {
-                    pendingScore = (bytes == null) ? null : Double.parseDouble(decodeString(bytes));
-                    state = State.ATTRIBS;
-                } catch (NumberFormatException e) {
-                    LOG.warn("Expected double as string for score, skipping this entry");
-                    // Consume the next ATTRIBS token without emitting an entry
-                    skipCurrentEntry = true;
-                    pendingScore = null;
-                    state = State.ATTRIBS;
-                }
-                return;
-            case ATTRIBS:
-                pendingAttribs = (bytes == null) ? null : decodeString(bytes);
-                if (skipCurrentEntry) {
-                    // skip this malformed entry
-                    resetEntryState();
-                } else {
-                    putAndReset();
-                }
-                return;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        if (outputError) {
-            return;
-        }
-        if (state == State.SCORE) {
-            pendingScore = number;
-            state = State.ATTRIBS;
-        } else if (state == State.ATTRIBS) {
-            // RESP3 type/order mismatch for current entry: skip this entry and continue
-            LOG.warn("Expected attributes as bulk string but got double; skipping current entry");
-            resetEntryState();
-        } else {
-            // Received a double while expecting a key: structural error
-            LOG.warn("Expected key but got double, discarding the result");
-            output = new HashMap<>(0);
-            outputError = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete(int depth) {
-        // no-op; entries are finalized when ATTRIBS is processed
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void putAndReset() {
@@ -127,5 +82,4 @@ public final class VSimScoreAttribsMapOutput<K, V> extends CommandOutput<K, V, M
         skipCurrentEntry = false;
         state = State.KEY;
     }
-
 }

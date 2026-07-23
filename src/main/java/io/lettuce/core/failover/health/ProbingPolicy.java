@@ -21,6 +21,7 @@ import io.lettuce.core.annotations.Experimental;
 public interface ProbingPolicy {
 
     enum Decision {
+
         CONTINUE, SUCCESS, FAIL
     }
 
@@ -33,7 +34,6 @@ public interface ProbingPolicy {
         int getSuccesses();
 
         int getFails();
-
     }
 
     class BuiltIn {
@@ -53,19 +53,8 @@ public interface ProbingPolicy {
 
             @Override
             public Decision evaluate(ProbeContext ctx) {
-                // Any failure means overall failure
-                if (ctx.getFails() > 0) {
-                    return Decision.FAIL;
-                }
-
-                // All probes completed successfully
-                if (ctx.getRemainingProbes() == 0) {
-                    return Decision.SUCCESS;
-                }
-
-                return Decision.CONTINUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /*
@@ -76,19 +65,8 @@ public interface ProbingPolicy {
 
             @Override
             public Decision evaluate(ProbeContext ctx) {
-                // Any success means overall success
-                if (ctx.getSuccesses() > 0) {
-                    return Decision.SUCCESS;
-                }
-
-                // All probes completed with failures
-                if (ctx.getRemainingProbes() == 0) {
-                    return Decision.FAIL;
-                }
-
-                return Decision.CONTINUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /*
@@ -100,30 +78,8 @@ public interface ProbingPolicy {
 
             @Override
             public Decision evaluate(ProbeContext ctx) {
-                int total = ctx.getRemainingProbes() + ctx.getSuccesses() + ctx.getFails();
-                int required = (total / 2) + 1;
-
-                // Early success
-                if (ctx.getSuccesses() >= required) {
-                    return Decision.SUCCESS;
-                }
-
-                // Early failure - impossible to reach majority
-                int maxPossibleSuccesses = ctx.getSuccesses() + ctx.getRemainingProbes();
-                if (maxPossibleSuccesses < required) {
-                    return Decision.FAIL;
-                }
-
-                // Final evaluation
-                if (ctx.getRemainingProbes() == 0) {
-                    return ctx.getSuccesses() >= required ? Decision.SUCCESS : Decision.FAIL;
-                }
-
-                return Decision.CONTINUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
-
 }

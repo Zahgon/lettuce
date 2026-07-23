@@ -4,13 +4,11 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.output;
 
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.codec.StringCodec;
 import io.lettuce.core.internal.LettuceFactories;
-
 import java.nio.ByteBuffer;
 import java.util.Deque;
 
@@ -37,7 +35,7 @@ public class ComplexOutput<K, V, T> extends CommandOutput<K, V, T> {
 
     /**
      * Constructs a new instance of the {@link ComplexOutput}
-     * 
+     *
      * @param codec the {@link RedisCodec} to be applied
      */
     public ComplexOutput(RedisCodec<K, V> codec, ComplexDataParser<T> parser) {
@@ -48,72 +46,42 @@ public class ComplexOutput<K, V, T> extends CommandOutput<K, V, T> {
 
     @Override
     public T get() {
-        return parser.parse(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(long integer) {
-        if (data == null) {
-            throw new RuntimeException("Invalid output received for dynamic aggregate output."
-                    + "Integer value should have been preceded by some sort of aggregation.");
-        }
-
-        data.store(integer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        if (data == null) {
-            throw new RuntimeException("Invalid output received for dynamic aggregate output."
-                    + "Double value should have been preceded by some sort of aggregation.");
-        }
-
-        data.store(number);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(boolean value) {
-        if (data == null) {
-            throw new RuntimeException("Invalid output received for dynamic aggregate output."
-                    + "Double value should have been preceded by some sort of aggregation.");
-        }
-
-        data.store(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(ByteBuffer bytes) {
-        if (data == null) {
-            // Sometimes the server would return null for commands that otherwise would end up returning a complex data
-            // structure. In these cases, we should simply return null too.
-            return;
-        }
-
-        data.storeObject(bytes == null ? null : codec.decodeValue(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSingle(ByteBuffer bytes) {
-        if (data == null) {
-            throw new RuntimeException("Invalid output received for dynamic aggregate output."
-                    + "String value should have been preceded by some sort of aggregation.");
-        }
-
-        data.store(bytes == null ? null : StringCodec.UTF8.decodeValue(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete(int depth) {
-        if (!dataStack.isEmpty() && depth == dataStack.size()) {
-            data = dataStack.pop();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-        // Delegate to multiArray to handle transaction responses
-        // When used in MULTI/EXEC, MultiOutput calls multi() instead of the specific multi* methods
-        multiArray(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void multi(ComplexData newData) {
@@ -122,7 +90,6 @@ public class ComplexOutput<K, V, T> extends CommandOutput<K, V, T> {
             data = newData;
             return;
         }
-
         // otherwise we need to nest the provided structure
         data.storeObject(newData);
         dataStack.push(data);
@@ -131,30 +98,16 @@ public class ComplexOutput<K, V, T> extends CommandOutput<K, V, T> {
 
     @Override
     public void multiSet(int count) {
-        if (count < 0) {
-            return;
-        }
-
-        SetComplexData dynamicData = new SetComplexData(count);
-        multi(dynamicData);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multiArray(int count) {
-        if (count < 0) {
-            return;
-        }
-        ArrayComplexData dynamicData = new ArrayComplexData(count);
-        multi(dynamicData);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multiMap(int count) {
-        if (count < 0) {
-            return;
-        }
-        MapComplexData dynamicData = new MapComplexData(count);
-        multi(dynamicData);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

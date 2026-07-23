@@ -20,7 +20,6 @@
 package io.lettuce.core.event.cluster;
 
 import java.util.function.Supplier;
-
 import io.lettuce.core.cluster.ClusterTopologyRefreshOptions;
 import io.lettuce.core.cluster.models.partitions.Partitions;
 import io.lettuce.core.event.Event;
@@ -39,36 +38,22 @@ public class AdaptiveRefreshTriggeredEvent implements Event {
 
     private final ClusterTopologyRefreshOptions.RefreshTrigger refreshTrigger;
 
-    public AdaptiveRefreshTriggeredEvent(Supplier<Partitions> partitionsSupplier, Runnable topologyRefreshScheduler,
-            ClusterTopologyRefreshOptions.RefreshTrigger refreshTrigger) {
+    public AdaptiveRefreshTriggeredEvent(Supplier<Partitions> partitionsSupplier, Runnable topologyRefreshScheduler, ClusterTopologyRefreshOptions.RefreshTrigger refreshTrigger) {
         this.partitionsSupplier = partitionsSupplier;
         this.topologyRefreshScheduler = topologyRefreshScheduler;
         this.refreshTrigger = refreshTrigger;
     }
 
-    /**
-     * Schedules a new topology refresh. Refresh happens asynchronously.
-     */
     public void scheduleRefresh() {
-        topologyRefreshScheduler.run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve the currently known partitions.
-     *
-     * @return the currently known topology view. The view is mutable and changes over time.
-     */
     public Partitions getPartitions() {
-        return partitionsSupplier.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve the {@link ClusterTopologyRefreshOptions.RefreshTrigger} that caused this event.
-     *
-     * @return the {@link ClusterTopologyRefreshOptions.RefreshTrigger} that caused this event.
-     */
     public ClusterTopologyRefreshOptions.RefreshTrigger getRefreshTrigger() {
-        return refreshTrigger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,22 +65,14 @@ public class AdaptiveRefreshTriggeredEvent implements Event {
 
         private final int attempt;
 
-        public PersistentReconnectsAdaptiveRefreshTriggeredEvent(Supplier<Partitions> partitionsSupplier,
-                Runnable topologyRefreshScheduler, int attempt) {
-            super(partitionsSupplier, topologyRefreshScheduler,
-                    ClusterTopologyRefreshOptions.RefreshTrigger.PERSISTENT_RECONNECTS);
+        public PersistentReconnectsAdaptiveRefreshTriggeredEvent(Supplier<Partitions> partitionsSupplier, Runnable topologyRefreshScheduler, int attempt) {
+            super(partitionsSupplier, topologyRefreshScheduler, ClusterTopologyRefreshOptions.RefreshTrigger.PERSISTENT_RECONNECTS);
             this.attempt = attempt;
         }
 
-        /**
-         * Return the reconnection-attempt at which this event was emitted.
-         *
-         * @return the reconnection-attempt at which this event was emitted.
-         */
         public int getAttempt() {
-            return attempt;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -107,21 +84,13 @@ public class AdaptiveRefreshTriggeredEvent implements Event {
 
         private final int slot;
 
-        public UncoveredSlotAdaptiveRefreshTriggeredEvent(Supplier<Partitions> partitionsSupplier,
-                Runnable topologyRefreshScheduler, int slot) {
+        public UncoveredSlotAdaptiveRefreshTriggeredEvent(Supplier<Partitions> partitionsSupplier, Runnable topologyRefreshScheduler, int slot) {
             super(partitionsSupplier, topologyRefreshScheduler, ClusterTopologyRefreshOptions.RefreshTrigger.UNCOVERED_SLOT);
             this.slot = slot;
         }
 
-        /**
-         * Return the slot that is not covered.
-         *
-         * @return the slot that is not covered.
-         */
         public int getSlot() {
-            return slot;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

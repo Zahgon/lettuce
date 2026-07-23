@@ -43,88 +43,37 @@ public class LcsArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link LcsArgs} by keys.
-         *
-         * @return new {@link LcsArgs} with {@literal By KEYS} set.
-         */
         public static LcsArgs keys(String... keys) {
-            return new LcsArgs().by(keys);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * restrict the list of matches to the ones of a given minimal length.
-     *
-     * @return {@code this} {@link LcsArgs}.
-     */
     public LcsArgs minMatchLen(int minMatchLen) {
-        this.minMatchLen = minMatchLen;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Request just the length of the match for results.
-     *
-     * @return {@code this} {@link LcsArgs}.
-     */
     public LcsArgs justLen() {
-        justLen = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Request match len for results.
-     *
-     * @return {@code this} {@link LcsArgs}.
-     */
     public LcsArgs withMatchLen() {
-        withMatchLen = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Request match position in each string for results.
-     *
-     * @return {@code this} {@link LcsArgs}.
-     */
     public LcsArgs withIdx() {
-        withIdx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LcsArgs by(String... keys) {
-        LettuceAssert.notEmpty(keys, "Keys must not be empty");
-
-        this.keys = keys;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWithIdx() {
-        return withIdx;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-        for (String key : keys) {
-            args.add(key);
-        }
-        if (justLen) {
-            args.add(CommandKeyword.LEN);
-        }
-        if (withIdx) {
-            args.add(CommandKeyword.IDX);
-        }
-
-        if (minMatchLen > 0) {
-            args.add(CommandKeyword.MINMATCHLEN);
-            args.add(minMatchLen);
-        }
-
-        if (withMatchLen) {
-            args.add(CommandKeyword.WITHMATCHLEN);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

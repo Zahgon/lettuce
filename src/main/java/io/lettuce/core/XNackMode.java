@@ -7,7 +7,6 @@
 package io.lettuce.core;
 
 import io.lettuce.core.protocol.ProtocolKeyword;
-
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -23,13 +22,11 @@ public enum XNackMode implements ProtocolKeyword {
      * delivery counter of each specified message is decremented by 1.
      */
     SILENT,
-
     /**
      * Used when the message causes problems for this consumer but may succeed for other consumers (e.g., requires more
      * resources than available). The delivery counter stays the same.
      */
     FAIL,
-
     /**
      * Used for invalid or suspected malicious messages. The delivery counter is set to {@literal LLONG_MAX}.
      */
@@ -43,7 +40,6 @@ public enum XNackMode implements ProtocolKeyword {
 
     @Override
     public byte[] getBytes() {
-        return bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

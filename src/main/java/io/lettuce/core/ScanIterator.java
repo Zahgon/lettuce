@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.Spliterators;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-
 import io.lettuce.core.api.sync.RedisHashCommands;
 import io.lettuce.core.api.sync.RedisKeyCommands;
 import io.lettuce.core.api.sync.RedisSetCommands;
@@ -35,313 +34,142 @@ public abstract class ScanIterator<T> implements Iterator<T> {
     private ScanIterator() {
     }
 
-    /**
-     * Sequentially iterate over keys in the keyspace. This method uses {@code SCAN} to perform an iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link ScanIterator}.
-     */
     public static <K, V> ScanIterator<K> scan(RedisKeyCommands<K, V> commands) {
-        return scan(commands, Optional.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over keys in the keyspace. This method uses {@code SCAN} to perform an iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param scanArgs the scan arguments, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link ScanIterator}.
-     */
     public static <K, V> ScanIterator<K> scan(RedisKeyCommands<K, V> commands, ScanArgs scanArgs) {
-
-        LettuceAssert.notNull(scanArgs, "ScanArgs must not be null");
-
-        return scan(commands, Optional.of(scanArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <K, V> ScanIterator<K> scan(RedisKeyCommands<K, V> commands, Optional<ScanArgs> scanArgs) {
-
         LettuceAssert.notNull(commands, "RedisKeyCommands must not be null");
-
         return new SyncScanIterator<K>() {
 
             @Override
             protected ScanCursor nextScanCursor(ScanCursor scanCursor) {
-
-                KeyScanCursor<K> cursor = getNextScanCursor(scanCursor);
-                chunk = cursor.getKeys().iterator();
-                return cursor;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             private KeyScanCursor<K> getNextScanCursor(ScanCursor scanCursor) {
-
                 if (scanCursor == null) {
                     return scanArgs.map(commands::scan).orElseGet(commands::scan);
                 }
-
-                return scanArgs.map((scanArgs) -> commands.scan(scanCursor, scanArgs))
-                        .orElseGet(() -> commands.scan(scanCursor));
+                return scanArgs.map((scanArgs) -> commands.scan(scanCursor, scanArgs)).orElseGet(() -> commands.scan(scanCursor));
             }
-
         };
     }
 
-    /**
-     * Sequentially iterate over entries in a hash identified by {@code key}. This method uses {@code HSCAN} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the hash to scan.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link ScanIterator}.
-     */
     public static <K, V> ScanIterator<KeyValue<K, V>> hscan(RedisHashCommands<K, V> commands, K key) {
-        return hscan(commands, key, Optional.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over keys in a hash identified by {@code key}. This method uses {@code HSCAN NOVALUES} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the hash to scan.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link ScanIterator}.
-     * @since 6.4
-     */
     public static <K, V> ScanIterator<K> hscanNovalues(RedisHashCommands<K, V> commands, K key) {
-        return hscanNovalues(commands, key, Optional.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over entries in a hash identified by {@code key}. This method uses {@code HSCAN} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the hash to scan.
-     * @param scanArgs the scan arguments, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link ScanIterator}.
-     */
     public static <K, V> ScanIterator<KeyValue<K, V>> hscan(RedisHashCommands<K, V> commands, K key, ScanArgs scanArgs) {
-
-        LettuceAssert.notNull(scanArgs, "ScanArgs must not be null");
-
-        return hscan(commands, key, Optional.of(scanArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over keys in a hash identified by {@code key}. This method uses {@code HSCAN NOVALUES} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the hash to scan.
-     * @param scanArgs the scan arguments, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link ScanIterator}.
-     * @since 6.4
-     */
     public static <K, V> ScanIterator<K> hscanNovalues(RedisHashCommands<K, V> commands, K key, ScanArgs scanArgs) {
-
-        LettuceAssert.notNull(scanArgs, "ScanArgs must not be null");
-
-        return hscanNovalues(commands, key, Optional.of(scanArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <K, V> ScanIterator<KeyValue<K, V>> hscan(RedisHashCommands<K, V> commands, K key,
-            Optional<ScanArgs> scanArgs) {
-
+    private static <K, V> ScanIterator<KeyValue<K, V>> hscan(RedisHashCommands<K, V> commands, K key, Optional<ScanArgs> scanArgs) {
         LettuceAssert.notNull(commands, "RedisKeyCommands must not be null");
         LettuceAssert.notNull(key, "Key must not be null");
-
         return new SyncScanIterator<KeyValue<K, V>>() {
 
             @Override
             protected ScanCursor nextScanCursor(ScanCursor scanCursor) {
-
-                MapScanCursor<K, V> cursor = getNextScanCursor(scanCursor);
-                chunk = cursor.getMap().keySet().stream().map(k -> KeyValue.fromNullable(k, cursor.getMap().get(k))).iterator();
-                return cursor;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             private MapScanCursor<K, V> getNextScanCursor(ScanCursor scanCursor) {
-
                 if (scanCursor == null) {
                     return scanArgs.map(scanArgs -> commands.hscan(key, scanArgs)).orElseGet(() -> commands.hscan(key));
                 }
-
-                return scanArgs.map((scanArgs) -> commands.hscan(key, scanCursor, scanArgs))
-                        .orElseGet(() -> commands.hscan(key, scanCursor));
+                return scanArgs.map((scanArgs) -> commands.hscan(key, scanCursor, scanArgs)).orElseGet(() -> commands.hscan(key, scanCursor));
             }
-
         };
     }
 
     private static <K, V> ScanIterator<K> hscanNovalues(RedisHashCommands<K, V> commands, K key, Optional<ScanArgs> scanArgs) {
-
         LettuceAssert.notNull(commands, "RedisKeyCommands must not be null");
         LettuceAssert.notNull(key, "Key must not be null");
-
         return new SyncScanIterator<K>() {
 
             @Override
             protected ScanCursor nextScanCursor(ScanCursor scanCursor) {
-
-                KeyScanCursor<K> cursor = getNextScanCursor(scanCursor);
-                chunk = cursor.getKeys().iterator();
-                return cursor;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             private KeyScanCursor<K> getNextScanCursor(ScanCursor scanCursor) {
-
                 if (scanCursor == null) {
-                    return scanArgs.map(scanArgs -> commands.hscanNovalues(key, scanArgs))
-                            .orElseGet(() -> commands.hscanNovalues(key));
+                    return scanArgs.map(scanArgs -> commands.hscanNovalues(key, scanArgs)).orElseGet(() -> commands.hscanNovalues(key));
                 }
-
-                return scanArgs.map((scanArgs) -> commands.hscanNovalues(key, scanCursor, scanArgs))
-                        .orElseGet(() -> commands.hscanNovalues(key, scanCursor));
+                return scanArgs.map((scanArgs) -> commands.hscanNovalues(key, scanCursor, scanArgs)).orElseGet(() -> commands.hscanNovalues(key, scanCursor));
             }
-
         };
     }
 
-    /**
-     * Sequentially iterate over elements in a set identified by {@code key}. This method uses {@code SSCAN} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the set to scan.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link ScanIterator}.
-     */
     public static <K, V> ScanIterator<V> sscan(RedisSetCommands<K, V> commands, K key) {
-        return sscan(commands, key, Optional.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over elements in a set identified by {@code key}. This method uses {@code SSCAN} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the set to scan.
-     * @param scanArgs the scan arguments, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link ScanIterator}.
-     */
     public static <K, V> ScanIterator<V> sscan(RedisSetCommands<K, V> commands, K key, ScanArgs scanArgs) {
-
-        LettuceAssert.notNull(scanArgs, "ScanArgs must not be null");
-
-        return sscan(commands, key, Optional.of(scanArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <K, V> ScanIterator<V> sscan(RedisSetCommands<K, V> commands, K key, Optional<ScanArgs> scanArgs) {
-
         LettuceAssert.notNull(commands, "RedisKeyCommands must not be null");
         LettuceAssert.notNull(key, "Key must not be null");
-
         return new SyncScanIterator<V>() {
 
             @Override
             protected ScanCursor nextScanCursor(ScanCursor scanCursor) {
-
-                ValueScanCursor<V> cursor = getNextScanCursor(scanCursor);
-                chunk = cursor.getValues().iterator();
-                return cursor;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             private ValueScanCursor<V> getNextScanCursor(ScanCursor scanCursor) {
-
                 if (scanCursor == null) {
                     return scanArgs.map(scanArgs -> commands.sscan(key, scanArgs)).orElseGet(() -> commands.sscan(key));
                 }
-
-                return scanArgs.map((scanArgs) -> commands.sscan(key, scanCursor, scanArgs))
-                        .orElseGet(() -> commands.sscan(key, scanCursor));
+                return scanArgs.map((scanArgs) -> commands.sscan(key, scanCursor, scanArgs)).orElseGet(() -> commands.sscan(key, scanCursor));
             }
-
         };
     }
 
-    /**
-     * Sequentially iterate over scored values in a sorted set identified by {@code key}. This method uses {@code ZSCAN} to
-     * perform an iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the sorted set to scan.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link ScanIterator}.
-     */
     public static <K, V> ScanIterator<ScoredValue<V>> zscan(RedisSortedSetCommands<K, V> commands, K key) {
-        return zscan(commands, key, Optional.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over scored values in a sorted set identified by {@code key}. This method uses {@code ZSCAN} to
-     * perform an iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the sorted set to scan.
-     * @param scanArgs the scan arguments, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link ScanIterator}.
-     */
     public static <K, V> ScanIterator<ScoredValue<V>> zscan(RedisSortedSetCommands<K, V> commands, K key, ScanArgs scanArgs) {
-
-        LettuceAssert.notNull(scanArgs, "ScanArgs must not be null");
-
-        return zscan(commands, key, Optional.of(scanArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <K, V> ScanIterator<ScoredValue<V>> zscan(RedisSortedSetCommands<K, V> commands, K key,
-            Optional<ScanArgs> scanArgs) {
-
+    private static <K, V> ScanIterator<ScoredValue<V>> zscan(RedisSortedSetCommands<K, V> commands, K key, Optional<ScanArgs> scanArgs) {
         LettuceAssert.notNull(commands, "RedisKeyCommands must not be null");
         LettuceAssert.notNull(key, "Key must not be null");
-
         return new SyncScanIterator<ScoredValue<V>>() {
 
             @Override
             protected ScanCursor nextScanCursor(ScanCursor scanCursor) {
-
-                ScoredValueScanCursor<V> cursor = getNextScanCursor(scanCursor);
-                chunk = cursor.getValues().iterator();
-                return cursor;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             private ScoredValueScanCursor<V> getNextScanCursor(ScanCursor scanCursor) {
-
                 if (scanCursor == null) {
                     return scanArgs.map(scanArgs -> commands.zscan(key, scanArgs)).orElseGet(() -> commands.zscan(key));
                 }
-
-                return scanArgs.map((scanArgs) -> commands.zscan(key, scanCursor, scanArgs))
-                        .orElseGet(() -> commands.zscan(key, scanCursor));
+                return scanArgs.map((scanArgs) -> commands.zscan(key, scanCursor, scanArgs)).orElseGet(() -> commands.zscan(key, scanCursor));
             }
-
         };
     }
 
-    /**
-     * Returns a sequential {@code Stream} with this {@link ScanIterator} as its source.
-     *
-     * @return a {@link Stream} for this {@link ScanIterator}.
-     */
     public Stream<T> stream() {
-        return StreamSupport.stream(Spliterators.spliterator(this, -1, 0), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -357,19 +185,7 @@ public abstract class ScanIterator<T> implements Iterator<T> {
 
         @Override
         public boolean hasNext() {
-
-            while (scanCursor == null || !scanCursor.isFinished()) {
-
-                if (scanCursor == null || !hasChunkElements()) {
-                    scanCursor = nextScanCursor(scanCursor);
-                }
-
-                if (hasChunkElements()) {
-                    return true;
-                }
-            }
-
-            return hasChunkElements();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private boolean hasChunkElements() {
@@ -378,16 +194,9 @@ public abstract class ScanIterator<T> implements Iterator<T> {
 
         @Override
         public T next() {
-
-            if (!hasNext()) {
-                throw new NoSuchElementException();
-            }
-
-            return chunk.next();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract ScanCursor nextScanCursor(ScanCursor scanCursor);
-
     }
-
 }

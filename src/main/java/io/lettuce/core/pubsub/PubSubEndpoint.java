@@ -27,7 +27,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
-
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.ConnectionState;
 import io.lettuce.core.RedisException;
@@ -65,9 +64,7 @@ public class PubSubEndpoint<K, V> extends DefaultEndpoint {
     private ConnectionState connectionState;
 
     static {
-
         ALLOWED_COMMANDS_SUBSCRIBED = new HashSet<>(6, 1);
-
         ALLOWED_COMMANDS_SUBSCRIBED.add(CommandType.SUBSCRIBE.name());
         ALLOWED_COMMANDS_SUBSCRIBED.add(CommandType.PSUBSCRIBE.name());
         ALLOWED_COMMANDS_SUBSCRIBED.add(CommandType.UNSUBSCRIBE.name());
@@ -75,9 +72,7 @@ public class PubSubEndpoint<K, V> extends DefaultEndpoint {
         ALLOWED_COMMANDS_SUBSCRIBED.add(CommandType.SSUBSCRIBE.name());
         ALLOWED_COMMANDS_SUBSCRIBED.add(CommandType.QUIT.name());
         ALLOWED_COMMANDS_SUBSCRIBED.add(CommandType.PING.name());
-
         SUBSCRIBE_COMMANDS = new HashSet<>(2, 1);
-
         SUBSCRIBE_COMMANDS.add(CommandType.SUBSCRIBE.name());
         SUBSCRIBE_COMMANDS.add(CommandType.PSUBSCRIBE.name());
         SUBSCRIBE_COMMANDS.add(CommandType.SSUBSCRIBE.name());
@@ -90,204 +85,102 @@ public class PubSubEndpoint<K, V> extends DefaultEndpoint {
      * @param clientResources client resources for this connection, must not be {@code null}.
      */
     public PubSubEndpoint(ClientOptions clientOptions, ClientResources clientResources) {
-
         super(clientOptions, clientResources);
-
         this.channels = ConcurrentHashMap.newKeySet();
         this.patterns = ConcurrentHashMap.newKeySet();
         this.shardChannels = ConcurrentHashMap.newKeySet();
     }
 
-    /**
-     * Add a new {@link RedisPubSubListener listener}.
-     *
-     * @param listener the listener, must not be {@code null}.
-     */
     public void addListener(RedisPubSubListener<K, V> listener) {
-        listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove an existing {@link RedisPubSubListener listener}.
-     *
-     * @param listener the listener, must not be {@code null}.
-     */
     public void removeListener(RedisPubSubListener<K, V> listener) {
-        listeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<RedisPubSubListener<K, V>> getListeners() {
-        return listeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasChannelSubscriptions() {
-        return !channels.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<K> getChannels() {
-        return unwrap(this.channels);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasShardChannelSubscriptions() {
-        return !shardChannels.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<K> getShardChannels() {
-        return unwrap(this.shardChannels);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasPatternSubscriptions() {
-        return !patterns.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<K> getPatterns() {
-        return unwrap(this.patterns);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void notifyChannelActive(Channel channel) {
-        subscribeWritten = false;
-        super.notifyChannelActive(channel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K1, V1, T> RedisCommand<K1, V1, T> write(RedisCommand<K1, V1, T> command) {
-
-        if (isSubscribed() && !isAllowed(command)) {
-            rejectCommand(command);
-            return command;
-        }
-
-        if (!subscribeWritten && SUBSCRIBE_COMMANDS.contains(command.getType().toString())) {
-            subscribeWritten = true;
-        }
-
-        return super.write(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K1, V1> Collection<RedisCommand<K1, V1, ?>> write(Collection<? extends RedisCommand<K1, V1, ?>> redisCommands) {
-
-        if (isSubscribed()) {
-
-            if (containsViolatingCommands(redisCommands)) {
-                rejectCommands(redisCommands);
-                return (Collection<RedisCommand<K1, V1, ?>>) redisCommands;
-            }
-        }
-
-        if (!subscribeWritten) {
-            for (RedisCommand<?, ?, ?> redisCommand : redisCommands) {
-                if (SUBSCRIBE_COMMANDS.contains(redisCommand.getType().toString())) {
-                    subscribeWritten = true;
-                    break;
-                }
-            }
-        }
-
-        return super.write(redisCommands);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void rejectCommand(RedisCommand<?, ?, ?> command) {
-        command.completeExceptionally(
-                new RedisException(String.format("Command %s not allowed while subscribed. Allowed commands are: %s",
-                        command.getType().toString(), ALLOWED_COMMANDS_SUBSCRIBED)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void rejectCommands(Collection<? extends RedisCommand<?, ?, ?>> redisCommands) {
-        for (RedisCommand<?, ?, ?> command : redisCommands) {
-            command.completeExceptionally(
-                    new RedisException(String.format("Command %s not allowed while subscribed. Allowed commands are: %s",
-                            command.getType().toString(), ALLOWED_COMMANDS_SUBSCRIBED)));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean containsViolatingCommands(Collection<? extends RedisCommand<?, ?, ?>> redisCommands) {
-
-        for (RedisCommand<?, ?, ?> redisCommand : redisCommands) {
-
-            if (!isAllowed(redisCommand)) {
-                return true;
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isAllowed(RedisCommand<?, ?, ?> command) {
-
         ProtocolVersion protocolVersion = connectionState != null ? connectionState.getNegotiatedProtocolVersion() : null;
-
         if (protocolVersion == null) {
             protocolVersion = getProtocolVersion();
         }
-
         return protocolVersion == ProtocolVersion.RESP3 || ALLOWED_COMMANDS_SUBSCRIBED.contains(command.getType().toString());
     }
 
     public boolean isSubscribed() {
-        return subscribeWritten && (hasChannelSubscriptions() || hasPatternSubscriptions());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setConnectionState(ConnectionState connectionState) {
-        this.connectionState = connectionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void notifyMessage(PubSubMessage<K, V> message) {
-
-        // drop empty messages
-        if (message.type() == null || (message.pattern() == null && message.channel() == null && message.body() == null)) {
-            return;
-        }
-
-        updateInternalState(message);
-        try {
-            notifyListeners(message);
-        } catch (Exception e) {
-            logger.error("Unexpected error occurred in RedisPubSubListener callback", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void notifyListeners(PubSubMessage<K, V> message) {
-        // update listeners
-        for (RedisPubSubListener<K, V> listener : listeners) {
-            switch (message.type()) {
-                case message:
-                    listener.message(message.channel(), message.body());
-                    break;
-                case pmessage:
-                    listener.message(message.pattern(), message.channel(), message.body());
-                    break;
-                case psubscribe:
-                    listener.psubscribed(message.pattern(), message.count());
-                    break;
-                case punsubscribe:
-                    listener.punsubscribed(message.pattern(), message.count());
-                    break;
-                case subscribe:
-                    listener.subscribed(message.channel(), message.count());
-                    break;
-                case unsubscribe:
-                    listener.unsubscribed(message.channel(), message.count());
-                    break;
-                case smessage:
-                    listener.smessage(message.channel(), message.body());
-                    break;
-                case ssubscribe:
-                    listener.ssubscribed(message.channel(), message.count());
-                    break;
-                case sunsubscribe:
-                    listener.sunsubscribed(message.channel(), message.count());
-                    break;
-                default:
-                    throw new UnsupportedOperationException("Operation " + message.type() + " not supported");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void updateInternalState(PubSubMessage<K, V> message) {
         // update internal state
-        switch (message.type()) {
+        switch(message.type()) {
             case psubscribe:
                 patterns.add(new Wrapper<>(message.pattern()));
                 break;
@@ -312,13 +205,10 @@ public class PubSubEndpoint<K, V> extends DefaultEndpoint {
     }
 
     private Set<K> unwrap(Set<Wrapper<K>> wrapped) {
-
         Set<K> result = new LinkedHashSet<>(wrapped.size());
-
         for (Wrapper<K> channel : wrapped) {
             result.add(channel.name);
         }
-
         return result;
     }
 
@@ -337,38 +227,17 @@ public class PubSubEndpoint<K, V> extends DefaultEndpoint {
 
         @Override
         public int hashCode() {
-
-            if (name instanceof byte[]) {
-                return Arrays.hashCode((byte[]) name);
-            }
-            return name.hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object obj) {
-
-            if (!(obj instanceof Wrapper)) {
-                return false;
-            }
-
-            Wrapper<K> that = (Wrapper<K>) obj;
-
-            if (name instanceof byte[] && that.name instanceof byte[]) {
-                return Arrays.equals((byte[]) name, (byte[]) that.name);
-            }
-
-            return name.equals(that.name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            final StringBuffer sb = new StringBuffer();
-            sb.append(getClass().getSimpleName());
-            sb.append(" [name=").append(name);
-            sb.append(']');
-            return sb.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

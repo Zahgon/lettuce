@@ -20,7 +20,6 @@
 package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -39,10 +38,6 @@ public class ByteArrayOutput<K, V> extends CommandOutput<K, V, byte[]> {
 
     @Override
     public void set(ByteBuffer bytes) {
-        if (bytes != null) {
-            output = new byte[bytes.remaining()];
-            bytes.get(output);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

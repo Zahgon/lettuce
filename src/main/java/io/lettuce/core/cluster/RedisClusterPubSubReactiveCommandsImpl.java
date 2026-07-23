@@ -20,13 +20,11 @@
 package io.lettuce.core.cluster;
 
 import static io.lettuce.core.cluster.NodeSelectionInvocationHandler.ExecutionModel.*;
-
 import java.lang.reflect.Proxy;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-
 import reactor.core.publisher.Flux;
 import io.lettuce.core.GeoArgs;
 import io.lettuce.core.GeoWithin;
@@ -51,8 +49,7 @@ import io.lettuce.core.pubsub.api.reactive.RedisPubSubReactiveCommands;
  * @author Mark Paluch
  * @since 5.0
  */
-public class RedisClusterPubSubReactiveCommandsImpl<K, V> extends RedisPubSubReactiveCommandsImpl<K, V>
-        implements RedisClusterPubSubReactiveCommands<K, V> {
+public class RedisClusterPubSubReactiveCommandsImpl<K, V> extends RedisPubSubReactiveCommandsImpl<K, V> implements RedisClusterPubSubReactiveCommands<K, V> {
 
     /**
      * Initialize a new connection.
@@ -66,78 +63,59 @@ public class RedisClusterPubSubReactiveCommandsImpl<K, V> extends RedisPubSubRea
 
     @Override
     public Flux<V> georadius(K key, double longitude, double latitude, double distance, GeoArgs.Unit unit) {
-        return super.georadius_ro(key, longitude, latitude, distance, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Flux<GeoWithin<V>> georadius(K key, double longitude, double latitude, double distance, GeoArgs.Unit unit,
-            GeoArgs geoArgs) {
-        return super.georadius_ro(key, longitude, latitude, distance, unit, geoArgs);
+    public Flux<GeoWithin<V>> georadius(K key, double longitude, double latitude, double distance, GeoArgs.Unit unit, GeoArgs geoArgs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Flux<V> georadiusbymember(K key, V member, double distance, GeoArgs.Unit unit) {
-        return super.georadiusbymember_ro(key, member, distance, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Flux<GeoWithin<V>> georadiusbymember(K key, V member, double distance, GeoArgs.Unit unit, GeoArgs geoArgs) {
-        return super.georadiusbymember_ro(key, member, distance, unit, geoArgs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StatefulRedisClusterPubSubConnectionImpl<K, V> getStatefulConnection() {
-        return (StatefulRedisClusterPubSubConnectionImpl<K, V>) super.getStatefulConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public PubSubReactiveNodeSelection<K, V> nodes(Predicate<RedisClusterNode> predicate) {
-
-        PubSubReactiveNodeSelection<K, V> selection = new StaticPubSubReactiveNodeSelection<K, V>(getStatefulConnection(),
-                predicate);
-
-        NodeSelectionInvocationHandler h = new NodeSelectionInvocationHandler((AbstractNodeSelection<?, ?, ?, ?>) selection,
-                RedisPubSubReactiveCommands.class, REACTIVE);
-        return (PubSubReactiveNodeSelection<K, V>) Proxy.newProxyInstance(NodeSelectionSupport.class.getClassLoader(),
-                new Class<?>[] { NodeSelectionPubSubReactiveCommands.class, PubSubReactiveNodeSelection.class }, h);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static class StaticPubSubReactiveNodeSelection<K, V>
-            extends AbstractNodeSelection<RedisPubSubReactiveCommands<K, V>, NodeSelectionPubSubReactiveCommands<K, V>, K, V>
-            implements PubSubReactiveNodeSelection<K, V> {
+    private static class StaticPubSubReactiveNodeSelection<K, V> extends AbstractNodeSelection<RedisPubSubReactiveCommands<K, V>, NodeSelectionPubSubReactiveCommands<K, V>, K, V> implements PubSubReactiveNodeSelection<K, V> {
 
         private final List<RedisClusterNode> redisClusterNodes;
 
         private final ClusterDistributionChannelWriter writer;
 
         @SuppressWarnings("unchecked")
-        public StaticPubSubReactiveNodeSelection(StatefulRedisClusterPubSubConnection<K, V> globalConnection,
-                Predicate<RedisClusterNode> selector) {
-
+        public StaticPubSubReactiveNodeSelection(StatefulRedisClusterPubSubConnection<K, V> globalConnection, Predicate<RedisClusterNode> selector) {
             this.redisClusterNodes = globalConnection.getPartitions().stream().filter(selector).collect(Collectors.toList());
             writer = ((StatefulRedisClusterPubSubConnectionImpl) globalConnection).getClusterDistributionChannelWriter();
         }
 
         @Override
         protected CompletableFuture<RedisPubSubReactiveCommands<K, V>> getApi(RedisClusterNode redisClusterNode) {
-            return getConnection(redisClusterNode).thenApply(StatefulRedisPubSubConnection::reactive);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected List<RedisClusterNode> nodes() {
-            return redisClusterNodes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         protected CompletableFuture<StatefulRedisPubSubConnection<K, V>> getConnection(RedisClusterNode redisClusterNode) {
-            RedisURI uri = redisClusterNode.getUri();
-
-            AsyncClusterConnectionProvider async = (AsyncClusterConnectionProvider) writer.getClusterConnectionProvider();
-
-            return async.getConnectionAsync(ConnectionIntent.WRITE, uri.getHost(), uri.getPort())
-                    .thenApply(it -> (StatefulRedisPubSubConnection<K, V>) it);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -24,7 +24,6 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-
 import io.lettuce.core.RedisChannelWriter;
 import io.lettuce.core.RedisCommandExecutionException;
 import io.lettuce.core.RedisFuture;
@@ -35,7 +34,6 @@ import io.lettuce.core.pubsub.api.async.RedisPubSubAsyncCommands;
 import io.lettuce.core.pubsub.api.reactive.RedisPubSubReactiveCommands;
 import io.lettuce.core.pubsub.api.sync.RedisPubSubCommands;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import static io.lettuce.core.ClientOptions.DEFAULT_JSON_PARSER;
 
 /**
@@ -48,8 +46,7 @@ import static io.lettuce.core.ClientOptions.DEFAULT_JSON_PARSER;
  * @param <V> Value type.
  * @author Mark Paluch
  */
-public class StatefulRedisPubSubConnectionImpl<K, V> extends StatefulRedisConnectionImpl<K, V>
-        implements StatefulRedisPubSubConnection<K, V> {
+public class StatefulRedisPubSubConnectionImpl<K, V> extends StatefulRedisConnectionImpl<K, V> implements StatefulRedisPubSubConnection<K, V> {
 
     private final PubSubEndpoint<K, V> endpoint;
 
@@ -61,86 +58,54 @@ public class StatefulRedisPubSubConnectionImpl<K, V> extends StatefulRedisConnec
      * @param codec Codec used to encode/decode keys and values.
      * @param timeout Maximum time to wait for a response.
      */
-    public StatefulRedisPubSubConnectionImpl(PubSubEndpoint<K, V> endpoint, RedisChannelWriter writer, RedisCodec<K, V> codec,
-            Duration timeout) {
-
+    public StatefulRedisPubSubConnectionImpl(PubSubEndpoint<K, V> endpoint, RedisChannelWriter writer, RedisCodec<K, V> codec, Duration timeout) {
         super(writer, endpoint, codec, timeout, DEFAULT_JSON_PARSER);
         this.endpoint = endpoint;
         endpoint.setConnectionState(getConnectionState());
     }
 
-    /**
-     * Add a new listener.
-     *
-     * @param listener Listener.
-     */
     @Override
     public void addListener(RedisPubSubListener<K, V> listener) {
-        endpoint.addListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove an existing listener.
-     *
-     * @param listener Listener.
-     */
     @Override
     public void removeListener(RedisPubSubListener<K, V> listener) {
-        endpoint.removeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisPubSubAsyncCommands<K, V> async() {
-        return (RedisPubSubAsyncCommands<K, V>) async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected RedisPubSubAsyncCommandsImpl<K, V> newRedisAsyncCommandsImpl() {
-        return new RedisPubSubAsyncCommandsImpl<>(this, codec);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisPubSubCommands<K, V> sync() {
-        return (RedisPubSubCommands<K, V>) sync;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected RedisPubSubCommands<K, V> newRedisSyncCommandsImpl() {
-        return syncHandler(async(), RedisPubSubCommands.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisPubSubReactiveCommands<K, V> reactive() {
-        return (RedisPubSubReactiveCommands<K, V>) reactive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected RedisPubSubReactiveCommandsImpl<K, V> newRedisReactiveCommandsImpl() {
-        return new RedisPubSubReactiveCommandsImpl<>(this, codec);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Re-subscribe to all previously subscribed channels and patterns.
-     *
-     * @return list of the futures of the {@literal subscribe} and {@literal psubscribe} commands.
-     */
     protected List<RedisFuture<Void>> resubscribe() {
-
-        List<RedisFuture<Void>> result = new ArrayList<>();
-
-        if (endpoint.hasChannelSubscriptions()) {
-            result.add(async().subscribe(toArray(endpoint.getChannels())));
-        }
-
-        if (endpoint.hasShardChannelSubscriptions()) {
-            result.add(async().ssubscribe(toArray(endpoint.getShardChannels())));
-        }
-
-        if (endpoint.hasPatternSubscriptions()) {
-            result.add(async().psubscribe(toArray(endpoint.getPatterns())));
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -152,15 +117,6 @@ public class StatefulRedisPubSubConnectionImpl<K, V> extends StatefulRedisConnec
 
     @Override
     public void activated() {
-        super.activated();
-        for (RedisFuture<Void> command : resubscribe()) {
-            command.exceptionally(throwable -> {
-                if (throwable instanceof RedisCommandExecutionException) {
-                    InternalLoggerFactory.getInstance(getClass()).warn("Re-subscribe failed: " + command.getError());
-                }
-                return null;
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

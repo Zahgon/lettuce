@@ -33,17 +33,17 @@ class DefaultConnectionConfig implements HttpClient.ConnectionConfig {
 
     @Override
     public int getConnectionTimeout() {
-        return connectionTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getReadTimeout() {
-        return readTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SslOptions getSslOptions() {
-        return sslOptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,38 +51,32 @@ class DefaultConnectionConfig implements HttpClient.ConnectionConfig {
      */
     static class Builder implements HttpClient.ConnectionConfig.Builder {
 
-        private int connectionTimeout = 5000; // 5 seconds default
+        // 5 seconds default
+        private int connectionTimeout = 5000;
 
-        private int readTimeout = 5000; // 5 seconds default
+        // 5 seconds default
+        private int readTimeout = 5000;
 
         private SslOptions sslOptions;
 
         @Override
         public Builder connectionTimeout(int timeoutMs) {
-            LettuceAssert.isTrue(timeoutMs >= 0, "Connection timeout must be greater than or equal to 0");
-            this.connectionTimeout = timeoutMs;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder readTimeout(int timeoutMs) {
-            LettuceAssert.isTrue(timeoutMs >= 0, "Read timeout must be greater than or equal to 0");
-            this.readTimeout = timeoutMs;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder sslOptions(SslOptions sslOptions) {
-            LettuceAssert.notNull(sslOptions, "SslOptions must not be null");
-            this.sslOptions = sslOptions;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public HttpClient.ConnectionConfig build() {
-            return new DefaultConnectionConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -1,7 +1,6 @@
 package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.StreamScanCursor;
 import io.lettuce.core.codec.RedisCodec;
 
@@ -24,8 +23,6 @@ public class ValueScanStreamingOutput<K, V> extends ScanOutput<K, V, StreamScanC
 
     @Override
     protected void setOutput(ByteBuffer bytes) {
-        channel.onValue(bytes == null ? null : codec.decodeValue(bytes));
-        output.setCount(output.getCount() + 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

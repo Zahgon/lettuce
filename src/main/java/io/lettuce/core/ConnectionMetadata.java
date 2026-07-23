@@ -21,51 +21,42 @@ class ConnectionMetadata {
     }
 
     public void apply(RedisURI redisURI) {
-
-        setClientName(redisURI.getClientName());
-        setLibraryName(redisURI.getLibraryName());
-        setLibraryVersion(redisURI.getLibraryVersion());
-        setSslEnabled(redisURI.isSsl());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void apply(ConnectionMetadata metadata) {
-
-        setClientName(metadata.getClientName());
-        setLibraryName(metadata.getLibraryName());
-        setLibraryVersion(metadata.getLibraryVersion());
-        setSslEnabled(metadata.isSslEnabled());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setClientName(String clientName) {
-        this.clientName = clientName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String getClientName() {
-        return clientName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setLibraryName(String libraryName) {
-        this.libraryName = libraryName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String getLibraryName() {
-        return libraryName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setLibraryVersion(String libraryVersion) {
-        this.libraryVersion = libraryVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String getLibraryVersion() {
-        return libraryVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isSslEnabled() {
-        return sslEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setSslEnabled(boolean sslEnabled) {
-        this.sslEnabled = sslEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,6 @@
 package io.lettuce.core.models.role;
 
 import java.io.Serializable;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -33,38 +32,25 @@ public class RedisReplicaInstance implements RedisInstance, Serializable {
         this.state = state;
     }
 
-    /**
-     *
-     * @return always {@link Role#REPLICA}
-     */
     @Override
     public Role getRole() {
-        return Role.REPLICA;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the replication origin.
-     */
     public ReplicationPartner getUpstream() {
-        return upstream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Replica state.
-     */
     public State getState() {
-        return state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUpstream(ReplicationPartner upstream) {
-        LettuceAssert.notNull(upstream, "Master must not be null");
-        this.upstream = upstream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setState(State state) {
-        LettuceAssert.notNull(state, "State must not be null");
-        this.state = state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,12 +62,10 @@ public class RedisReplicaInstance implements RedisInstance, Serializable {
          * Nothing to replicate.
          */
         NONE,
-
         /**
          * unknown state.
          */
         UNKNOWN,
-
         /**
          * the instance is in the handshake state.
          */
@@ -90,31 +74,22 @@ public class RedisReplicaInstance implements RedisInstance, Serializable {
          * the instance needs to connect to its master.
          */
         CONNECT,
-
         /**
          * the replica-master connection is in progress.
          */
         CONNECTING,
-
         /**
          * the master and replica are trying to perform the synchronization.
          */
         SYNC,
-
         /**
          * the replica is online.
          */
-        CONNECTED;
+        CONNECTED
     }
 
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [master=").append(upstream);
-        sb.append(", state=").append(state);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

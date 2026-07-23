@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.HotkeysReply;
 import io.lettuce.core.Range;
 import io.lettuce.core.annotations.Experimental;
@@ -32,53 +31,9 @@ public class HotkeysReplyParser implements ComplexDataParser<HotkeysReply> {
     private HotkeysReplyParser() {
     }
 
-    /**
-     * Parse the output of the Redis HOTKEYS GET command and convert it to a {@link HotkeysReply}.
-     *
-     * @param dynamicData output of HOTKEYS GET command.
-     * @return a {@link HotkeysReply} instance.
-     */
     @Override
     public HotkeysReply parse(ComplexData dynamicData) {
-        if (dynamicData == null) {
-            return null;
-        }
-
-        Map<Object, Object> data = extractDataMap(dynamicData);
-        if (data == null || data.isEmpty()) {
-            // HOTKEYS GET returns nil (empty response) when hotkeys has never been started
-            return null;
-        }
-
-        // Extract fields from the response
-        boolean trackingActive = getLongValue(data, "tracking-active") == 1;
-        int sampleRatio = getLongValue(data, "sample-ratio").intValue();
-
-        List<Range<Integer>> selectedSlots = parseSlotRanges(data.get("selected-slots"));
-
-        // CPU time fields use microseconds (us) suffix
-        Long sampledCommandSelectedSlotsUs = getLongValueOrNull(data, "sampled-commands-selected-slots-us");
-        Long allCommandsSelectedSlotsUs = getLongValueOrNull(data, "all-commands-selected-slots-us");
-        Long allCommandsAllSlotsUs = getLongValueOrNull(data, "all-commands-all-slots-us");
-
-        Long netBytesSampledCommandsSelectedSlots = getLongValueOrNull(data, "net-bytes-sampled-commands-selected-slots");
-        Long netBytesAllCommandsSelectedSlots = getLongValueOrNull(data, "net-bytes-all-commands-selected-slots");
-        Long netBytesAllCommandsAllSlots = getLongValueOrNull(data, "net-bytes-all-commands-all-slots");
-
-        Long collectionStartTimeUnixMs = getLongValueOrNull(data, "collection-start-time-unix-ms");
-        Long collectionDurationMs = getLongValueOrNull(data, "collection-duration-ms");
-        Long totalCpuTimeUserMs = getLongValueOrNull(data, "total-cpu-time-user-ms");
-        Long totalCpuTimeSysMs = getLongValueOrNull(data, "total-cpu-time-sys-ms");
-        Long totalNetBytes = getLongValueOrNull(data, "total-net-bytes");
-
-        // by-cpu-time uses microseconds (us) suffix
-        Map<String, Long> byCpuTimeUs = parseKeyValueMap(data.get("by-cpu-time-us"));
-        Map<String, Long> byNetBytes = parseKeyValueMap(data.get("by-net-bytes"));
-
-        return new HotkeysReply(trackingActive, sampleRatio, selectedSlots, sampledCommandSelectedSlotsUs,
-                allCommandsSelectedSlotsUs, allCommandsAllSlotsUs, netBytesSampledCommandsSelectedSlots,
-                netBytesAllCommandsSelectedSlots, netBytesAllCommandsAllSlots, collectionStartTimeUnixMs, collectionDurationMs,
-                totalCpuTimeUserMs, totalCpuTimeSysMs, totalNetBytes, byCpuTimeUs, byNetBytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,14 +45,12 @@ public class HotkeysReplyParser implements ComplexDataParser<HotkeysReply> {
         if (dynamicData.isMap()) {
             return dynamicData.getDynamicMap();
         }
-
         // RESP2 format: array of alternating key-value pairs
         if (dynamicData.isList()) {
             List<?> list = dynamicData.getDynamicList();
             if (list == null || list.isEmpty()) {
                 return null;
             }
-
             // Check if the response is wrapped in an outer array (single element that is ComplexData)
             // This happens when Redis returns [[key1, val1, key2, val2, ...]]
             if (list.size() == 1 && list.get(0) instanceof ComplexData) {
@@ -112,7 +65,6 @@ public class HotkeysReplyParser implements ComplexDataParser<HotkeysReply> {
                     }
                 }
             }
-
             Map<Object, Object> result = new LinkedHashMap<>();
             for (int i = 0; i < list.size(); i += 2) {
                 if (i + 1 < list.size()) {
@@ -121,7 +73,6 @@ public class HotkeysReplyParser implements ComplexDataParser<HotkeysReply> {
             }
             return result;
         }
-
         return null;
     }
 
@@ -150,7 +101,6 @@ public class HotkeysReplyParser implements ComplexDataParser<HotkeysReply> {
         if (value == null) {
             return new ArrayList<>();
         }
-
         if (value instanceof ComplexData) {
             List<?> list = ((ComplexData) value).getDynamicList();
             List<Range<Integer>> result = new ArrayList<>(list.size());
@@ -171,7 +121,6 @@ public class HotkeysReplyParser implements ComplexDataParser<HotkeysReply> {
             }
             return result;
         }
-
         return new ArrayList<>();
     }
 
@@ -179,11 +128,9 @@ public class HotkeysReplyParser implements ComplexDataParser<HotkeysReply> {
         if (value == null) {
             return new LinkedHashMap<>();
         }
-
         if (value instanceof ComplexData) {
             ComplexData complexData = (ComplexData) value;
             Map<String, Long> result = new LinkedHashMap<>();
-
             // Handle both RESP2/RESP3 array format and RESP3 map format
             if (complexData.isMap()) {
                 // RESP3 map format - direct map access
@@ -202,8 +149,6 @@ public class HotkeysReplyParser implements ComplexDataParser<HotkeysReply> {
             }
             return result;
         }
-
         return new LinkedHashMap<>();
     }
-
 }

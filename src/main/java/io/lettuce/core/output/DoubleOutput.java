@@ -20,9 +20,7 @@
 package io.lettuce.core.output;
 
 import static java.lang.Double.parseDouble;
-
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -40,12 +38,11 @@ public class DoubleOutput<K, V> extends CommandOutput<K, V, Double> {
 
     @Override
     public void set(ByteBuffer bytes) {
-        output = (bytes == null) ? null : parseDouble(decodeString(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        output = number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

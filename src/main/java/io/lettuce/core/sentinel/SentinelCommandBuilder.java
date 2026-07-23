@@ -21,11 +21,9 @@ package io.lettuce.core.sentinel;
 
 import static io.lettuce.core.protocol.CommandKeyword.*;
 import static io.lettuce.core.protocol.CommandType.*;
-
 import java.net.SocketAddress;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.ClientListArgs;
 import io.lettuce.core.KillArgs;
 import io.lettuce.core.codec.RedisCodec;
@@ -53,124 +51,90 @@ class SentinelCommandBuilder<K, V> extends BaseRedisCommandBuilder<K, V> {
     }
 
     public Command<K, V, SocketAddress> getMasterAddrByKey(K key) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add("get-master-addr-by-name").addKey(key);
-        return createCommand(SENTINEL, new SocketAddressOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, List<Map<K, V>>> masters() {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add("masters");
-        return createCommand(SENTINEL, new ListOfMapsOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, Map<K, V>> master(K key) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add("master").addKey(key);
-        return createCommand(SENTINEL, new MapOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, List<Map<K, V>>> slaves(K key) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(SLAVES).addKey(key);
-        return createCommand(SENTINEL, new ListOfMapsOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, List<Map<K, V>>> replicas(K key) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(REPLICAS).addKey(key);
-        return createCommand(SENTINEL, new ListOfMapsOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, Long> reset(K key) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(RESET).addKey(key);
-        return createCommand(SENTINEL, new IntegerOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> failover(K key) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(FAILOVER).addKey(key);
-        return createCommand(SENTINEL, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> monitor(K key, String ip, int port, int quorum) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(MONITOR).addKey(key).add(ip).add(port).add(quorum);
-        return createCommand(SENTINEL, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> set(K key, String option, V value) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(SET).addKey(key).add(option).addValue(value);
-        return createCommand(SENTINEL, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, K> clientGetname() {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(GETNAME);
-        return createCommand(CLIENT, new KeyOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> clientSetname(K name) {
-        LettuceAssert.notNull(name, "Name must not be null");
-
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(SETNAME).addKey(name);
-        return createCommand(CLIENT, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> clientSetinfo(String key, String value) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(SETINFO).add(key).add(value);
-        return createCommand(CLIENT, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> clientKill(String addr) {
-        LettuceAssert.notNull(addr, "Addr must not be null");
-        LettuceAssert.notEmpty(addr, "Addr must not be empty");
-
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(KILL).add(addr);
-        return createCommand(CLIENT, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, Long> clientKill(KillArgs killArgs) {
-        LettuceAssert.notNull(killArgs, "KillArgs must not be null");
-
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(KILL);
-        killArgs.build(args);
-        return createCommand(CLIENT, new IntegerOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> clientPause(long timeout) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(PAUSE).add(timeout);
-        return createCommand(CLIENT, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> clientList() {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(LIST);
-        return createCommand(CLIENT, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> clientList(ClientListArgs clientListArgs) {
-        LettuceAssert.notNull(clientListArgs, "ClientListArgs must not be null");
-
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(LIST);
-        clientListArgs.build(args);
-        return createCommand(CLIENT, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> clientInfo() {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(CommandKeyword.INFO);
-        return createCommand(CLIENT, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> info() {
-        return createCommand(CommandType.INFO, new StatusOutput<>(codec));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> info(String section) {
-        LettuceAssert.notNull(section, "Section must not be null");
-
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(section);
-        return createCommand(CommandType.INFO, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> ping() {
-        return createCommand(PING, new StatusOutput<>(codec));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Command<K, V, String> remove(K key) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).add(CommandKeyword.REMOVE).addKey(key);
-        return createCommand(SENTINEL, new StatusOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

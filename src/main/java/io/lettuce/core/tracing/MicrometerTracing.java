@@ -1,12 +1,10 @@
 package io.lettuce.core.tracing;
 
 import static io.lettuce.core.tracing.RedisObservation.*;
-
 import java.net.SocketAddress;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CompleteableCommand;
 import io.lettuce.core.protocol.RedisCommand;
@@ -59,9 +57,7 @@ public class MicrometerTracing implements Tracing {
      * @param includeCommandArgsInSpanTags whether to attach the full command into the trace. Use this flag with caution as
      *        sensitive arguments will be captured in the observation spans and metric tags.
      */
-    public MicrometerTracing(ObservationRegistry observationRegistry, String serviceName,
-            boolean includeCommandArgsInSpanTags) {
-
+    public MicrometerTracing(ObservationRegistry observationRegistry, String serviceName, boolean includeCommandArgsInSpanTags) {
         this(observationRegistry, serviceName, new DefaultLettuceObservationConvention(includeCommandArgsInSpanTags));
     }
 
@@ -72,13 +68,10 @@ public class MicrometerTracing implements Tracing {
      * @param serviceName service name to be used.
      * @param convention the observation convention to use
      */
-    public MicrometerTracing(ObservationRegistry observationRegistry, String serviceName,
-            LettuceObservationConvention convention) {
-
+    public MicrometerTracing(ObservationRegistry observationRegistry, String serviceName, LettuceObservationConvention convention) {
         LettuceAssert.notNull(observationRegistry, "ObservationRegistry must not be null");
         LettuceAssert.notEmpty(serviceName, "Service name must not be empty");
         LettuceAssert.notNull(convention, "LettuceObservationConvention must not be null");
-
         this.observationRegistry = observationRegistry;
         this.serviceName = serviceName;
         this.observationConvention = convention;
@@ -89,27 +82,27 @@ public class MicrometerTracing implements Tracing {
 
     @Override
     public TracerProvider getTracerProvider() {
-        return () -> this.tracer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TraceContextProvider initialTraceContextProvider() {
-        return this.contextProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEnabled() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean includeCommandArgsInSpanTags() {
-        return includeCommandArgsInSpanTags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Endpoint createEndpoint(SocketAddress socketAddress) {
-        return new SocketAddressEndpoint(socketAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,32 +118,17 @@ public class MicrometerTracing implements Tracing {
 
         @Override
         public Span nextSpan() {
-            return new MicrometerSpan(serviceName, this::createObservation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Span nextSpan(TraceContext traceContext) {
-
-            if (traceContext instanceof MicrometerTraceContext) {
-
-                MicrometerTraceContext micrometerTraceContext = (MicrometerTraceContext) traceContext;
-
-                if (micrometerTraceContext.getObservation() == null) {
-                    return nextSpan();
-                }
-
-                return new MicrometerSpan(serviceName,
-                        context -> createObservation(context).parentObservation(micrometerTraceContext.getObservation()));
-            }
-
-            return nextSpan();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private Observation createObservation(LettuceObservationContext context) {
-            return REDIS_COMMAND_OBSERVATION.observation(observationRegistry, () -> context)
-                    .observationConvention(observationConvention);
+            return REDIS_COMMAND_OBSERVATION.observation(observationRegistry, () -> context).observationConvention(observationConvention);
         }
-
     }
 
     /**
@@ -173,76 +151,38 @@ public class MicrometerTracing implements Tracing {
 
         @Override
         public Span start(RedisCommand<?, ?, ?> command) {
-
-            this.context.setCommand(command);
-            this.observation = observationFactory.apply(context);
-            if (this.highCardinalityKeyValue != null) {
-                this.highCardinalityKeyValue.forEach(this.observation::highCardinalityKeyValue);
-            }
-
-            if (command instanceof CompleteableCommand<?>) {
-
-                CompleteableCommand<?> completeableCommand = (CompleteableCommand<?>) command;
-
-                completeableCommand.onComplete((o, throwable) -> {
-
-                    if (command.getOutput() != null) {
-
-                        String error = command.getOutput().getError();
-                        if (error != null) {
-                            this.observation.highCardinalityKeyValue(HighCardinalityCommandKeyNames.ERROR.withValue(error));
-                        } else if (throwable != null) {
-                            error(throwable);
-                        }
-                    }
-
-                    finish();
-                });
-            } else {
-                throw new IllegalArgumentException("Command " + command
-                        + " must implement CompleteableCommand to attach Span completion to command completion");
-            }
-
-            this.observation.start();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Span name(String name) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Span annotate(String annotation) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Span tag(String key, String value) {
-            if (this.highCardinalityKeyValue == null) {
-                this.highCardinalityKeyValue = new HashMap<>();
-            }
-            this.highCardinalityKeyValue.put(key, value);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Span error(Throwable throwable) {
-            this.observation.error(throwable);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Span remoteEndpoint(Endpoint endpoint) {
-            this.context.setEndpoint(endpoint);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void finish() {
-            this.observation.stop();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -258,40 +198,17 @@ public class MicrometerTracing implements Tracing {
 
         @Override
         public TraceContext getTraceContext() {
-
-            Observation observation = registry.getCurrentObservation();
-
-            if (observation == null) {
-                return null;
-            }
-
-            return new MicrometerTraceContext(observation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Mono<TraceContext> getTraceContextLater() {
-
-            return Mono.deferContextual(Mono::justOrEmpty).filter((it) -> {
-                return it.hasKey(TraceContext.class) || it.hasKey(Observation.class)
-                        || it.hasKey(ObservationThreadLocalAccessor.KEY);
-            }).map((it) -> {
-
-                if (it.hasKey(Observation.class)) {
-                    return new MicrometerTraceContext(it.get(Observation.class));
-                }
-
-                if (it.hasKey(TraceContext.class)) {
-                    return it.get(TraceContext.class);
-                }
-
-                return new MicrometerTraceContext(it.get(ObservationThreadLocalAccessor.KEY));
-            });
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ObservationRegistry getRegistry() {
-            return registry;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -306,9 +223,7 @@ public class MicrometerTracing implements Tracing {
         }
 
         public Observation getObservation() {
-            return observation;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

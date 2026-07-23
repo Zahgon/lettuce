@@ -6,7 +6,6 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
-
 import io.lettuce.core.api.StatefulConnection;
 
 /**
@@ -17,29 +16,12 @@ import io.lettuce.core.api.StatefulConnection;
  */
 public interface ConnectionFuture<T> extends CompletionStage<T>, Future<T> {
 
-    /**
-     * Create a {@link ConnectionFuture} given {@link SocketAddress} and {@link CompletableFuture} holding the connection
-     * progress.
-     *
-     * @param remoteAddress initial connection endpoint, must not be {@code null}.
-     * @param delegate must not be {@code null}.
-     * @return the {@link ConnectionFuture} for {@link SocketAddress} and {@link CompletableFuture}.
-     * @since 5.0
-     */
     static <T> ConnectionFuture<T> from(SocketAddress remoteAddress, CompletableFuture<T> delegate) {
-        return new DefaultConnectionFuture<>(remoteAddress, delegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a completed {@link ConnectionFuture} given {@link SocketAddress} and {@code value} holding the value.
-     *
-     * @param remoteAddress initial connection endpoint, must not be {@code null}.
-     * @param value must not be {@code null}.
-     * @return the {@link ConnectionFuture} for {@link SocketAddress} and {@code value}.
-     * @since 5.1
-     */
     static <T> ConnectionFuture<T> completed(SocketAddress remoteAddress, T value) {
-        return new DefaultConnectionFuture<>(remoteAddress, CompletableFuture.completedFuture(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,16 +80,13 @@ public interface ConnectionFuture<T> extends CompletionStage<T>, Future<T> {
     ConnectionFuture<Void> thenRunAsync(Runnable action, Executor executor);
 
     @Override
-    <U, V> ConnectionFuture<V> thenCombine(CompletionStage<? extends U> other,
-            BiFunction<? super T, ? super U, ? extends V> fn);
+    <U, V> ConnectionFuture<V> thenCombine(CompletionStage<? extends U> other, BiFunction<? super T, ? super U, ? extends V> fn);
 
     @Override
-    <U, V> ConnectionFuture<V> thenCombineAsync(CompletionStage<? extends U> other,
-            BiFunction<? super T, ? super U, ? extends V> fn);
+    <U, V> ConnectionFuture<V> thenCombineAsync(CompletionStage<? extends U> other, BiFunction<? super T, ? super U, ? extends V> fn);
 
     @Override
-    <U, V> ConnectionFuture<V> thenCombineAsync(CompletionStage<? extends U> other,
-            BiFunction<? super T, ? super U, ? extends V> fn, Executor executor);
+    <U, V> ConnectionFuture<V> thenCombineAsync(CompletionStage<? extends U> other, BiFunction<? super T, ? super U, ? extends V> fn, Executor executor);
 
     @Override
     <U> ConnectionFuture<Void> thenAcceptBoth(CompletionStage<? extends U> other, BiConsumer<? super T, ? super U> action);
@@ -116,8 +95,7 @@ public interface ConnectionFuture<T> extends CompletionStage<T>, Future<T> {
     <U> ConnectionFuture<Void> thenAcceptBothAsync(CompletionStage<? extends U> other, BiConsumer<? super T, ? super U> action);
 
     @Override
-    <U> ConnectionFuture<Void> thenAcceptBothAsync(CompletionStage<? extends U> other, BiConsumer<? super T, ? super U> action,
-            Executor executor);
+    <U> ConnectionFuture<Void> thenAcceptBothAsync(CompletionStage<? extends U> other, BiConsumer<? super T, ? super U> action, Executor executor);
 
     @Override
     ConnectionFuture<Void> runAfterBoth(CompletionStage<?> other, Runnable action);
@@ -135,8 +113,7 @@ public interface ConnectionFuture<T> extends CompletionStage<T>, Future<T> {
     <U> ConnectionFuture<U> applyToEitherAsync(CompletionStage<? extends T> other, Function<? super T, U> fn);
 
     @Override
-    <U> ConnectionFuture<U> applyToEitherAsync(CompletionStage<? extends T> other, Function<? super T, U> fn,
-            Executor executor);
+    <U> ConnectionFuture<U> applyToEitherAsync(CompletionStage<? extends T> other, Function<? super T, U> fn, Executor executor);
 
     @Override
     ConnectionFuture<Void> acceptEither(CompletionStage<? extends T> other, Consumer<? super T> action);
@@ -187,5 +164,4 @@ public interface ConnectionFuture<T> extends CompletionStage<T>, Future<T> {
 
     @Override
     <U> ConnectionFuture<U> handleAsync(BiFunction<? super T, Throwable, ? extends U> fn, Executor executor);
-
 }

@@ -14,13 +14,8 @@ import io.lettuce.core.event.Event;
  */
 public interface EventRecorder {
 
-    /**
-     * Obtain an instance of the {@link EventRecorder}.
-     *
-     * @return an instance of the {@link EventRecorder}.
-     */
     static EventRecorder getInstance() {
-        return EventRecorderHolder.EVENT_RECORDER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,7 +42,5 @@ public interface EventRecorder {
          * Complete the event recording.
          */
         void record();
-
     }
-
 }

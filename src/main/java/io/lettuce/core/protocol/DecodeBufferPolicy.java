@@ -14,31 +14,15 @@ import io.netty.channel.ChannelHandlerContext;
  */
 public interface DecodeBufferPolicy {
 
-    /**
-     * Callback that is invoked after partially decoding a command.
-     *
-     * @param buffer aggregation buffer
-     */
     default void afterPartialDecode(ByteBuf buffer) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Callback that is invoked after a command has been fully decoded.
-     *
-     * @param buffer aggregation buffer
-     */
     default void afterCommandDecoded(ByteBuf buffer) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Callback that is invoked after leaving the decode loop.
-     *
-     * @param buffer aggregation buffer
-     */
     default void afterDecoding(ByteBuf buffer) {
-        buffer.discardSomeReadBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -6,11 +6,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
-
 import javax.enterprise.event.Observes;
 import javax.enterprise.inject.Default;
 import javax.enterprise.inject.spi.*;
-
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.cluster.RedisClusterClient;
@@ -46,7 +44,6 @@ import io.netty.util.internal.logging.InternalLoggerFactory;
  * }
  * </pre>
  *
- *
  * <pre class="code">
  * public class Consumer {
  *
@@ -73,75 +70,13 @@ public class LettuceCdiExtension implements Extension {
         LOGGER.info("Activating CDI extension for lettuce.");
     }
 
-    /**
-     * Implementation of a an observer which checks for RedisURI beans and stores them in {@link #redisUris} for later
-     * association with corresponding repository beans.
-     *
-     * @param <T> The type.
-     * @param processBean The annotated type as defined by CDI.
-     */
     @SuppressWarnings("unchecked")
     <T> void processBean(@Observes ProcessBean<T> processBean) {
-        Bean<T> bean = processBean.getBean();
-        for (Type type : bean.getTypes()) {
-            if (!(type instanceof Class<?>)) {
-                continue;
-            }
-
-            // Check if the bean is an RedisURI.
-            if (RedisURI.class.isAssignableFrom((Class<?>) type)) {
-                Set<Annotation> qualifiers = LettuceSets.newHashSet(bean.getQualifiers());
-                if (bean.isAlternative() || !redisUris.containsKey(qualifiers)) {
-                    LOGGER.debug(String.format("Discovered '%s' with qualifiers %s.", RedisURI.class.getName(), qualifiers));
-                    redisUris.put(qualifiers, (Bean<RedisURI>) bean);
-                }
-            }
-
-            if (ClientResources.class.isAssignableFrom((Class<?>) type)) {
-                Set<Annotation> qualifiers = LettuceSets.newHashSet(bean.getQualifiers());
-                if (bean.isAlternative() || !clientResources.containsKey(qualifiers)) {
-                    LOGGER.debug(
-                            String.format("Discovered '%s' with qualifiers %s.", ClientResources.class.getName(), qualifiers));
-                    clientResources.put(qualifiers, (Bean<ClientResources>) bean);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Implementation of a an observer which registers beans to the CDI container for the detected RedisURIs.
-     * <p>
-     * The repository beans are associated to the EntityManagers using their qualifiers.
-     *
-     * @param beanManager The BeanManager instance.
-     */
     void afterBeanDiscovery(@Observes AfterBeanDiscovery afterBeanDiscovery, BeanManager beanManager) {
-
-        int counter = 0;
-        for (Entry<Set<Annotation>, Bean<RedisURI>> entry : redisUris.entrySet()) {
-
-            Bean<RedisURI> redisUri = entry.getValue();
-            Set<Annotation> qualifiers = entry.getKey();
-
-            String clientBeanName = RedisClient.class.getSimpleName();
-            String clusterClientBeanName = RedisClusterClient.class.getSimpleName();
-            if (!containsDefault(qualifiers)) {
-                clientBeanName += counter;
-                clusterClientBeanName += counter;
-                counter++;
-            }
-
-            Bean<ClientResources> clientResources = this.clientResources.get(qualifiers);
-
-            RedisClientCdiBean clientBean = new RedisClientCdiBean(redisUri, clientResources, beanManager, qualifiers,
-                    clientBeanName);
-            register(afterBeanDiscovery, qualifiers, clientBean);
-
-            RedisClusterClientCdiBean clusterClientBean = new RedisClusterClientCdiBean(redisUri, clientResources, beanManager,
-                    qualifiers, clusterClientBeanName);
-            register(afterBeanDiscovery, qualifiers, clusterClientBean);
-
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean containsDefault(Set<Annotation> qualifiers) {
@@ -152,5 +87,4 @@ public class LettuceCdiExtension implements Extension {
         LOGGER.info(String.format("Registering bean '%s' with qualifiers %s.", bean.getBeanClass().getName(), qualifiers));
         afterBeanDiscovery.addBean(bean);
     }
-
 }

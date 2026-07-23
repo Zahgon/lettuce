@@ -26,7 +26,6 @@ import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -38,17 +37,20 @@ import io.lettuce.core.internal.LettuceAssert;
  */
 public class ClusterTopologyRefreshOptions {
 
-    /** Since Lettuce 7.0 all adaptive triggers are enabled by default */
+    /**
+     * Since Lettuce 7.0 all adaptive triggers are enabled by default
+     */
     public static final Set<RefreshTrigger> DEFAULT_ADAPTIVE_REFRESH_TRIGGERS = EnumSet.allOf(RefreshTrigger.class);
 
-    /** Since Lettuce 7.0 the default adaptive refresh timeout is 5 seconds */
+    /**
+     * Since Lettuce 7.0 the default adaptive refresh timeout is 5 seconds
+     */
     public static final long DEFAULT_ADAPTIVE_REFRESH_TIMEOUT = 5;
 
     @Deprecated
     public static final TimeUnit DEFAULT_ADAPTIVE_REFRESH_TIMEOUT_UNIT = TimeUnit.SECONDS;
 
-    public static final Duration DEFAULT_ADAPTIVE_REFRESH_TIMEOUT_DURATION = Duration
-            .ofSeconds(DEFAULT_ADAPTIVE_REFRESH_TIMEOUT);
+    public static final Duration DEFAULT_ADAPTIVE_REFRESH_TIMEOUT_DURATION = Duration.ofSeconds(DEFAULT_ADAPTIVE_REFRESH_TIMEOUT);
 
     public static final boolean DEFAULT_CLOSE_STALE_CONNECTIONS = true;
 
@@ -80,7 +82,6 @@ public class ClusterTopologyRefreshOptions {
     private final int refreshTriggersReconnectAttempts;
 
     protected ClusterTopologyRefreshOptions(Builder builder) {
-
         this.adaptiveRefreshTriggers = Collections.unmodifiableSet(new HashSet<>(builder.adaptiveRefreshTriggers));
         this.adaptiveRefreshTimeout = builder.adaptiveRefreshTimeout;
         this.closeStaleConnections = builder.closeStaleConnections;
@@ -91,7 +92,6 @@ public class ClusterTopologyRefreshOptions {
     }
 
     protected ClusterTopologyRefreshOptions(ClusterTopologyRefreshOptions original) {
-
         this.adaptiveRefreshTriggers = Collections.unmodifiableSet(new HashSet<>(original.adaptiveRefreshTriggers));
         this.adaptiveRefreshTimeout = original.adaptiveRefreshTimeout;
         this.closeStaleConnections = original.closeStaleConnections;
@@ -101,41 +101,20 @@ public class ClusterTopologyRefreshOptions {
         this.refreshTriggersReconnectAttempts = original.refreshTriggersReconnectAttempts;
     }
 
-    /**
-     * Create a copy of {@literal options}.
-     *
-     * @param options the original
-     * @return A new instance of {@link ClusterTopologyRefreshOptions} containing the values of {@literal options}
-     */
     public static ClusterTopologyRefreshOptions copyOf(ClusterTopologyRefreshOptions options) {
-        return new ClusterTopologyRefreshOptions(options);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new {@link ClusterTopologyRefreshOptions.Builder} to construct {@link ClusterTopologyRefreshOptions}.
-     *
-     * @return a new {@link ClusterTopologyRefreshOptions.Builder} to construct {@link ClusterTopologyRefreshOptions}.
-     */
     public static ClusterTopologyRefreshOptions.Builder builder() {
-        return new ClusterTopologyRefreshOptions.Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new {@link ClusterTopologyRefreshOptions} using default settings.
-     *
-     * @return a new instance of default cluster client options.
-     */
     public static ClusterTopologyRefreshOptions create() {
-        return builder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new {@link ClusterTopologyRefreshOptions} using default settings with enabled periodic and adaptive refresh.
-     *
-     * @return a new instance of default cluster client options.
-     */
     public static ClusterTopologyRefreshOptions enabled() {
-        return builder().enablePeriodicRefresh().enableAllAdaptiveRefreshTriggers().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,11 +154,9 @@ public class ClusterTopologyRefreshOptions {
          */
         @Deprecated
         public Builder enableAdaptiveRefreshTrigger(RefreshTrigger... refreshTrigger) {
-
             LettuceAssert.notNull(refreshTrigger, "RefreshTriggers must not be null");
             LettuceAssert.noNullElements(refreshTrigger, "RefreshTriggers must not contain null elements");
             LettuceAssert.notEmpty(refreshTrigger, "RefreshTriggers must contain at least one element");
-
             adaptiveRefreshTriggers.addAll(Arrays.asList(refreshTrigger));
             return this;
         }
@@ -202,58 +179,16 @@ public class ClusterTopologyRefreshOptions {
             return this;
         }
 
-        /**
-         * Disables adaptive topology refreshing using one or more {@link RefreshTrigger triggers}. Adaptive refresh triggers
-         * initiate topology view updates based on events happened during Redis Cluster operations. Adaptive triggers lead to an
-         * immediate topology refresh. Adaptive triggered refreshes are rate-limited using a timeout since events can happen on
-         * a large scale. Adaptive refresh triggers are all enabled by default. See also
-         * {@link #adaptiveRefreshTriggersTimeout(long, TimeUnit)} and {@link RefreshTrigger}.
-         *
-         * @param refreshTrigger one or more {@link RefreshTrigger} to enabled
-         * @return {@code this}
-         * @since 7.0
-         */
         public Builder disableAdaptiveRefreshTrigger(RefreshTrigger... refreshTrigger) {
-
-            LettuceAssert.notNull(refreshTrigger, "RefreshTriggers must not be null");
-            LettuceAssert.noNullElements(refreshTrigger, "RefreshTriggers must not contain null elements");
-            LettuceAssert.notEmpty(refreshTrigger, "RefreshTriggers must contain at least one element");
-
-            Arrays.asList(refreshTrigger).forEach(adaptiveRefreshTriggers::remove);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Disables adaptive topology refreshing using all {@link RefreshTrigger triggers}. Adaptive refresh triggers initiate
-         * topology view updates based on events happened during Redis Cluster operations. Adaptive triggers lead to an
-         * immediate topology refresh. Adaptive triggered refreshes are rate-limited using a timeout since events can happen on
-         * a large scale. Adaptive refresh triggers are all enabled by default. See also
-         * {@link #adaptiveRefreshTriggersTimeout(long, TimeUnit)} and {@link RefreshTrigger}.
-         *
-         * @return {@code this}
-         * @since 7.0
-         */
         public Builder disableAllAdaptiveRefreshTriggers() {
-            adaptiveRefreshTriggers.clear();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the timeout for adaptive topology updates. This timeout is to rate-limit topology updates initiated by refresh
-         * triggers to one topology refresh per timeout. Defaults to {@literal 30 SECONDS}. See {@link #DEFAULT_REFRESH_PERIOD}
-         * and {@link #DEFAULT_REFRESH_PERIOD_UNIT}.
-         *
-         * @param timeout timeout for rate-limit adaptive topology updates, must be greater than {@literal 0}.
-         * @return {@code this}
-         * @since 5.0
-         */
         public Builder adaptiveRefreshTriggersTimeout(Duration timeout) {
-
-            LettuceAssert.notNull(refreshPeriod, "Adaptive refresh triggers timeout must not be null");
-            LettuceAssert.isTrue(refreshPeriod.toNanos() > 0, "Adaptive refresh triggers timeout must be greater 0");
-
-            this.adaptiveRefreshTimeout = timeout;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -268,75 +203,29 @@ public class ClusterTopologyRefreshOptions {
          */
         @Deprecated
         public Builder adaptiveRefreshTriggersTimeout(long timeout, TimeUnit unit) {
-
             LettuceAssert.isTrue(timeout > 0, "Triggers timeout must be greater 0");
             LettuceAssert.notNull(unit, "TimeUnit must not be null");
-
             return adaptiveRefreshTriggersTimeout(Duration.ofNanos(unit.toNanos(timeout)));
         }
 
-        /**
-         * Flag, whether to close stale connections when refreshing the cluster topology. Defaults to {@code true}. Comes only
-         * into effect if {@link #isPeriodicRefreshEnabled()} is {@code true}. See
-         * {@link ClusterTopologyRefreshOptions#DEFAULT_CLOSE_STALE_CONNECTIONS}.
-         *
-         * @param closeStaleConnections {@code true} if stale connections are cleaned up after cluster topology updates
-         * @return {@code this}
-         */
         public Builder closeStaleConnections(boolean closeStaleConnections) {
-            this.closeStaleConnections = closeStaleConnections;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Discover cluster nodes from topology and use the discovered nodes as source for the cluster topology. Using dynamic
-         * refresh will query all discovered nodes for the cluster topology and calculate the number of clients for each node.
-         * If set to {@code false}, only the initial seed nodes will be used as sources for topology discovery and the number of
-         * clients including response latency will be obtained only for the initial seed nodes. This can be useful when using
-         * Redis Cluster with many nodes. Defaults to {@code true}. See
-         * {@link ClusterTopologyRefreshOptions#DEFAULT_DYNAMIC_REFRESH_SOURCES}.
-         *
-         * @param dynamicRefreshSources {@code true} to discover and query all cluster nodes for obtaining the cluster topology
-         * @return {@code this}
-         */
         public Builder dynamicRefreshSources(boolean dynamicRefreshSources) {
-            this.dynamicRefreshSources = dynamicRefreshSources;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Enables periodic cluster topology updates. The client starts updating the cluster topology in the intervals of
-         * {@link Builder#refreshPeriod}. Defaults to {@code false}. See {@link #DEFAULT_PERIODIC_REFRESH_ENABLED}.
-         *
-         * @return {@code this}
-         */
         public Builder enablePeriodicRefresh() {
-            return enablePeriodicRefresh(true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Enable regular cluster topology updates. The client starts updating the cluster topology in the intervals of
-         * {@link Builder#refreshPeriod}. Defaults to {@code false}. See {@link #DEFAULT_PERIODIC_REFRESH_ENABLED}.
-         *
-         * @param enabled {@code true} enable regular cluster topology updates or {@code false} to disable auto-updating
-         * @return {@code this}
-         */
         public Builder enablePeriodicRefresh(boolean enabled) {
-            this.periodicRefreshEnabled = enabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Enables periodic refresh and sets the refresh period. Defaults to {@literal 60 SECONDS}. See
-         * {@link #DEFAULT_REFRESH_PERIOD} and {@link #DEFAULT_REFRESH_PERIOD_UNIT}. This method is a shortcut for
-         * {@link #refreshPeriod(long, TimeUnit)} and {@link #enablePeriodicRefresh()}.
-         *
-         * @param refreshPeriod period for triggering topology updates, must be greater {@literal 0}
-         * @return {@code this}
-         * @since 5.0
-         */
         public Builder enablePeriodicRefresh(Duration refreshPeriod) {
-            return refreshPeriod(refreshPeriod).enablePeriodicRefresh();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -354,21 +243,8 @@ public class ClusterTopologyRefreshOptions {
             return refreshPeriod(refreshPeriod, refreshPeriodUnit).enablePeriodicRefresh();
         }
 
-        /**
-         * Set the refresh period. Defaults to {@literal 60 SECONDS}. See {@link #DEFAULT_REFRESH_PERIOD} and
-         * {@link #DEFAULT_REFRESH_PERIOD_UNIT}.
-         *
-         * @param refreshPeriod period for triggering topology updates, must be greater {@literal 0}
-         * @return {@code this}
-         * @since 5.0
-         */
         public Builder refreshPeriod(Duration refreshPeriod) {
-
-            LettuceAssert.notNull(refreshPeriod, "RefreshPeriod duration must not be null");
-            LettuceAssert.isTrue(refreshPeriod.toNanos() > 0, "RefreshPeriod must be greater 0");
-
-            this.refreshPeriod = refreshPeriod;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -382,111 +258,46 @@ public class ClusterTopologyRefreshOptions {
          */
         @Deprecated
         public Builder refreshPeriod(long refreshPeriod, TimeUnit refreshPeriodUnit) {
-
             LettuceAssert.isTrue(refreshPeriod > 0, "RefreshPeriod must be greater 0");
             LettuceAssert.notNull(refreshPeriodUnit, "TimeUnit must not be null");
-
             return refreshPeriod(Duration.ofNanos(refreshPeriodUnit.toNanos(refreshPeriod)));
         }
 
-        /**
-         * Set the threshold for the {@link RefreshTrigger#PERSISTENT_RECONNECTS}. Topology updates based on persistent
-         * reconnects lead only to a refresh if the reconnect process tries at least {@code refreshTriggersReconnectAttempts}.
-         * See {@link #DEFAULT_REFRESH_TRIGGERS_RECONNECT_ATTEMPTS}.
-         *
-         * @param refreshTriggersReconnectAttempts number of reconnect attempts for a connection before a n adaptive topology
-         *        refresh is triggered
-         * @return {@code this}
-         */
         public Builder refreshTriggersReconnectAttempts(int refreshTriggersReconnectAttempts) {
-            this.refreshTriggersReconnectAttempts = refreshTriggersReconnectAttempts;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Create a new instance of {@link ClusterTopologyRefreshOptions}
-         *
-         * @return new instance of {@link ClusterTopologyRefreshOptions}
-         */
         public ClusterTopologyRefreshOptions build() {
-            return new ClusterTopologyRefreshOptions(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Returns the set of {@link RefreshTrigger triggers}. Adaptive refresh triggers initiate topology view updates based on
-     * events happened during Redis Cluster operations. Adaptive triggers lead to an immediate topology refresh. Adaptive
-     * triggered refreshes are rate-limited using a timeout since events can happen on a large scale. Adaptive refresh triggers
-     * are disabled by default.
-     *
-     * @return the set of {@link RefreshTrigger triggers}
-     */
     public Set<RefreshTrigger> getAdaptiveRefreshTriggers() {
-        return adaptiveRefreshTriggers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Timeout between adaptive cluster topology updates. Defaults to {@literal 30}.
-     *
-     * @return the period between the regular cluster topology updates
-     */
     public Duration getAdaptiveRefreshTimeout() {
-        return adaptiveRefreshTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Flag, whether to close stale connections when refreshing the cluster topology. Defaults to {@code true}. Comes only into
-     * effect if {@link #isPeriodicRefreshEnabled()} is {@code true}.
-     *
-     * @return {@code true} if stale connections are cleaned up after cluster topology updates
-     */
     public boolean isCloseStaleConnections() {
-        return closeStaleConnections;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Discover cluster nodes from topology and use the discovered nodes as source for the cluster topology. Using dynamic
-     * refresh will query all discovered nodes for the cluster topology and calculate the number of clients for each node. If
-     * set to {@code false}, only the initial seed nodes will be used as sources for topology discovery and the number of
-     * clients including response latency will be obtained only for the initial seed nodes. This can be useful when using Redis
-     * Cluster with many nodes. Defaults to {@code true}. See
-     * {@link ClusterTopologyRefreshOptions#DEFAULT_DYNAMIC_REFRESH_SOURCES}.
-     *
-     * @return {@code true} if dynamic refresh sources are enabled
-     */
     public boolean useDynamicRefreshSources() {
-        return dynamicRefreshSources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Flag, whether regular cluster topology updates are updated. The client starts updating the cluster topology in the
-     * intervals of {@link #getRefreshPeriod()}. Defaults to {@code false}.
-     *
-     * @return {@code true} it the cluster topology view is updated periodically
-     */
     public boolean isPeriodicRefreshEnabled() {
-        return periodicRefreshEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Period between the regular cluster topology updates. Defaults to {@literal 60}.
-     *
-     * @return the period between the regular cluster topology updates
-     */
     public Duration getRefreshPeriod() {
-        return refreshPeriod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Threshold for {@link RefreshTrigger#PERSISTENT_RECONNECTS}. Topology updates based on persistent reconnects lead only to
-     * a refresh if the reconnect process tries at least {@code refreshTriggersReconnectAttempts}. See
-     * {@link #DEFAULT_REFRESH_TRIGGERS_RECONNECT_ATTEMPTS}.
-     *
-     * @return number of reconnect attempts for a connection before an adaptive topology refresh is triggered
-     */
     public int getRefreshTriggersReconnectAttempts() {
-        return refreshTriggersReconnectAttempts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -498,24 +309,20 @@ public class ClusterTopologyRefreshOptions {
          * Redis responds with a {@code MOVED} redirection to a command.
          */
         MOVED_REDIRECT,
-
         /**
          * Redis responds with a {@code ASK} redirection to a command.
          */
         ASK_REDIRECT,
-
         /**
          * Connections to a particular host run into persistent reconnects (more than one attempt).
          */
         PERSISTENT_RECONNECTS,
-
         /**
          * Attempts to use a slot that is not covered by a known node.
          *
          * @since 5.2
          */
         UNCOVERED_SLOT,
-
         /**
          * Connection attempts to unknown nodes.
          *
@@ -523,5 +330,4 @@ public class ClusterTopologyRefreshOptions {
          */
         UNKNOWN_NODE
     }
-
 }

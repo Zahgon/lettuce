@@ -27,11 +27,9 @@ import java.util.concurrent.atomic.AtomicLongFieldUpdater;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.function.Supplier;
-
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-
 import reactor.core.CoreSubscriber;
 import reactor.core.Exceptions;
 import reactor.util.context.Context;
@@ -86,8 +84,7 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
      * @param dissolve dissolve collections into particular elements.
      * @param publishOn executor to use for publishOn signals.
      */
-    public RedisPublisher(RedisCommand<K, V, T> staticCommand, StatefulConnection<K, V> connection, boolean dissolve,
-            Executor publishOn) {
+    public RedisPublisher(RedisCommand<K, V, T> staticCommand, StatefulConnection<K, V> connection, boolean dissolve, Executor publishOn) {
         this(() -> staticCommand, connection, dissolve, publishOn);
     }
 
@@ -99,13 +96,10 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
      * @param dissolve dissolve collections into particular elements.
      * @param publishOn executor to use for publishOn signals.
      */
-    public RedisPublisher(Supplier<RedisCommand<K, V, T>> commandSupplier, StatefulConnection<K, V> connection,
-            boolean dissolve, Executor publishOn) {
-
+    public RedisPublisher(Supplier<RedisCommand<K, V, T>> commandSupplier, StatefulConnection<K, V> connection, boolean dissolve, Executor publishOn) {
         LettuceAssert.notNull(commandSupplier, "CommandSupplier must not be null");
         LettuceAssert.notNull(connection, "StatefulConnection must not be null");
         LettuceAssert.notNull(publishOn, "Executor must not be null");
-
         this.commandSupplier = commandSupplier;
         this.connection = connection;
         this.dissolve = dissolve;
@@ -115,24 +109,7 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
 
     @Override
     public void subscribe(Subscriber<? super T> subscriber) {
-
-        if (this.traceEnabled) {
-            LOG.trace("subscribe: {}@{}", subscriber.getClass().getName(), Objects.hashCode(subscriber));
-        }
-
-        // Reuse the first command but then discard it.
-        RedisCommand<K, V, T> command = ref.get();
-
-        if (command != null) {
-            if (!ref.compareAndSet(command, null)) {
-                command = commandSupplier.get();
-            }
-        } else {
-            command = commandSupplier.get();
-        }
-
-        RedisSubscription<T> redisSubscription = new RedisSubscription<>(connection, command, dissolve, executor);
-        redisSubscription.subscribe(subscriber);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,16 +128,13 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
         static final int ST_COMPLETED = 1;
 
         @SuppressWarnings({ "rawtypes", "unchecked" })
-        static final AtomicLongFieldUpdater<RedisSubscription> DEMAND = AtomicLongFieldUpdater
-                .newUpdater(RedisSubscription.class, "demand");
+        static final AtomicLongFieldUpdater<RedisSubscription> DEMAND = AtomicLongFieldUpdater.newUpdater(RedisSubscription.class, "demand");
 
         @SuppressWarnings({ "rawtypes", "unchecked" })
-        static final AtomicReferenceFieldUpdater<RedisSubscription, State> STATE = AtomicReferenceFieldUpdater
-                .newUpdater(RedisSubscription.class, State.class, "state");
+        static final AtomicReferenceFieldUpdater<RedisSubscription, State> STATE = AtomicReferenceFieldUpdater.newUpdater(RedisSubscription.class, State.class, "state");
 
         @SuppressWarnings({ "rawtypes", "unchecked" })
-        static final AtomicReferenceFieldUpdater<RedisSubscription, CommandDispatch> COMMAND_DISPATCH = AtomicReferenceFieldUpdater
-                .newUpdater(RedisSubscription.class, CommandDispatch.class, "commandDispatch");
+        static final AtomicReferenceFieldUpdater<RedisSubscription, CommandDispatch> COMMAND_DISPATCH = AtomicReferenceFieldUpdater.newUpdater(RedisSubscription.class, CommandDispatch.class, "commandDispatch");
 
         private final SubscriptionCommand<?, ?, T> subscriptionCommand;
 
@@ -191,188 +165,62 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
         volatile RedisSubscriber<? super T> subscriber;
 
         @SuppressWarnings("unchecked")
-        RedisSubscription(StatefulConnection<?, ?> connection, RedisCommand<?, ?, T> command, boolean dissolve,
-                Executor executor) {
-
+        RedisSubscription(StatefulConnection<?, ?> connection, RedisCommand<?, ?, T> command, boolean dissolve, Executor executor) {
             LettuceAssert.notNull(connection, "Connection must not be null");
             LettuceAssert.notNull(command, "RedisCommand must not be null");
             LettuceAssert.notNull(executor, "Executor must not be null");
-
             this.connection = connection;
             this.command = command;
             this.dissolve = dissolve;
             this.executor = executor;
-
             if (command.getOutput() instanceof StreamingOutput<?>) {
                 StreamingOutput<T> streamingOutput = (StreamingOutput<T>) command.getOutput();
-
                 if (connection instanceof StatefulRedisConnection<?, ?> && ((StatefulRedisConnection) connection).isMulti()) {
                     streamingOutput.setSubscriber(new CompositeSubscriber<>(this, streamingOutput.getSubscriber()));
                 } else {
                     streamingOutput.setSubscriber(this);
                 }
             }
-
             this.subscriptionCommand = new SubscriptionCommand<>(command, this, dissolve);
         }
 
-        /**
-         * Subscription procedure called by a {@link Publisher}
-         *
-         * @param subscriber the subscriber, must not be {@code null}.
-         */
         void subscribe(Subscriber<? super T> subscriber) {
-
-            if (subscriber == null) {
-                throw new NullPointerException("Subscriber must not be null");
-            }
-
-            State state = state();
-
-            if (traceEnabled) {
-                LOG.trace("{} subscribe: {}@{}", state, subscriber.getClass().getName(), subscriber.hashCode());
-            }
-
-            state.subscribe(this, subscriber);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Signal for data demand.
-         *
-         * @param n number of requested elements.
-         */
         @Override
         public final void request(long n) {
-
-            State state = state();
-
-            if (traceEnabled) {
-                LOG.trace("{} request: {}", state, n);
-            }
-
-            state.request(this, n);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Cancels a command.
-         */
         @Override
         public final void cancel() {
-
-            State state = state();
-
-            if (traceEnabled) {
-                LOG.trace("{} cancel", state);
-            }
-
-            state.cancel(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Called by {@link StreamingOutput} to dispatch data (push).
-         *
-         * @param t element
-         */
         @Override
         public void onNext(T t) {
-
-            LettuceAssert.notNull(t, "Data must not be null");
-
-            State state = state();
-
-            if (state == State.COMPLETED) {
-                return;
-            }
-
-            // Fast-path publishing, preserve ordering
-            if (data.isEmpty() && state() == State.DEMAND) {
-
-                long initial = getDemand();
-
-                if (initial > 0) {
-
-                    try {
-                        DEMAND.decrementAndGet(this);
-                        this.subscriber.onNext(t);
-                    } catch (Throwable e) {
-                        onError(e);
-                    }
-                    return;
-                }
-            }
-
-            if (!data.offer(t)) {
-
-                Subscriber<?> subscriber = this.subscriber;
-                Context context = Context.empty();
-                if (subscriber instanceof CoreSubscriber) {
-                    context = ((CoreSubscriber) subscriber).currentContext();
-                }
-
-                Throwable e = Operators.onOperatorError(this, Exceptions.failWithOverflow(), t, context);
-                onError(e);
-                return;
-            }
-
-            onDataAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Called via a listener interface to indicate that reading is possible.
-         */
         final void onDataAvailable() {
-
-            State state = state();
-
-            if (traceEnabled) {
-                LOG.trace("{} onDataAvailable()", state);
-            }
-
-            state.onDataAvailable(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Called via a listener interface to indicate that all data has been read.
-         */
         final void onAllDataRead() {
-
-            State state = state();
-
-            if (traceEnabled) {
-                LOG.trace("{} onAllDataRead()", state);
-            }
-
-            allDataRead = true;
-            onDataAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Called by a listener interface to indicate that as error has occurred.
-         *
-         * @param t the error
-         */
         final void onError(Throwable t) {
-
-            State state = state();
-
-            if (LOG.isErrorEnabled()) {
-                LOG.trace("{} onError(): {}", state, t.toString(), t);
-            }
-
-            state.onError(this, t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Reads data from the input, if possible.
-         *
-         * @return the data that was read or {@code null}
-         */
         protected T read() {
-            return data.poll();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         boolean hasDemand() {
-            return getDemand() > 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private long getDemand() {
@@ -380,72 +228,41 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
         }
 
         boolean changeState(State oldState, State newState) {
-            return STATE.compareAndSet(this, oldState, newState);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         boolean afterRead() {
-            return changeState(State.READING, getDemand() > 0 ? State.DEMAND : State.NO_DEMAND);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean complete() {
-            return changeState(State.READING, State.COMPLETED);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void checkCommandDispatch() {
-            COMMAND_DISPATCH.get(this).dispatch(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings({ "unchecked", "rawtypes" })
         void dispatchCommand() {
-            connection.dispatch((RedisCommand) subscriptionCommand);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void checkOnDataAvailable() {
-
-            if (data.isEmpty()) {
-                potentiallyReadMore();
-            }
-
-            if (!data.isEmpty()) {
-                onDataAvailable();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void potentiallyReadMore() {
-
-            /*
-             * getDemand() maybe is Long.MAX_VALUE，because MonoNext.NextSubscriber#request(long n) inner use the Long.MAX_VALUE,
-             * so maybe "getDemand() + 1" will be overflow，we use "getDemand() > data.size() - 1" replace the
-             * "(getDemand() + 1) > data.size()"
-             */
-            if (getDemand() > data.size() - 1) {
-                state().readData(this);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Reads and publishes data from the input. Continues until either there is no more demand, or until there is no more
-         * data to be read.
-         */
         void readAndPublish() {
-
-            while (hasDemand()) {
-
-                T data = read();
-
-                if (data == null) {
-                    return;
-                }
-
-                DEMAND.decrementAndGet(this);
-                this.subscriber.onNext(data);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         RedisPublisher.State state() {
-            return STATE.get(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -471,18 +288,15 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
 
             @Override
             void dispatch(RedisSubscription<?> redisSubscription) {
-
-                if (RedisSubscription.COMMAND_DISPATCH.compareAndSet(redisSubscription, this, DISPATCHED)) {
-                    redisSubscription.dispatchCommand();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
+        }
+        ,
         DISPATCHED;
 
         void dispatch(RedisSubscription<?> redisSubscription) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -515,20 +329,10 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
             @SuppressWarnings("unchecked")
             @Override
             void subscribe(RedisSubscription<?> subscription, Subscriber<?> subscriber) {
-
-                LettuceAssert.notNull(subscriber, "Subscriber must not be null");
-
-                if (subscription.changeState(this, NO_DEMAND)) {
-
-                    subscription.subscriber = RedisSubscriber.create(subscriber, subscription.executor);
-                    subscriber.onSubscribe(subscription);
-                } else {
-                    throw new IllegalStateException(toString());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * State that gets entered when there is no demand. Responds to {@link #request(RedisSubscription, long)}
          * (RedisPublisher, long)} by increasing the demand, changing state to {@link #DEMAND} and will check whether there is
@@ -538,28 +342,10 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
 
             @Override
             void request(RedisSubscription<?> subscription, long n) {
-
-                if (Operators.request(RedisSubscription.DEMAND, subscription, n)) {
-
-                    if (subscription.changeState(this, DEMAND)) {
-
-                        try {
-                            subscription.checkCommandDispatch();
-                        } catch (Throwable ex) {
-                            subscription.onError(ex);
-                        }
-                        subscription.checkOnDataAvailable();
-                    }
-
-                    subscription.potentiallyReadMore();
-                    subscription.state().onDataAvailable(subscription);
-                } else {
-                    onError(subscription, Exceptions.nullOrNegativeRequestException(n));
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * State that gets entered when there is demand. Responds to {@link #onDataAvailable(RedisSubscription)} by reading the
          * available data. The state will be changed to {@link #NO_DEMAND} if there is no demand.
@@ -568,30 +354,12 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
 
             @Override
             void onDataAvailable(RedisSubscription<?> subscription) {
-
-                try {
-                    do {
-
-                        if (!read(subscription)) {
-                            return;
-                        }
-                    } while (subscription.hasDemand());
-                } catch (Throwable e) {
-                    subscription.onError(e);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             void request(RedisSubscription<?> subscription, long n) {
-
-                if (Operators.request(RedisSubscription.DEMAND, subscription, n)) {
-
-                    onDataAvailable(subscription);
-
-                    subscription.potentiallyReadMore();
-                } else {
-                    onError(subscription, Exceptions.nullOrNegativeRequestException(n));
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -600,9 +368,7 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
              *         called again to emit remaining data.
              */
             private boolean read(RedisSubscription<?> subscription) {
-
                 State state = subscription.state();
-
                 // concurrency/entry guard
                 if (state == NO_DEMAND || state == DEMAND) {
                     if (!subscription.changeState(state, READING)) {
@@ -611,35 +377,28 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
                 } else {
                     return false;
                 }
-
                 subscription.readAndPublish();
-
                 if (subscription.allDataRead && subscription.data.isEmpty()) {
                     state.onAllDataRead(subscription);
                     return false;
                 }
-
                 // concurrency/leave guard
                 subscription.afterRead();
-
                 if (subscription.allDataRead || !subscription.data.isEmpty()) {
                     return true;
                 }
-
                 return false;
             }
-
-        },
-
+        }
+        ,
         READING {
 
             @Override
             void request(RedisSubscription<?> subscription, long n) {
-                DEMAND.request(subscription, n);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * The terminal completed state. Does not respond to any events.
          */
@@ -647,84 +406,53 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
 
             @Override
             void request(RedisSubscription<?> subscription, long n) {
-                // ignore
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             void cancel(RedisSubscription<?> subscription) {
-                // ignore
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             void onAllDataRead(RedisSubscription<?> subscription) {
-                // ignore
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             void onError(RedisSubscription<?> subscription, Throwable t) {
-                // ignore
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        };
+        }
+        ;
 
         void subscribe(RedisSubscription<?> subscription, Subscriber<?> subscriber) {
-            throw new IllegalStateException(toString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void request(RedisSubscription<?> subscription, long n) {
-            throw new IllegalStateException(toString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void cancel(RedisSubscription<?> subscription) {
-
-            subscription.command.cancel();
-            if (subscription.changeState(this, COMPLETED)) {
-                readData(subscription);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void readData(RedisSubscription<?> subscription) {
-
-            DemandAware.Source source = subscription.subscriptionCommand.source;
-
-            if (source != null) {
-                source.requestMore();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void onDataAvailable(RedisSubscription<?> subscription) {
-            // ignore
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void onAllDataRead(RedisSubscription<?> subscription) {
-
-            if (subscription.data.isEmpty() && subscription.complete()) {
-
-                readData(subscription);
-
-                Subscriber<?> subscriber = subscription.subscriber;
-
-                if (subscriber != null) {
-                    subscriber.onComplete();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void onError(RedisSubscription<?> subscription, Throwable t) {
-
-            State state;
-            while ((state = subscription.state()) != COMPLETED && subscription.changeState(state, COMPLETED)) {
-
-                readData(subscription);
-
-                Subscriber<?> subscriber = subscription.subscriber;
-                if (subscriber != null) {
-                    subscriber.onError(t);
-                    return;
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -743,70 +471,40 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
         private volatile DemandAware.Source source;
 
         public SubscriptionCommand(RedisCommand<K, V, T> command, RedisSubscription<T> subscription, boolean dissolve) {
-
             super(command);
-
             this.subscription = subscription;
             this.dissolve = dissolve;
         }
 
         @Override
         public boolean hasDemand() {
-            return isDone() || subscription.state() == State.COMPLETED || subscription.data.isEmpty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @SuppressWarnings({ "unchecked", "CastCanBeRemovedNarrowingVariableType" })
         protected void doOnComplete() {
-
-            if (getOutput() != null) {
-
-                Object result = getOutput().get();
-
-                if (getOutput().hasError()) {
-                    onError(ExceptionFactory.createExecutionException(getOutput().getError()));
-                    return;
-                }
-
-                if (!(getOutput() instanceof StreamingOutput<?>) && result != null) {
-
-                    if (dissolve && result instanceof Collection) {
-
-                        Collection<T> collection = (Collection<T>) result;
-
-                        for (T t : collection) {
-                            if (t != null) {
-                                subscription.onNext(t);
-                            }
-                        }
-                    } else {
-                        subscription.onNext((T) result);
-                    }
-                }
-            }
-
-            subscription.onAllDataRead();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setSource(DemandAware.Source source) {
-            this.source = source;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void removeSource() {
-            this.source = null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected void doOnError(Throwable throwable) {
-            onError(throwable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void onError(Throwable throwable) {
             subscription.onError(throwable);
         }
-
     }
 
     /**
@@ -827,16 +525,13 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
 
         @Override
         public void onNext(T t) {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onNext(Collection<T> outputTarget, T t) {
-
-            first.onNext(outputTarget, t);
-            second.onNext(outputTarget, t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -846,26 +541,10 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
      */
     interface RedisSubscriber<T> extends CoreSubscriber<T> {
 
-        /**
-         * Create a new {@link RedisSubscriber}. Optimizes for immediate executor usage.
-         *
-         * @param delegate
-         * @param executor
-         * @param <T>
-         * @return
-         * @see ImmediateSubscriber
-         * @see PublishOnSubscriber
-         */
         @SuppressWarnings({ "unchecked", "rawtypes" })
         static <T> RedisSubscriber<T> create(Subscriber<?> delegate, Executor executor) {
-
-            if (executor == ImmediateEventExecutor.INSTANCE) {
-                return new ImmediateSubscriber(delegate);
-            }
-
-            return new PublishOnSubscriber(delegate, executor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -883,29 +562,28 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
 
         @Override
         public Context currentContext() {
-            return delegate.currentContext();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onSubscribe(Subscription s) {
-            delegate.onSubscribe(s);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onNext(T t) {
-            delegate.onNext(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable t) {
-            delegate.onError(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onComplete() {
-            delegate.onComplete();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -926,29 +604,28 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
 
         @Override
         public Context currentContext() {
-            return delegate.currentContext();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onSubscribe(Subscription s) {
-            delegate.onSubscribe(s);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onNext(T t) {
-            executor.execute(OnNext.newInstance(t, delegate));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable t) {
-            executor.execute(OnComplete.newInstance(t, delegate));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onComplete() {
-            executor.execute(OnComplete.newInstance(delegate));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -960,9 +637,8 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
 
             @Override
             protected OnNext newObject(Handle<OnNext> handle) {
-                return new OnNext(handle);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         };
 
         private final Recycler.Handle<OnNext> handle;
@@ -975,39 +651,20 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
             this.handle = handle;
         }
 
-        /**
-         * Allocate a new instance.
-         *
-         * @return
-         * @see Subscriber#onNext(Object)
-         */
         static OnNext newInstance(Object signal, Subscriber<?> subscriber) {
-
-            OnNext entry = RECYCLER.get();
-
-            entry.signal = signal;
-            entry.subscriber = (Subscriber) subscriber;
-
-            return entry;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void run() {
-            try {
-                subscriber.onNext(signal);
-            } finally {
-                recycle();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void recycle() {
-
             this.signal = null;
             this.subscriber = null;
-
             handle.recycle(this);
         }
-
     }
 
     /**
@@ -1019,9 +676,8 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
 
             @Override
             protected OnComplete newObject(Handle<OnComplete> handle) {
-                return new OnComplete(handle);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         };
 
         private final Recycler.Handle<OnComplete> handle;
@@ -1034,59 +690,23 @@ class RedisPublisher<K, V, T> implements Publisher<T> {
             this.handle = handle;
         }
 
-        /**
-         * Allocate a new instance.
-         *
-         * @return
-         * @see Subscriber#onError(Throwable)
-         */
         static OnComplete newInstance(Throwable signal, Subscriber<?> subscriber) {
-
-            OnComplete entry = RECYCLER.get();
-
-            entry.signal = signal;
-            entry.subscriber = subscriber;
-
-            return entry;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Allocate a new instance.
-         *
-         * @return
-         * @see Subscriber#onComplete()
-         */
         static OnComplete newInstance(Subscriber<?> subscriber) {
-
-            OnComplete entry = RECYCLER.get();
-
-            entry.signal = null;
-            entry.subscriber = subscriber;
-
-            return entry;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void run() {
-            try {
-                if (signal != null) {
-                    subscriber.onError(signal);
-                } else {
-                    subscriber.onComplete();
-                }
-            } finally {
-                recycle();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void recycle() {
-
             this.signal = null;
             this.subscriber = null;
-
             handle.recycle(this);
         }
-
     }
-
 }

@@ -16,11 +16,7 @@ public interface TraceContextProvider {
      */
     TraceContext getTraceContext();
 
-    /**
-     * @return the {@link TraceContext}.
-     */
     default Mono<TraceContext> getTraceContextLater() {
-        return Mono.justOrEmpty(getTraceContext());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -2,7 +2,6 @@ package io.lettuce.core.failover;
 
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.failover.AbstractRedisMultiDbConnectionBuilder.DatabaseFutureMap;
 import io.lettuce.core.failover.api.InitializationPolicy;
@@ -17,11 +16,8 @@ class ConnectionInitializationContext implements InitializationPolicy.Initializa
 
     private int pending = 0;
 
-    public ConnectionInitializationContext(DatabaseFutureMap<?> databaseFutures,
-            Map<RedisURI, CompletableFuture<HealthStatus>> healthStatuses) {
-
-        for (Map.Entry<RedisURI, ? extends CompletableFuture<? extends RedisDatabaseImpl<?>>> entry : databaseFutures
-                .entrySet()) {
+    public ConnectionInitializationContext(DatabaseFutureMap<?> databaseFutures, Map<RedisURI, CompletableFuture<HealthStatus>> healthStatuses) {
+        for (Map.Entry<RedisURI, ? extends CompletableFuture<? extends RedisDatabaseImpl<?>>> entry : databaseFutures.entrySet()) {
             RedisURI endpoint = entry.getKey();
             CompletableFuture<? extends RedisDatabaseImpl<?>> dbFuture = entry.getValue();
             if (dbFuture.isDone()) {
@@ -52,27 +48,25 @@ class ConnectionInitializationContext implements InitializationPolicy.Initializa
 
     @Override
     public int getAvailableConnections() {
-        return available;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getFailedConnections() {
-        return failed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPendingConnections() {
-        return pending;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Decision conformsTo(InitializationPolicy policy) {
-        return policy.evaluate(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ConnectionInitializationContext{" + "available=" + available + ", failed=" + failed + ", pending=" + pending
-                + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

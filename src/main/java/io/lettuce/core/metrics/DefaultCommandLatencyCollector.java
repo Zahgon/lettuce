@@ -20,7 +20,6 @@
 package io.lettuce.core.metrics;
 
 import static io.lettuce.core.internal.LettuceClassUtils.*;
-
 import java.net.SocketAddress;
 import java.util.Collections;
 import java.util.HashMap;
@@ -33,13 +32,11 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-
 import org.HdrHistogram.Histogram;
 import org.LatencyUtils.LatencyStats;
 import org.LatencyUtils.PauseDetector;
 import org.LatencyUtils.PauseDetectorListener;
 import org.LatencyUtils.SimplePauseDetector;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.metrics.CommandMetrics.CommandLatency;
 import io.lettuce.core.protocol.CommandType;
@@ -56,8 +53,7 @@ import io.netty.util.internal.logging.InternalLoggerFactory;
  */
 public class DefaultCommandLatencyCollector implements CommandLatencyCollector {
 
-    private static final AtomicReferenceFieldUpdater<DefaultCommandLatencyCollector, PauseDetectorWrapper> PAUSE_DETECTOR_UPDATER = AtomicReferenceFieldUpdater
-            .newUpdater(DefaultCommandLatencyCollector.class, PauseDetectorWrapper.class, "pauseDetectorWrapper");
+    private static final AtomicReferenceFieldUpdater<DefaultCommandLatencyCollector, PauseDetectorWrapper> PAUSE_DETECTOR_UPDATER = AtomicReferenceFieldUpdater.newUpdater(DefaultCommandLatencyCollector.class, PauseDetectorWrapper.class, "pauseDetectorWrapper");
 
     private static final boolean LATENCY_UTILS_AVAILABLE = isPresent("org.LatencyUtils.PauseDetector");
 
@@ -73,8 +69,7 @@ public class DefaultCommandLatencyCollector implements CommandLatencyCollector {
 
     private final CommandLatencyCollectorOptions options;
 
-    private final AtomicReference<Map<CommandLatencyId, Latencies>> latencyMetricsRef = new AtomicReference<>(
-            createNewLatencyMap());
+    private final AtomicReference<Map<CommandLatencyId, Latencies>> latencyMetricsRef = new AtomicReference<>(createNewLatencyMap());
 
     // Updated via PAUSE_DETECTOR_UPDATER
     private volatile PauseDetectorWrapper pauseDetectorWrapper;
@@ -82,54 +77,13 @@ public class DefaultCommandLatencyCollector implements CommandLatencyCollector {
     private volatile boolean stopped;
 
     public DefaultCommandLatencyCollector(CommandLatencyCollectorOptions options) {
-
         LettuceAssert.notNull(options, "CommandLatencyCollectorOptions must not be null");
-
         this.options = options;
     }
 
-    /**
-     * Record the command latency per {@code connectionPoint} and {@code commandType}.
-     *
-     * @param local the local address
-     * @param remote the remote address
-     * @param commandType the command type
-     * @param firstResponseLatency latency value in {@link TimeUnit#NANOSECONDS} from send to the first response
-     * @param completionLatency latency value in {@link TimeUnit#NANOSECONDS} from send to the command completion
-     */
     @Override
-    public void recordCommandLatency(SocketAddress local, SocketAddress remote, ProtocolKeyword commandType,
-            long firstResponseLatency, long completionLatency) {
-
-        if (!isEnabled()) {
-            return;
-        }
-
-        PauseDetector pauseDetector;
-
-        do {
-            if (PAUSE_DETECTOR_UPDATER.get(this) == null) {
-                if (PAUSE_DETECTOR_UPDATER.compareAndSet(this, null,
-                        options.usePauseDetector() ? GLOBAL_PAUSE_DETECTOR : GLOBAL_NO_PAUSE_DETECTOR)) {
-                    PAUSE_DETECTOR_UPDATER.get(this).retain();
-                }
-            }
-            PauseDetectorWrapper pauseDetectorWrapper = PAUSE_DETECTOR_UPDATER.get(this);
-            pauseDetector = (PauseDetector) pauseDetectorWrapper.getPauseDetector();
-        } while (pauseDetector == null);
-
-        PauseDetector pauseDetectorToUse = pauseDetector;
-        Latencies latencies = latencyMetricsRef.get().computeIfAbsent(createId(local, remote, commandType), id -> {
-
-            if (options.resetLatenciesAfterEvent()) {
-                return new Latencies(pauseDetectorToUse);
-            }
-
-            return new CummulativeLatencies(pauseDetectorToUse);
-        });
-
-        latencies.firstResponse.recordLatency(rangify(firstResponseLatency));
-        latencies.completion.recordLatency(rangify(completionLatency));
+    public void recordCommandLatency(SocketAddress local, SocketAddress remote, ProtocolKeyword commandType, long firstResponseLatency, long completionLatency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CommandLatencyId createId(SocketAddress local, SocketAddress remote, ProtocolKeyword commandType) {
@@ -142,133 +96,60 @@ public class DefaultCommandLatencyCollector implements CommandLatencyCollector {
 
     @Override
     public boolean isEnabled() {
-        return options.isEnabled() && !stopped;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void shutdown() {
-
-        stopped = true;
-
-        PauseDetectorWrapper pauseDetectorWrapper = PAUSE_DETECTOR_UPDATER.get(this);
-        if (pauseDetectorWrapper != null && PAUSE_DETECTOR_UPDATER.compareAndSet(this, pauseDetectorWrapper, null)) {
-            pauseDetectorWrapper.release();
-        }
-
-        Map<CommandLatencyId, Latencies> latenciesMap = latencyMetricsRef.get();
-        if (latencyMetricsRef.compareAndSet(latenciesMap, Collections.emptyMap())) {
-            latenciesMap.values().forEach(Latencies::stop);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<CommandLatencyId, CommandMetrics> retrieveMetrics() {
-
-        Map<CommandLatencyId, Latencies> latenciesMap = latencyMetricsRef.get();
-        Map<CommandLatencyId, Latencies> metricsToUse;
-
-        if (options.resetLatenciesAfterEvent()) {
-
-            metricsToUse = latenciesMap;
-            latencyMetricsRef.set(createNewLatencyMap());
-
-            metricsToUse.values().forEach(Latencies::stop);
-        } else {
-            metricsToUse = new HashMap<>(latenciesMap);
-        }
-
-        return getMetrics(metricsToUse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<CommandLatencyId, CommandMetrics> getMetrics(Map<CommandLatencyId, Latencies> latencyMetrics) {
-
         Map<CommandLatencyId, CommandMetrics> result = new TreeMap<>();
-
         for (Map.Entry<CommandLatencyId, Latencies> entry : latencyMetrics.entrySet()) {
-
             Latencies latencies = entry.getValue();
-
             Histogram firstResponse = latencies.getFirstResponseHistogram();
             Histogram completion = latencies.getCompletionHistogram();
-
             if (firstResponse.getTotalCount() == 0 && completion.getTotalCount() == 0) {
                 continue;
             }
-
             CommandLatency firstResponseLatency = getMetric(firstResponse);
             CommandLatency completionLatency = getMetric(completion);
-
-            CommandMetrics metrics = new CommandMetrics(firstResponse.getTotalCount(), options.targetUnit(),
-                    firstResponseLatency, completionLatency);
-
+            CommandMetrics metrics = new CommandMetrics(firstResponse.getTotalCount(), options.targetUnit(), firstResponseLatency, completionLatency);
             result.put(entry.getKey(), metrics);
         }
-
         return result;
     }
 
     private CommandLatency getMetric(Histogram histogram) {
-
         Map<Double, Long> percentiles = getPercentiles(histogram);
-
         TimeUnit timeUnit = options.targetUnit();
-        return new CommandLatency(timeUnit.convert(histogram.getMinValue(), TimeUnit.NANOSECONDS),
-                timeUnit.convert(histogram.getMaxValue(), TimeUnit.NANOSECONDS), percentiles);
+        return new CommandLatency(timeUnit.convert(histogram.getMinValue(), TimeUnit.NANOSECONDS), timeUnit.convert(histogram.getMaxValue(), TimeUnit.NANOSECONDS), percentiles);
     }
 
     private Map<Double, Long> getPercentiles(Histogram histogram) {
-
         Map<Double, Long> percentiles = new TreeMap<>();
         for (double targetPercentile : options.targetPercentiles()) {
-            percentiles.put(targetPercentile,
-                    options.targetUnit().convert(histogram.getValueAtPercentile(targetPercentile), TimeUnit.NANOSECONDS));
+            percentiles.put(targetPercentile, options.targetUnit().convert(histogram.getValueAtPercentile(targetPercentile), TimeUnit.NANOSECONDS));
         }
-
         return percentiles;
     }
 
-    /**
-     * Returns {@code true} if HdrUtils and LatencyUtils are available on the class path.
-     *
-     * @return
-     */
     public static boolean isAvailable() {
-        return LATENCY_UTILS_AVAILABLE && HDR_UTILS_AVAILABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ConcurrentHashMap<CommandLatencyId, Latencies> createNewLatencyMap() {
         return new ConcurrentHashMap<>(CommandType.values().length);
     }
 
-    /**
-     * Returns a disabled no-op {@link CommandLatencyCollector}.
-     *
-     * @return
-     */
     public static CommandLatencyCollector disabled() {
-
-        return new CommandLatencyCollector() {
-
-            @Override
-            public void recordCommandLatency(SocketAddress local, SocketAddress remote, ProtocolKeyword commandType,
-                    long firstResponseLatency, long completionLatency) {
-            }
-
-            @Override
-            public void shutdown() {
-            }
-
-            @Override
-            public Map<CommandLatencyId, CommandMetrics> retrieveMetrics() {
-                return Collections.emptyMap();
-            }
-
-            @Override
-            public boolean isEnabled() {
-                return false;
-            }
-
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class Latencies {
@@ -283,18 +164,16 @@ public class DefaultCommandLatencyCollector implements CommandLatencyCollector {
         }
 
         public Histogram getFirstResponseHistogram() {
-            return firstResponse.getIntervalHistogram();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Histogram getCompletionHistogram() {
-            return completion.getIntervalHistogram();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void stop() {
-            firstResponse.stop();
-            completion.stop();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static class CummulativeLatencies extends Latencies {
@@ -305,25 +184,19 @@ public class DefaultCommandLatencyCollector implements CommandLatencyCollector {
 
         CummulativeLatencies(PauseDetector pauseDetector) {
             super(pauseDetector);
-
             firstResponse = super.firstResponse.getIntervalHistogram();
             completion = super.completion.getIntervalHistogram();
         }
 
         @Override
         public Histogram getFirstResponseHistogram() {
-
-            firstResponse.add(super.getFirstResponseHistogram());
-            return firstResponse;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Histogram getCompletionHistogram() {
-
-            completion.add(super.getFirstResponseHistogram());
-            return completion;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -340,24 +213,28 @@ public class DefaultCommandLatencyCollector implements CommandLatencyCollector {
 
         @Override
         protected void notifyListeners(long pauseLengthNsec, long pauseEndTimeNsec) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void addListener(PauseDetectorListener listener) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void addListener(PauseDetectorListener listener, boolean isHighPriority) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void removeListener(PauseDetectorListener listener) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void shutdown() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -369,19 +246,18 @@ public class DefaultCommandLatencyCollector implements CommandLatencyCollector {
 
         @Override
         public void retain() {
-
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void release() {
-
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object getPauseDetector() {
-            return NoPauseDetector.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -390,16 +266,11 @@ public class DefaultCommandLatencyCollector implements CommandLatencyCollector {
     interface PauseDetectorWrapper {
 
         static PauseDetectorWrapper create() {
-
-            if (HDR_UTILS_AVAILABLE && LATENCY_UTILS_AVAILABLE) {
-                return new DefaultPauseDetectorWrapper();
-            }
-
-            return NoOpPauseDetectorWrapper.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static PauseDetectorWrapper noop() {
-            return NoOpPauseDetectorWrapper.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -417,7 +288,6 @@ public class DefaultCommandLatencyCollector implements CommandLatencyCollector {
          * static code paths to optional libraries.
          */
         Object getPauseDetector();
-
     }
 
     /**
@@ -435,96 +305,19 @@ public class DefaultCommandLatencyCollector implements CommandLatencyCollector {
 
         private volatile Thread shutdownHook;
 
-        /**
-         * Obtain the current {@link PauseDetector}. Requires a call to {@link #retain()} first.
-         *
-         * @return
-         */
         @Override
         public PauseDetector getPauseDetector() {
-            return pauseDetector;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates or initializes a {@link PauseDetector} instance after incrementing the usage counter to one. Should be
-         * {@link #release() released} once it is no longer in use.
-         */
         @Override
         public void retain() {
-
-            if (counter.incrementAndGet() == 1) {
-
-                // Avoid concurrent calls to retain/release
-                lock.lock();
-                try {
-
-                    if (instanceCounter.getAndIncrement() > 0) {
-                        InternalLogger instance = InternalLoggerFactory.getInstance(getClass());
-                        instance.info("Initialized PauseDetectorWrapper more than once.");
-                    }
-
-                    PauseDetector pauseDetector = new SimplePauseDetector(TimeUnit.MILLISECONDS.toNanos(10),
-                            TimeUnit.MILLISECONDS.toNanos(10), 3);
-
-                    shutdownHook = new Thread("ShutdownHook for SimplePauseDetector") {
-
-                        @Override
-                        public void run() {
-                            pauseDetector.shutdown();
-                        }
-
-                    };
-
-                    this.pauseDetector = pauseDetector;
-                    try {
-                        Runtime.getRuntime().addShutdownHook(shutdownHook);
-                    } catch (IllegalStateException ignored) {
-                        // Do not interfere with ongoing shutdown
-                        // java.lang.IllegalStateException: Shutdown in progress
-                        InternalLogger instance = InternalLoggerFactory.getInstance(getClass());
-                        instance.warn(
-                                "Initialized PauseDetectorWrapper during shutdown; pause detector was shutdown immediately.");
-                        // The JVM invokes shutdown hooks in non-deterministic order, so an existing pauseDetector might already
-                        // be shutdown anyway
-                        pauseDetector.shutdown();
-                    }
-                } finally {
-                    lock.unlock();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Decrements the usage counter. When reaching {@code 0}, the {@link PauseDetector} instance is released.
-         */
         @Override
         public void release() {
-
-            if (counter.decrementAndGet() == 0) {
-
-                // Avoid concurrent calls to retain/release
-                lock.lock();
-                try {
-
-                    instanceCounter.decrementAndGet();
-
-                    pauseDetector.shutdown();
-                    pauseDetector = null;
-
-                    try {
-                        Runtime.getRuntime().removeShutdownHook(shutdownHook);
-                    } catch (IllegalStateException ignored) {
-                        // Do not prevent shutdown
-                        // java.lang.IllegalStateException: Shutdown in progress
-                    }
-
-                    shutdownHook = null;
-                } finally {
-                    lock.unlock();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -3,7 +3,6 @@ package io.lettuce.core.masterslave;
 import java.time.Duration;
 import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
-
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.ReadFrom;
 import io.lettuce.core.RedisConnectionStateListener;
@@ -32,112 +31,111 @@ class MasterSlaveConnectionWrapper<K, V> implements StatefulRedisMasterSlaveConn
 
     @Override
     public void setReadFrom(ReadFrom readFrom) {
-        delegate.setReadFrom(readFrom);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReadFrom getReadFrom() {
-        return delegate.getReadFrom();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isMulti() {
-        return delegate.isMulti();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisCommands<K, V> sync() {
-        return delegate.sync();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisAsyncCommands<K, V> async() {
-        return delegate.async();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisReactiveCommands<K, V> reactive() {
-        return delegate.reactive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addListener(RedisConnectionStateListener listener) {
-        this.delegate.addListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeListener(RedisConnectionStateListener listener) {
-        this.delegate.removeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addListener(PushListener listener) {
-        delegate.addListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeListener(PushListener listener) {
-        delegate.removeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setTimeout(Duration timeout) {
-        delegate.setTimeout(timeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Duration getTimeout() {
-        return delegate.getTimeout();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> RedisCommand<K, V, T> dispatch(RedisCommand<K, V, T> command) {
-        return delegate.dispatch(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<RedisCommand<K, V, ?>> dispatch(Collection<? extends RedisCommand<K, V, ?>> redisCommands) {
-        return delegate.dispatch(redisCommands);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        delegate.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Void> closeAsync() {
-        return delegate.closeAsync();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return delegate.isOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClientOptions getOptions() {
-        return delegate.getOptions();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClientResources getResources() {
-        return delegate.getResources();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAutoFlushCommands(boolean autoFlush) {
-        delegate.setAutoFlushCommands(autoFlush);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void flushCommands() {
-        delegate.flushCommands();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisCodec<K, V> getCodec() {
-        return delegate.getCodec();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

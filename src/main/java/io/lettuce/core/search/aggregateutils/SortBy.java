@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.protocol.CommandArgs;
 import io.lettuce.core.protocol.CommandKeyword;
@@ -58,45 +57,17 @@ public class SortBy<K> implements PostProcessingOperation<K, Object> {
         this.properties = new ArrayList<>(properties);
     }
 
-    /**
-     * Static factory method to create a SortBy instance with a single property.
-     *
-     * @param property the property to sort by
-     * @param direction the sort direction
-     * @param <K> Key type
-     * @return new SortBy instance
-     */
     public static <K> SortBy<K> of(K property, SortDirection direction) {
-        return new SortBy<>(Collections.singletonList(new SortProperty<>(property, direction)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Static factory method to create a SortBy instance with multiple properties.
-     *
-     * @param properties the properties to sort by
-     * @param <K> Key type
-     * @return new SortBy instance
-     */
     @SafeVarargs
     public static <K> SortBy<K> of(SortProperty<K>... properties) {
-        return new SortBy<>(Arrays.asList(properties));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void build(CommandArgs<K, Object> args) {
-        args.add(CommandKeyword.SORTBY);
-        // Count includes property + direction pairs
-        args.add(properties.size() * 2L);
-        for (SortProperty<K> property : properties) {
-            // Add @ prefix if not already present
-            String propertyStr = property.getProperty().toString();
-            if (!propertyStr.startsWith("@")) {
-                args.add("@" + propertyStr);
-            } else {
-                args.add(propertyStr);
-            }
-            args.add(property.getDirection().name());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

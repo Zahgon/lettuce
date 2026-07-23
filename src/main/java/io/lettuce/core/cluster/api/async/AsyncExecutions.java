@@ -8,7 +8,6 @@ import java.util.concurrent.CompletionStage;
 import java.util.stream.Collector;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-
 import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
 
 /**
@@ -20,19 +19,16 @@ import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
 public interface AsyncExecutions<T> extends Iterable<CompletableFuture<T>>, CompletionStage<List<T>> {
 
     /**
-     *
      * @return map between {@link RedisClusterNode} and the {@link CompletionStage}
      */
     Map<RedisClusterNode, CompletableFuture<T>> asMap();
 
     /**
-     *
      * @return collection of nodes on which the command was executed.
      */
     Collection<RedisClusterNode> nodes();
 
     /**
-     *
      * @param redisClusterNode the node
      * @return the completion stage for this node
      */
@@ -55,11 +51,7 @@ public interface AsyncExecutions<T> extends Iterable<CompletableFuture<T>>, Comp
      */
     <R, A> CompletionStage<R> thenCollect(Collector<? super T, A, R> collector);
 
-    /**
-     * @return a sequential {@code Stream} over the {@link CompletionStage CompletionStages} in this collection
-     */
     default Stream<CompletableFuture<T>> stream() {
-        return StreamSupport.stream(spliterator(), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

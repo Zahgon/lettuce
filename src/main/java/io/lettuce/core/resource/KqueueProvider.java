@@ -21,7 +21,6 @@ package io.lettuce.core.resource;
 
 import java.net.SocketAddress;
 import java.util.concurrent.ThreadFactory;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.netty.channel.Channel;
 import io.netty.channel.EventLoopGroup;
@@ -60,7 +59,6 @@ public class KqueueProvider {
     private static final EventLoopResources KQUEUE_RESOURCES;
 
     static {
-
         boolean availability;
         try {
             Class.forName("io.netty.channel.kqueue.KQueue");
@@ -68,50 +66,26 @@ public class KqueueProvider {
         } catch (ClassNotFoundException e) {
             availability = false;
         }
-
         KQUEUE_AVAILABLE = availability;
-
         if (KQUEUE_AVAILABLE) {
             logger.debug("Starting with kqueue library");
             KQUEUE_RESOURCES = new EventLoopResourcesWrapper(KqueueResources.INSTANCE, KqueueProvider::checkForKqueueLibrary);
-
         } else {
             logger.debug("Starting without optional kqueue library");
-            KQUEUE_RESOURCES = new EventLoopResourcesWrapper(UnavailableResources.INSTANCE,
-                    KqueueProvider::checkForKqueueLibrary);
+            KQUEUE_RESOURCES = new EventLoopResourcesWrapper(UnavailableResources.INSTANCE, KqueueProvider::checkForKqueueLibrary);
         }
     }
 
-    /**
-     * @return {@code true} if kqueue is available.
-     */
     public static boolean isAvailable() {
-        return KQUEUE_AVAILABLE && KQUEUE_ENABLED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check whether the kqueue library is available on the class path.
-     *
-     * @throws IllegalStateException if the {@literal netty-transport-native-kqueue} library is not available
-     */
     static void checkForKqueueLibrary() {
-
-        LettuceAssert.assertState(KQUEUE_ENABLED,
-                String.format("kqueue use is disabled via System properties (%s)", KQUEUE_ENABLED_KEY));
-        LettuceAssert.assertState(isAvailable(),
-                "netty-transport-native-kqueue is not available. Make sure netty-transport-native-kqueue library on the class path and supported by your operating system.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link EventLoopResources} for kqueue-backed transport. Check availability with {@link #isAvailable()} prior
-     * to obtaining the resources.
-     *
-     * @return the {@link EventLoopResources}. May be unavailable.
-     *
-     * @since 6.0
-     */
     public static EventLoopResources getResources() {
-        return KQUEUE_RESOURCES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,53 +97,38 @@ public class KqueueProvider {
 
         @Override
         public boolean matches(Class<? extends EventExecutorGroup> type) {
-
-            checkForKqueueLibrary();
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends EventLoopGroup> eventLoopGroupClass() {
-
-            checkForKqueueLibrary();
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public EventLoopGroup newEventLoopGroup(int nThreads, ThreadFactory threadFactory) {
-
-            checkForKqueueLibrary();
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends Channel> socketChannelClass() {
-
-            checkForKqueueLibrary();
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends Channel> domainSocketChannelClass() {
-
-            checkForKqueueLibrary();
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SocketAddress newSocketAddress(String socketPath) {
-
-            checkForKqueueLibrary();
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends DatagramChannel> datagramChannelClass() {
-
-            checkForKqueueLibrary();
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -181,63 +140,37 @@ public class KqueueProvider {
 
         @Override
         public boolean matches(Class<? extends EventExecutorGroup> type) {
-
-            LettuceAssert.notNull(type, "EventLoopGroup type must not be null");
-
-            // Support both old deprecated KQueueEventLoopGroup and new MultiThreadIoEventLoopGroup
-            return type.equals(KQueueEventLoopGroup.class) || type.equals(MultiThreadIoEventLoopGroup.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends EventLoopGroup> eventLoopGroupClass() {
-
-            checkForKqueueLibrary();
-
-            // Return the new recommended class, but keep backward compatibility
-            return MultiThreadIoEventLoopGroup.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public EventLoopGroup newEventLoopGroup(int nThreads, ThreadFactory threadFactory) {
-
-            checkForKqueueLibrary();
-
-            // Use the new Netty 4.2 approach with IoHandlerFactory
-            return new MultiThreadIoEventLoopGroup(nThreads, threadFactory, KQueueIoHandler.newFactory());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends Channel> socketChannelClass() {
-
-            checkForKqueueLibrary();
-
-            return KQueueSocketChannel.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends DatagramChannel> datagramChannelClass() {
-
-            checkForKqueueLibrary();
-
-            return KQueueDatagramChannel.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends Channel> domainSocketChannelClass() {
-
-            checkForKqueueLibrary();
-
-            return KQueueDomainSocketChannel.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SocketAddress newSocketAddress(String socketPath) {
-
-            checkForKqueueLibrary();
-
-            return new DomainSocketAddress(socketPath);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

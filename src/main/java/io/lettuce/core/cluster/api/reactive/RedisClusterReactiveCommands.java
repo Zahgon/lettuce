@@ -22,7 +22,6 @@ package io.lettuce.core.cluster.api.reactive;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.HotkeysArgs;
 import io.lettuce.core.HotkeysReply;
 import io.lettuce.core.MSetExArgs;
@@ -41,13 +40,7 @@ import reactor.core.publisher.Mono;
  * @author dengliming
  * @since 5.0
  */
-public interface RedisClusterReactiveCommands<K, V>
-        extends BaseRedisReactiveCommands<K, V>, RedisAclReactiveCommands<K, V>, RedisFunctionReactiveCommands<K, V>,
-        RedisGeoReactiveCommands<K, V>, RedisHashReactiveCommands<K, V>, RedisHLLReactiveCommands<K, V>,
-        RedisKeyReactiveCommands<K, V>, RedisListReactiveCommands<K, V>, RedisScriptingReactiveCommands<K, V>,
-        RedisServerReactiveCommands<K, V>, RedisSetReactiveCommands<K, V>, RedisSortedSetReactiveCommands<K, V>,
-        RedisStreamReactiveCommands<K, V>, RedisStringReactiveCommands<K, V>, RedisJsonReactiveCommands<K, V>,
-        RedisVectorSetReactiveCommands<K, V>, RediSearchReactiveCommands<K, V>, RedisArrayReactiveCommands<K, V> {
+public interface RedisClusterReactiveCommands<K, V> extends BaseRedisReactiveCommands<K, V>, RedisAclReactiveCommands<K, V>, RedisFunctionReactiveCommands<K, V>, RedisGeoReactiveCommands<K, V>, RedisHashReactiveCommands<K, V>, RedisHLLReactiveCommands<K, V>, RedisKeyReactiveCommands<K, V>, RedisListReactiveCommands<K, V>, RedisScriptingReactiveCommands<K, V>, RedisServerReactiveCommands<K, V>, RedisSetReactiveCommands<K, V>, RedisSortedSetReactiveCommands<K, V>, RedisStreamReactiveCommands<K, V>, RedisStringReactiveCommands<K, V>, RedisJsonReactiveCommands<K, V>, RedisVectorSetReactiveCommands<K, V>, RediSearchReactiveCommands<K, V>, RedisArrayReactiveCommands<K, V> {
 
     /**
      * Set the default timeout for operations. A zero timeout value indicates to not time out.
@@ -377,7 +370,7 @@ public interface RedisClusterReactiveCommands<K, V>
 
     /**
      * Retrieves information about the TCP links between nodes in a Redis Cluster.
-     * 
+     *
      * @return List of maps containing attributes and values for each peer link.
      */
     Mono<List<Map<String, Object>>> clusterLinks();
@@ -393,52 +386,23 @@ public interface RedisClusterReactiveCommands<K, V>
      */
     Mono<Boolean> msetex(Map<K, V> map, MSetExArgs args);
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default Mono<String> hotkeysStart(HotkeysArgs args) {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default Mono<String> hotkeysStop() {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default Mono<String> hotkeysReset() {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default Mono<HotkeysReply> hotkeysGet() {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

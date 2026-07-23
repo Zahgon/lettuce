@@ -22,7 +22,6 @@ package io.lettuce.core.sentinel;
 import java.net.SocketAddress;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.ClientListArgs;
 import io.lettuce.core.KillArgs;
 import io.lettuce.core.RedisFuture;
@@ -59,146 +58,130 @@ public class RedisSentinelAsyncCommandsImpl<K, V> implements RedisSentinelAsyncC
 
     @Override
     public RedisFuture<SocketAddress> getMasterAddrByName(K key) {
-        return dispatch(commandBuilder.getMasterAddrByKey(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<List<Map<K, V>>> masters() {
-        return dispatch(commandBuilder.masters());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<Map<K, V>> master(K key) {
-        return dispatch(commandBuilder.master(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<List<Map<K, V>>> slaves(K key) {
-        return dispatch(commandBuilder.slaves(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<List<Map<K, V>>> replicas(K key) {
-        return dispatch(commandBuilder.replicas(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<Long> reset(K key) {
-        return dispatch(commandBuilder.reset(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> failover(K key) {
-        return dispatch(commandBuilder.failover(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> monitor(K key, String ip, int port, int quorum) {
-        return dispatch(commandBuilder.monitor(key, ip, port, quorum));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> set(K key, String option, V value) {
-        return dispatch(commandBuilder.set(key, option, value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> remove(K key) {
-        return dispatch(commandBuilder.remove(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> ping() {
-        return dispatch(commandBuilder.ping());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<K> clientGetname() {
-        return dispatch(commandBuilder.clientGetname());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> clientSetname(K name) {
-        return dispatch(commandBuilder.clientSetname(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> clientSetinfo(String key, String value) {
-        return dispatch(commandBuilder.clientSetinfo(key, value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> clientKill(String addr) {
-        return dispatch(commandBuilder.clientKill(addr));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<Long> clientKill(KillArgs killArgs) {
-        return dispatch(commandBuilder.clientKill(killArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> clientPause(long timeout) {
-        return dispatch(commandBuilder.clientPause(timeout));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> clientList() {
-        return dispatch(commandBuilder.clientList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> clientList(ClientListArgs clientListArgs) {
-        return dispatch(commandBuilder.clientList(clientListArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> clientInfo() {
-        return dispatch(commandBuilder.clientInfo());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> info() {
-        return dispatch(commandBuilder.info());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<String> info(String section) {
-        return dispatch(commandBuilder.info(section));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> RedisFuture<T> dispatch(ProtocolKeyword type, CommandOutput<K, V, T> output) {
-
-        LettuceAssert.notNull(type, "Command type must not be null");
-        LettuceAssert.notNull(output, "CommandOutput type must not be null");
-
-        return dispatch(new AsyncCommand<>(new Command<>(type, output)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> RedisFuture<T> dispatch(ProtocolKeyword type, CommandOutput<K, V, T> output, CommandArgs<K, V> args) {
-
-        LettuceAssert.notNull(type, "Command type must not be null");
-        LettuceAssert.notNull(output, "CommandOutput type must not be null");
-        LettuceAssert.notNull(args, "CommandArgs type must not be null");
-
-        return dispatch(new AsyncCommand<>(new Command<>(type, output, args)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> AsyncCommand<K, V, T> dispatch(RedisCommand<K, V, T> cmd) {
-
-        AsyncCommand<K, V, T> asyncCommand = new AsyncCommand<>(cmd);
-        RedisCommand<K, V, T> dispatched = connection.dispatch(asyncCommand);
-        if (dispatched instanceof AsyncCommand) {
-            return (AsyncCommand<K, V, T>) dispatched;
-        }
-        return asyncCommand;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StatefulRedisSentinelConnection<K, V> getStatefulConnection() {
-        return (StatefulRedisSentinelConnection<K, V>) connection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

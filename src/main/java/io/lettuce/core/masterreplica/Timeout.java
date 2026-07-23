@@ -17,16 +17,10 @@ class Timeout {
     }
 
     public boolean isExpired() {
-        return expiresMs < System.currentTimeMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long remaining() {
-
-        long diff = expiresMs - System.currentTimeMillis();
-        if (diff > 0) {
-            return diff;
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -17,7 +17,6 @@ import io.lettuce.core.support.http.HttpClient;
 import io.lettuce.core.support.http.HttpClientResources;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import java.net.URI;
 import java.time.Duration;
 import java.util.List;
@@ -70,94 +69,55 @@ public class LagAwareStrategy implements HealthCheckStrategy {
 
     public LagAwareStrategy(LagAwareStrategy.Config config, HttpClient httpClient) {
         this.config = config;
-
         if (httpClient != null) {
             this.httpClient = httpClient;
         } else {
             this.httpClient = HttpClientResources.get();
         }
-
         this.redisRestClient = createRedisRestClient(config, this.httpClient);
     }
 
     @Override
     public int getInterval() {
-        return config.interval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getTimeout() {
-        return config.timeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumProbes() {
-        return config.getNumProbes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProbingPolicy getPolicy() {
-        return config.getPolicy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDelayInBetweenProbes() {
-        return config.getDelayInBetweenProbes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HealthStatus doHealthCheck(RedisURI endpoint) {
-        try {
-            Long bdbId = cachedBdbId;
-            if (bdbId == null) {
-                // Try to find BDB that matches the database host
-                String dbHost = endpoint.getHost();
-                List<RedisRestClient.BdbInfo> bdbs = redisRestClient.getBdbs();
-                RedisRestClient.BdbInfo matchingBdb = bdbs.stream().filter(bdb -> bdb.matches(dbHost)).findFirst().orElse(null);
-
-                if (matchingBdb == null) {
-                    String msg = String.format("No BDB found matching host '%s' for health check", dbHost);
-                    log.warn(msg);
-                    throw new RedisException(msg);
-                } else {
-                    bdbId = matchingBdb.getUid();
-                    log.debug("Found matching BDB '{}' for host '{}'", bdbId, dbHost);
-                    cachedBdbId = bdbId;
-                }
-            }
-            if (this.config.isExtendedCheckEnabled()) {
-                // Use extended check with lag validation
-                if (redisRestClient.checkBdbAvailability(bdbId, true, this.config.getAvailabilityLagTolerance().toMillis())) {
-                    return HealthStatus.HEALTHY;
-                }
-            } else {
-                // Use standard datapath validation only
-                if (redisRestClient.checkBdbAvailability(bdbId, false)) {
-                    return HealthStatus.HEALTHY;
-                }
-            }
-        } catch (RedisRestException e) {
-            cachedBdbId = null;
-            log.debug("Redis REST call failed", e);
-            return HealthStatus.UNHEALTHY;
-        }
-        return HealthStatus.UNHEALTHY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        if (redisRestClient != null) {
-            redisRestClient.close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     RedisRestClient createRedisRestClient(LagAwareStrategy.Config config, HttpClient httpClient) {
-        return new RedisRestClient(config.getRestEndpoint(), config.getCredentialsSupplier(), config.getTimeout(),
-                config.getSslOptions(), this.httpClient);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     HttpClient getHttpClient() {
-        return httpClient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Config extends HealthCheckStrategy.Config {
@@ -181,13 +141,11 @@ public class LagAwareStrategy implements HealthCheckStrategy {
         private final boolean extendedCheckEnabled;
 
         public Config(URI restEndpoint, Supplier<RedisCredentials> credentialsSupplier) {
-            this(builder(restEndpoint, credentialsSupplier).availabilityLagTolerance(AVAILABILITY_LAG_TOLERANCE_DEFAULT)
-                    .extendedCheckEnabled(EXTENDED_CHECK_DEFAULT));
+            this(builder(restEndpoint, credentialsSupplier).availabilityLagTolerance(AVAILABILITY_LAG_TOLERANCE_DEFAULT).extendedCheckEnabled(EXTENDED_CHECK_DEFAULT));
         }
 
         private Config(Builder builder) {
             super(builder);
-
             this.restEndpoint = builder.restEndpoint;
             this.credentialsSupplier = builder.credentialsSupplier;
             this.sslOptions = builder.sslOptions;
@@ -196,85 +154,47 @@ public class LagAwareStrategy implements HealthCheckStrategy {
         }
 
         public URI getRestEndpoint() {
-            return restEndpoint;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Supplier<RedisCredentials> getCredentialsSupplier() {
-            return credentialsSupplier;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SslOptions getSslOptions() {
-            return sslOptions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Duration getAvailabilityLagTolerance() {
-            return availabilityLagTolerance;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isExtendedCheckEnabled() {
-            return extendedCheckEnabled;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Create a new builder for LagAwareStrategy.Config.
-         *
-         * @param restEndpoint the Redis Enterprise REST API endpoint
-         * @param credentialsSupplier the credentials supplier
-         * @return a new ConfigBuilder instance
-         */
         public static Builder builder(URI restEndpoint, Supplier<RedisCredentials> credentialsSupplier) {
-            return builder().restEndpoint(restEndpoint).credentialsSupplier(credentialsSupplier);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Use {@link Config#builder(URI, Supplier)} instead.
-         *
-         * @return a new Builder instance
-         */
         public static Builder builder() {
-            return new LagAwareStrategy.Config.Builder();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Create a new Config instance with default values.
-         * <p>
-         * Extended checks like lag validation is enabled by default. With a default lag tolerance of 100ms. To perform only
-         * standard datapath validation, use {@link #databaseAvailability(URI, Supplier)}. To configure a custom lag tolerance,
-         * use {@link #lagAwareWithTolerance(URI, Supplier, Duration)}
-         * </p>
-         */
         public static Config create(URI restEndpoint, Supplier<RedisCredentials> credentialsSupplier) {
-            return builder(restEndpoint, credentialsSupplier).build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Perform standard datapath validation only.
-         * <p>
-         * Extended checks like lag validation is disabled by default. To enable extended checks, use
-         * {@link #lagAware(URI, Supplier)} or {@link #lagAwareWithTolerance(URI, Supplier, Duration)}
-         * </p>
-         */
         public static Config databaseAvailability(URI restEndpoint, Supplier<RedisCredentials> credentialsSupplier) {
-            return builder(restEndpoint, credentialsSupplier).extendedCheckEnabled(false).build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Perform standard datapath validation and lag validation using the default lag tolerance.
-         * <p>
-         * To configure a custom lag tolerance, use {@link #lagAwareWithTolerance(URI, Supplier, Duration)}
-         * </p>
-         */
         public static Config lagAware(URI restEndpoint, Supplier<RedisCredentials> credentialsSupplier) {
-            return builder(restEndpoint, credentialsSupplier).extendedCheckEnabled(true).build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Perform standard datapath validation and lag validation using the specified lag tolerance.
-         */
-        public static Config lagAwareWithTolerance(URI restEndpoint, Supplier<RedisCredentials> credentialsSupplier,
-                Duration availabilityLagTolerance) {
-            return builder(restEndpoint, credentialsSupplier).extendedCheckEnabled(true)
-                    .availabilityLagTolerance(availabilityLagTolerance).build();
+        public static Config lagAwareWithTolerance(URI restEndpoint, Supplier<RedisCredentials> credentialsSupplier, Duration availabilityLagTolerance) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -299,74 +219,29 @@ public class LagAwareStrategy implements HealthCheckStrategy {
             }
 
             public Builder restEndpoint(URI restEndpoint) {
-                LettuceAssert.notNull(restEndpoint, "Redis Enterprise REST API endpoint must not be null");
-
-                this.restEndpoint = restEndpoint;
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             public Builder credentialsSupplier(Supplier<RedisCredentials> credentialsSupplier) {
-                LettuceAssert.notNull(credentialsSupplier, "Credentials supplier must not be null");
-
-                this.credentialsSupplier = credentialsSupplier;
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Set SSL options for HTTPS connections to Redis Enterprise REST API. This allows configuration of custom
-             * truststore, keystore, and SSL parameters for secure connections.
-             *
-             * @param sslOptions the SSL configuration options
-             * @return this builder
-             */
             public Builder sslOptions(SslOptions sslOptions) {
-                LettuceAssert.notNull(sslOptions, "SSL options must not be null");
-
-                this.sslOptions = sslOptions;
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Set the maximum acceptable lag in milliseconds.
-             *
-             * @param availabilityLagTolerance the lag tolerance in milliseconds (default: 100)
-             * @return this builder
-             */
             public Builder availabilityLagTolerance(Duration availabilityLagTolerance) {
-                LettuceAssert.notNull(availabilityLagTolerance, "Availability lag tolerance must not be null");
-                LettuceAssert.isTrue(availabilityLagTolerance.toMillis() > 0,
-                        "Availability lag tolerance must be greater than zero");
-
-                this.availabilityLagTolerance = availabilityLagTolerance;
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Enable extended lag checking. When enabled, performs lag validation in addition to standard datapath validation.
-             * When disabled performs only standard datapath validation - all slots are available.
-             * 
-             * @param extendedCheckEnabled true to enable extended lag checking (default: false)
-             * @return this builder
-             */
             public Builder extendedCheckEnabled(boolean extendedCheckEnabled) {
-                this.extendedCheckEnabled = extendedCheckEnabled;
-                return this;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
-            /**
-             * Build the Config instance.
-             * 
-             * @return a new Config instance
-             */
             @Override
             public Config build() {
-                LettuceAssert.notNull(restEndpoint, "Redis Enterprise REST API endpoint must not be null");
-
-                return new Config(this);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
-
 }

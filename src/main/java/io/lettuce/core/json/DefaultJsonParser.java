@@ -4,14 +4,12 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.json;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.NullNode;
-
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
@@ -49,50 +47,43 @@ public class DefaultJsonParser implements JsonParser {
 
     @Override
     public JsonValue loadJsonValue(ByteBuffer bytes) {
-        return new UnproccessedJsonValue(bytes, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonValue createJsonValue(ByteBuffer bytes) {
-        return parse(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonValue createJsonValue(String value) {
-        return parse(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonObject createJsonObject() {
-        return new DelegateJsonObject(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonArray createJsonArray() {
-        return new DelegateJsonArray(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonValue fromObject(Object object) {
-        try {
-            JsonNode root = objectMapper.valueToTree(object);
-            return DelegateJsonValue.wrap(root, objectMapper);
-        } catch (IllegalArgumentException e) {
-            throw new RedisJsonException("Failed to process the provided object as JSON", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private JsonValue parse(String value) {
         if (value == null) {
             return DelegateJsonValue.wrap(NullNode.getInstance(), objectMapper);
         }
-
         try {
             JsonNode root = objectMapper.readTree(value);
             return DelegateJsonValue.wrap(root, objectMapper);
         } catch (JsonProcessingException e) {
-            throw new RedisJsonException(
-                    "Failed to process the provided value as JSON: " + String.format("%.50s", value) + "...", e);
+            throw new RedisJsonException("Failed to process the provided value as JSON: " + String.format("%.50s", value) + "...", e);
         }
     }
 
@@ -100,7 +91,6 @@ public class DefaultJsonParser implements JsonParser {
         if (byteBuffer == null) {
             return DelegateJsonValue.wrap(NullNode.getInstance(), objectMapper);
         }
-
         try {
             byte[] bytes = new byte[byteBuffer.remaining()];
             byteBuffer.get(bytes);
@@ -110,5 +100,4 @@ public class DefaultJsonParser implements JsonParser {
             throw new RedisJsonException("Failed to process the provided value as JSON", e);
         }
     }
-
 }

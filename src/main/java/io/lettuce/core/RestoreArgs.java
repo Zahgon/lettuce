@@ -20,9 +20,7 @@
 package io.lettuce.core;
 
 import static io.lettuce.core.protocol.CommandKeyword.*;
-
 import java.time.Duration;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
 
@@ -59,145 +57,49 @@ public class RestoreArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link RestoreArgs} and set the TTL.
-         *
-         * @return new {@link RestoreArgs} with min idle time set.
-         * @see RestoreArgs#ttl(long)
-         */
         public static RestoreArgs ttl(long milliseconds) {
-            return new RestoreArgs().ttl(milliseconds);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link RestoreArgs} and set the minimum idle time.
-         *
-         * @return new {@link RestoreArgs} with min idle time set.
-         * @see RestoreArgs#ttl(Duration)
-         */
         public static RestoreArgs ttl(Duration ttl) {
-
-            LettuceAssert.notNull(ttl, "Time to live must not be null");
-
-            return ttl(ttl.toMillis());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Set TTL in {@code milliseconds} after restoring the key.
-     *
-     * @param milliseconds time to live.
-     * @return {@code this}.
-     */
     public RestoreArgs ttl(long milliseconds) {
-
-        this.ttl = milliseconds;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set TTL in {@code milliseconds} after restoring the key.
-     *
-     * @param ttl time to live.
-     * @return {@code this}.
-     */
     public RestoreArgs ttl(Duration ttl) {
-
-        LettuceAssert.notNull(ttl, "Time to live must not be null");
-
-        return ttl(ttl.toMillis());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Replaces existing keys if the target key already exists.
-     *
-     * @return {@code this}.
-     */
     public RestoreArgs replace() {
-        return replace(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Replaces existing keys if the target key already exists.
-     *
-     * @param replace {@code true} to enable replacing of existing keys.
-     * @return {@code this}.
-     */
     public RestoreArgs replace(boolean replace) {
-
-        this.replace = replace;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * TTL will represent an absolute Unix timestamp (in milliseconds) in which the key will expire.
-     *
-     * @return {@code this}.
-     * @since 6.1
-     */
     public RestoreArgs absttl() {
-        return absttl(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * TTL will represent an absolute Unix timestamp (in milliseconds) in which the key will expire.
-     *
-     * @param absttl {@code true} to apply absolute TTL instead of a relative remaining TTL.
-     * @return {@code this}.
-     * @since 6.1
-     */
     public RestoreArgs absttl(boolean absttl) {
-
-        this.absttl = absttl;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the number of seconds since the object stored at the specified key is idle (not requested by read or write
-     * operations).
-     *
-     * @param idleTime the idle time when using a LRU eviction policy.
-     * @return {@code this}.
-     * @since 6.1
-     */
     public RestoreArgs idleTime(long idleTime) {
-
-        this.idleTime = idleTime;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the logarithmic access frequency counter of the object stored at the specified key.
-     *
-     * @param frequency the access frequency when using a LFU eviction policy.
-     * @return {@code this}.
-     * @since 6.1
-     */
     public RestoreArgs frequency(long frequency) {
-
-        this.frequency = frequency;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (replace) {
-            args.add(REPLACE);
-        }
-
-        if (absttl) {
-            args.add(ABSTTL);
-        }
-
-        if (idleTime != null) {
-            args.add(IDLETIME).add(idleTime);
-        }
-
-        if (frequency != null) {
-            args.add(FREQ).add(frequency);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

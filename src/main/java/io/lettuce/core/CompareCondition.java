@@ -32,13 +32,21 @@ public final class CompareCondition<V> {
      */
     public enum Condition {
 
-        /** current value must equal provided value */
+        /**
+         * current value must equal provided value
+         */
         VALUE_EQUAL(CommandKeyword.IFEQ),
-        /** current value must not equal provided value */
+        /**
+         * current value must not equal provided value
+         */
         VALUE_NOT_EQUAL(CommandKeyword.IFNE),
-        /** current value's digest must equal provided digest */
+        /**
+         * current value's digest must equal provided digest
+         */
         DIGEST_EQUAL(CommandKeyword.IFDEQ),
-        /** current value's digest must not equal provided digest */
+        /**
+         * current value's digest must not equal provided digest
+         */
         DIGEST_NOT_EQUAL(CommandKeyword.IFDNE);
 
         private final CommandKeyword keyword;
@@ -47,18 +55,18 @@ public final class CompareCondition<V> {
             this.keyword = keyword;
         }
 
-        /** The protocol keyword to emit for this condition. */
         public CommandKeyword getKeyword() {
-            return keyword;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private final Condition condition;
 
-    private final V value; // used for EQUAL/NOT_EQUAL
+    // used for EQUAL/NOT_EQUAL
+    private final V value;
 
-    private final String digest; // used for DIGEST_EQUAL/DIGEST_NOT_EQUAL
+    // used for DIGEST_EQUAL/DIGEST_NOT_EQUAL
+    private final String digest;
 
     private CompareCondition(Condition condition, V value, String digestHex) {
         this.condition = condition;
@@ -66,77 +74,41 @@ public final class CompareCondition<V> {
         this.digest = digestHex;
     }
 
-    /**
-     * Append this condition's protocol arguments to the given args.
-     */
     public <K> void build(CommandArgs<K, V> args) {
-        args.add(condition.getKeyword());
-
-        if (condition.equals(Condition.DIGEST_EQUAL) || condition.equals(Condition.DIGEST_NOT_EQUAL)) {
-            args.add(digest);
-        } else if (condition.equals(Condition.VALUE_EQUAL) || condition.equals(Condition.VALUE_NOT_EQUAL)) {
-            args.addValue(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Factory methods for creating value- and digest-based conditions
-    /** Create a value-based equality condition; succeeds only if the current value equals the given value. */
     public static <V> CompareCondition<V> valueEq(V value) {
-        if (value == null) {
-            throw new IllegalArgumentException("value must not be null");
-        }
-        return new CompareCondition<>(Condition.VALUE_EQUAL, value, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Create a value-based inequality condition; succeeds only if the current value does not equal the given value. */
     public static <V> CompareCondition<V> valueNe(V value) {
-        if (value == null) {
-            throw new IllegalArgumentException("value must not be null");
-        }
-        return new CompareCondition<>(Condition.VALUE_NOT_EQUAL, value, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a digest-based equality condition; succeeds only if the current value's digest matches the given 16-character
-     * lower-case hex digest.
-     */
     public static <V> CompareCondition<V> digestEq(String hex16Digest) {
-        if (hex16Digest == null) {
-            throw new IllegalArgumentException("digest must not be null");
-        }
-        return new CompareCondition<>(Condition.DIGEST_EQUAL, null, hex16Digest);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a digest-based inequality condition; succeeds only if the current value's digest does not match the given
-     * 16-character lower-case hex digest.
-     */
     public static <V> CompareCondition<V> digestNe(String hex16Digest) {
-        if (hex16Digest == null) {
-            throw new IllegalArgumentException("digest must not be null");
-        }
-        return new CompareCondition<>(Condition.DIGEST_NOT_EQUAL, null, hex16Digest);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The kind of this condition. */
     public Condition getCondition() {
-        return condition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The value for value-based comparisons, or {@code null}. */
     public V getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The 16-character lower-case hex digest for digest-based comparisons, or {@code null}. */
     public String getDigest() {
-        return digest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ValueCondition{" + "kind=" + condition + (value != null ? ", value=" + value : "")
-                + (digest != null ? ", digestHex='" + digest + '\'' : "") + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

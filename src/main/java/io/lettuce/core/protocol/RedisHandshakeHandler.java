@@ -4,7 +4,6 @@ import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.TimeUnit;
-
 import io.lettuce.core.RedisCommandTimeoutException;
 import io.lettuce.core.RedisConnectionException;
 import io.lettuce.core.internal.ExceptionFactory;
@@ -31,8 +30,7 @@ public class RedisHandshakeHandler extends ChannelInboundHandlerAdapter {
 
     private volatile boolean timedOut = false;
 
-    public RedisHandshakeHandler(ConnectionInitializer connectionInitializer, ClientResources clientResources,
-            Duration initializeTimeout) {
+    public RedisHandshakeHandler(ConnectionInitializer connectionInitializer, ClientResources clientResources, Duration initializeTimeout) {
         this.connectionInitializer = connectionInitializer;
         this.clientResources = clientResources;
         this.initializeTimeout = initializeTimeout;
@@ -40,100 +38,37 @@ public class RedisHandshakeHandler extends ChannelInboundHandlerAdapter {
 
     @Override
     public void channelRegistered(ChannelHandlerContext ctx) throws Exception {
-
-        Runnable timeoutGuard = () -> {
-
-            timedOut = true;
-            if (handshakeFuture.isDone()) {
-                return;
-            }
-
-            fail(ctx, new RedisCommandTimeoutException(
-                    "Connection initialization timed out after " + ExceptionFactory.formatTimeout(initializeTimeout)));
-        };
-
-        Timeout timeoutHandle = clientResources.timer().newTimeout(t -> {
-
-            if (clientResources.eventExecutorGroup().isShuttingDown()) {
-                timeoutGuard.run();
-                return;
-            }
-
-            clientResources.eventExecutorGroup().submit(timeoutGuard);
-        }, initializeTimeout.toNanos(), TimeUnit.NANOSECONDS);
-
-        handshakeFuture.thenAccept(ignore -> {
-            timeoutHandle.cancel();
-        });
-
-        super.channelRegistered(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void channelInactive(ChannelHandlerContext ctx) throws Exception {
-
-        if (shouldFail()) {
-            fail(ctx, new RedisConnectionException("Connection closed prematurely"));
-        }
-
-        super.channelInactive(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void channelActive(ChannelHandlerContext ctx) {
-
-        CompletionStage<Void> future = connectionInitializer.initialize(ctx.channel());
-
-        future.whenComplete((ignore, throwable) -> {
-
-            if (throwable != null) {
-
-                if (shouldFail()) {
-                    fail(ctx, throwable);
-                }
-            } else {
-                ctx.fireChannelActive();
-                succeed();
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-
-        if (shouldFail()) {
-            fail(ctx, cause);
-        }
-
-        super.exceptionCaught(ctx, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Complete the handshake future successfully.
-     */
     protected void succeed() {
-        handshakeFuture.complete(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Complete the handshake future with an error and close the channel..
-     */
     protected void fail(ChannelHandlerContext ctx, Throwable cause) {
-
-        ctx.close().addListener(closeFuture -> {
-            handshakeFuture.completeExceptionally(cause);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return future to synchronize channel initialization. Returns a new future for every reconnect.
-     */
     public CompletionStage<Void> channelInitialized() {
-        return handshakeFuture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean shouldFail() {
         return !handshakeFuture.isDone() && !timedOut;
     }
-
 }

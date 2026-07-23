@@ -7,7 +7,6 @@
 package io.lettuce.core.search.arguments.hybrid;
 
 import java.util.Optional;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
@@ -41,19 +40,19 @@ public class HybridSearchArgs<K, V> {
     }
 
     public static <K, V> Builder<K, V> builder() {
-        return new Builder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public V getQuery() {
-        return query;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Scorer> getScorer() {
-        return Optional.ofNullable(scorer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<K> getScoreAlias() {
-        return Optional.ofNullable(scoreAlias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder<K, V> {
@@ -64,73 +63,24 @@ public class HybridSearchArgs<K, V> {
 
         private K scoreAlias;
 
-        /**
-         * Set the text search query.
-         *
-         * @param query the search query
-         * @return this builder
-         */
         public Builder<K, V> query(V query) {
-            LettuceAssert.notNull(query, "Query must not be null");
-            this.query = query;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the scoring algorithm with optional parameters.
-         *
-         * @param scorer the scorer to use
-         * @return this builder
-         */
         public Builder<K, V> scorer(Scorer scorer) {
-            LettuceAssert.notNull(scorer, "Scorer must not be null");
-            this.scorer = scorer;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set an alias for the text search score field.
-         *
-         * @param alias the field name to use for the search score
-         * @return this builder
-         */
         public Builder<K, V> scoreAlias(K alias) {
-            LettuceAssert.notNull(alias, "Score alias must not be null");
-            this.scoreAlias = alias;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Build the {@link HybridSearchArgs} instance.
-         *
-         * @return the configured arguments
-         */
         public HybridSearchArgs<K, V> build() {
-            LettuceAssert.notNull(query, "Query must not be null");
-            return new HybridSearchArgs<>(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Build the SEARCH clause arguments.
-     *
-     * @param args the {@link CommandArgs} to append to
-     */
     public void build(CommandArgs<K, V> args) {
-        args.add(CommandKeyword.SEARCH);
-        args.addValue(query);
-
-        // SCORER inside SEARCH
-        if (scorer != null) {
-            scorer.build(args);
-        }
-
-        // YIELD_SCORE_AS for SEARCH
-        if (scoreAlias != null) {
-            args.add(CommandKeyword.YIELD_SCORE_AS);
-            args.addKey(scoreAlias);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -3,9 +3,7 @@ package io.lettuce.core.cluster;
 import java.util.Collection;
 import java.util.Map;
 import java.util.concurrent.CompletionStage;
-
 import org.reactivestreams.Publisher;
-
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import io.lettuce.core.cluster.api.reactive.ReactiveExecutions;
@@ -28,12 +26,11 @@ class ReactiveExecutionsImpl<T> implements ReactiveExecutions<T> {
     @Override
     @SuppressWarnings("unchecked")
     public Flux<T> flux() {
-        return Flux.fromIterable(executions.values()).flatMap(Mono::fromCompletionStage).flatMap(f -> f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<RedisClusterNode> nodes() {
-        return executions.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

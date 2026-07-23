@@ -77,37 +77,15 @@ public interface RedisPubSubListener<K, V> {
      */
     void punsubscribed(K pattern, long count);
 
-    /**
-     * Subscribed to a Shard channel.
-     *
-     * @param shardChannel Shard channel
-     * @param count Subscription count.
-     * @since 6.4
-     */
     default void ssubscribed(K shardChannel, long count) {
-        subscribed(shardChannel, count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Unsubscribed from a shard channel.
-     *
-     * @param shardChannel Channel
-     * @param count Subscription count.
-     * @since 6.4
-     */
     default void sunsubscribed(K shardChannel, long count) {
-        unsubscribed(shardChannel, count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Message received from a shard channel subscription.
-     *
-     * @param shardChannel shard channel.
-     * @param message Message.
-     * @since 6.4
-     */
     default void smessage(K shardChannel, V message) {
-        message(shardChannel, message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

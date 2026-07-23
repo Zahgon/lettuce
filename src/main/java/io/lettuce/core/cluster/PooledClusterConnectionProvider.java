@@ -32,7 +32,6 @@ import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-
 import io.lettuce.core.ConnectionFuture;
 import io.lettuce.core.OrderingReadFromAccessor;
 import io.lettuce.core.ReadFrom;
@@ -69,8 +68,7 @@ import io.netty.util.internal.logging.InternalLoggerFactory;
  * @since 3.0
  */
 @SuppressWarnings({ "unchecked", "rawtypes" })
-class PooledClusterConnectionProvider<K, V>
-        implements ClusterConnectionProvider, AsyncClusterConnectionProvider, ClusterPushHandler {
+class PooledClusterConnectionProvider<K, V> implements ClusterConnectionProvider, AsyncClusterConnectionProvider, ClusterPushHandler {
 
     private static final InternalLogger logger = InternalLoggerFactory.getInstance(PooledClusterConnectionProvider.class);
 
@@ -80,9 +78,9 @@ class PooledClusterConnectionProvider<K, V>
 
     private final List<RedisClusterPushListener> pushListeners = new CopyOnWriteArrayList<>();
 
-    private final CompletableFuture<StatefulRedisConnection<K, V>> writers[] = new CompletableFuture[SlotHash.SLOT_COUNT];
+    private final CompletableFuture<StatefulRedisConnection<K, V>>[] writers = new CompletableFuture[SlotHash.SLOT_COUNT];
 
-    private final CompletableFuture<StatefulRedisConnection<K, V>> readers[][] = new CompletableFuture[SlotHash.SLOT_COUNT][];
+    private final CompletableFuture<StatefulRedisConnection<K, V>>[][] readers = new CompletableFuture[SlotHash.SLOT_COUNT][];
 
     private final RedisClusterClient redisClusterClient;
 
@@ -104,9 +102,7 @@ class PooledClusterConnectionProvider<K, V>
 
     private ReadFrom readFrom;
 
-    public PooledClusterConnectionProvider(RedisClusterClient redisClusterClient, RedisChannelWriter clusterWriter,
-            RedisCodec<K, V> redisCodec, ClusterEventListener clusterEventListener) {
-
+    public PooledClusterConnectionProvider(RedisClusterClient redisClusterClient, RedisChannelWriter clusterWriter, RedisCodec<K, V> redisCodec, ClusterEventListener clusterEventListener) {
         this.redisCodec = redisCodec;
         this.redisClusterClient = redisClusterClient;
         this.options = redisClusterClient.getClusterClientOptions();
@@ -118,90 +114,50 @@ class PooledClusterConnectionProvider<K, V>
 
     @Override
     public void addListener(RedisClusterPushListener listener) {
-        this.pushListeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeListener(RedisClusterPushListener listener) {
-        this.pushListeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<RedisClusterPushListener> getPushListeners() {
-        return this.pushListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StatefulRedisConnection<K, V> getConnection(ConnectionIntent connectionIntent, int slot) {
-
-        try {
-            return getConnectionAsync(connectionIntent, slot).get();
-        } catch (Exception e) {
-            throw Exceptions.bubble(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(ConnectionIntent connectionIntent, int slot) {
-
-        if (debugEnabled) {
-            logger.debug("getConnection(" + connectionIntent + ", " + slot + ")");
-        }
-
-        if (connectionIntent == ConnectionIntent.READ && readFrom != null && readFrom != ReadFrom.UPSTREAM) {
-            return getReadConnection(slot);
-        }
-
-        return getWriteConnection(slot).toCompletableFuture();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<StatefulRedisConnection<K, V>> getRandomConnectionAsync(ConnectionIntent connectionIntent) {
-
-        if (debugEnabled) {
-            logger.debug("getConnection(" + connectionIntent + ")");
-        }
-
-        // Choose a random master shard first to ensure even distribution across partitions,
-        // then delegate to the slot-based selection to reuse ReadFrom/intent logic and caching.
-        List<RedisClusterNode> masters = partitions.stream()
-                .filter(n -> n.is(RedisClusterNode.NodeFlag.UPSTREAM) && !n.hasNoSlots()).collect(Collectors.toList());
-
-        if (masters.isEmpty()) {
-            int slot = ThreadLocalRandom.current().nextInt(SlotHash.SLOT_COUNT);
-            return getConnectionAsync(connectionIntent, slot);
-        }
-
-        RedisClusterNode master = masters.get(ThreadLocalRandom.current().nextInt(masters.size()));
-        List<Integer> masterSlots = master.getSlots();
-        int slot = masterSlots.get(ThreadLocalRandom.current().nextInt(masterSlots.size()));
-
-        return getConnectionAsync(connectionIntent, slot);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CompletableFuture<StatefulRedisConnection<K, V>> getWriteConnection(int slot) {
-
         CompletableFuture<StatefulRedisConnection<K, V>> writer = writers[slot];
         if (writer != null) {
             return writer;
         }
-
         RedisClusterNode master = partitions.getMasterBySlot(slot);
         if (master == null) {
             clusterEventListener.onUncoveredSlot(slot);
-            return Futures.failed(
-                    new PartitionSelectorException("Cannot determine a partition for slot " + slot + ".", partitions.clone()));
+            return Futures.failed(new PartitionSelectorException("Cannot determine a partition for slot " + slot + ".", partitions.clone()));
         }
-
         // Use always host and port for slot-oriented operations. We don't want to get reconnected on a different
         // host because the nodeId can be handled by a different host.
         RedisURI uri = master.getUri();
         ConnectionKey key = new ConnectionKey(ConnectionIntent.WRITE, uri.getHost(), uri.getPort());
-
         ConnectionFuture<StatefulRedisConnection<K, V>> future = getConnectionAsync(key);
-
         return future.thenApply(connection -> {
-
             stateLock.lock();
             try {
                 if (writers[slot] == null) {
@@ -210,141 +166,100 @@ class PooledClusterConnectionProvider<K, V>
             } finally {
                 stateLock.unlock();
             }
-
             return connection;
         }).toCompletableFuture();
     }
 
     private CompletableFuture<StatefulRedisConnection<K, V>> getReadConnection(int slot) {
-
-        CompletableFuture<StatefulRedisConnection<K, V>> readerCandidates[];// avoid races when reconfiguring partitions.
-
+        // avoid races when reconfiguring partitions.
+        CompletableFuture<StatefulRedisConnection<K, V>>[] readerCandidates;
         boolean cached = true;
-
         stateLock.lock();
         try {
             readerCandidates = readers[slot];
         } finally {
             stateLock.unlock();
         }
-
         if (readerCandidates == null) {
-
             RedisClusterNode master = partitions.getMasterBySlot(slot);
             if (master == null) {
                 clusterEventListener.onUncoveredSlot(slot);
-                return Futures.failed(new PartitionSelectorException(
-                        String.format("Cannot determine a partition to read for slot %d.", slot), partitions.clone()));
+                return Futures.failed(new PartitionSelectorException(String.format("Cannot determine a partition to read for slot %d.", slot), partitions.clone()));
             }
-
             List<RedisNodeDescription> candidates = getReadCandidates(master);
             List<RedisNodeDescription> selection = readFrom.select(new ReadFrom.Nodes() {
 
                 @Override
                 public List<RedisNodeDescription> getNodes() {
-                    return candidates;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Iterator<RedisNodeDescription> iterator() {
-                    return candidates.iterator();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             });
-
             if (selection.isEmpty()) {
                 clusterEventListener.onUncoveredSlot(slot);
-                return Futures.failed(new PartitionSelectorException(
-                        String.format("Cannot determine a partition to read for slot %d with setting %s.", slot, readFrom),
-                        partitions.clone()));
+                return Futures.failed(new PartitionSelectorException(String.format("Cannot determine a partition to read for slot %d with setting %s.", slot, readFrom), partitions.clone()));
             }
-
             readerCandidates = getReadFromConnections(selection);
             cached = false;
         }
-
-        CompletableFuture<StatefulRedisConnection<K, V>> selectedReaderCandidates[] = readerCandidates;
-
+        CompletableFuture<StatefulRedisConnection<K, V>>[] selectedReaderCandidates = readerCandidates;
         if (cached) {
-
             return CompletableFuture.allOf(readerCandidates).thenCompose(v -> {
-
                 boolean orderSensitive = isOrderSensitive(selectedReaderCandidates);
-
                 if (!orderSensitive) {
-
-                    CompletableFuture<StatefulRedisConnection<K, V>> candidate = findRandomActiveConnection(
-                            selectedReaderCandidates, Function.identity());
-
+                    CompletableFuture<StatefulRedisConnection<K, V>> candidate = findRandomActiveConnection(selectedReaderCandidates, Function.identity());
                     if (candidate != null) {
                         return candidate;
                     }
                 }
-
                 for (CompletableFuture<StatefulRedisConnection<K, V>> candidate : selectedReaderCandidates) {
-
                     if (candidate.join().isOpen()) {
                         return candidate;
                     }
                 }
-
                 return selectedReaderCandidates[0];
             });
         }
-
         CompletableFuture<StatefulRedisConnection<K, V>[]> filteredReaderCandidates = new CompletableFuture<>();
-
-        CompletableFuture.allOf(readerCandidates).thenApply(v -> selectedReaderCandidates)
-                .whenComplete((candidates, throwable) -> {
-
-                    if (throwable == null) {
-                        filteredReaderCandidates.complete(getConnections(candidates));
-                        return;
-                    }
-
-                    StatefulRedisConnection<K, V>[] connections = getConnections(selectedReaderCandidates);
-
-                    if (connections.length == 0) {
-                        filteredReaderCandidates.completeExceptionally(throwable);
-                        return;
-                    }
-
-                    filteredReaderCandidates.complete(connections);
-                });
-
+        CompletableFuture.allOf(readerCandidates).thenApply(v -> selectedReaderCandidates).whenComplete((candidates, throwable) -> {
+            if (throwable == null) {
+                filteredReaderCandidates.complete(getConnections(candidates));
+                return;
+            }
+            StatefulRedisConnection<K, V>[] connections = getConnections(selectedReaderCandidates);
+            if (connections.length == 0) {
+                filteredReaderCandidates.completeExceptionally(throwable);
+                return;
+            }
+            filteredReaderCandidates.complete(connections);
+        });
         return filteredReaderCandidates.thenApply(statefulRedisConnections -> {
-
             boolean orderSensitive = isOrderSensitive(statefulRedisConnections);
-
-            CompletableFuture<StatefulRedisConnection<K, V>> toCache[] = new CompletableFuture[statefulRedisConnections.length];
-
+            CompletableFuture<StatefulRedisConnection<K, V>>[] toCache = new CompletableFuture[statefulRedisConnections.length];
             for (int i = 0; i < toCache.length; i++) {
                 toCache[i] = CompletableFuture.completedFuture(statefulRedisConnections[i]);
             }
-
             stateLock.lock();
             try {
                 readers[slot] = toCache;
             } finally {
                 stateLock.unlock();
             }
-
             if (!orderSensitive) {
-
-                StatefulRedisConnection<K, V> candidate = findRandomActiveConnection(selectedReaderCandidates,
-                        CompletableFuture::join);
-
+                StatefulRedisConnection<K, V> candidate = findRandomActiveConnection(selectedReaderCandidates, CompletableFuture::join);
                 if (candidate != null) {
                     return candidate;
                 }
             }
-
             for (StatefulRedisConnection<K, V> candidate : statefulRedisConnections) {
                 if (candidate.isOpen()) {
                     return candidate;
                 }
             }
-
             return statefulRedisConnections[0];
         });
     }
@@ -353,19 +268,13 @@ class PooledClusterConnectionProvider<K, V>
         return OrderingReadFromAccessor.isOrderSensitive(readFrom) || connections.length == 1;
     }
 
-    private static <T, E extends StatefulConnection<?, ?>> T findRandomActiveConnection(
-            CompletableFuture<E>[] selectedReaderCandidates, Function<CompletableFuture<E>, T> mappingFunction) {
-
+    private static <T, E extends StatefulConnection<?, ?>> T findRandomActiveConnection(CompletableFuture<E>[] selectedReaderCandidates, Function<CompletableFuture<E>, T> mappingFunction) {
         // Perform up to two attempts for random nodes.
         for (int i = 0; i < Math.min(2, selectedReaderCandidates.length); i++) {
-
             int index = ThreadLocalRandom.current().nextInt(selectedReaderCandidates.length);
             CompletableFuture<E> candidateFuture = selectedReaderCandidates[index];
-
             if (candidateFuture.isDone() && !candidateFuture.isCompletedExceptionally()) {
-
                 E candidate = candidateFuture.join();
-
                 if (candidate.isOpen()) {
                     return mappingFunction.apply(candidateFuture);
                 }
@@ -374,128 +283,71 @@ class PooledClusterConnectionProvider<K, V>
         return null;
     }
 
-    private StatefulRedisConnection<K, V>[] getConnections(
-            CompletableFuture<StatefulRedisConnection<K, V>>[] selectedReaderCandidates) {
-
+    private StatefulRedisConnection<K, V>[] getConnections(CompletableFuture<StatefulRedisConnection<K, V>>[] selectedReaderCandidates) {
         List<StatefulRedisConnection<K, V>> connections = new ArrayList<>(selectedReaderCandidates.length);
-
         for (CompletableFuture<StatefulRedisConnection<K, V>> candidate : selectedReaderCandidates) {
-
             try {
                 connections.add(candidate.join());
             } catch (Exception o_O) {
             }
         }
-
         StatefulRedisConnection<K, V>[] result = new StatefulRedisConnection[connections.size()];
         connections.toArray(result);
         return result;
     }
 
     private CompletableFuture<StatefulRedisConnection<K, V>>[] getReadFromConnections(List<RedisNodeDescription> selection) {
-
         // Use always host and port for slot-oriented operations. We don't want to get reconnected on a different
         // host because the nodeId can be handled by a different host.
-
         CompletableFuture<StatefulRedisConnection<K, V>>[] readerCandidates = new CompletableFuture[selection.size()];
-
         for (int i = 0; i < selection.size(); i++) {
-
             RedisNodeDescription redisClusterNode = selection.get(i);
-
             RedisURI uri = redisClusterNode.getUri();
-            ConnectionKey key = new ConnectionKey(
-                    redisClusterNode.getRole().isUpstream() ? ConnectionIntent.WRITE : ConnectionIntent.READ, uri.getHost(),
-                    uri.getPort());
-
+            ConnectionKey key = new ConnectionKey(redisClusterNode.getRole().isUpstream() ? ConnectionIntent.WRITE : ConnectionIntent.READ, uri.getHost(), uri.getPort());
             readerCandidates[i] = getConnectionAsync(key).toCompletableFuture();
         }
-
         return readerCandidates;
     }
 
     private List<RedisNodeDescription> getReadCandidates(RedisClusterNode upstream) {
-
-        return partitions.stream() //
-                .filter(partition -> isReadCandidate(upstream, partition)) //
-                .collect(Collectors.toList());
+        return //
+        partitions.stream().filter(//
+        partition -> isReadCandidate(upstream, partition)).collect(Collectors.toList());
     }
 
     private static boolean isReadCandidate(RedisClusterNode upstream, RedisClusterNode partition) {
-
         if (upstream.getNodeId().equals(partition.getNodeId())) {
             return true;
         }
-
         // consider only replicas contain data from replication
         if (upstream.getNodeId().equals(partition.getSlaveOf()) && partition.getReplOffset() != 0) {
             return true;
         }
-
         return false;
     }
 
     @Override
     public StatefulRedisConnection<K, V> getConnection(ConnectionIntent connectionIntent, String nodeId) {
-
-        if (debugEnabled) {
-            logger.debug("getConnection(" + connectionIntent + ", " + nodeId + ")");
-        }
-
-        return getConnection(new ConnectionKey(connectionIntent, nodeId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(ConnectionIntent connectionIntent,
-            String nodeId) {
-
-        if (debugEnabled) {
-            logger.debug("getConnection(" + connectionIntent + ", " + nodeId + ")");
-        }
-
-        return getConnectionAsync(new ConnectionKey(connectionIntent, nodeId)).toCompletableFuture();
+    public CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(ConnectionIntent connectionIntent, String nodeId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ConnectionFuture<StatefulRedisConnection<K, V>> getConnectionAsync(ConnectionKey key) {
-
-        ConnectionFuture<StatefulRedisConnection<K, V>> connectionFuture = connectionProvider.getConnection(key);
-        CompletableFuture<StatefulRedisConnection<K, V>> result = new CompletableFuture<>();
-
-        connectionFuture.handle((connection, throwable) -> {
-
-            if (throwable != null) {
-
-                result.completeExceptionally(
-                        RedisConnectionException.create(connectionFuture.getRemoteAddress(), Exceptions.bubble(throwable)));
-            } else {
-                result.complete(connection);
-            }
-
-            return null;
-        });
-
-        return ConnectionFuture.from(connectionFuture.getRemoteAddress(), result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings({ "unchecked", "hiding", "rawtypes" })
     public StatefulRedisConnection<K, V> getConnection(ConnectionIntent connectionIntent, String host, int port) {
-
-        try {
-            beforeGetConnection(connectionIntent, host, port);
-
-            return getConnection(new ConnectionKey(connectionIntent, host, port));
-        } catch (RedisException e) {
-            throw e;
-        } catch (RuntimeException e) {
-            throw new RedisException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private StatefulRedisConnection<K, V> getConnection(ConnectionKey key) {
-
         ConnectionFuture<StatefulRedisConnection<K, V>> future = getConnectionAsync(key);
-
         try {
             return future.join();
         } catch (CompletionException e) {
@@ -504,31 +356,17 @@ class PooledClusterConnectionProvider<K, V>
     }
 
     @Override
-    public CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(ConnectionIntent connectionIntent, String host,
-            int port) {
-
-        try {
-            beforeGetConnection(connectionIntent, host, port);
-
-            return connectionProvider.getConnection(new ConnectionKey(connectionIntent, host, port)).toCompletableFuture();
-        } catch (RedisException e) {
-            throw e;
-        } catch (RuntimeException e) {
-            throw new RedisException(e);
-        }
+    public CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(ConnectionIntent connectionIntent, String host, int port) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void beforeGetConnection(ConnectionIntent connectionIntent, String host, int port) {
-
         if (debugEnabled) {
             logger.debug("getConnection(" + connectionIntent + ", " + host + ", " + port + ")");
         }
-
         RedisClusterNode redisClusterNode = partitions.getPartition(host, port);
-
         if (redisClusterNode == null) {
             clusterEventListener.onUnknownNode();
-
             if (validateClusterNodeMembership()) {
                 HostAndPort hostAndPort = HostAndPort.of(host, port);
                 throw connectionAttemptRejected(hostAndPort.toString());
@@ -538,51 +376,25 @@ class PooledClusterConnectionProvider<K, V>
 
     @Override
     public void close() {
-        closeAsync().join();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Void> closeAsync() {
-
-        resetFastConnectionCache();
-
-        return connectionProvider.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Synchronize on {@code stateLock} to initiate a happens-before relation and clear the thread caches of other threads.
-     *
-     * @param partitions the new partitions.
-     */
     @Override
     public void setPartitions(Partitions partitions) {
-
-        boolean reconfigurePartitions = false;
-
-        stateLock.lock();
-        try {
-            if (this.partitions != null) {
-                reconfigurePartitions = true;
-            }
-            this.partitions = partitions;
-            this.connectionFactory.setPartitions(partitions);
-        } finally {
-            stateLock.unlock();
-        }
-
-        if (reconfigurePartitions) {
-            reconfigurePartitions();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Partitions getPartitions() {
-        return partitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void reconfigurePartitions() {
-
         resetFastConnectionCache();
-
         if (expireStaleConnections()) {
             closeStaleConnections();
         }
@@ -592,82 +404,43 @@ class PooledClusterConnectionProvider<K, V>
         return options == null || options.isCloseStaleConnections();
     }
 
-    /**
-     * Close stale connections.
-     */
     @Override
     public void closeStaleConnections() {
-
-        logger.debug("closeStaleConnections() count before expiring: {}", getConnectionCount());
-
-        connectionProvider.forEach((key, connection) -> {
-            if (isStale(key)) {
-                connectionProvider.close(key);
-            }
-        });
-
-        logger.debug("closeStaleConnections() count after expiring: {}", getConnectionCount());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isStale(ConnectionKey connectionKey) {
-
         if (connectionKey.nodeId != null && partitions.getPartitionByNodeId(connectionKey.nodeId) != null) {
             return false;
         }
-
         if (connectionKey.host != null && partitions.getPartition(connectionKey.host, connectionKey.port) != null) {
             return false;
         }
-
         return true;
     }
 
-    /**
-     * Set auto-flush on all commands. Synchronize on {@code stateLock} to initiate a happens-before relation and clear the
-     * thread caches of other threads.
-     *
-     * @param autoFlush state of autoFlush.
-     */
     @Override
     public void setAutoFlushCommands(boolean autoFlush) {
-
-        stateLock.lock();
-        try {
-            this.autoFlushCommands = autoFlush;
-        } finally {
-            stateLock.unlock();
-        }
-
-        connectionProvider.forEach(connection -> connection.setAutoFlushCommands(autoFlush));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void flushCommands() {
-        connectionProvider.forEach(StatefulConnection::flushCommands);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setReadFrom(ReadFrom readFrom) {
-
-        stateLock.lock();
-        try {
-            this.readFrom = readFrom;
-            Arrays.fill(readers, null);
-        } finally {
-            stateLock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReadFrom getReadFrom() {
-        return this.readFrom;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return number of connections.
-     */
     long getConnectionCount() {
-        return connectionProvider.getConnectionCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -677,7 +450,6 @@ class PooledClusterConnectionProvider<K, V>
      * Synchronize on {@code stateLock} to initiate a happens-before relation and clear the thread caches of other threads.
      */
     private void resetFastConnectionCache() {
-
         stateLock.lock();
         try {
             Arrays.fill(writers, null);
@@ -688,25 +460,19 @@ class PooledClusterConnectionProvider<K, V>
     }
 
     private static RuntimeException connectionAttemptRejected(String message) {
-
-        return new UnknownPartitionException(
-                "Connection to " + message + " not allowed. This partition is not known in the cluster view.");
+        return new UnknownPartitionException("Connection to " + message + " not allowed. This partition is not known in the cluster view.");
     }
 
     private boolean validateClusterNodeMembership() {
-        return redisClusterClient.getClusterClientOptions() == null
-                || redisClusterClient.getClusterClientOptions().isValidateClusterNodeMembership();
+        return redisClusterClient.getClusterClientOptions() == null || redisClusterClient.getClusterClientOptions().isValidateClusterNodeMembership();
     }
 
-    /**
-     * @return a factory {@link Function}
-     */
     protected ClusterNodeConnectionFactory<K, V> getConnectionFactory(RedisClusterClient redisClusterClient) {
-        return new DefaultClusterNodeConnectionFactory<>(redisClusterClient, redisCodec, clusterWriter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void onPushMessage(RedisClusterNode node, PushMessage message) {
-        pushListeners.forEach(listener -> listener.onPushMessage(node, message));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class NodeConnectionPostProcessor implements ClusterNodeConnectionFactory<K, V> {
@@ -719,57 +485,13 @@ class PooledClusterConnectionProvider<K, V>
 
         @Override
         public void setPartitions(Partitions partitions) {
-            this.delegate.setPartitions(partitions);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ConnectionFuture<StatefulRedisConnection<K, V>> apply(ConnectionKey key) {
-
-            RedisClusterNode targetNode = null;
-            if (key.nodeId != null && (targetNode = getPartitions().getPartitionByNodeId(key.nodeId)) == null) {
-                clusterEventListener.onUnknownNode();
-                throw connectionAttemptRejected("node id " + key.nodeId);
-            }
-
-            if (key.host != null && (targetNode = partitions.getPartition(key.host, key.port)) == null) {
-                clusterEventListener.onUnknownNode();
-                if (validateClusterNodeMembership()) {
-                    throw connectionAttemptRejected(key.host + ":" + key.port);
-                }
-            }
-
-            ConnectionFuture<StatefulRedisConnection<K, V>> connection = delegate.apply(key);
-
-            LettuceAssert.notNull(connection, "Connection is null. Check ConnectionKey because host and nodeId are null.");
-
-            if (key.connectionIntent == ConnectionIntent.READ) {
-
-                connection = connection.thenCompose(c -> {
-
-                    RedisFuture<String> stringRedisFuture = c.async().readOnly();
-                    return stringRedisFuture.thenApply(s -> c).whenCompleteAsync((s, throwable) -> {
-                        if (throwable != null) {
-                            c.close();
-                        }
-                    });
-                });
-            }
-
-            RedisClusterNode actualNode = targetNode;
-            connection = connection.thenApply(c -> {
-                stateLock.lock();
-                try {
-                    c.setAutoFlushCommands(autoFlushCommands);
-                    c.addListener(message -> onPushMessage(actualNode, message));
-                } finally {
-                    stateLock.unlock();
-                }
-                return c;
-            });
-
-            return connection;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class DefaultClusterNodeConnectionFactory<K, V> extends AbstractClusterNodeConnectionFactory<K, V> {
@@ -780,9 +502,7 @@ class PooledClusterConnectionProvider<K, V>
 
         private final RedisChannelWriter clusterWriter;
 
-        DefaultClusterNodeConnectionFactory(RedisClusterClient redisClusterClient, RedisCodec<K, V> redisCodec,
-                RedisChannelWriter clusterWriter) {
-
+        DefaultClusterNodeConnectionFactory(RedisClusterClient redisClusterClient, RedisCodec<K, V> redisCodec, RedisChannelWriter clusterWriter) {
             super(redisClusterClient.getResources());
             this.redisClusterClient = redisClusterClient;
             this.redisCodec = redisCodec;
@@ -791,17 +511,7 @@ class PooledClusterConnectionProvider<K, V>
 
         @Override
         public ConnectionFuture<StatefulRedisConnection<K, V>> apply(ConnectionKey key) {
-
-            if (key.nodeId != null) {
-                // NodeId connections do not provide command recovery due to cluster reconfiguration
-                return redisClusterClient.connectToNodeAsync(redisCodec, key.nodeId, null, getSocketAddressSupplier(key));
-            }
-
-            // Host and port connections do provide command recovery due to cluster reconfiguration
-            return redisClusterClient.connectToNodeAsync(redisCodec, key.host + ":" + key.port, clusterWriter,
-                    getSocketAddressSupplier(key));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

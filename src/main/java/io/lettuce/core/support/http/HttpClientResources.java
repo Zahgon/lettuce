@@ -9,7 +9,6 @@ package io.lettuce.core.support.http;
 import io.lettuce.core.annotations.Experimental;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import java.util.ServiceLoader;
 
 /**
@@ -30,15 +29,12 @@ public class HttpClientResources {
     private static final InternalLogger logger = InternalLoggerFactory.getInstance(HttpClientResources.class);
 
     private HttpClientResources() {
-
     }
 
     private static HttpClientProvider discoverProvider() {
         HttpClientProvider selectedProvider = null;
         int highestPriority = Integer.MIN_VALUE;
-
         ServiceLoader<HttpClientProvider> loader = ServiceLoader.load(HttpClientProvider.class);
-
         for (HttpClientProvider p : loader) {
             if (p.isAvailable() && p.getPriority() > highestPriority) {
                 selectedProvider = p;
@@ -46,11 +42,9 @@ public class HttpClientResources {
                 logger.debug("Found HTTP client provider: {} with priority {}", p.getClass().getName(), p.getPriority());
             }
         }
-
         if (selectedProvider == null) {
             throw new IllegalStateException("No HTTP client provider available");
         }
-
         logger.debug("Using HTTP client provider: {}", selectedProvider.getClass().getName());
         return selectedProvider;
     }
@@ -69,17 +63,9 @@ public class HttpClientResources {
             logger.debug("Shared HTTP client created using provider: {}", provider.getClass().getName());
             return client;
         }
-
     }
 
-    /**
-     * Returns the shared {@link HttpClient} instance. The client is lazily initialized on first call The client uses shared
-     * Netty infrastructure. Connections created through this client can have different SSL configurations and timeouts.
-     *
-     * @return the shared {@link HttpClient} instance.
-     */
     public static HttpClient get() {
-        return ClientHolder.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

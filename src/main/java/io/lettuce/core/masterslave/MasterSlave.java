@@ -1,7 +1,6 @@
 package io.lettuce.core.masterslave;
 
 import java.util.concurrent.CompletableFuture;
-
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.codec.RedisCodec;
@@ -72,102 +71,19 @@ import io.lettuce.core.masterreplica.MasterReplica;
 @Deprecated
 public class MasterSlave {
 
-    /**
-     * Open a new connection to a Redis Master-Slave server/servers using the supplied {@link RedisURI} and the supplied
-     * {@link RedisCodec codec} to encode/decode keys.
-     * <p>
-     * This {@link MasterSlave} performs auto-discovery of nodes using either Redis Sentinel or Master/Slave. A {@link RedisURI}
-     * can point to either a master or a replica host.
-     * </p>
-     *
-     * @param redisClient the Redis client.
-     * @param codec Use this codec to encode/decode keys and values, must not be {@code null}.
-     * @param redisURI the Redis server to connect to, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new connection.
-     */
-    public static <K, V> StatefulRedisMasterSlaveConnection<K, V> connect(RedisClient redisClient, RedisCodec<K, V> codec,
-            RedisURI redisURI) {
-
-        LettuceAssert.notNull(redisClient, "RedisClient must not be null");
-        LettuceAssert.notNull(codec, "RedisCodec must not be null");
-        LettuceAssert.notNull(redisURI, "RedisURI must not be null");
-
-        return new MasterSlaveConnectionWrapper<>(MasterReplica.connect(redisClient, codec, redisURI));
+    public static <K, V> StatefulRedisMasterSlaveConnection<K, V> connect(RedisClient redisClient, RedisCodec<K, V> codec, RedisURI redisURI) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Open asynchronously a new connection to a Redis Master-Slave server/servers using the supplied {@link RedisURI} and the
-     * supplied {@link RedisCodec codec} to encode/decode keys.
-     * <p>
-     * This {@link MasterSlave} performs auto-discovery of nodes using either Redis Sentinel or Master/Slave. A {@link RedisURI}
-     * can point to either a master or a replica host.
-     * </p>
-     *
-     * @param redisClient the Redis client.
-     * @param codec Use this codec to encode/decode keys and values, must not be {@code null}.
-     * @param redisURI the Redis server to connect to, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return {@link CompletableFuture} that is notified once the connect is finished.
-     * @since
-     */
-    public static <K, V> CompletableFuture<StatefulRedisMasterSlaveConnection<K, V>> connectAsync(RedisClient redisClient,
-            RedisCodec<K, V> codec, RedisURI redisURI) {
-        return MasterReplica.connectAsync(redisClient, codec, redisURI).thenApply(MasterSlaveConnectionWrapper::new);
+    public static <K, V> CompletableFuture<StatefulRedisMasterSlaveConnection<K, V>> connectAsync(RedisClient redisClient, RedisCodec<K, V> codec, RedisURI redisURI) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Open a new connection to a Redis Master-Slave server/servers using the supplied {@link RedisURI} and the supplied
-     * {@link RedisCodec codec} to encode/decode keys.
-     * <p>
-     * This {@link MasterSlave} performs auto-discovery of nodes if the URI is a Redis Sentinel URI. Master/Slave URIs will be
-     * treated as static topology and no additional hosts are discovered in such case. Redis Standalone Master/Slave will
-     * discover the roles of the supplied {@link RedisURI URIs} and issue commands to the appropriate node.
-     * </p>
-     * <p>
-     * When using Redis Sentinel, ensure that {@link Iterable redisURIs} contains only a single entry as only the first URI is
-     * considered. {@link RedisURI} pointing to multiple Sentinels can be configured through
-     * {@link RedisURI.Builder#withSentinel}.
-     * </p>
-     *
-     * @param redisClient the Redis client.
-     * @param codec Use this codec to encode/decode keys and values, must not be {@code null}.
-     * @param redisURIs the Redis server(s) to connect to, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new connection.
-     */
-    public static <K, V> StatefulRedisMasterSlaveConnection<K, V> connect(RedisClient redisClient, RedisCodec<K, V> codec,
-            Iterable<RedisURI> redisURIs) {
-        return new MasterSlaveConnectionWrapper<>(MasterReplica.connect(redisClient, codec, redisURIs));
+    public static <K, V> StatefulRedisMasterSlaveConnection<K, V> connect(RedisClient redisClient, RedisCodec<K, V> codec, Iterable<RedisURI> redisURIs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Open asynchronously a new connection to a Redis Master-Slave server/servers using the supplied {@link RedisURI} and the
-     * supplied {@link RedisCodec codec} to encode/decode keys.
-     * <p>
-     * This {@link MasterSlave} performs auto-discovery of nodes if the URI is a Redis Sentinel URI. Master/Slave URIs will be
-     * treated as static topology and no additional hosts are discovered in such case. Redis Standalone Master/Slave will
-     * discover the roles of the supplied {@link RedisURI URIs} and issue commands to the appropriate node.
-     * </p>
-     * <p>
-     * When using Redis Sentinel, ensure that {@link Iterable redisURIs} contains only a single entry as only the first URI is
-     * considered. {@link RedisURI} pointing to multiple Sentinels can be configured through
-     * {@link RedisURI.Builder#withSentinel}.
-     * </p>
-     *
-     * @param redisClient the Redis client.
-     * @param codec Use this codec to encode/decode keys and values, must not be {@code null}.
-     * @param redisURIs the Redis server(s) to connect to, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return {@link CompletableFuture} that is notified once the connect is finished.
-     */
-    public static <K, V> CompletableFuture<StatefulRedisMasterSlaveConnection<K, V>> connectAsync(RedisClient redisClient,
-            RedisCodec<K, V> codec, Iterable<RedisURI> redisURIs) {
-        return MasterReplica.connectAsync(redisClient, codec, redisURIs).thenApply(MasterSlaveConnectionWrapper::new);
+    public static <K, V> CompletableFuture<StatefulRedisMasterSlaveConnection<K, V>> connectAsync(RedisClient redisClient, RedisCodec<K, V> codec, Iterable<RedisURI> redisURIs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

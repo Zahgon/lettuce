@@ -1,7 +1,6 @@
 package io.lettuce.core;
 
 import static io.lettuce.core.protocol.CommandKeyword.*;
-
 import io.lettuce.core.protocol.CommandArgs;
 import io.lettuce.core.protocol.ProtocolKeyword;
 
@@ -28,53 +27,25 @@ public class ZPopArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link ZPopArgs} and enabling {@literal MIN}.
-         *
-         * @return new {@link ZPopArgs} with {@literal MIN} enabled.
-         * @see ZPopArgs#min()
-         */
         public static ZPopArgs min() {
-            return new ZPopArgs().min();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ZPopArgs} and enabling {@literal MAX}.
-         *
-         * @return new {@link ZPopArgs} with {@literal MAX} enabled.
-         * @see ZPopArgs#min()
-         */
         public static ZPopArgs max() {
-            return new ZPopArgs().max();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Elements popped are those with the lowest scores from the first non-empty sorted set
-     *
-     * @return {@code this} {@link ZPopArgs}.
-     */
     public ZPopArgs min() {
-
-        this.modifier = MIN;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Elements popped are those with the highest scores from the first non-empty sorted set
-     *
-     * @return {@code this} {@link ZPopArgs}.
-     */
     public ZPopArgs max() {
-
-        this.modifier = MAX;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-        args.add(modifier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

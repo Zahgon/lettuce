@@ -20,7 +20,6 @@
 package io.lettuce.core;
 
 import java.time.Duration;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
 import io.lettuce.core.protocol.CommandKeyword;
@@ -57,121 +56,41 @@ public class XPendingArgs<K> implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Create a new {@link XPendingArgs} .
-         *
-         * @param consumer the consumer
-         * @param range the range of message Id's
-         * @param limit limit {@code COUNT}
-         * @return a new {@link XPendingArgs} with {@link Range} and {@link Limit} applied.
-         */
         public static <K> XPendingArgs<K> xpending(Consumer<K> consumer, Range<String> range, Limit limit) {
-            return new XPendingArgs<K>().consumer(consumer).range(range).limit(limit);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Create a new {@link XPendingArgs} .
-         *
-         * @param group the group
-         * @param range the range of message Id's
-         * @param limit limit {@code COUNT}
-         * @return a new {@link XPendingArgs} with {@link Range} and {@link Limit} applied.
-         * @since 6.1.9
-         */
         public static <K> XPendingArgs<K> xpending(K group, Range<String> range, Limit limit) {
-            return new XPendingArgs<K>().group(group).range(range).limit(limit);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public XPendingArgs<K> range(Range<String> range) {
-
-        LettuceAssert.notNull(range, "Range must not be null");
-
-        this.range = range;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public XPendingArgs<K> consumer(Consumer<K> consumer) {
-
-        LettuceAssert.notNull(consumer, "Consumer must not be null");
-
-        this.consumer = consumer.getName();
-        return group(consumer.getGroup());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @param group
-     * @return
-     * @since 6.1.9
-     */
     public XPendingArgs<K> group(K group) {
-
-        LettuceAssert.notNull(group, "Group must not be null");
-
-        this.group = group;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public XPendingArgs<K> limit(Limit limit) {
-
-        LettuceAssert.notNull(limit, "Limit must not be null");
-
-        this.limit = limit;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Include only entries that are idle for {@link Duration}.
-     *
-     * @param timeout
-     * @return {@code this} {@link XPendingArgs}.
-     */
     public XPendingArgs<K> idle(Duration timeout) {
-
-        LettuceAssert.notNull(timeout, "Timeout must not be null");
-
-        return idle(timeout.toMillis());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Include only entries that are idle for {@code milliseconds}.
-     *
-     * @param milliseconds
-     * @return {@code this} {@link XPendingArgs}.
-     */
     public XPendingArgs<K> idle(long milliseconds) {
-        this.idle = milliseconds;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        args.addKey((K) group);
-
-        if (idle != null) {
-            args.add(CommandKeyword.IDLE).add(idle);
-        }
-
-        if (range.getLower().equals(Range.Boundary.unbounded())) {
-            args.add("-");
-        } else {
-            args.add(range.getLower().getValue());
-        }
-
-        if (range.getUpper().equals(Range.Boundary.unbounded())) {
-            args.add("+");
-        } else {
-            args.add(range.getUpper().getValue());
-        }
-
-        args.add(limit.isLimited() ? limit.getCount() : Long.MAX_VALUE);
-
-        if (consumer != null) {
-            args.addKey((K) consumer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

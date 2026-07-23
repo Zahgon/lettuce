@@ -20,11 +20,9 @@
 package io.lettuce.core.output;
 
 import static java.lang.Double.parseDouble;
-
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -46,20 +44,16 @@ public class DoubleListOutput<K, V> extends CommandOutput<K, V, List<Double>> {
 
     @Override
     public void set(ByteBuffer bytes) {
-        output.add(bytes != null ? parseDouble(decodeString(bytes)) : null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        output.add(number);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-        if (!initialized) {
-            output = OutputFactory.newList(count);
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

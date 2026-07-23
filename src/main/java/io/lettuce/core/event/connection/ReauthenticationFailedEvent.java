@@ -8,7 +8,7 @@ package io.lettuce.core.event.connection;
 
 /**
  * Event fired on failed authentication caused either by I/O issues or during connection re-authentication.
- * 
+ *
  * @author Ivo Gaydajiev
  * @since 6.6.0
  * @see io.lettuce.core.RedisCredentialsProvider
@@ -43,14 +43,10 @@ public class ReauthenticationFailedEvent implements AuthenticationEvent {
 
     @Override
     public String getEpId() {
-        return epId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the {@link Throwable} that describes the re-authentication failure cause.
-     */
     public Throwable getCause() {
-        return cause;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

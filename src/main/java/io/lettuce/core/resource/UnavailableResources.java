@@ -2,7 +2,6 @@ package io.lettuce.core.resource;
 
 import java.net.SocketAddress;
 import java.util.concurrent.ThreadFactory;
-
 import io.netty.channel.Channel;
 import io.netty.channel.EventLoopGroup;
 import io.netty.channel.socket.DatagramChannel;
@@ -19,38 +18,36 @@ enum UnavailableResources implements EventLoopResources {
 
     @Override
     public boolean matches(Class<? extends EventExecutorGroup> type) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends EventLoopGroup> eventLoopGroupClass() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EventLoopGroup newEventLoopGroup(int nThreads, ThreadFactory threadFactory) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Channel> socketChannelClass() {
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Channel> domainSocketChannelClass() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends DatagramChannel> datagramChannelClass() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SocketAddress newSocketAddress(String socketPath) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

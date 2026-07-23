@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Predicate;
-
 import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
 
 /**
@@ -21,24 +20,14 @@ class PartitionAccessor {
     }
 
     List<RedisClusterNode> getUpstream() {
-        return get(redisClusterNode -> redisClusterNode.is(RedisClusterNode.NodeFlag.UPSTREAM));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<RedisClusterNode> getReadCandidates(RedisClusterNode upstream) {
-        return get(redisClusterNode -> redisClusterNode.getNodeId().equals(upstream.getNodeId())
-                || (redisClusterNode.is(RedisClusterNode.NodeFlag.REPLICA)
-                        && upstream.getNodeId().equals(redisClusterNode.getSlaveOf())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<RedisClusterNode> get(Predicate<RedisClusterNode> test) {
-
-        List<RedisClusterNode> result = new ArrayList<>(partitions.size());
-        for (RedisClusterNode partition : partitions) {
-            if (test.test(partition)) {
-                result.add(partition);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

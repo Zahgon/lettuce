@@ -20,7 +20,6 @@
 package io.lettuce.core.output;
 
 import java.util.Collection;
-
 import io.lettuce.core.output.StreamingOutput.Subscriber;
 
 /**
@@ -40,17 +39,16 @@ public class ListSubscriber<T> extends Subscriber<T> {
 
     @SuppressWarnings("unchecked")
     public static <T> ListSubscriber<T> instance() {
-        return (ListSubscriber<T>) INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onNext(T t) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onNext(Collection<T> outputTarget, T t) {
-        outputTarget.add(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

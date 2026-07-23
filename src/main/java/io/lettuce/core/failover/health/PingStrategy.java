@@ -29,48 +29,38 @@ public class PingStrategy implements HealthCheckStrategy {
 
     @Override
     public int getInterval() {
-        return config.getInterval();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getTimeout() {
-        return config.getTimeout();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumProbes() {
-        return config.getNumProbes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProbingPolicy getPolicy() {
-        return config.getPolicy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDelayInBetweenProbes() {
-        return config.getDelayInBetweenProbes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HealthStatus doHealthCheck(RedisURI endpoint) {
-        try (StatefulRedisConnection<?, ?> connection = connectionFactory.create(endpoint)) {
-
-            if (connection == null) {
-                return HealthStatus.UNHEALTHY;
-            }
-
-            return "PONG".equals(connection.sync().ping()) ? HealthStatus.HEALTHY : HealthStatus.UNHEALTHY;
-        } catch (Exception e) {
-            return HealthStatus.UNHEALTHY;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        // No resources to close
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final HealthCheckStrategySupplier DEFAULT = (uri, connectionFactory) -> new PingStrategy(connectionFactory);
-
 }

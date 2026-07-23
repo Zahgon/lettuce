@@ -24,7 +24,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.api.StatefulRedisConnection;
 import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
@@ -49,33 +48,25 @@ class StaticNodeSelection<API, CMD, K, V> extends AbstractNodeSelection<API, CMD
 
     private final Function<StatefulRedisConnection<K, V>, API> apiExtractor;
 
-    public StaticNodeSelection(ClusterDistributionChannelWriter writer, Predicate<RedisClusterNode> selector,
-            ConnectionIntent connectionIntent, Function<StatefulRedisConnection<K, V>, API> apiExtractor) {
-
+    public StaticNodeSelection(ClusterDistributionChannelWriter writer, Predicate<RedisClusterNode> selector, ConnectionIntent connectionIntent, Function<StatefulRedisConnection<K, V>, API> apiExtractor) {
         this.writer = writer;
         this.connectionIntent = connectionIntent;
         this.apiExtractor = apiExtractor;
-
         this.redisClusterNodes = writer.getPartitions().stream().filter(selector).collect(Collectors.toList());
     }
 
     @Override
     protected CompletableFuture<StatefulRedisConnection<K, V>> getConnection(RedisClusterNode redisClusterNode) {
-
-        RedisURI uri = redisClusterNode.getUri();
-
-        AsyncClusterConnectionProvider async = (AsyncClusterConnectionProvider) writer.getClusterConnectionProvider();
-        return async.getConnectionAsync(connectionIntent, uri.getHost(), uri.getPort());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected CompletableFuture<API> getApi(RedisClusterNode redisClusterNode) {
-        return getConnection(redisClusterNode).thenApply(apiExtractor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<RedisClusterNode> nodes() {
-        return redisClusterNodes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

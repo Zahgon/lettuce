@@ -22,7 +22,6 @@ package io.lettuce.core.output;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -47,32 +46,21 @@ public class KeyListOutput<K, V> extends CommandOutput<K, V, List<K>> implements
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        if (bytes == null) {
-            return;
-        }
-
-        subscriber.onNext(output, bytes == null ? null : codec.decodeKey(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        if (!initialized) {
-            output = OutputFactory.newList(count);
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSubscriber(Subscriber<K> subscriber) {
-        LettuceAssert.notNull(subscriber, "Subscriber must not be null");
-        this.subscriber = subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Subscriber<K> getSubscriber() {
-        return subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

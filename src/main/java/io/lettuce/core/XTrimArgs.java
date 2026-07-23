@@ -57,160 +57,49 @@ public class XTrimArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link XTrimArgs} and setting {@literal MAXLEN}.
-         *
-         * @return new {@link XTrimArgs} with {@literal MAXLEN} set.
-         * @see XTrimArgs#maxlen(long)
-         */
         public static XTrimArgs maxlen(long count) {
-            return new XTrimArgs().maxlen(count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link XTrimArgs} and setting {@literal MINID}.
-         *
-         * @param minid the oldest ID in the stream will be exactly the minimum between its original oldest ID and the specified
-         *        threshold.
-         * @return new {@link XTrimArgs} with {@literal MINID} set.
-         * @see XTrimArgs#minId(String)
-         */
         public static XTrimArgs minId(String minid) {
-            return new XTrimArgs().minId(minid);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Limit stream to {@code maxlen} entries.
-     *
-     * @param maxlen number greater 0.
-     * @return {@code this}
-     */
     public XTrimArgs maxlen(long maxlen) {
-
-        LettuceAssert.isTrue(maxlen >= 0, "Maxlen must be greater or equal to 0");
-
-        this.maxlen = maxlen;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Limit stream entries by message Id.
-     *
-     * @param minid the oldest ID in the stream will be exactly the minimum between its original oldest ID and the specified
-     *        threshold.
-     * @return {@code this}
-     */
     public XTrimArgs minId(String minid) {
-
-        LettuceAssert.notNull(minid, "minId must not be null");
-
-        this.minId = minid;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The maximum number of entries to trim.
-     *
-     * @param limit has meaning only if {@link #approximateTrimming `~`} was set.
-     * @return {@code this}
-     */
     public XTrimArgs limit(long limit) {
-
-        LettuceAssert.isTrue(limit >= 0, "Limit must be greater 0");
-
-        this.limit = limit;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply efficient trimming for capped streams using the {@code ~} flag.
-     *
-     * @return {@code this}
-     */
     public XTrimArgs approximateTrimming() {
-        return approximateTrimming(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply efficient trimming for capped streams using the {@code ~} flag.
-     *
-     * @param approximateTrimming {@code true} to apply efficient radix node trimming.
-     * @return {@code this}
-     */
     public XTrimArgs approximateTrimming(boolean approximateTrimming) {
-
-        this.approximateTrimming = approximateTrimming;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply exact trimming for capped streams using the {@code =} flag.
-     *
-     * @return {@code this}
-     */
     public XTrimArgs exactTrimming() {
-        return exactTrimming(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply exact trimming for capped streams using the {@code =} flag.
-     *
-     * @param exactTrimming {@code true} to apply exact radix node trimming.
-     * @return {@code this}
-     */
     public XTrimArgs exactTrimming(boolean exactTrimming) {
-
-        this.exactTrimming = exactTrimming;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Defines desired behaviour for handling consumer group references during trimming. See {@link StreamDeletionPolicy} for
-     * details.
-     *
-     * @param trimmingMode the deletion policy to apply during trimming.
-     * @return {@code this}
-     */
     public XTrimArgs trimmingMode(StreamDeletionPolicy trimmingMode) {
-        this.trimmingMode = trimmingMode;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (maxlen != null) {
-            args.add(CommandKeyword.MAXLEN);
-
-            if (approximateTrimming) {
-                args.add("~");
-            } else if (exactTrimming) {
-                args.add("=");
-            }
-
-            args.add(maxlen);
-        } else if (minId != null) {
-
-            args.add(CommandKeyword.MINID);
-
-            if (approximateTrimming) {
-                args.add("~");
-            } else if (exactTrimming) {
-                args.add("=");
-            }
-
-            args.add(minId);
-        }
-
-        if (limit != null && approximateTrimming) {
-            args.add(CommandKeyword.LIMIT).add(limit);
-        }
-
-        if (trimmingMode != null) {
-            args.add(trimmingMode);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

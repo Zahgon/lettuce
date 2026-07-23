@@ -21,17 +21,14 @@ package io.lettuce.core.models.stream;
 public enum StreamEntryDeletionResult {
 
     UNKNOWN(-2),
-
     /**
      * The stream entry ID was not found in the stream.
      */
     NOT_FOUND(-1),
-
     /**
      * The entry was successfully deleted from the stream.
      */
     DELETED(1),
-
     /**
      * The entry was not deleted due to one of the following reasons:
      * <ul>
@@ -47,52 +44,20 @@ public enum StreamEntryDeletionResult {
         this.code = code;
     }
 
-    /**
-     * Returns the numeric code associated with this result.
-     *
-     * @return the numeric code.
-     */
     public int getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a {@link StreamEntryDeletionResult} from its numeric code.
-     *
-     * @param code the numeric code.
-     * @return the {@link StreamEntryDeletionResult}.
-     * @throws IllegalArgumentException if the code is unknown.
-     */
     public static StreamEntryDeletionResult fromCode(int code) {
-        switch (code) {
-            case -1:
-                return NOT_FOUND;
-            case 1:
-                return DELETED;
-            case 2:
-                return NOT_DELETED_UNACKNOWLEDGED_OR_STILL_REFERENCED;
-            default:
-                return UNKNOWN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a {@link StreamEntryDeletionResult} from a {@link Long} value.
-     *
-     * @param value the Long value, may be {@code null}.
-     * @return the {@link StreamEntryDeletionResult}, or {@code null} if the input is {@code null}.
-     * @throws IllegalArgumentException if the code is unknown.
-     */
     public static StreamEntryDeletionResult fromLong(Long value) {
-        if (value == null) {
-            return null;
-        }
-        return fromCode(value.intValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return name() + "(" + code + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

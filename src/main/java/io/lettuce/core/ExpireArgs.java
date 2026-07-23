@@ -33,102 +33,41 @@ public class ExpireArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link ExpireArgs} and sets {@literal NX}.
-         *
-         * @return new {@link ExpireArgs} with {@literal NX} set.
-         */
         public static ExpireArgs nx() {
-            return new ExpireArgs().nx();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ExpireArgs} and sets {@literal XX}.
-         *
-         * @return new {@link ExpireArgs} with {@literal XX} set.
-         */
         public static ExpireArgs xx() {
-            return new ExpireArgs().xx();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ExpireArgs} and sets {@literal GT}.
-         *
-         * @return new {@link ExpireArgs} with {@literal GT} set.
-         */
         public static ExpireArgs gt() {
-            return new ExpireArgs().gt();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ExpireArgs} and sets {@literal LT}.
-         *
-         * @return new {@link ExpireArgs} with {@literal LT} set.
-         */
         public static ExpireArgs lt() {
-            return new ExpireArgs().lt();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Set expiry only when the key has no expiry.
-     *
-     * @return {@code this}.
-     */
     public ExpireArgs nx() {
-
-        this.nx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set expiry only when the key has an existing expiry.
-     *
-     * @return {@code this}.
-     */
     public ExpireArgs xx() {
-
-        this.xx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set expiry only when the new expiry is greater than current one.
-     *
-     * @return {@code this}.
-     */
     public ExpireArgs gt() {
-
-        this.gt = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set expiry only when the new expiry is less than current one.
-     *
-     * @return {@code this}.
-     */
     public ExpireArgs lt() {
-
-        this.lt = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (xx) {
-            args.add(CommandKeyword.XX);
-        } else if (nx) {
-            args.add(CommandKeyword.NX);
-        }
-
-        if (lt) {
-            args.add("LT");
-        } else if (gt) {
-            args.add("GT");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

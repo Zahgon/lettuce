@@ -1,7 +1,6 @@
 package io.lettuce.core.cluster.event;
 
 import java.util.List;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.event.Event;
 
@@ -20,7 +19,6 @@ public class TopologyRefreshEvent implements Event {
     }
 
     public List<RedisURI> getTopologyRefreshSource() {
-        return topologyRefreshSource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

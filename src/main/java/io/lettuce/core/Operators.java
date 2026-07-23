@@ -9,9 +9,7 @@ import java.util.Queue;
 import java.util.concurrent.atomic.AtomicLongFieldUpdater;
 import java.util.function.BiFunction;
 import java.util.function.Supplier;
-
 import org.reactivestreams.Subscription;
-
 import reactor.core.Exceptions;
 import reactor.core.publisher.Hooks;
 import reactor.util.annotation.Nullable;
@@ -45,19 +43,14 @@ class Operators {
     private static final Supplier<Queue<Object>> queueSupplier = getQueueSupplier();
 
     private static Field findOnOperatorErrorHookField() {
-
         try {
             return AccessController.doPrivileged((PrivilegedExceptionAction<Field>) () -> {
-
                 Field field = Hooks.class.getDeclaredField("onOperatorErrorHook");
-
                 if (!field.isAccessible()) {
                     field.setAccessible(true);
                 }
-
                 return field;
             });
-
         } catch (PrivilegedActionException e) {
             return null;
         }
@@ -65,177 +58,55 @@ class Operators {
 
     @SuppressWarnings("unchecked")
     private static Supplier<Queue<Object>> getQueueSupplier() {
-
         try {
             return AccessController.doPrivileged((PrivilegedExceptionAction<Supplier<Queue<Object>>>) () -> {
                 Method unbounded = Queues.class.getMethod("unbounded");
                 return (Supplier) unbounded.invoke(Queues.class);
             });
-
         } catch (PrivilegedActionException e) {
             return LettuceFactories::newSpScQueue;
         }
     }
 
-    /**
-     * Cap an addition to Long.MAX_VALUE
-     *
-     * @param a left operand
-     * @param b right operand
-     *
-     * @return Addition result or Long.MAX_VALUE if overflow
-     */
     static long addCap(long a, long b) {
-
-        long res = a + b;
-        if (res < 0L) {
-            return Long.MAX_VALUE;
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Concurrent addition bound to Long.MAX_VALUE. Any concurrent write will "happen before" this operation.
-     *
-     * @param <T> the parent instance type
-     * @param updater current field updater
-     * @param instance current instance to update
-     * @param toAdd delta to add
-     * @return {@code true} if the operation succeeded.
-     * @since 5.0.1
-     */
     public static <T> boolean request(AtomicLongFieldUpdater<T> updater, T instance, long toAdd) {
-
-        if (validate(toAdd)) {
-            addCap(updater, instance, toAdd);
-
-            return true;
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Concurrent addition bound to Long.MAX_VALUE. Any concurrent write will "happen before" this operation.
-     *
-     * @param <T> the parent instance type
-     * @param updater current field updater
-     * @param instance current instance to update
-     * @param toAdd delta to add
-     * @return value before addition or Long.MAX_VALUE
-     */
     static <T> long addCap(AtomicLongFieldUpdater<T> updater, T instance, long toAdd) {
-
-        long r, u;
-        for (;;) {
-            r = updater.get(instance);
-            if (r == Long.MAX_VALUE) {
-                return Long.MAX_VALUE;
-            }
-            u = addCap(r, toAdd);
-            if (updater.compareAndSet(instance, r, u)) {
-                return r;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Evaluate if a request is strictly positive otherwise {@link #reportBadRequest(long)}
-     *
-     * @param n the request value
-     * @return true if valid
-     */
     static boolean validate(long n) {
-
-        if (n <= 0) {
-            reportBadRequest(n);
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Log an {@link IllegalArgumentException} if the request is null or negative.
-     *
-     * @param n the failing demand
-     *
-     * @see Exceptions#nullOrNegativeRequestException(long)
-     */
     static void reportBadRequest(long n) {
-
-        if (LOG.isDebugEnabled()) {
-            LOG.debug("Negative request", Exceptions.nullOrNegativeRequestException(n));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param elements the invalid requested demand
-     *
-     * @return a new {@link IllegalArgumentException} with a cause message abiding to reactive stream specification rule 3.9.
-     */
     static IllegalArgumentException nullOrNegativeRequestException(long elements) {
-        return new IllegalArgumentException("Spec. Rule 3.9 - Cannot request a non strictly positive number: " + elements);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Map an "operator" error given an operator parent {@link Subscription}. The result error will be passed via onError to the
-     * operator downstream. {@link Subscription} will be cancelled after checking for fatal error via
-     * {@link Exceptions#throwIfFatal(Throwable)}. Takes an additional signal, which can be added as a suppressed exception if
-     * it is a {@link Throwable} and the default {@link Hooks#onOperatorError(BiFunction) hook} is in place.
-     *
-     * @param subscription the linked operator parent {@link Subscription}
-     * @param error the callback or operator error
-     * @param dataSignal the value (onNext or onError) signal processed during failure
-     * @param context a context that might hold a local error consumer
-     * @return mapped {@link Throwable}
-     */
-    static Throwable onOperatorError(@Nullable Subscription subscription, Throwable error, @Nullable Object dataSignal,
-            Context context) {
-
-        Exceptions.throwIfFatal(error);
-        if (subscription != null) {
-            subscription.cancel();
-        }
-
-        Throwable t = Exceptions.unwrap(error);
-        BiFunction<? super Throwable, Object, ? extends Throwable> hook = context.getOrDefault(KEY_ON_OPERATOR_ERROR, null);
-        if (hook == null && onOperatorErrorHook != null) {
-            hook = getOnOperatorErrorHook();
-        }
-
-        if (hook == null) {
-            if (dataSignal != null) {
-                if (dataSignal != t && dataSignal instanceof Throwable) {
-                    t = Exceptions.addSuppressed(t, (Throwable) dataSignal);
-                }
-                // do not wrap original value to avoid strong references
-                /*
-                 * else { }
-                 */
-            }
-            return t;
-        }
-        return hook.apply(error, dataSignal);
+    static Throwable onOperatorError(@Nullable Subscription subscription, Throwable error, @Nullable Object dataSignal, Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new {@link Queue}.
-     *
-     * @return the new queue.
-     */
     @SuppressWarnings("unchecked")
     static <T> Queue<T> newQueue() {
-        return (Queue<T>) queueSupplier.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     private static BiFunction<? super Throwable, Object, ? extends Throwable> getOnOperatorErrorHook() {
-
         try {
             return (BiFunction<? super Throwable, Object, ? extends Throwable>) onOperatorErrorHook.get(Hooks.class);
         } catch (ReflectiveOperationException e) {
             return null;
         }
     }
-
 }

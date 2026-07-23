@@ -16,7 +16,7 @@ import io.lettuce.core.protocol.CommandKeyword;
  * <h3>Example Usage:</h3>
  *
  * <pre>
- * 
+ *
  * {
  *     &#64;code
  *     // Get first 10 results
@@ -51,42 +51,20 @@ public class Limit<K, V> implements PostProcessingOperation<K, V> {
         this.num = num;
     }
 
-    /**
-     * Static factory method to create a Limit instance.
-     *
-     * @param offset the zero-based starting index
-     * @param num the maximum number of results to return
-     * @param <K> Key type
-     * @param <V> Value type
-     * @return new Limit instance
-     */
     public static <K, V> Limit<K, V> of(long offset, long num) {
-        return new Limit<>(offset, num);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the offset.
-     *
-     * @return the offset
-     */
     public long getOffset() {
-        return offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the number of results.
-     *
-     * @return the number of results
-     */
     public long getNum() {
-        return num;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void build(CommandArgs<K, V> args) {
-        args.add(CommandKeyword.LIMIT);
-        args.add(offset);
-        args.add(num);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

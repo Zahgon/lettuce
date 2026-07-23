@@ -15,12 +15,11 @@ enum DefaultNettyCustomizer implements NettyCustomizer {
 
     @Override
     public void afterBootstrapInitialized(Bootstrap bootstrap) {
-        // no-op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterChannelInitialized(Channel channel) {
-        // no-op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.json.arguments;
 
 import io.lettuce.core.CompositeArgument;
@@ -41,7 +40,6 @@ public class JsonSetArgs implements CompositeArgument {
         FphaType(CommandKeyword keyword) {
             this.keyword = keyword;
         }
-
     }
 
     /**
@@ -55,104 +53,41 @@ public class JsonSetArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link JsonSetArgs} and sets {@literal NX}.
-         *
-         * @return new {@link JsonSetArgs} with {@literal NX} set.
-         */
         public static JsonSetArgs nx() {
-            return new JsonSetArgs().nx();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link JsonSetArgs} and sets {@literal XX}.
-         *
-         * @return new {@link JsonSetArgs} with {@literal XX} set.
-         */
         public static JsonSetArgs xx() {
-            return new JsonSetArgs().xx();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link JsonSetArgs} and sets the {@literal FPHA} type.
-         *
-         * @param fphaType the floating-point homogeneous array type.
-         * @return new {@link JsonSetArgs} with {@literal FPHA} type set.
-         * @since 7.6
-         */
         public static JsonSetArgs fpha(FphaType fphaType) {
-            return new JsonSetArgs().fpha(fphaType);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new empty {@link JsonSetArgs}
-         *
-         * @return new {@link JsonSetArgs} with nothing set.
-         */
         public static JsonSetArgs defaults() {
-            return new JsonSetArgs().defaults();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Set the key only if it does not already exist.
-     *
-     * @return {@code this}.
-     */
     public JsonSetArgs nx() {
-
-        this.nx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the key only if it already exists.
-     *
-     * @return {@code this}.
-     */
     public JsonSetArgs xx() {
-
-        this.xx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the floating-point homogeneous array type for encoding numeric arrays.
-     *
-     * @param fphaType the floating-point homogeneous array type.
-     * @return {@code this}.
-     * @since 7.6
-     */
     public JsonSetArgs fpha(FphaType fphaType) {
-
-        this.fphaType = fphaType;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the key only if it already exists.
-     *
-     * @return {@code this}.
-     */
     public JsonSetArgs defaults() {
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (xx) {
-            args.add(CommandKeyword.XX);
-        } else if (nx) {
-            args.add(CommandKeyword.NX);
-        }
-
-        if (fphaType != null) {
-            args.add(CommandKeyword.FPHA);
-            args.add(fphaType.keyword);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

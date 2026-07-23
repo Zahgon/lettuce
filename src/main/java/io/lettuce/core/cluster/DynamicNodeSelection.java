@@ -24,7 +24,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.api.StatefulRedisConnection;
 import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
@@ -49,9 +48,7 @@ class DynamicNodeSelection<API, CMD, K, V> extends AbstractNodeSelection<API, CM
 
     private final Function<StatefulRedisConnection<K, V>, API> apiExtractor;
 
-    public DynamicNodeSelection(ClusterDistributionChannelWriter writer, Predicate<RedisClusterNode> selector,
-            ConnectionIntent connectionIntent, Function<StatefulRedisConnection<K, V>, API> apiExtractor) {
-
+    public DynamicNodeSelection(ClusterDistributionChannelWriter writer, Predicate<RedisClusterNode> selector, ConnectionIntent connectionIntent, Function<StatefulRedisConnection<K, V>, API> apiExtractor) {
         this.selector = selector;
         this.connectionIntent = connectionIntent;
         this.writer = writer;
@@ -60,21 +57,16 @@ class DynamicNodeSelection<API, CMD, K, V> extends AbstractNodeSelection<API, CM
 
     @Override
     protected CompletableFuture<StatefulRedisConnection<K, V>> getConnection(RedisClusterNode redisClusterNode) {
-
-        RedisURI uri = redisClusterNode.getUri();
-        AsyncClusterConnectionProvider async = (AsyncClusterConnectionProvider) writer.getClusterConnectionProvider();
-
-        return async.getConnectionAsync(connectionIntent, uri.getHost(), uri.getPort());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected CompletableFuture<API> getApi(RedisClusterNode redisClusterNode) {
-        return getConnection(redisClusterNode).thenApply(apiExtractor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<RedisClusterNode> nodes() {
-        return writer.getPartitions().stream().filter(selector).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

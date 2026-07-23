@@ -6,7 +6,6 @@ import io.lettuce.core.cluster.api.reactive.RedisClusterReactiveCommands;
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.json.JsonParser;
 import reactor.core.publisher.Mono;
-
 import java.util.function.Supplier;
 
 /**
@@ -16,8 +15,7 @@ import java.util.function.Supplier;
  * @param <V> Value type.
  * @author Mark Paluch
  */
-public class RedisReactiveCommandsImpl<K, V> extends AbstractRedisReactiveCommands<K, V>
-        implements RedisReactiveCommands<K, V>, RedisClusterReactiveCommands<K, V> {
+public class RedisReactiveCommandsImpl<K, V> extends AbstractRedisReactiveCommands<K, V> implements RedisReactiveCommands<K, V>, RedisClusterReactiveCommands<K, V> {
 
     /**
      * Initialize a new instance.
@@ -26,8 +24,7 @@ public class RedisReactiveCommandsImpl<K, V> extends AbstractRedisReactiveComman
      * @param codec the codec for command encoding.
      * @param parser the implementation of the {@link JsonParser} to use
      */
-    public RedisReactiveCommandsImpl(StatefulRedisConnection<K, V> connection, RedisCodec<K, V> codec,
-            Supplier<JsonParser> parser) {
+    public RedisReactiveCommandsImpl(StatefulRedisConnection<K, V> connection, RedisCodec<K, V> codec, Supplier<JsonParser> parser) {
         super(connection, codec, parser);
     }
 
@@ -43,7 +40,6 @@ public class RedisReactiveCommandsImpl<K, V> extends AbstractRedisReactiveComman
 
     @Override
     public StatefulRedisConnection<K, V> getStatefulConnection() {
-        return (StatefulRedisConnection<K, V>) super.getConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

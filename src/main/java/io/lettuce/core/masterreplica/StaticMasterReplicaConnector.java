@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
-
 import reactor.core.publisher.Mono;
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisException;
@@ -58,42 +57,14 @@ class StaticMasterReplicaConnector<K, V> implements MasterReplicaConnector<K, V>
 
     @Override
     public CompletableFuture<StatefulRedisMasterReplicaConnection<K, V>> connectAsync() {
-
-        Map<RedisURI, StatefulRedisConnection<K, V>> initialConnections = new HashMap<>();
-
-        TopologyProvider topologyProvider = new StaticMasterReplicaTopologyProvider(redisClient, redisURIs);
-
-        RedisURI seedNode = redisURIs.iterator().next();
-
-        MasterReplicaTopologyRefresh refresh = new MasterReplicaTopologyRefresh(redisClient, topologyProvider);
-        MasterReplicaConnectionProvider<K, V> connectionProvider = new MasterReplicaConnectionProvider<>(redisClient, codec,
-                seedNode, initialConnections);
-
-        return refresh.getNodes(seedNode).flatMap(nodes -> {
-
-            EventRecorder.getInstance().record(new MasterReplicaTopologyChangedEvent(seedNode, nodes));
-
-            if (nodes.isEmpty()) {
-                return Mono.error(new RedisException(String.format("Cannot determine topology from %s", redisURIs)));
-            }
-
-            return initializeConnection(codec, seedNode, connectionProvider, nodes);
-        }).onErrorMap(ExecutionException.class, Throwable::getCause).toFuture();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Mono<StatefulRedisMasterReplicaConnection<K, V>> initializeConnection(RedisCodec<K, V> codec, RedisURI seedNode,
-            MasterReplicaConnectionProvider<K, V> connectionProvider, List<RedisNodeDescription> nodes) {
-
+    private Mono<StatefulRedisMasterReplicaConnection<K, V>> initializeConnection(RedisCodec<K, V> codec, RedisURI seedNode, MasterReplicaConnectionProvider<K, V> connectionProvider, List<RedisNodeDescription> nodes) {
         connectionProvider.setKnownNodes(nodes);
-
-        MasterReplicaChannelWriter channelWriter = new MasterReplicaChannelWriter(connectionProvider,
-                redisClient.getResources(), redisClient.getOptions());
-
-        StatefulRedisMasterReplicaConnectionImpl<K, V> connection = new StatefulRedisMasterReplicaConnectionImpl<>(
-                channelWriter, codec, seedNode.getTimeout(), redisClient.getOptions().getJsonParser());
+        MasterReplicaChannelWriter channelWriter = new MasterReplicaChannelWriter(connectionProvider, redisClient.getResources(), redisClient.getOptions());
+        StatefulRedisMasterReplicaConnectionImpl<K, V> connection = new StatefulRedisMasterReplicaConnectionImpl<>(channelWriter, codec, seedNode.getTimeout(), redisClient.getOptions().getJsonParser());
         connection.setOptions(redisClient.getOptions());
-
         return Mono.just(connection);
     }
-
 }

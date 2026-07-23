@@ -7,7 +7,6 @@
 package io.lettuce.core.output;
 
 import io.lettuce.core.array.ArrayInfoFull;
-
 import java.util.List;
 import java.util.Map;
 
@@ -30,14 +29,6 @@ public class ArrayInfoFullParser implements ComplexDataParser<ArrayInfoFull> {
 
     @Override
     public ArrayInfoFull parse(ComplexData dynamicData) {
-        List<Object> data = ArrayInfoParser.verifyStructure(dynamicData, "ARINFO FULL");
-
-        if (data == null) {
-            return null;
-        }
-
-        Map<String, Object> map = ArrayInfoParser.toMap(data);
-        return new ArrayInfoFull(map);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

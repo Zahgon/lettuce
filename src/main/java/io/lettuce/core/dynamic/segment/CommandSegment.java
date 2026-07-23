@@ -14,32 +14,19 @@ import io.lettuce.core.internal.LettuceAssert;
  */
 public abstract class CommandSegment {
 
-    /**
-     * Create a constant {@link CommandSegment}.
-     *
-     * @param content must not be empty or {@code null}.
-     * @return the {@link CommandSegment}.
-     */
     public static CommandSegment constant(String content) {
-        return new Constant(content);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a named parameter reference {@link CommandSegment}.
-     *
-     * @param name must not be empty or {@code null}.
-     * @return
-     */
     public static CommandSegment namedParameter(String name) {
-        return new NamedParameter(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CommandSegment indexedParameter(int index) {
-        return new IndexedParameter(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     *
      * @return the command segment in its {@link String representation}
      */
     public abstract String asString();
@@ -61,11 +48,7 @@ public abstract class CommandSegment {
 
     @Override
     public String toString() {
-
-        StringBuffer sb = new StringBuffer();
-        sb.append(getClass().getSimpleName());
-        sb.append(" ").append(asString());
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class Constant extends CommandSegment {
@@ -73,27 +56,24 @@ public abstract class CommandSegment {
         private final String content;
 
         public Constant(String content) {
-
             LettuceAssert.notEmpty(content, "Constant must not be empty");
-
             this.content = content;
         }
 
         @Override
         public String asString() {
-            return content;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean canConsume(Parameter parameter) {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ArgumentContribution contribute(MethodParametersAccessor parametersAccessor) {
-            return new ArgumentContribution(-1, asString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static class NamedParameter extends CommandSegment {
@@ -101,29 +81,24 @@ public abstract class CommandSegment {
         private final String name;
 
         public NamedParameter(String name) {
-
             LettuceAssert.notEmpty(name, "Parameter name must not be empty");
-
             this.name = name;
         }
 
         @Override
         public String asString() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean canConsume(Parameter parameter) {
-            return parameter.getName() != null && parameter.getName().equals(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ArgumentContribution contribute(MethodParametersAccessor parametersAccessor) {
-
-            int index = parametersAccessor.resolveParameterIndex(name);
-            return new ArgumentContribution(index, parametersAccessor.getBindableValue(index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static class IndexedParameter extends CommandSegment {
@@ -131,26 +106,24 @@ public abstract class CommandSegment {
         private final int index;
 
         public IndexedParameter(int index) {
-
             LettuceAssert.isTrue(index >= 0, "Parameter index must be non-negative starting at 0");
             this.index = index;
         }
 
         @Override
         public String asString() {
-            return Integer.toString(index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean canConsume(Parameter parameter) {
-            return parameter.getParameterIndex() == index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ArgumentContribution contribute(MethodParametersAccessor parametersAccessor) {
-            return new ArgumentContribution(index, parametersAccessor.getBindableValue(index));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class ArgumentContribution {
@@ -165,13 +138,11 @@ public abstract class CommandSegment {
         }
 
         public int getParameterIndex() {
-            return parameterIndex;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Object getValue() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

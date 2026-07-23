@@ -20,14 +20,12 @@
 package io.lettuce.core.cluster;
 
 import static io.lettuce.core.event.cluster.AdaptiveRefreshTriggeredEvent.*;
-
 import java.time.Duration;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
-
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.cluster.models.partitions.Partitions;
 import io.lettuce.core.event.cluster.AdaptiveRefreshTriggeredEvent;
@@ -64,9 +62,7 @@ class ClusterTopologyRefreshScheduler implements Runnable, ClusterEventListener 
 
     private final EventExecutorGroup genericWorkerPool;
 
-    ClusterTopologyRefreshScheduler(Supplier<ClusterClientOptions> clientOptions, Supplier<Partitions> partitions,
-            Supplier<CompletionStage<?>> refreshTopology, ClientResources clientResources) {
-
+    ClusterTopologyRefreshScheduler(Supplier<ClusterClientOptions> clientOptions, Supplier<Partitions> partitions, Supplier<CompletionStage<?>> refreshTopology, ClientResources clientResources) {
         this.clientOptions = clientOptions;
         this.partitions = partitions;
         this.clientResources = clientResources;
@@ -75,159 +71,78 @@ class ClusterTopologyRefreshScheduler implements Runnable, ClusterEventListener 
     }
 
     protected void activateTopologyRefreshIfNeeded() {
-
-        ClusterClientOptions options = clientOptions.get();
-        ClusterTopologyRefreshOptions topologyRefreshOptions = options.getTopologyRefreshOptions();
-
-        if (!topologyRefreshOptions.isPeriodicRefreshEnabled() || clusterTopologyRefreshActivated.get()) {
-            return;
-        }
-
-        if (clusterTopologyRefreshActivated.compareAndSet(false, true)) {
-            ScheduledFuture<?> scheduledFuture = genericWorkerPool.scheduleAtFixedRate(this,
-                    options.getRefreshPeriod().toNanos(), options.getRefreshPeriod().toNanos(), TimeUnit.NANOSECONDS);
-            clusterTopologyRefreshFuture.set(scheduledFuture);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Suspend (cancel) periodic topology refresh.
-     */
     public void suspendTopologyRefresh() {
-
-        if (clusterTopologyRefreshActivated.compareAndSet(true, false)) {
-
-            ScheduledFuture<?> scheduledFuture = clusterTopologyRefreshFuture.get();
-
-            try {
-                scheduledFuture.cancel(false);
-                clusterTopologyRefreshFuture.set(null);
-            } catch (Exception e) {
-                logger.debug("Could not cancel Cluster topology refresh", e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isTopologyRefreshInProgress() {
-        return clusterTopologyRefreshTask.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run() {
-
-        logger.debug("ClusterTopologyRefreshScheduler.run()");
-
-        if (isEventLoopActive()) {
-
-            if (!clientOptions.get().isRefreshClusterView()) {
-                logger.debug("Periodic ClusterTopologyRefresh is disabled");
-                return;
-            }
-        } else {
-            logger.debug("Periodic ClusterTopologyRefresh is disabled");
-            return;
-        }
-
-        clientResources.eventExecutorGroup().submit(clusterTopologyRefreshTask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onAskRedirection() {
-
-        if (isEnabled(ClusterTopologyRefreshOptions.RefreshTrigger.ASK_REDIRECT)) {
-            if (indicateTopologyRefreshSignal()) {
-                emitAdaptiveRefreshScheduledEvent(ClusterTopologyRefreshOptions.RefreshTrigger.ASK_REDIRECT);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onMovedRedirection() {
-
-        if (isEnabled(ClusterTopologyRefreshOptions.RefreshTrigger.MOVED_REDIRECT)) {
-            if (indicateTopologyRefreshSignal()) {
-                emitAdaptiveRefreshScheduledEvent(ClusterTopologyRefreshOptions.RefreshTrigger.MOVED_REDIRECT);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onReconnectAttempt(int attempt) {
-
-        if (isEnabled(ClusterTopologyRefreshOptions.RefreshTrigger.PERSISTENT_RECONNECTS)
-                && attempt >= getClusterTopologyRefreshOptions().getRefreshTriggersReconnectAttempts()) {
-            if (indicateTopologyRefreshSignal()) {
-                emitPersistentReconnectAdaptiveRefreshScheduledEvent(attempt);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onUncoveredSlot(int slot) {
-
-        if (isEnabled(ClusterTopologyRefreshOptions.RefreshTrigger.UNCOVERED_SLOT)) {
-            if (indicateTopologyRefreshSignal()) {
-                emitUncoveredSlotAdaptiveRefreshScheduledEvent(slot);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onUnknownNode() {
-
-        if (isEnabled(ClusterTopologyRefreshOptions.RefreshTrigger.UNKNOWN_NODE)) {
-            if (indicateTopologyRefreshSignal()) {
-                emitAdaptiveRefreshScheduledEvent(ClusterTopologyRefreshOptions.RefreshTrigger.UNKNOWN_NODE);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void emitAdaptiveRefreshScheduledEvent(ClusterTopologyRefreshOptions.RefreshTrigger trigger) {
         logger.debug("Adaptive refresh event due to: {}", trigger);
-
         AdaptiveRefreshTriggeredEvent event = new AdaptiveRefreshTriggeredEvent(partitions, this::scheduleRefresh, trigger);
-
         clientResources.eventBus().publish(event);
     }
 
     private void emitPersistentReconnectAdaptiveRefreshScheduledEvent(int attempt) {
-        logger.debug("Adaptive refresh event due to: {} attempt {}",
-                ClusterTopologyRefreshOptions.RefreshTrigger.PERSISTENT_RECONNECTS, attempt);
-
-        AdaptiveRefreshTriggeredEvent event = new PersistentReconnectsAdaptiveRefreshTriggeredEvent(partitions,
-                this::scheduleRefresh, attempt);
-
+        logger.debug("Adaptive refresh event due to: {} attempt {}", ClusterTopologyRefreshOptions.RefreshTrigger.PERSISTENT_RECONNECTS, attempt);
+        AdaptiveRefreshTriggeredEvent event = new PersistentReconnectsAdaptiveRefreshTriggeredEvent(partitions, this::scheduleRefresh, attempt);
         clientResources.eventBus().publish(event);
     }
 
     private void emitUncoveredSlotAdaptiveRefreshScheduledEvent(int slot) {
-        logger.debug("Adaptive refresh event due to: {} for slot {}",
-                ClusterTopologyRefreshOptions.RefreshTrigger.UNCOVERED_SLOT, slot);
-
-        AdaptiveRefreshTriggeredEvent event = new UncoveredSlotAdaptiveRefreshTriggeredEvent(partitions, this::scheduleRefresh,
-                slot);
-
+        logger.debug("Adaptive refresh event due to: {} for slot {}", ClusterTopologyRefreshOptions.RefreshTrigger.UNCOVERED_SLOT, slot);
+        AdaptiveRefreshTriggeredEvent event = new UncoveredSlotAdaptiveRefreshTriggeredEvent(partitions, this::scheduleRefresh, slot);
         clientResources.eventBus().publish(event);
     }
 
     private boolean indicateTopologyRefreshSignal() {
-
         logger.debug("ClusterTopologyRefreshScheduler.indicateTopologyRefreshSignal()");
-
         if (!acquireTimeout()) {
             return false;
         }
-
         return scheduleRefresh();
     }
 
     private boolean scheduleRefresh() {
-
         if (isEventLoopActive()) {
             clientResources.eventExecutorGroup().submit(clusterTopologyRefreshTask);
             return true;
         }
-
         logger.debug("ClusterTopologyRefresh is disabled");
         return false;
     }
@@ -238,43 +153,33 @@ class ClusterTopologyRefreshScheduler implements Runnable, ClusterEventListener 
      * @return false if the worker pool is terminating, shutdown or terminated
      */
     private boolean isEventLoopActive() {
-
         EventExecutorGroup eventExecutors = clientResources.eventExecutorGroup();
         if (eventExecutors.isShuttingDown() || eventExecutors.isShutdown() || eventExecutors.isTerminated()) {
             return false;
         }
-
         return true;
     }
 
     private boolean acquireTimeout() {
-
         Timeout existingTimeout = timeoutRef.get();
-
         if (existingTimeout != null) {
             if (!existingTimeout.isExpired()) {
                 return false;
             }
         }
-
         ClusterTopologyRefreshOptions refreshOptions = getClusterTopologyRefreshOptions();
         Timeout timeout = new Timeout(refreshOptions.getAdaptiveRefreshTimeout());
-
         if (timeoutRef.compareAndSet(existingTimeout, timeout)) {
             return true;
         }
-
         return false;
     }
 
     private ClusterTopologyRefreshOptions getClusterTopologyRefreshOptions() {
-
         ClientOptions clientOptions = this.clientOptions.get();
-
         if (clientOptions instanceof ClusterClientOptions) {
             return ((ClusterClientOptions) clientOptions).getTopologyRefreshOptions();
         }
-
         return FALLBACK_OPTIONS;
     }
 
@@ -297,18 +202,12 @@ class ClusterTopologyRefreshScheduler implements Runnable, ClusterEventListener 
         }
 
         public boolean isExpired() {
-            return expiresMs < System.currentTimeMillis();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long remaining() {
-
-            long diff = expiresMs - System.currentTimeMillis();
-            if (diff > 0) {
-                return diff;
-            }
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static class ClusterTopologyRefreshTask extends AtomicBoolean implements Runnable {
@@ -322,36 +221,11 @@ class ClusterTopologyRefreshScheduler implements Runnable, ClusterEventListener 
         }
 
         public void run() {
-
-            if (compareAndSet(false, true)) {
-                doRun();
-                return;
-            }
-
-            if (logger.isDebugEnabled()) {
-                logger.debug("ClusterTopologyRefreshTask already in progress");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void doRun() {
-
-            if (logger.isDebugEnabled()) {
-                logger.debug("ClusterTopologyRefreshTask requesting partitions");
-            }
-            try {
-                reloadTopologyAsync.get().whenComplete((ignore, throwable) -> {
-
-                    if (throwable != null) {
-                        logger.warn("Cannot refresh Redis Cluster topology", throwable);
-                    }
-
-                    set(false);
-                });
-            } catch (Exception e) {
-                logger.warn("Cannot refresh Redis Cluster topology", e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

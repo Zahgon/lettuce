@@ -20,11 +20,9 @@
 package io.lettuce.core;
 
 import static io.lettuce.core.protocol.CommandKeyword.*;
-
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
@@ -69,385 +67,123 @@ public class SetArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal EX}.
-         *
-         * @param timeout expire time in seconds.
-         * @return new {@link SetArgs} with {@literal EX} enabled.
-         * @see SetArgs#ex(long)
-         */
         public static SetArgs ex(long timeout) {
-            return new SetArgs().ex(timeout);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal EX}.
-         *
-         * @param timeout expire time as duration.
-         * @return new {@link SetArgs} with {@literal EX} enabled.
-         * @see SetArgs#ex(long)
-         * @since 6.1
-         */
         public static SetArgs ex(Duration timeout) {
-            return new SetArgs().ex(timeout);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal EXAT}.
-         *
-         * @param timestamp the timestamp type: posix time in seconds.
-         * @return new {@link SetArgs} with {@literal EXAT} enabled.
-         * @see SetArgs#exAt(long)
-         */
         public static SetArgs exAt(long timestamp) {
-            return new SetArgs().exAt(timestamp);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal EXAT}.
-         *
-         * @param timestamp the timestamp type: posix time in seconds.
-         * @return new {@link SetArgs} with {@literal EXAT} enabled.
-         * @see SetArgs#exAt(Date)
-         * @since 6.1
-         */
         public static SetArgs exAt(Date timestamp) {
-            return new SetArgs().exAt(timestamp);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal EXAT}.
-         *
-         * @param timestamp the timestamp type: posix time in seconds.
-         * @return new {@link SetArgs} with {@literal EXAT} enabled.
-         * @see SetArgs#exAt(Instant)
-         * @since 6.1
-         */
         public static SetArgs exAt(Instant timestamp) {
-            return new SetArgs().exAt(timestamp);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal PX}.
-         *
-         * @param timeout expire time in milliseconds.
-         * @return new {@link SetArgs} with {@literal PX} enabled.
-         * @see SetArgs#px(long)
-         */
         public static SetArgs px(long timeout) {
-            return new SetArgs().px(timeout);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal PX}.
-         *
-         * @param timeout expire time in milliseconds.
-         * @return new {@link SetArgs} with {@literal PX} enabled.
-         * @see SetArgs#px(long)
-         * @since 6.1
-         */
         public static SetArgs px(Duration timeout) {
-            return new SetArgs().px(timeout);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal PXAT}.
-         *
-         * @param timestamp the timestamp type: posix time.
-         * @return new {@link SetArgs} with {@literal PXAT} enabled.
-         * @see SetArgs#pxAt(long)
-         */
         public static SetArgs pxAt(long timestamp) {
-            return new SetArgs().pxAt(timestamp);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal PXAT}.
-         *
-         * @param timestamp the timestamp type: posix time.
-         * @return new {@link SetArgs} with {@literal PXAT} enabled.
-         * @see SetArgs#pxAt(Date)
-         * @since 6.1
-         */
         public static SetArgs pxAt(Date timestamp) {
-            return new SetArgs().pxAt(timestamp);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal PXAT}.
-         *
-         * @param timestamp the timestamp type: posix time.
-         * @return new {@link SetArgs} with {@literal PXAT} enabled.
-         * @see SetArgs#pxAt(Instant)
-         * @since 6.1
-         */
         public static SetArgs pxAt(Instant timestamp) {
-            return new SetArgs().pxAt(timestamp);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal NX}.
-         *
-         * @return new {@link SetArgs} with {@literal NX} enabled.
-         * @see SetArgs#nx()
-         */
         public static SetArgs nx() {
-            return new SetArgs().nx();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal XX}.
-         *
-         * @return new {@link SetArgs} with {@literal XX} enabled.
-         * @see SetArgs#xx()
-         */
         public static SetArgs xx() {
-            return new SetArgs().xx();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} and enable {@literal KEEPTTL}.
-         *
-         * @return new {@link SetArgs} with {@literal KEEPTTL} enabled.
-         * @see SetArgs#keepttl()
-         * @since 5.3
-         */
         public static SetArgs keepttl() {
-            return new SetArgs().keepttl();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SetArgs} with compare condition {@link CompareCondition}
-         *
-         * @param condition the compare condition.
-         * @return new {@link SetArgs} with compare condition {@link CompareCondition}.
-         * @see SetArgs#compareCondition(CompareCondition)
-         * @since 7.1
-         */
         @Experimental
         public static SetArgs compareCondition(CompareCondition condition) {
-            return new SetArgs().compareCondition(condition);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Set the specified expire time, in seconds.
-     *
-     * @param timeout expire time in seconds.
-     * @return {@code this} {@link SetArgs}.
-     */
     public SetArgs ex(long timeout) {
-
-        this.ex = timeout;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire time, in seconds.
-     *
-     * @param timeout expire time in seconds.
-     * @return {@code this} {@link SetArgs}.
-     * @since 6.1
-     */
     public SetArgs ex(Duration timeout) {
-
-        LettuceAssert.notNull(timeout, "Timeout must not be null");
-
-        this.ex = timeout.toMillis() / 1000;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire at time using a posix {@code timestamp}.
-     *
-     * @param timestamp the timestamp type: posix time in seconds.
-     * @return {@code this} {@link SetArgs}.
-     * @since 6.1
-     */
     public SetArgs exAt(long timestamp) {
-
-        this.exAt = timestamp;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire at time using a posix {@code timestamp}.
-     *
-     * @param timestamp the timestamp type: posix time in seconds.
-     * @return {@code this} {@link SetArgs}.
-     * @since 6.1
-     */
     public SetArgs exAt(Date timestamp) {
-
-        LettuceAssert.notNull(timestamp, "Timestamp must not be null");
-
-        return exAt(timestamp.getTime() / 1000);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire at time using a posix {@code timestamp}.
-     *
-     * @param timestamp the timestamp type: posix time in seconds.
-     * @return {@code this} {@link SetArgs}.
-     * @since 6.1
-     */
     public SetArgs exAt(Instant timestamp) {
-
-        LettuceAssert.notNull(timestamp, "Timestamp must not be null");
-
-        return exAt(timestamp.toEpochMilli() / 1000);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire time, in milliseconds.
-     *
-     * @param timeout expire time in milliseconds.
-     * @return {@code this} {@link SetArgs}.
-     */
     public SetArgs px(long timeout) {
-
-        this.px = timeout;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire time, in milliseconds.
-     *
-     * @param timeout expire time in milliseconds.
-     * @return {@code this} {@link SetArgs}.
-     */
     public SetArgs px(Duration timeout) {
-
-        LettuceAssert.notNull(timeout, "Timeout must not be null");
-
-        this.px = timeout.toMillis();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire at time using a posix {@code timestamp}.
-     *
-     * @param timestamp the timestamp type: posix time in milliseconds.
-     * @return {@code this} {@link SetArgs}.
-     * @since 6.1
-     */
     public SetArgs pxAt(long timestamp) {
-
-        this.pxAt = timestamp;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire at time using a posix {@code timestamp}.
-     *
-     * @param timestamp the timestamp type: posix time in milliseconds.
-     * @return {@code this} {@link SetArgs}.
-     * @since 6.1
-     */
     public SetArgs pxAt(Date timestamp) {
-
-        LettuceAssert.notNull(timestamp, "Timestamp must not be null");
-
-        return pxAt(timestamp.getTime());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire at time using a posix {@code timestamp}.
-     *
-     * @param timestamp the timestamp type: posix time in milliseconds.
-     * @return {@code this} {@link SetArgs}.
-     * @since 6.1
-     */
     public SetArgs pxAt(Instant timestamp) {
-
-        LettuceAssert.notNull(timestamp, "Timestamp must not be null");
-
-        return pxAt(timestamp.toEpochMilli());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Only set the key if it does not already exist.
-     *
-     * @return {@code this} {@link SetArgs}.
-     */
     public SetArgs nx() {
-
-        this.nx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the value and retain the existing TTL.
-     *
-     * @return {@code this} {@link SetArgs}.
-     * @since 5.3
-     */
     public SetArgs keepttl() {
-
-        this.keepttl = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Only set the key if it already exists.
-     *
-     * @return {@code this} {@link SetArgs}.
-     */
     public SetArgs xx() {
-
-        this.xx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set a compare condition for the SET operation.
-     *
-     * @param compareCondition the value condition to apply.
-     * @return {@code this} {@link SetArgs}.
-     * @since 7.1
-     */
     @Experimental
     public <V> SetArgs compareCondition(CompareCondition<V> compareCondition) {
-
-        this.compareCondition = compareCondition;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (ex != null) {
-            args.add("EX").add(ex);
-        }
-
-        if (exAt != null) {
-            args.add("EXAT").add(exAt);
-        }
-
-        if (px != null) {
-            args.add("PX").add(px);
-        }
-
-        if (pxAt != null) {
-            args.add("PXAT").add(pxAt);
-        }
-
-        if (nx) {
-            args.add(NX);
-        }
-
-        if (xx) {
-            args.add(XX);
-        }
-
-        if (keepttl) {
-            args.add("KEEPTTL");
-        }
-
-        if (compareCondition != null) {
-            ((CompareCondition<V>) compareCondition).build(args);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

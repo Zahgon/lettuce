@@ -13,16 +13,8 @@ import java.util.Map;
  */
 public interface CacheAccessor<K, V> {
 
-    /**
-     * Obtain a {@link CacheAccessor} for a cache object implementing {@link Map}.
-     *
-     * @param map the cache.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a {@link CacheAccessor} backed by a {@link Map} implementation.
-     */
     static <K, V> CacheAccessor<K, V> forMap(Map<K, V> map) {
-        return new MapCacheAccessor<>(map);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,5 +50,4 @@ public interface CacheAccessor<K, V> {
      * @param key the key whose mapping is to be removed from the cache.
      */
     void evict(K key);
-
 }

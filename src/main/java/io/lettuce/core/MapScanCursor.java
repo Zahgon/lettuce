@@ -15,12 +15,7 @@ public class MapScanCursor<K, V> extends ScanCursor {
 
     private final Map<K, V> map = new LinkedHashMap<>();
 
-    /**
-     *
-     * @return the map result.
-     */
     public Map<K, V> getMap() {
-        return map;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -21,7 +21,6 @@ package io.lettuce.core.protocol;
 
 import static io.lettuce.core.protocol.CommandHandler.*;
 import static io.lettuce.core.protocol.MaintenanceAwareConnectionWatchdog.REBIND_ATTRIBUTE;
-
 import java.io.IOException;
 import java.nio.channels.ClosedChannelException;
 import java.util.ArrayList;
@@ -36,7 +35,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.ConnectionEvents;
 import io.lettuce.core.RedisChannelWriter;
@@ -69,11 +67,9 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
 
     private static final AtomicLong ENDPOINT_COUNTER = new AtomicLong();
 
-    private static final AtomicIntegerFieldUpdater<DefaultEndpoint> QUEUE_SIZE = AtomicIntegerFieldUpdater
-            .newUpdater(DefaultEndpoint.class, "queueSize");
+    private static final AtomicIntegerFieldUpdater<DefaultEndpoint> QUEUE_SIZE = AtomicIntegerFieldUpdater.newUpdater(DefaultEndpoint.class, "queueSize");
 
-    private static final AtomicIntegerFieldUpdater<DefaultEndpoint> STATUS = AtomicIntegerFieldUpdater
-            .newUpdater(DefaultEndpoint.class, "status");
+    private static final AtomicIntegerFieldUpdater<DefaultEndpoint> STATUS = AtomicIntegerFieldUpdater.newUpdater(DefaultEndpoint.class, "status");
 
     private static final int ST_OPEN = 0;
 
@@ -136,10 +132,8 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
      * @param clientResources client resources for this connection, must not be {@code null}.
      */
     public DefaultEndpoint(ClientOptions clientOptions, ClientResources clientResources) {
-
         LettuceAssert.notNull(clientOptions, "ClientOptions must not be null");
         LettuceAssert.notNull(clientOptions, "ClientResources must not be null");
-
         this.clientOptions = clientOptions;
         this.clientResources = clientResources;
         this.reliability = clientOptions.isAutoReconnect() ? Reliability.AT_LEAST_ONCE : Reliability.AT_MOST_ONCE;
@@ -153,169 +147,82 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
 
     @Override
     public void setConnectionFacade(ConnectionFacade connectionFacade) {
-        this.connectionFacade = connectionFacade;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClientResources getClientResources() {
-        return clientResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAutoFlushCommands(boolean autoFlush) {
-        this.autoFlushCommands = autoFlush;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addListener(PushListener listener) {
-        pushListeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeListener(PushListener listener) {
-        pushListeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<PushListener> getPushListeners() {
-        return pushListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V, T> RedisCommand<K, V, T> write(RedisCommand<K, V, T> command) {
-
-        LettuceAssert.notNull(command, "Command must not be null");
-
-        RedisException validation = validateWrite(1);
-        if (validation != null) {
-            command.completeExceptionally(validation);
-            return command;
-        }
-
-        try {
-            sharedLock.incrementWriters();
-
-            if (inActivation) {
-                command = processActivationCommand(command);
-            }
-
-            if (autoFlushCommands) {
-                Channel channel = this.channel;
-                if (isConnected(channel)) {
-                    writeToChannelAndFlush(channel, command);
-                } else {
-                    writeToDisconnectedBuffer(command);
-                }
-
-            } else {
-                writeToBuffer(command);
-            }
-        } finally {
-            sharedLock.decrementWriters();
-            if (debugEnabled) {
-                logger.debug("{} write() done", logPrefix());
-            }
-        }
-
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public <K, V> Collection<RedisCommand<K, V, ?>> write(Collection<? extends RedisCommand<K, V, ?>> commands) {
-
-        LettuceAssert.notNull(commands, "Commands must not be null");
-
-        RedisException validation = validateWrite(commands.size());
-
-        if (validation != null) {
-            commands.forEach(it -> it.completeExceptionally(validation));
-            return (Collection<RedisCommand<K, V, ?>>) commands;
-        }
-
-        try {
-            sharedLock.incrementWriters();
-
-            if (inActivation) {
-                commands = processActivationCommands(commands);
-            }
-
-            if (autoFlushCommands) {
-                Channel channel = this.channel;
-                if (isConnected(channel)) {
-                    writeToChannelAndFlush(channel, commands);
-                } else {
-                    writeToDisconnectedBuffer(commands);
-                }
-
-            } else {
-                writeToBuffer(commands);
-            }
-        } finally {
-            sharedLock.decrementWriters();
-            if (debugEnabled) {
-                logger.debug("{} write() done", logPrefix());
-            }
-        }
-
-        return (Collection<RedisCommand<K, V, ?>>) commands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <K, V, T> RedisCommand<K, V, T> processActivationCommand(RedisCommand<K, V, T> command) {
-
         if (!ActivationCommand.isActivationCommand(command)) {
             return new ActivationCommand<>(command);
         }
-
         return command;
     }
 
-    private <K, V> Collection<RedisCommand<K, V, ?>> processActivationCommands(
-            Collection<? extends RedisCommand<K, V, ?>> commands) {
-
+    private <K, V> Collection<RedisCommand<K, V, ?>> processActivationCommands(Collection<? extends RedisCommand<K, V, ?>> commands) {
         Collection<RedisCommand<K, V, ?>> commandsToReturn = new ArrayList<>(commands.size());
-
         for (RedisCommand<K, V, ?> command : commands) {
-
             if (!ActivationCommand.isActivationCommand(command)) {
                 command = new ActivationCommand<>(command);
             }
-
             commandsToReturn.add(command);
         }
-
         return commandsToReturn;
     }
 
     private RedisException validateWrite(int commands) {
-
         if (isClosed()) {
             return new RedisException("Connection is closed");
         }
-
         final boolean connected = isConnected(this.channel);
         if (usesBoundedQueues()) {
-
             if (QUEUE_SIZE.get(this) + commands > clientOptions.getRequestQueueSize()) {
-                return new RedisException("Request queue size exceeded: " + clientOptions.getRequestQueueSize()
-                        + ". Commands are not accepted until the queue size drops.");
+                return new RedisException("Request queue size exceeded: " + clientOptions.getRequestQueueSize() + ". Commands are not accepted until the queue size drops.");
             }
-
             if (!connected && disconnectedBuffer.size() + commands > clientOptions.getRequestQueueSize()) {
-                return new RedisException("Request queue size exceeded: " + clientOptions.getRequestQueueSize()
-                        + ". Commands are not accepted until the queue size drops.");
+                return new RedisException("Request queue size exceeded: " + clientOptions.getRequestQueueSize() + ". Commands are not accepted until the queue size drops.");
             }
-
             if (connected && commandBuffer.size() + commands > clientOptions.getRequestQueueSize()) {
-                return new RedisException("Command buffer size exceeded: " + clientOptions.getRequestQueueSize()
-                        + ". Commands are not accepted until the queue size drops.");
+                return new RedisException("Command buffer size exceeded: " + clientOptions.getRequestQueueSize() + ". Commands are not accepted until the queue size drops.");
             }
         }
-
         if (!connected && rejectCommandsWhileDisconnected) {
             return new RedisException("Currently not connected. Commands are rejected.");
         }
-
         return null;
     }
 
@@ -324,7 +231,6 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
     }
 
     private void writeToBuffer(Iterable<? extends RedisCommand<?, ?, ?>> commands) {
-
         for (RedisCommand<?, ?, ?> command : commands) {
             writeToBuffer(command);
         }
@@ -337,61 +243,36 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
     }
 
     private void writeToDisconnectedBuffer(RedisCommand<?, ?, ?> command) {
-
         if (connectionError != null) {
             if (debugEnabled) {
-                logger.debug("{} writeToDisconnectedBuffer() Completing command {} due to connection error", logPrefix(),
-                        command);
+                logger.debug("{} writeToDisconnectedBuffer() Completing command {} due to connection error", logPrefix(), command);
             }
             command.completeExceptionally(connectionError);
-
             return;
         }
-
         if (replayFilter.test(command)) {
             if (debugEnabled) {
                 logger.debug("{} writeToDisconnectedBuffer() Filtering out command {}", logPrefix(), command);
             }
             return;
         }
-
         if (debugEnabled) {
             logger.debug("{} writeToDisconnectedBuffer() buffering (disconnected) command {}", logPrefix(), command);
         }
-
         disconnectedBuffer.add(command);
     }
 
     protected <C extends RedisCommand<?, ?, T>, T> void writeToBuffer(C command) {
-
-        if (debugEnabled) {
-            logger.debug("{} writeToBuffer() buffering command {}", logPrefix(), command);
-        }
-
-        if (connectionError != null) {
-
-            if (debugEnabled) {
-                logger.debug("{} writeToBuffer() Completing command {} due to connection error", logPrefix(), command);
-            }
-            command.completeExceptionally(connectionError);
-
-            return;
-        }
-
-        commandBuffer.add(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void writeToChannelAndFlush(Channel channel, RedisCommand<?, ?, ?> command) {
-
         QUEUE_SIZE.incrementAndGet(this);
-
         ChannelFuture channelFuture = channelWriteAndFlush(channel, command);
-
         if (reliability == Reliability.AT_MOST_ONCE) {
             // cancel on exceptions and remove from queue, because there is no housekeeping
             channelFuture.addListener(AtMostOnceWriteListener.newInstance(this, command));
         }
-
         if (reliability == Reliability.AT_LEAST_ONCE) {
             // commands are ok to stay within the queue, reconnect will retrigger them
             channelFuture.addListener(RetryListener.newInstance(this, command));
@@ -399,342 +280,131 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
     }
 
     private void writeToChannelAndFlush(Channel channel, Collection<? extends RedisCommand<?, ?, ?>> commands) {
-
         QUEUE_SIZE.addAndGet(this, commands.size());
-
         if (reliability == Reliability.AT_MOST_ONCE) {
-
             // cancel on exceptions and remove from queue, because there is no housekeeping
             for (RedisCommand<?, ?, ?> command : commands) {
                 channelWrite(channel, command).addListener(AtMostOnceWriteListener.newInstance(this, command));
             }
         }
-
         if (reliability == Reliability.AT_LEAST_ONCE) {
-
             // commands are ok to stay within the queue, reconnect will retrigger them
             for (RedisCommand<?, ?, ?> command : commands) {
                 channelWrite(channel, command).addListener(RetryListener.newInstance(this, command));
             }
         }
-
         channelFlush(channel);
     }
 
     private void channelFlush(Channel channel) {
-
         if (debugEnabled) {
             logger.debug("{} write() channelFlush", logPrefix());
         }
-
         channel.flush();
     }
 
     private ChannelFuture channelWrite(Channel channel, RedisCommand<?, ?, ?> command) {
-
         if (debugEnabled) {
             logger.debug("{} write() channelWrite command {}", logPrefix(), command);
         }
-
         return channel.write(command);
     }
 
     private ChannelFuture channelWriteAndFlush(Channel channel, RedisCommand<?, ?, ?> command) {
-
         if (debugEnabled) {
             logger.debug("{} write() writeAndFlush command {}", logPrefix(), command);
         }
-
         return channel.writeAndFlush(command);
     }
 
     @Override
     public void notifyChannelActive(Channel channel) {
-
-        this.logPrefix = null;
-        this.connectionError = null;
-
-        if (isClosed()) {
-
-            logger.info("{} Closing channel because endpoint is already closed", logPrefix());
-            channel.close();
-            return;
-        }
-
-        if (connectionWatchdog != null) {
-            connectionWatchdog.arm();
-        }
-
-        sharedLock.doExclusive(() -> {
-            this.channel = channel;
-
-            try {
-                // Move queued commands to buffer before issuing any commands because of connection activation.
-                // That's necessary to prepend queued commands first as some commands might get into the queue
-                // after the connection was disconnected. They need to be prepended to the command buffer
-
-                if (debugEnabled) {
-                    logger.debug("{} activateEndpointAndExecuteBufferedCommands {} command(s) buffered", logPrefix(),
-                            disconnectedBuffer.size());
-                }
-
-                if (debugEnabled) {
-                    logger.debug("{} activating endpoint", logPrefix());
-                }
-
-                try {
-                    inActivation = true;
-                    connectionFacade.activated();
-                } finally {
-                    inActivation = false;
-                }
-
-                flushCommands(channel, disconnectedBuffer);
-            } catch (Exception e) {
-
-                if (debugEnabled) {
-                    logger.debug("{} channelActive() ran into an exception", logPrefix());
-                }
-
-                throw e;
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void notifyChannelInactive(Channel channel) {
-
-        if (isClosed()) {
-            Lazy<RedisException> lazy = Lazy.of(() -> new RedisException("Connection closed"));
-            cancelCommands("Connection closed", drainCommands(), it -> it.completeExceptionally(lazy.get()));
-        }
-
-        sharedLock.doExclusive(() -> {
-
-            if (debugEnabled) {
-                logger.debug("{} deactivating endpoint handler", logPrefix());
-            }
-
-            connectionFacade.deactivated();
-        });
-
-        if (this.channel == channel) {
-            this.channel = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void notifyException(Throwable t) {
-
-        if (t instanceof RedisConnectionException && RedisConnectionException.isProtectedMode(t.getMessage())) {
-
-            connectionError = t;
-            doExclusive(this::drainCommands).forEach(cmd -> cmd.completeExceptionally(t));
-        }
-
-        if (!isConnected(this.channel)) {
-            connectionError = t;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void registerConnectionWatchdog(ConnectionWatchdog connectionWatchdog) {
-        this.connectionWatchdog = connectionWatchdog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void flushCommands() {
-        flushCommands(this.channel, commandBuffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void flushCommands(Channel channel, Queue<RedisCommand<?, ?, ?>> queue) {
-
         if (debugEnabled) {
             logger.debug("{} flushCommands()", logPrefix());
         }
-
         if (isConnected(channel)) {
-
             List<RedisCommand<?, ?, ?>> commands = sharedLock.doExclusive(() -> {
-
                 if (queue.isEmpty()) {
                     return Collections.emptyList();
                 }
-
                 return drainCommands(queue);
             });
-
             if (debugEnabled) {
                 logger.debug("{} flushCommands() Flushing {} commands", logPrefix(), commands.size());
             }
-
             if (!commands.isEmpty()) {
                 writeToChannelAndFlush(channel, commands);
             }
         }
     }
 
-    /**
-     * Close the connection.
-     */
     @Override
     public void close() {
-
-        if (debugEnabled) {
-            logger.debug("{} close()", logPrefix());
-        }
-
-        closeAsync().join();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Void> closeAsync() {
-
-        if (debugEnabled) {
-            logger.debug("{} closeAsync()", logPrefix());
-        }
-
-        if (isClosed()) {
-            return closeFuture;
-        }
-
-        if (STATUS.compareAndSet(this, ST_OPEN, ST_CLOSED)) {
-
-            if (connectionWatchdog != null) {
-                connectionWatchdog.prepareClose();
-            }
-
-            cancelBufferedCommands("Close");
-
-            Channel channel = getOpenChannel();
-
-            if (channel != null) {
-                Futures.adapt(channel.close(), closeFuture);
-            } else {
-                closeFuture.complete(null);
-            }
-        }
-
-        return closeFuture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Disconnect the channel.
-     */
     public void disconnect() {
-
-        Channel channel = this.channel;
-
-        if (channel != null && channel.isOpen()) {
-            channel.disconnect();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Channel getOpenChannel() {
-
         Channel channel = this.channel;
-
-        if (channel != null /* && channel.isOpen() is this deliberately omitted? */) {
+        if (channel != null) /* && channel.isOpen() is this deliberately omitted? */
+        {
             return channel;
         }
-
         return null;
     }
 
-    /**
-     * Reset the command-handler to the initial not-connected state.
-     */
     public void initialState() {
-
-        commandBuffer.clear();
-
-        Channel currentChannel = this.channel;
-        if (currentChannel != null) {
-
-            ChannelFuture close = currentChannel.close();
-            if (currentChannel.isOpen()) {
-                close.syncUninterruptibly();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void notifyDrainQueuedCommands(HasQueuedCommands queuedCommands) {
-
-        if (isClosed()) {
-
-            Lazy<RedisException> lazy = Lazy.of(() -> new RedisException("Connection closed"));
-            cancelCommands("Connection closed", queuedCommands.drainQueue(), it -> it.completeExceptionally(lazy.get()));
-            cancelCommands("Connection closed", drainCommands(), it -> it.completeExceptionally(lazy.get()));
-            return;
-        } else if (rejectCommandsWhileDisconnected) {
-
-            Lazy<RedisException> lazy = Lazy.of(() -> new RedisException("Connection disconnected"));
-            cancelCommands("Connection disconnected", queuedCommands.drainQueue(), it -> it.completeExceptionally(lazy.get()));
-            cancelCommands("Connection disconnected", drainCommands(), it -> it.completeExceptionally(lazy.get()));
-            return;
-        }
-
-        sharedLock.doExclusive(() -> {
-
-            Collection<RedisCommand<?, ?, ?>> commands = queuedCommands.drainQueue();
-
-            if (debugEnabled) {
-                logger.debug("{} notifyQueuedCommands adding {} command(s) to buffer", logPrefix(), commands.size());
-            }
-
-            drainCommands(disconnectedBuffer, commands);
-
-            for (RedisCommand<?, ?, ?> command : commands) {
-
-                if (command instanceof DemandAware.Sink) {
-                    ((DemandAware.Sink) command).removeSource();
-                }
-            }
-
-            try {
-                disconnectedBuffer.addAll(commands);
-            } catch (RuntimeException e) {
-
-                if (debugEnabled) {
-                    logger.debug("{} notifyQueuedCommands Queue overcommit. Cannot add all commands to buffer (disconnected).",
-                            logPrefix(), commands.size());
-                }
-                commands.removeAll(disconnectedBuffer);
-
-                for (RedisCommand<?, ?, ?> command : commands) {
-                    command.completeExceptionally(e);
-                }
-            }
-
-            flushCommands(this.channel, disconnectedBuffer);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isClosed() {
-        return STATUS.get(this) == ST_CLOSED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Execute a {@link Supplier} callback guarded by an exclusive lock.
-     *
-     * @param supplier
-     * @param <T>
-     * @return
-     */
     protected <T> T doExclusive(Supplier<T> supplier) {
-        return sharedLock.doExclusive(supplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<RedisCommand<?, ?, ?>> drainCommands() {
-
-        List<RedisCommand<?, ?, ?>> target = new ArrayList<>(disconnectedBuffer.size() + commandBuffer.size());
-
-        drainCommands(disconnectedBuffer, target);
-        drainCommands(commandBuffer, target);
-
-        return target;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -744,17 +414,13 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
      * @return List of commands.
      */
     private static List<RedisCommand<?, ?, ?>> drainCommands(Queue<? extends RedisCommand<?, ?, ?>> source) {
-
         List<RedisCommand<?, ?, ?>> target = new ArrayList<>(source.size());
-
         RedisCommand<?, ?, ?> cmd;
         while ((cmd = source.poll()) != null) {
-
             if (!cmd.isDone() && !ActivationCommand.isActivationCommand(cmd)) {
                 target.add(cmd);
             }
         }
-
         drainCommands(source, target);
         return target;
     }
@@ -765,10 +431,8 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
      * @param source the source queue.
      */
     private static void drainCommands(Queue<? extends RedisCommand<?, ?, ?>> source, Collection<RedisCommand<?, ?, ?>> target) {
-
         RedisCommand<?, ?, ?> cmd;
         while ((cmd = source.poll()) != null) {
-
             if (!cmd.isDone() && !ActivationCommand.isActivationCommand(cmd)) {
                 target.add(cmd);
             }
@@ -779,9 +443,7 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
         cancelCommands(message, doExclusive(this::drainCommands), RedisCommand::cancel);
     }
 
-    private void cancelCommands(String message, Iterable<? extends RedisCommand<?, ?, ?>> toCancel,
-            Consumer<RedisCommand<?, ?, ?>> commandConsumer) {
-
+    private void cancelCommands(String message, Iterable<? extends RedisCommand<?, ?, ?>> toCancel, Consumer<RedisCommand<?, ?, ?>> commandConsumer) {
         for (RedisCommand<?, ?, ?> cmd : toCancel) {
             if (cmd.getOutput() != null) {
                 cmd.getOutput().setError(message);
@@ -791,52 +453,39 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
     }
 
     private boolean isConnected(Channel channel) {
-
         if (channel == null || !channel.isActive()) {
             return false;
         }
-
         if (channel.hasAttr(REBIND_ATTRIBUTE)) {
             return channel.attr(REBIND_ATTRIBUTE).get() != RebindState.STARTED;
         }
-
         return true;
     }
 
     protected String logPrefix() {
-
-        if (logPrefix != null) {
-            return logPrefix;
-        }
-
-        String buffer = "[" + ChannelLogDescriptor.logDescriptor(channel) + ", " + "epid=" + getId() + ']';
-        return logPrefix = buffer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ProtocolVersion getProtocolVersion() {
-        return clientOptions.getProtocolVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getId() {
-        return cachedEndpointId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isRejectCommand(ClientOptions clientOptions) {
-
-        switch (clientOptions.getDisconnectedBehavior()) {
+        switch(clientOptions.getDisconnectedBehavior()) {
             case REJECT_COMMANDS:
                 return true;
-
             case ACCEPT_COMMANDS:
                 return false;
-
             default:
             case DEFAULT:
                 if (!clientOptions.isAutoReconnect()) {
                     return true;
                 }
-
                 return false;
         }
     }
@@ -850,25 +499,12 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
         DefaultEndpoint endpoint;
 
         void dequeue() {
-
-            if (sentCommand != null) {
-                QUEUE_SIZE.decrementAndGet(endpoint);
-            } else {
-                QUEUE_SIZE.addAndGet(endpoint, -sentCommands.size());
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected void complete(Throwable t) {
-
-            if (sentCommand != null) {
-                sentCommand.completeExceptionally(t);
-            } else {
-                for (RedisCommand<?, ?, ?> sentCommand : sentCommands) {
-                    sentCommand.completeExceptionally(t);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class AtMostOnceWriteListener extends ListenerSupport implements ChannelFutureListener {
@@ -877,9 +513,8 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
 
             @Override
             protected AtMostOnceWriteListener newObject(Handle<AtMostOnceWriteListener> handle) {
-                return new AtMostOnceWriteListener(handle);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         };
 
         private final Recycler.Handle<AtMostOnceWriteListener> handle;
@@ -889,50 +524,24 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
         }
 
         static AtMostOnceWriteListener newInstance(DefaultEndpoint endpoint, RedisCommand<?, ?, ?> command) {
-
-            AtMostOnceWriteListener entry = RECYCLER.get();
-
-            entry.endpoint = endpoint;
-            entry.sentCommand = command;
-
-            return entry;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        static AtMostOnceWriteListener newInstance(DefaultEndpoint endpoint,
-                Collection<? extends RedisCommand<?, ?, ?>> commands) {
-
-            AtMostOnceWriteListener entry = RECYCLER.get();
-
-            entry.endpoint = endpoint;
-            entry.sentCommands = commands;
-
-            return entry;
+        static AtMostOnceWriteListener newInstance(DefaultEndpoint endpoint, Collection<? extends RedisCommand<?, ?, ?>> commands) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void operationComplete(ChannelFuture future) {
-
-            try {
-
-                dequeue();
-
-                if (!future.isSuccess() && future.cause() != null) {
-                    complete(future.cause());
-                }
-            } finally {
-                recycle();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void recycle() {
-
             this.endpoint = null;
             this.sentCommand = null;
             this.sentCommands = null;
-
             handle.recycle(this);
         }
-
     }
 
     /**
@@ -944,9 +553,8 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
 
             @Override
             protected RetryListener newObject(Handle<RetryListener> handle) {
-                return new RetryListener(handle);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         };
 
         private final Recycler.Handle<RetryListener> handle;
@@ -956,68 +564,41 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
         }
 
         static RetryListener newInstance(DefaultEndpoint endpoint, RedisCommand<?, ?, ?> command) {
-
-            RetryListener entry = RECYCLER.get();
-
-            entry.endpoint = endpoint;
-            entry.sentCommand = command;
-
-            return entry;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static RetryListener newInstance(DefaultEndpoint endpoint, Collection<? extends RedisCommand<?, ?, ?>> commands) {
-
-            RetryListener entry = RECYCLER.get();
-
-            entry.endpoint = endpoint;
-            entry.sentCommands = commands;
-
-            return entry;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         @Override
         public void operationComplete(Future<Void> future) {
-
-            try {
-                doComplete(future);
-            } finally {
-                recycle();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void doComplete(Future<Void> future) {
-
             Throwable cause = future.cause();
-
             boolean success = future.isSuccess();
             dequeue();
-
             if (success) {
                 return;
             }
-
             if (cause instanceof EncoderException || cause instanceof Error || cause.getCause() instanceof Error) {
                 complete(cause);
                 return;
             }
-
             Channel channel = endpoint.channel;
-
             // Capture values before recycler clears these.
             RedisCommand<?, ?, ?> sentCommand = this.sentCommand;
             Collection<? extends RedisCommand<?, ?, ?>> sentCommands = this.sentCommands;
             potentiallyRequeueCommands(channel, sentCommand, sentCommands);
-
             if (!(cause instanceof ClosedChannelException)) {
-
                 String message = "Unexpected exception during request: {}";
                 InternalLogLevel logLevel = InternalLogLevel.WARN;
-
                 if (cause instanceof IOException && SUPPRESS_IO_EXCEPTION_MESSAGES.contains(cause.getMessage())) {
                     logLevel = InternalLogLevel.DEBUG;
                 }
-
                 logger.log(logLevel, message, cause.toString(), cause);
             }
         }
@@ -1029,23 +610,18 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
          * @param sentCommand
          * @param sentCommands
          */
-        private void potentiallyRequeueCommands(Channel channel, RedisCommand<?, ?, ?> sentCommand,
-                Collection<? extends RedisCommand<?, ?, ?>> sentCommands) {
-
+        private void potentiallyRequeueCommands(Channel channel, RedisCommand<?, ?, ?> sentCommand, Collection<? extends RedisCommand<?, ?, ?>> sentCommands) {
             // do not requeue commands that are done
             if (sentCommand != null && sentCommand.isDone()) {
                 return;
             }
-
             // do not requeue commands that are to be filtered out
             if (this.endpoint.replayFilter.test(sentCommand)) {
                 return;
             }
-
             if (sentCommands != null && sentCommands.stream().allMatch(RedisCommand::isDone)) {
                 return;
             }
-
             if (channel != null) {
                 DefaultEndpoint endpoint = this.endpoint;
                 channel.eventLoop().submit(() -> {
@@ -1057,9 +633,7 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
         }
 
         @SuppressWarnings({ "unchecked", "rawtypes" })
-        private void requeueCommands(RedisCommand<?, ?, ?> sentCommand,
-                Collection<? extends RedisCommand<?, ?, ?>> sentCommands, DefaultEndpoint endpoint) {
-
+        private void requeueCommands(RedisCommand<?, ?, ?> sentCommand, Collection<? extends RedisCommand<?, ?, ?>> sentCommands, DefaultEndpoint endpoint) {
             if (sentCommand != null) {
                 try {
                     endpoint.write(sentCommand);
@@ -1078,17 +652,15 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
         }
 
         private void recycle() {
-
             this.endpoint = null;
             this.sentCommand = null;
             this.sentCommands = null;
-
             handle.recycle(this);
         }
-
     }
 
     private enum Reliability {
+
         AT_MOST_ONCE, AT_LEAST_ONCE
     }
 
@@ -1121,63 +693,26 @@ public class DefaultEndpoint implements RedisChannelWriter, Endpoint, PushHandle
          * @param resolved whether the value handed into the constructor represents a resolved value.
          */
         private Lazy(Supplier<? extends T> supplier, T value, boolean resolved) {
-
             this.supplier = supplier;
             this.value = value;
             this.resolved = resolved;
         }
 
-        /**
-         * Creates a new {@link Lazy} to produce an object lazily.
-         *
-         * @param <T> the type of which to produce an object of eventually.
-         * @param supplier the {@link Supplier} to create the object lazily.
-         * @return
-         */
         public static <T> Lazy<T> of(Supplier<? extends T> supplier) {
-            return new Lazy<>(supplier);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a pre-resolved empty {@link Lazy}.
-         *
-         * @return
-         * @since 2.1
-         */
         @SuppressWarnings("unchecked")
         public static <T> Lazy<T> empty() {
-            return (Lazy<T>) EMPTY;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the value created by the configured {@link Supplier}. Will return the calculated instance for subsequent
-         * lookups.
-         *
-         * @return
-         */
         public T get() {
-
-            T value = getNullable();
-
-            if (value == null) {
-                throw new IllegalStateException("Expected lazy evaluation to yield a non-null value but got null");
-            }
-
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public T getNullable() {
-
-            if (resolved) {
-                return value;
-            }
-
-            this.value = supplier.get();
-            this.resolved = true;
-
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

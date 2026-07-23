@@ -21,46 +21,31 @@ class StaticRedisCredentials implements RedisCredentials {
 
     @Override
     public String getUsername() {
-        return username;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasUsername() {
-        return username != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public char[] getPassword() {
-        return hasPassword() ? Arrays.copyOf(password, password.length) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasPassword() {
-        return password != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof RedisCredentials)) {
-            return false;
-        }
-
-        RedisCredentials that = (RedisCredentials) o;
-
-        if (username != null ? !username.equals(that.getUsername()) : that.getUsername() != null) {
-            return false;
-        }
-        return Arrays.equals(password, that.getPassword());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = username != null ? username.hashCode() : 0;
-        result = 31 * result + Arrays.hashCode(password);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

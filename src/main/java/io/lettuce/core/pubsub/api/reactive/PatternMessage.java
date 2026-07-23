@@ -14,7 +14,6 @@ public class PatternMessage<K, V> {
     private final V message;
 
     /**
-     *
      * @param pattern the pattern
      * @param channel the channel
      * @param message the message
@@ -25,28 +24,15 @@ public class PatternMessage<K, V> {
         this.message = message;
     }
 
-    /**
-     *
-     * @return the pattern
-     */
     public K getPattern() {
-        return pattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the channel
-     */
     public K getChannel() {
-        return channel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the message
-     */
     public V getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

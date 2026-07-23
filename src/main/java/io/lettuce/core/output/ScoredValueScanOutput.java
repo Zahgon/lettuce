@@ -1,7 +1,6 @@
 package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.ScoredValue;
 import io.lettuce.core.ScoredValueScanCursor;
 import io.lettuce.core.codec.RedisCodec;
@@ -26,24 +25,11 @@ public class ScoredValueScanOutput<K, V> extends ScanOutput<K, V, ScoredValueSca
 
     @Override
     protected void setOutput(ByteBuffer bytes) {
-
-        if (!hasValue) {
-            value = codec.decodeValue(bytes);
-            hasValue = true;
-            return;
-        }
-
-        double score = LettuceStrings.toDouble(decodeString(bytes));
-        set(score);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        if (hasValue) {
-            output.getValues().add(ScoredValue.just(number, value));
-        }
-        value = null;
-        hasValue = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

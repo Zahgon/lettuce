@@ -66,43 +66,30 @@ class PackedAggregation implements CumulativeMeasurement {
     }
 
     PackedAggregation copy() {
-        return new PackedAggregation(counts.clone());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void discard(PackedAggregation discarded) {
-
-        counts[TOTAL_FAILED_CALLS_INDEX] -= discarded.counts[FAILED_CALLS_INDEX];
-        counts[TOTAL_CALLS_INDEX] -= discarded.counts[CALLS_INDEX];
-
-        counts[FAILED_CALLS_INDEX] = 0;
-        counts[CALLS_INDEX] = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void record(Outcome outcome) {
-
-        counts[TOTAL_CALLS_INDEX]++;
-        counts[CALLS_INDEX]++;
-
-        if (outcome == Outcome.FAILURE) {
-            counts[TOTAL_FAILED_CALLS_INDEX]++;
-            counts[FAILED_CALLS_INDEX]++;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfFailedCalls() {
-        return counts[TOTAL_FAILED_CALLS_INDEX];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfCalls() {
-        return counts[TOTAL_CALLS_INDEX];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "PackedAggregation{" + "counts=" + Arrays.toString(counts) + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

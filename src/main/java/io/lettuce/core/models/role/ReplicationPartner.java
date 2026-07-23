@@ -1,7 +1,6 @@
 package io.lettuce.core.models.role;
 
 import java.io.Serializable;
-
 import io.lettuce.core.internal.HostAndPort;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -19,7 +18,6 @@ public class ReplicationPartner implements Serializable {
     private long replicationOffset;
 
     public ReplicationPartner() {
-
     }
 
     /**
@@ -34,39 +32,24 @@ public class ReplicationPartner implements Serializable {
         this.replicationOffset = replicationOffset;
     }
 
-    /**
-     *
-     * @return host with port of the replication partner.
-     */
     public HostAndPort getHost() {
-        return host;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the replication offset.
-     */
     public long getReplicationOffset() {
-        return replicationOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHost(HostAndPort host) {
-        LettuceAssert.notNull(host, "Host must not be null");
-        this.host = host;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReplicationOffset(long replicationOffset) {
-        this.replicationOffset = replicationOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [host=").append(host);
-        sb.append(", replicationOffset=").append(replicationOffset);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -28,55 +28,35 @@ public class SpellCheckResult<V> {
     public SpellCheckResult() {
     }
 
-    /**
-     * Get the list of misspelled terms with their suggestions.
-     *
-     * @return the list of misspelled terms
-     */
     public List<MisspelledTerm<V>> getMisspelledTerms() {
-        return misspelledTerms;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if there are any misspelled terms.
-     *
-     * @return {@code true} if there are misspelled terms
-     */
     public boolean hasMisspelledTerms() {
-        return !misspelledTerms.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the number of misspelled terms.
-     *
-     * @return the number of misspelled terms
-     */
     public int getMisspelledTermCount() {
-        return misspelledTerms.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (o == null || getClass() != o.getClass())
-            return false;
-        SpellCheckResult<?> that = (SpellCheckResult<?>) o;
-        return Objects.equals(misspelledTerms, that.misspelledTerms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(misspelledTerms);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "SpellCheckResult{" + "misspelledTerms=" + misspelledTerms + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void addMisspelledTerm(MisspelledTerm<V> vMisspelledTerm) {
-        misspelledTerms.add(vMisspelledTerm);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,62 +81,36 @@ public class SpellCheckResult<V> {
             this.suggestions = suggestions;
         }
 
-        /**
-         * Get the misspelled term.
-         *
-         * @return the misspelled term
-         */
         public V getTerm() {
-            return term;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Get the list of spelling suggestions.
-         *
-         * @return the list of suggestions
-         */
         public List<Suggestion<V>> getSuggestions() {
-            return suggestions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Check if there are any suggestions for this term.
-         *
-         * @return {@code true} if there are suggestions
-         */
         public boolean hasSuggestions() {
-            return suggestions != null && !suggestions.isEmpty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Get the number of suggestions for this term.
-         *
-         * @return the number of suggestions
-         */
         public int getSuggestionCount() {
-            return suggestions != null ? suggestions.size() : 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o)
-                return true;
-            if (o == null || getClass() != o.getClass())
-                return false;
-            MisspelledTerm<?> that = (MisspelledTerm<?>) o;
-            return Objects.equals(term, that.term) && Objects.equals(suggestions, that.suggestions);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(term, suggestions);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "MisspelledTerm{" + "term=" + term + ", suggestions=" + suggestions + '}';
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -181,48 +135,27 @@ public class SpellCheckResult<V> {
             this.suggestion = suggestion;
         }
 
-        /**
-         * Get the suggestion score.
-         * <p>
-         * The score is calculated by dividing the number of documents in which the suggested term exists by the total number of
-         * documents in the index. Results can be normalized by dividing scores by the highest score.
-         * </p>
-         *
-         * @return the suggestion score
-         */
         public double getScore() {
-            return score;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Get the suggested term.
-         *
-         * @return the suggested term
-         */
         public V getSuggestion() {
-            return suggestion;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o)
-                return true;
-            if (o == null || getClass() != o.getClass())
-                return false;
-            Suggestion<?> that = (Suggestion<?>) o;
-            return Double.compare(that.score, score) == 0 && Objects.equals(suggestion, that.suggestion);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(score, suggestion);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "Suggestion{" + "score=" + score + ", suggestion=" + suggestion + '}';
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

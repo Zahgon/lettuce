@@ -4,7 +4,6 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
-
 import io.lettuce.core.RedisFuture;
 import io.lettuce.core.api.StatefulConnection;
 import io.lettuce.core.dynamic.batch.BatchException;
@@ -34,9 +33,7 @@ class BatchExecutableCommand implements ExecutableCommand {
 
     private final boolean async;
 
-    BatchExecutableCommand(CommandMethod commandMethod, CommandFactory commandFactory, Batcher batcher,
-            StatefulConnection<Object, Object> connection) {
-
+    BatchExecutableCommand(CommandMethod commandMethod, CommandFactory commandFactory, Batcher batcher, StatefulConnection<Object, Object> connection) {
         this.commandMethod = commandMethod;
         this.commandFactory = commandFactory;
         this.batcher = batcher;
@@ -47,61 +44,15 @@ class BatchExecutableCommand implements ExecutableCommand {
 
     @Override
     public Object execute(Object[] parameters) throws ExecutionException, InterruptedException {
-
-        RedisCommand<Object, Object, Object> command = commandFactory.createCommand(parameters);
-
-        CommandBatching batching = null;
-        if (this.parameters.hasCommandBatchingIndex()) {
-            batching = (CommandBatching) parameters[this.parameters.getCommandBatchingIndex()];
-        }
-
-        AsyncCommand<Object, Object, Object> asyncCommand = new AsyncCommand<>(command);
-
-        if (async) {
-            batcher.batch(asyncCommand, batching);
-            return asyncCommand;
-        }
-
-        BatchTasks batchTasks = batcher.batch(asyncCommand, batching);
-
-        return synchronize(batchTasks, connection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static Object synchronize(BatchTasks batchTasks, StatefulConnection<Object, Object> connection) {
-
-        if (batchTasks == BatchTasks.EMPTY) {
-            return null;
-        }
-
-        Duration timeout = connection.getTimeout();
-
-        BatchException exception = null;
-        List<RedisCommand<?, ?, ?>> failures = null;
-        for (RedisCommand<?, ?, ?> batchTask : batchTasks) {
-
-            try {
-                Futures.await(timeout, (RedisFuture) batchTask);
-            } catch (Exception e) {
-                if (exception == null) {
-                    failures = new ArrayList<>();
-                    exception = new BatchException(failures);
-                }
-
-                failures.add(batchTask);
-                exception.addSuppressed(e);
-            }
-        }
-
-        if (exception != null) {
-            throw exception;
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandMethod getCommandMethod() {
-        return commandMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

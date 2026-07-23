@@ -22,7 +22,6 @@ package io.lettuce.core.cluster.api.async;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
-
 import io.lettuce.core.KeyScanCursor;
 import io.lettuce.core.KeyValue;
 import io.lettuce.core.MSetExArgs;
@@ -80,24 +79,12 @@ public interface RedisAdvancedClusterAsyncCommands<K, V> extends RedisClusterAsy
     @Deprecated
     StatefulRedisClusterConnection<K, V> getStatefulConnection();
 
-    /**
-     * Select all upstream nodes.
-     *
-     * @return API with asynchronous executed commands on a selection of upstream cluster nodes.
-     * @deprecated since 6.0 in favor of {@link #upstream()}.
-     */
     default AsyncNodeSelection<K, V> masters() {
-        return nodes(redisClusterNode -> redisClusterNode.is(RedisClusterNode.NodeFlag.UPSTREAM));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Select all upstream nodes.
-     *
-     * @return API with asynchronous executed commands on a selection of upstream cluster nodes.
-     * @since 6.0
-     */
     default AsyncNodeSelection<K, V> upstream() {
-        return nodes(redisClusterNode -> redisClusterNode.is(RedisClusterNode.NodeFlag.UPSTREAM));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,39 +107,19 @@ public interface RedisAdvancedClusterAsyncCommands<K, V> extends RedisClusterAsy
      */
     @Deprecated
     default AsyncNodeSelection<K, V> slaves(Predicate<RedisClusterNode> predicate) {
-        return readonly(
-                redisClusterNode -> predicate.test(redisClusterNode) && redisClusterNode.is(RedisClusterNode.NodeFlag.REPLICA));
+        return readonly(redisClusterNode -> predicate.test(redisClusterNode) && redisClusterNode.is(RedisClusterNode.NodeFlag.REPLICA));
     }
 
-    /**
-     * Select all replicas.
-     *
-     * @return API with asynchronous executed commands on a selection of replica cluster nodes.
-     * @since 5.2
-     */
     default AsyncNodeSelection<K, V> replicas() {
-        return readonly(redisClusterNode -> redisClusterNode.is(RedisClusterNode.NodeFlag.REPLICA));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Select all replicas.
-     *
-     * @param predicate Predicate to filter nodes
-     * @return API with asynchronous executed commands on a selection of replica cluster nodes.
-     * @since 5.2
-     */
     default AsyncNodeSelection<K, V> replicas(Predicate<RedisClusterNode> predicate) {
-        return readonly(
-                redisClusterNode -> predicate.test(redisClusterNode) && redisClusterNode.is(RedisClusterNode.NodeFlag.REPLICA));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Select all known cluster nodes.
-     *
-     * @return API with asynchronous executed commands on a selection of all cluster nodes.
-     */
     default AsyncNodeSelection<K, V> all() {
-        return nodes(redisClusterNode -> true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -474,5 +441,4 @@ public interface RedisAdvancedClusterAsyncCommands<K, V> extends RedisClusterAsy
      * @return Long integer-reply the number of found keys.
      */
     RedisFuture<Long> touch(K... keys);
-
 }

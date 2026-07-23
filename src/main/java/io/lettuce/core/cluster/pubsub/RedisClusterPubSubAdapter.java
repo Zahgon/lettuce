@@ -14,47 +14,46 @@ public class RedisClusterPubSubAdapter<K, V> implements RedisClusterPubSubListen
 
     @Override
     public void message(RedisClusterNode node, K channel, V message) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void message(RedisClusterNode node, K pattern, K channel, V message) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void subscribed(RedisClusterNode node, K channel, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void psubscribed(RedisClusterNode node, K pattern, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unsubscribed(RedisClusterNode node, K channel, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void punsubscribed(RedisClusterNode node, K pattern, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void smessage(RedisClusterNode node, K shardChannel, V message) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void ssubscribed(RedisClusterNode node, K channel, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void sunsubscribed(RedisClusterNode node, K channel, long count) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

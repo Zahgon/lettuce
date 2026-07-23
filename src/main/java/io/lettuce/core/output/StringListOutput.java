@@ -3,7 +3,6 @@ package io.lettuce.core.output;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -28,31 +27,21 @@ public class StringListOutput<K, V> extends CommandOutput<K, V, List<String>> im
 
     @Override
     public void set(ByteBuffer bytes) {
-        if (!initialized) {
-            multi(1);
-        }
-
-        subscriber.onNext(output, bytes == null ? null : decodeString(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        if (!initialized) {
-            output = OutputFactory.newList(count);
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSubscriber(Subscriber<String> subscriber) {
-        LettuceAssert.notNull(subscriber, "Subscriber must not be null");
-        this.subscriber = subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Subscriber<String> getSubscriber() {
-        return subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

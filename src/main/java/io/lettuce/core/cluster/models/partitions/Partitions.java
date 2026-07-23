@@ -26,7 +26,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.cluster.SlotHash;
 import io.lettuce.core.internal.LettuceAssert;
@@ -74,129 +73,33 @@ public class Partitions implements Collection<RedisClusterNode> {
 
     private volatile Collection<RedisClusterNode> nodeReadView = Collections.emptyList();
 
-    /**
-     * Create a deep copy of this {@link Partitions} object.
-     *
-     * @return a deep copy of this {@link Partitions} object.
-     */
     @Override
     public Partitions clone() {
-
-        Collection<RedisClusterNode> readView = new ArrayList<>(nodeReadView);
-
-        Partitions copy = new Partitions();
-
-        for (RedisClusterNode node : readView) {
-            copy.addPartition(node.clone());
-        }
-
-        copy.updateCache();
-
-        return copy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve a {@link RedisClusterNode} by its slot number. This method does not distinguish between masters and slaves.
-     *
-     * @param slot the slot hash.
-     * @return the {@link RedisClusterNode} or {@code null} if not found.
-     */
     public RedisClusterNode getPartitionBySlot(int slot) {
-        return slotCache[slot];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve a {@link RedisClusterNode master node} by its slot number
-     *
-     * @param slot the slot hash.
-     * @return the {@link RedisClusterNode} or {@code null} if not found.
-     * @since 6.2
-     */
     public RedisClusterNode getMasterBySlot(int slot) {
-        return masterCache[slot];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve a {@link RedisClusterNode} by its node id.
-     *
-     * @param nodeId the nodeId.
-     * @return the {@link RedisClusterNode} or {@code null} if not found.
-     */
     public RedisClusterNode getPartitionByNodeId(String nodeId) {
-
-        for (RedisClusterNode partition : nodeReadView) {
-            if (partition.getNodeId().equals(nodeId)) {
-                return partition;
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve a {@link RedisClusterNode} by its hostname/port considering node aliases.
-     *
-     * @param host hostname.
-     * @param port port number.
-     * @return the {@link RedisClusterNode} or {@code null} if not found.
-     */
     public RedisClusterNode getPartition(String host, int port) {
-
-        for (RedisClusterNode partition : nodeReadView) {
-
-            RedisURI uri = partition.getUri();
-
-            if (matches(uri, host, port)) {
-                return partition;
-            }
-
-            for (RedisURI redisURI : partition.getAliases()) {
-
-                if (matches(redisURI, host, port)) {
-                    return partition;
-                }
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean matches(RedisURI uri, String host, int port) {
         return uri.getPort() == port && host.equals(uri.getHost());
     }
 
-    /**
-     * Update the partition cache. Updates are necessary after the partition details have changed.
-     */
     public void updateCache() {
-
-        lock.lock();
-        try {
-            if (partitions.isEmpty()) {
-                invalidateCache();
-                return;
-            }
-
-            RedisClusterNode[] slotCache = new RedisClusterNode[SlotHash.SLOT_COUNT];
-            RedisClusterNode[] masterCache = new RedisClusterNode[SlotHash.SLOT_COUNT];
-            List<RedisClusterNode> readView = new ArrayList<>(partitions.size());
-
-            for (RedisClusterNode partition : partitions) {
-
-                readView.add(partition);
-                if (partition.is(RedisClusterNode.NodeFlag.UPSTREAM)) {
-                    partition.forEachSlot(i -> masterCache[i] = partition);
-                }
-
-                partition.forEachSlot(i -> slotCache[i] = partition);
-            }
-
-            this.slotCache = slotCache;
-            this.masterCache = masterCache;
-            this.nodeReadView = Collections.unmodifiableCollection(readView);
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void invalidateCache() {
@@ -205,263 +108,89 @@ public class Partitions implements Collection<RedisClusterNode> {
         this.nodeReadView = Collections.emptyList();
     }
 
-    /**
-     * Returns an iterator over the {@link RedisClusterNode nodes} in this {@link Partitions} from the read-view. The
-     * {@link Iterator} remains consistent during partition updates with the nodes that have been part of the {@link Partitions}
-     * . {@link RedisClusterNode Nodes} added/removed during iteration/after obtaining the {@link Iterator} don't become visible
-     * during iteration but upon the next call to {@link #iterator()}.
-     *
-     * @return an iterator over the {@link RedisClusterNode nodes} in this {@link Partitions} from the read-view.
-     */
     @Override
     public Iterator<RedisClusterNode> iterator() {
-        return nodeReadView.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the internal {@link List} of {@link RedisClusterNode} that holds the partition source. This {@link List} is used
-     * to populate partition caches and should not be used directly and subject to change by refresh processes. Access
-     * (read/write) requires synchronization on {@link #getPartitions()}.
-     *
-     * @return the internal partition source.
-     */
     public List<RedisClusterNode> getPartitions() {
-        return partitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a partition <b>without</b> updating the read view/cache.
-     *
-     * @param partition the partition
-     */
     public void addPartition(RedisClusterNode partition) {
-
-        LettuceAssert.notNull(partition, "Partition must not be null");
-
-        lock.lock();
-        try {
-            invalidateCache();
-            partitions.add(partition);
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the number of elements using the read-view.
-     */
     @Override
     public int size() {
-        return nodeReadView.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link RedisClusterNode} at {@code index}.
-     *
-     * @param index the index
-     * @return the requested element using the read-view.
-     */
     public RedisClusterNode getPartition(int index) {
-        return partitions.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Update partitions and rebuild slot cache.
-     *
-     * @param partitions list of new partitions
-     */
     public void reload(List<RedisClusterNode> partitions) {
-
-        LettuceAssert.noNullElements(partitions, "Partitions must not contain null elements");
-
-        lock.lock();
-        try {
-            this.partitions.clear();
-            this.partitions.addAll(partitions);
-            updateCache();
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this {@link Partitions} contains no elements using the read-view.
-     *
-     * @return {@code true} if this {@link Partitions} contains no elements using the read-view.
-     */
     @Override
     public boolean isEmpty() {
-        return nodeReadView.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this {@link Partitions} contains the specified element.
-     *
-     * @param o the element to check for
-     * @return {@code true} if this {@link Partitions} contains the specified element
-     */
     @Override
     public boolean contains(Object o) {
-        return nodeReadView.contains(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add all {@link RedisClusterNode nodes} from the given collection and update the read-view/caches.
-     *
-     * @param c must not be {@code null}
-     * @return {@code true} if this {@link Partitions} changed as a result of the call
-     */
     @Override
     public boolean addAll(Collection<? extends RedisClusterNode> c) {
-
-        LettuceAssert.noNullElements(c, "Partitions must not contain null elements");
-
-        lock.lock();
-        try {
-            boolean b = partitions.addAll(c);
-            updateCache();
-            return b;
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove all {@link RedisClusterNode nodes} from the {@link Partitions} using elements from the given collection and update
-     * the read-view/caches.
-     *
-     * @param c must not be {@code null}
-     * @return {@code true} if this {@link Partitions} changed as a result of the call
-     */
     @Override
     public boolean removeAll(Collection<?> c) {
-
-        lock.lock();
-        try {
-            boolean b = getPartitions().removeAll(c);
-            updateCache();
-            return b;
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retains only the elements in this {@link Partitions} that are contained in the specified collection (optional
-     * operation)and update the read-view/caches. In other words, removes from this collection all of its elements that are not
-     * contained in the specified collection.
-     *
-     * @param c must not be {@code null}
-     * @return {@code true} if this {@link Partitions} changed as a result of the call
-     */
     @Override
     public boolean retainAll(Collection<?> c) {
-
-        lock.lock();
-        try {
-            boolean b = getPartitions().retainAll(c);
-            updateCache();
-            return b;
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Removes all {@link RedisClusterNode nodes} and update the read-view/caches.
-     */
     @Override
     public void clear() {
-
-        lock.lock();
-        try {
-            getPartitions().clear();
-            updateCache();
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an array containing all the elements in this {@link Partitions} using the read-view.
-     *
-     * @return an array containing all the elements in this {@link Partitions} using the read-view.
-     */
     @Override
     public Object[] toArray() {
-        return nodeReadView.toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an array containing all the elements in this {@link Partitions} using the read-view.
-     *
-     * @param a the array into which the elements of this collection are to be stored, if it is big enough; otherwise, a new
-     *        array of the same runtime type is allocated for this purpose.
-     * @param <T> type of the array to contain the collection
-     * @return an array containing all the elements in this {@link Partitions} using the read-view.
-     */
     @Override
     public <T> T[] toArray(T[] a) {
-        return nodeReadView.toArray(a);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the {@link RedisClusterNode} to this {@link Partitions}.
-     *
-     * @param redisClusterNode must not be {@code null}
-     * @return {@code true} if this {@link Partitions} changed as a result of the call
-     */
     @Override
     public boolean add(RedisClusterNode redisClusterNode) {
-
-        lock.lock();
-        try {
-            LettuceAssert.notNull(redisClusterNode, "RedisClusterNode must not be null");
-
-            boolean add = getPartitions().add(redisClusterNode);
-            updateCache();
-            return add;
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove the element from this {@link Partitions}.
-     *
-     * @param o must not be {@code null}
-     * @return {@code true} if this {@link Partitions} changed as a result of the call
-     */
     @Override
     public boolean remove(Object o) {
-
-        lock.lock();
-        try {
-            boolean remove = getPartitions().remove(o);
-            updateCache();
-            return remove;
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this collection contains all of the elements in the specified collection.
-     *
-     * @param c collection to be checked for containment in this collection, must not be {@code null}
-     * @return
-     */
     @Override
     public boolean containsAll(Collection<?> c) {
-        return nodeReadView.containsAll(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" ").append(partitions);
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

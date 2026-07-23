@@ -20,7 +20,6 @@
 package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.KeyValue;
 import io.lettuce.core.codec.RedisCodec;
 
@@ -44,16 +43,6 @@ public class KeyValueOutput<K, V> extends CommandOutput<K, V, KeyValue<K, V>> {
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        if (bytes != null) {
-            if (!hasKey) {
-                key = codec.decodeKey(bytes);
-                hasKey = true;
-            } else {
-                V value = codec.decodeValue(bytes);
-                output = KeyValue.fromNullable(key, value);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

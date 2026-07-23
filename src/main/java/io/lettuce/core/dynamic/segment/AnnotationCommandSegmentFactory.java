@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
-
 import io.lettuce.core.internal.LettuceStrings;
 import io.lettuce.core.dynamic.CommandMethod;
 import io.lettuce.core.dynamic.annotation.Command;
@@ -30,116 +29,83 @@ public class AnnotationCommandSegmentFactory implements CommandSegmentFactory {
 
     @Override
     public CommandSegments createCommandSegments(CommandMethod commandMethod) {
-
-        if (CommandSegmentParser.INSTANCE.hasCommandString(commandMethod)) {
-            return CommandSegmentParser.INSTANCE.createCommandSegments(commandMethod);
-        }
-
-        LetterCase letterCase = getLetterCase(commandMethod);
-        Strategy strategy = getNamingStrategy(commandMethod);
-
-        List<String> parts = parseMethodName(commandMethod.getName(), strategy);
-        return createCommandSegments(parts, letterCase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CommandSegments createCommandSegments(List<String> parts, LetterCase letterCase) {
-
         List<CommandSegment> segments = new ArrayList<>(parts.size());
-
         for (String part : parts) {
-
             if (letterCase == LetterCase.AS_IS) {
                 segments.add(CommandSegment.constant(part));
             } else {
                 segments.add(CommandSegment.constant(part.toUpperCase()));
             }
         }
-
         return new CommandSegments(segments);
     }
 
     private List<String> parseMethodName(String name, Strategy strategy) {
-
         if (strategy == Strategy.METHOD_NAME) {
             return Collections.singletonList(name);
         }
-
         List<String> parts = new ArrayList<>();
-
         char[] chars = name.toCharArray();
-
         boolean previousUpperCase = false;
         StringBuffer buffer = new StringBuffer(chars.length);
         for (char theChar : chars) {
-
             if (!Character.isUpperCase(theChar)) {
                 buffer.append(theChar);
                 previousUpperCase = false;
                 continue;
-
             }
-
             // Camel hump
             if (!previousUpperCase) {
-
                 if (!LettuceStrings.isEmpty(buffer)) {
-
                     if (strategy == Strategy.DOT) {
                         buffer.append('.');
                     }
-
                     if (strategy == Strategy.SPLIT) {
-
                         parts.add(buffer.toString());
                         buffer = new StringBuffer(chars.length);
                     }
                 }
             }
-
             previousUpperCase = true;
             buffer.append(theChar);
         }
-
         if (LettuceStrings.isNotEmpty(buffer)) {
             parts.add(buffer.toString());
         }
-
         return parts;
     }
 
     private LetterCase getLetterCase(CommandMethod commandMethod) {
-
         if (commandMethod.hasAnnotation(CommandNaming.class)) {
             LetterCase letterCase = commandMethod.getMethod().getAnnotation(CommandNaming.class).letterCase();
             if (letterCase != LetterCase.DEFAULT) {
                 return letterCase;
             }
         }
-
         Class<?> declaringClass = commandMethod.getMethod().getDeclaringClass();
         CommandNaming annotation = declaringClass.getAnnotation(CommandNaming.class);
         if (annotation != null && annotation.letterCase() != LetterCase.DEFAULT) {
             return annotation.letterCase();
         }
-
         return LetterCase.UPPERCASE;
     }
 
     private Strategy getNamingStrategy(CommandMethod commandMethod) {
-
         if (commandMethod.hasAnnotation(CommandNaming.class)) {
             Strategy strategy = commandMethod.getMethod().getAnnotation(CommandNaming.class).strategy();
             if (strategy != Strategy.DEFAULT) {
                 return strategy;
             }
         }
-
         Class<?> declaringClass = commandMethod.getMethod().getDeclaringClass();
         CommandNaming annotation = declaringClass.getAnnotation(CommandNaming.class);
         if (annotation != null && annotation.strategy() != Strategy.DEFAULT) {
             return annotation.strategy();
         }
-
         return Strategy.SPLIT;
     }
 
@@ -149,42 +115,32 @@ public class AnnotationCommandSegmentFactory implements CommandSegmentFactory {
 
         @Override
         public CommandSegments createCommandSegments(CommandMethod commandMethod) {
-            return parse(getCommandString(commandMethod));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private CommandSegments parse(String command) {
-
             String[] split = SPACE.split(command);
-
             LettuceAssert.notEmpty(split, "Command must not be empty");
-
             return getCommandSegments(split);
         }
 
         private CommandSegments getCommandSegments(String[] split) {
-
             List<CommandSegment> segments = new ArrayList<>();
-
             for (String segment : split) {
-
                 if (segment.startsWith(INDEX_BASED_PARAM_START)) {
                     segments.add(parseIndexBasedArgument(segment));
                     continue;
                 }
-
                 if (segment.startsWith(NAME_BASED_PARAM_START)) {
                     segments.add(parseNameBasedArgument(segment));
                     continue;
                 }
-
                 segments.add(CommandSegment.constant(segment));
             }
-
             return new CommandSegments(segments);
         }
 
         private CommandSegment parseIndexBasedArgument(String segment) {
-
             String index = segment.substring(INDEX_BASED_PARAM_START.length());
             return getIndexBasedArgument(index);
         }
@@ -198,21 +154,16 @@ public class AnnotationCommandSegmentFactory implements CommandSegmentFactory {
         }
 
         private String getCommandString(CommandMethod commandMethod) {
-
             Command annotation = commandMethod.getAnnotation(Command.class);
             return annotation.value();
         }
 
         private boolean hasCommandString(CommandMethod commandMethod) {
-
             if (commandMethod.hasAnnotation(Command.class)) {
                 Command annotation = commandMethod.getAnnotation(Command.class);
                 return LettuceStrings.isNotEmpty(annotation.value());
             }
-
             return false;
         }
-
     }
-
 }

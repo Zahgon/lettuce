@@ -4,9 +4,7 @@ import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
-
 import javax.crypto.Cipher;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.netty.buffer.ByteBuf;
 
@@ -37,22 +35,9 @@ public abstract class CipherCodec {
     private CipherCodec() {
     }
 
-    /**
-     * A {@link RedisCodec} that compresses values from a delegating {@link RedisCodec}.
-     *
-     * @param delegate codec used for key-value encoding/decoding, must not be {@code null}.
-     * @param encrypt the {@link CipherSupplier} of encryption {@link Cipher} to use.
-     * @param decrypt the {@link CipherSupplier} of decryption {@link Cipher} to use.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return Cipher codec.
-     */
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public static <K, V> RedisCodec<K, V> forValues(RedisCodec<K, V> delegate, CipherSupplier encrypt, CipherSupplier decrypt) {
-        LettuceAssert.notNull(delegate, "RedisCodec must not be null");
-        LettuceAssert.notNull(encrypt, "Encryption Supplier must not be null");
-        LettuceAssert.notNull(decrypt, "Decryption Supplier must not be null");
-        return (RedisCodec) new CipherCodecWrapper((RedisCodec) delegate, encrypt, decrypt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -65,7 +50,6 @@ public abstract class CipherCodec {
         private CipherSupplier decrypt;
 
         CipherCodecWrapper(RedisCodec<Object, Object> delegate, CipherSupplier encrypt, CipherSupplier decrypt) {
-
             this.delegate = delegate;
             this.encrypt = encrypt;
             this.decrypt = decrypt;
@@ -73,123 +57,58 @@ public abstract class CipherCodec {
 
         @Override
         public Object decodeKey(ByteBuffer bytes) {
-            return delegate.decodeKey(bytes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object decodeValue(ByteBuffer bytes) {
-
-            KeyDescriptor keyDescriptor = KeyDescriptor.from(bytes);
-
-            try {
-                return delegate.decodeValue(doWithCipher(this.decrypt.get(keyDescriptor), bytes));
-            } catch (GeneralSecurityException e) {
-                throw new IllegalStateException(e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void encodeKey(Object key, ByteBuf target) {
-
-            if (delegate instanceof ToByteBufEncoder) {
-                ((ToByteBufEncoder) delegate).encodeKey(key, target);
-                return;
-            }
-
-            target.writeBytes(delegate.encodeKey(key));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void encodeValue(Object value, ByteBuf target) {
-
-            ByteBuf serialized;
-            if (delegate instanceof ToByteBufEncoder) {
-                serialized = target.alloc().buffer(estimateSize(value));
-                ((ToByteBufEncoder) delegate).encodeKey(value, serialized);
-            } else {
-                ByteBuffer byteBuffer = delegate.encodeValue(value);
-                serialized = target.alloc().buffer(byteBuffer.remaining());
-                serialized.writeBytes(byteBuffer);
-            }
-
-            try {
-                KeyDescriptor keyDescriptor = this.encrypt.encryptionKey();
-                Cipher cipher = this.encrypt.get(keyDescriptor);
-
-                keyDescriptor.writeTo(target);
-                doWithCipher(cipher, serialized, target);
-            } catch (GeneralSecurityException e) {
-                throw new IllegalStateException(e);
-            } finally {
-                serialized.release();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int estimateSize(Object keyOrValue) {
-
-            if (delegate instanceof ToByteBufEncoder) {
-                return ((ToByteBufEncoder) delegate).estimateSize(keyOrValue);
-            }
-
-            return /* blocksize */16 + /* avg key descriptor size */8;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ByteBuffer encodeKey(Object key) {
-            return delegate.encodeKey(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ByteBuffer encodeValue(Object value) {
-            try {
-
-                ByteBuffer serialized = delegate.encodeValue(value);
-                KeyDescriptor keyDescriptor = this.encrypt.encryptionKey();
-                Cipher cipher = this.encrypt.get(keyDescriptor);
-
-                ByteBuffer intermediate = ByteBuffer
-                        .allocate(cipher.getOutputSize(serialized.remaining() + 3 + keyDescriptor.name.length + 10));
-
-                keyDescriptor.writeTo(intermediate);
-                intermediate.put(doWithCipher(cipher, serialized));
-                intermediate.flip();
-
-                return intermediate;
-            } catch (GeneralSecurityException e) {
-                throw new IllegalStateException(e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void doWithCipher(Cipher cipher, ByteBuf serialized, ByteBuf target) throws GeneralSecurityException {
-
             ByteBuffer intermediate = ByteBuffer.allocate(cipher.getOutputSize(serialized.readableBytes()));
-
             ByteBuffer buffer = serialized.nioBuffer();
-
             cipher.update(buffer, intermediate);
             cipher.doFinal(buffer, intermediate);
-
             intermediate.flip();
             target.writeBytes(intermediate);
-
             serialized.readerIndex(serialized.writerIndex());
         }
 
         private ByteBuffer doWithCipher(Cipher cipher, ByteBuffer source) throws GeneralSecurityException {
-
             byte[] encrypted = new byte[source.remaining()];
             source.get(encrypted);
-
             byte[] update = cipher.update(encrypted);
             byte[] finalBytes = cipher.doFinal();
-
             ByteBuffer buffer = ByteBuffer.allocate(update.length + finalBytes.length);
             buffer.put(update).put(finalBytes).flip();
-
             return buffer;
         }
-
     }
 
     /**
@@ -208,15 +127,9 @@ public abstract class CipherCodec {
          */
         Cipher get(KeyDescriptor keyDescriptor) throws GeneralSecurityException;
 
-        /**
-         * Returns the latest {@link KeyDescriptor} to use for encryption.
-         *
-         * @return the {@link KeyDescriptor} to use for encryption.
-         */
         default KeyDescriptor encryptionKey() {
-            return KeyDescriptor.unnamed();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -233,136 +146,53 @@ public abstract class CipherCodec {
         private final int version;
 
         private KeyDescriptor(byte[] name, int version) {
-
             for (byte b : name) {
                 if (b == '+' || b == '$') {
-                    throw new IllegalArgumentException(
-                            String.format("Key name %s must not contain plus (+) or dollar ($) characters", new String(name)));
+                    throw new IllegalArgumentException(String.format("Key name %s must not contain plus (+) or dollar ($) characters", new String(name)));
                 }
             }
             this.name = name;
             this.version = version;
         }
 
-        /**
-         * Returns the default {@link KeyDescriptor} that has no specified name.
-         *
-         * @return the default {@link KeyDescriptor}.
-         */
         public static KeyDescriptor unnamed() {
-            return UNNAMED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Create a named {@link KeyDescriptor} without version. Version defaults to zero.
-         *
-         * @param name the key name. Must not contain plus or dollar character.
-         * @return the {@link KeyDescriptor} for {@code name}.
-         */
         public static KeyDescriptor create(String name) {
-            return create(name, 0);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Create a named and versioned {@link KeyDescriptor}.
-         *
-         * @param name the key name. Must not contain plus or dollar character.
-         * @param version the key version.
-         * @return the {@link KeyDescriptor} for {@code name}.
-         */
         public static KeyDescriptor create(String name, int version) {
-            return create(name, version, Charset.defaultCharset());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Create a named and versioned {@link KeyDescriptor} using {@link Charset} to encode {@code name} to its binary
-         * representation.
-         *
-         * @param name the key name. Must not contain plus or dollar character.
-         * @param version the key version.
-         * @param charset must not be {@code null}.
-         * @return the {@link KeyDescriptor} for {@code name}.
-         */
         public static KeyDescriptor create(String name, int version, Charset charset) {
-
-            LettuceAssert.notNull(name, "Name must not be null");
-            LettuceAssert.notNull(charset, "Charset must not be null");
-
-            return new KeyDescriptor(name.getBytes(charset), version);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static KeyDescriptor from(ByteBuffer bytes) {
-
-            int end = -1;
-            int version = -1;
-
-            if (bytes.get() != '$') {
-                throw new IllegalArgumentException("Cannot extract KeyDescriptor. Malformed message header.");
-            }
-
-            int startPosition = bytes.position();
-
-            for (int i = 0; i < bytes.remaining(); i++) {
-                if (bytes.get(bytes.position() + i) == '$') {
-                    end = (bytes.position() - startPosition) + i;
-                    break;
-                }
-
-                if (bytes.get(bytes.position() + i) == '+') {
-                    version = (bytes.position() - startPosition) + i;
-                }
-            }
-
-            if (end == -1 || version == -1) {
-                throw new IllegalArgumentException("Cannot extract KeyDescriptor");
-            }
-
-            byte[] name = new byte[version];
-            bytes.get(name);
-            bytes.get();
-
-            byte[] versionBytes = new byte[end - version - 1];
-            bytes.get(versionBytes);
-            bytes.get(); // skip last char
-
-            return new KeyDescriptor(name, Integer.parseInt(new String(versionBytes)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getVersion() {
-            return version;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the key {@code name} by decoding name bytes using the {@link Charset#defaultCharset() default charset}.
-         *
-         * @return the key name.
-         */
         public String getName() {
-            return getName(Charset.defaultCharset());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the key {@code name} by decoding name bytes using the given {@link Charset}.
-         *
-         * @param charset the {@link Charset} to use to decode the key name, must not be {@code null}.
-         * @return the key name.
-         */
         public String getName(Charset charset) {
-
-            LettuceAssert.notNull(charset, "Charset must not be null");
-            return new String(name, charset);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void writeTo(ByteBuf target) {
-            target.writeByte('$').writeBytes(this.name).writeByte('+').writeBytes(Integer.toString(this.version).getBytes())
-                    .writeByte('$');
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void writeTo(ByteBuffer target) {
-            target.put((byte) '$').put(this.name).put((byte) '+').put(Integer.toString(this.version).getBytes())
-                    .put((byte) '$');
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

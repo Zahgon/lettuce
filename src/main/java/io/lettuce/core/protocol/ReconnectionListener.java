@@ -14,9 +14,8 @@ public interface ReconnectionListener {
 
         @Override
         public void onReconnectAttempt(ConnectionEvents.Reconnect reconnect) {
-
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     };
 
     /**
@@ -25,5 +24,4 @@ public interface ReconnectionListener {
      * @param reconnect the event payload.
      */
     void onReconnectAttempt(ConnectionEvents.Reconnect reconnect);
-
 }

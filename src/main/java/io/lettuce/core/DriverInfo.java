@@ -4,12 +4,10 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core;
 
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.internal.LettuceSets;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -55,63 +53,25 @@ public final class DriverInfo implements Serializable {
         this.upstreamDrivers = Collections.unmodifiableList(upstreamDrivers);
     }
 
-    /**
-     * Creates a new {@link Builder} with default values.
-     * <p>
-     * The default name is "Lettuce" (from {@link LettuceVersion#getName()}).
-     *
-     * @return a new builder instance
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new {@link Builder} initialized with values from an existing {@link DriverInfo}.
-     *
-     * @param driverInfo the existing driver info to copy from, must not be {@code null}
-     * @return a new builder instance initialized with the existing values
-     * @throws IllegalArgumentException if driverInfo is {@code null}
-     */
     public static Builder builder(DriverInfo driverInfo) {
-        LettuceAssert.notNull(driverInfo, "DriverInfo must not be null");
-        return new Builder(driverInfo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the formatted name including upstream drivers.
-     * <p>
-     * If no upstream drivers are present, returns just the name. Otherwise, returns the name followed by upstream drivers in
-     * parentheses, separated by semicolons.
-     * <p>
-     * Examples:
-     * <ul>
-     * <li>{@code "Lettuce"} - no upstream drivers</li>
-     * <li>{@code "Lettuce(spring-data-redis_v3.2.0)"} - one upstream driver</li>
-     * <li>{@code "Lettuce(spring-session_v3.3.0;spring-data-redis_v3.2.0)"} - multiple upstream drivers</li>
-     * </ul>
-     *
-     * @return the formatted name for use in CLIENT SETINFO
-     */
     public String getFormattedName() {
-        if (upstreamDrivers.isEmpty()) {
-            return name;
-        }
-        return String.format("%s(%s)", name, String.join(";", upstreamDrivers));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the base library name without upstream driver information.
-     *
-     * @return the library name
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getFormattedName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,59 +93,17 @@ public final class DriverInfo implements Serializable {
             this.upstreamDrivers = new ArrayList<>(driverInfo.upstreamDrivers);
         }
 
-        /**
-         * Sets the base library name.
-         * <p>
-         * This overrides the default name ("Lettuce"). Use this when you want to completely customise the library
-         * identification.
-         *
-         * @param name the library name, must not be {@code null}
-         * @return this builder
-         * @throws IllegalArgumentException if name is {@code null}
-         */
         public Builder name(String name) {
-            LettuceAssert.notNull(name, "Name must not be null");
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds an upstream driver to the driver information.
-         * <p>
-         * Upstream drivers are prepended to the list, so the most recently added driver appears first in the formatted output.
-         * <p>
-         * The driver name must follow Maven artifactId naming conventions: lowercase letters, digits, hyphens, and underscores
-         * only, starting with a lowercase letter.
-         * <p>
-         * Both values must not contain spaces, newlines, non-printable characters, or brace characters as these would violate
-         * the format of the Redis CLIENT LIST reply.
-         *
-         * @param driverName the name of the upstream driver (e.g., "spring-data-redis"), must not be {@code null}
-         * @param driverVersion the version of the upstream driver (e.g., "3.2.0"), must not be {@code null}
-         * @return this builder
-         * @throws IllegalArgumentException if the driver name or version is {@code null} or has invalid format
-         * @see <a href="https://maven.apache.org/guides/mini/guide-naming-conventions.html">Maven Naming Conventions</a>
-         * @see <a href="https://redis.io/docs/latest/commands/client-setinfo/">CLIENT SETINFO</a>
-         */
         public Builder addUpstreamDriver(String driverName, String driverVersion) {
-            LettuceAssert.notNull(driverName, "Driver name must not be null");
-            LettuceAssert.notNull(driverVersion, "Driver version must not be null");
-            validateDriverName(driverName);
-            validateDriverVersion(driverVersion);
-            String formattedDriverInfo = formatDriverInfo(driverName, driverVersion);
-            this.upstreamDrivers.add(0, formattedDriverInfo);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds and returns a new immutable {@link DriverInfo} instance.
-         *
-         * @return a new DriverInfo instance
-         */
         public DriverInfo build() {
-            return new DriverInfo(name, upstreamDrivers);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -203,8 +121,7 @@ public final class DriverInfo implements Serializable {
     private static void validateDriverName(String driverName) {
         validateNoInvalidCharacters(driverName, "Driver name");
         if (!driverName.matches(DRIVER_NAME_PATTERN)) {
-            throw new IllegalArgumentException(
-                    "Upstream driver name must follow Maven artifactId naming conventions: lowercase letters, digits, hyphens, and underscores only (e.g., 'spring-data-redis', 'lettuce-core')");
+            throw new IllegalArgumentException("Upstream driver name must follow Maven artifactId naming conventions: lowercase letters, digits, hyphens, and underscores only (e.g., 'spring-data-redis', 'lettuce-core')");
         }
     }
 
@@ -235,8 +152,7 @@ public final class DriverInfo implements Serializable {
         for (int i = 0; i < value.length(); i++) {
             char c = value.charAt(i);
             if (c < '!' || c > '~' || BRACES.contains(c)) {
-                throw new IllegalArgumentException(
-                        fieldName + " must not contain spaces, newlines, non-printable characters, or braces");
+                throw new IllegalArgumentException(fieldName + " must not contain spaces, newlines, non-printable characters, or braces");
             }
         }
     }
@@ -244,5 +160,4 @@ public final class DriverInfo implements Serializable {
     private static String formatDriverInfo(String driverName, String driverVersion) {
         return driverName + "_v" + driverVersion;
     }
-
 }

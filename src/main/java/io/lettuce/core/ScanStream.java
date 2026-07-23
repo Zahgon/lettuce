@@ -23,7 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import io.lettuce.core.api.reactive.RedisHashReactiveCommands;
@@ -53,233 +52,82 @@ public abstract class ScanStream {
     private ScanStream() {
     }
 
-    /**
-     * Sequentially iterate over keys in the keyspace. This method uses {@code SCAN} to perform an iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link Flux}.
-     */
     public static <K, V> Flux<K> scan(RedisKeyReactiveCommands<K, V> commands) {
-        return scan(commands, Optional.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over keys in the keyspace. This method uses {@code SCAN} to perform an iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param scanArgs the scan arguments, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link Flux}.
-     */
     public static <K, V> Flux<K> scan(RedisKeyReactiveCommands<K, V> commands, ScanArgs scanArgs) {
-
-        LettuceAssert.notNull(scanArgs, "ScanArgs must not be null");
-
-        return scan(commands, Optional.of(scanArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <K, V> Flux<K> scan(RedisKeyReactiveCommands<K, V> commands, Optional<ScanArgs> scanArgs) {
-
         LettuceAssert.notNull(commands, "RedisKeyCommands must not be null");
-
-        return scanArgs.map(commands::scan).orElseGet(commands::scan)
-                .expand(c -> !c.isFinished() ? scanArgs.map(it -> commands.scan(c, it)).orElseGet(() -> commands.scan(c))
-                        : Mono.empty())
-                .flatMapIterable(KeyScanCursor::getKeys);
+        return scanArgs.map(commands::scan).orElseGet(commands::scan).expand(c -> !c.isFinished() ? scanArgs.map(it -> commands.scan(c, it)).orElseGet(() -> commands.scan(c)) : Mono.empty()).flatMapIterable(KeyScanCursor::getKeys);
     }
 
-    /**
-     * Sequentially iterate over entries in a hash identified by {@code key}. This method uses {@code HSCAN} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the hash to scan.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link Flux}.
-     */
     public static <K, V> Flux<KeyValue<K, V>> hscan(RedisHashReactiveCommands<K, V> commands, K key) {
-        return hscan(commands, key, Optional.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over keys in a hash identified by {@code key}. This method uses {@code HSCAN NOVALUES} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the hash to scan.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link Flux}.
-     * @since 6.4
-     */
     public static <K, V> Flux<K> hscanNovalues(RedisHashReactiveCommands<K, V> commands, K key) {
-        return hscanNovalues(commands, key, Optional.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over entries in a hash identified by {@code key}. This method uses {@code HSCAN} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the hash to scan.
-     * @param scanArgs the scan arguments, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link Flux}.
-     */
     public static <K, V> Flux<KeyValue<K, V>> hscan(RedisHashReactiveCommands<K, V> commands, K key, ScanArgs scanArgs) {
-
-        LettuceAssert.notNull(scanArgs, "ScanArgs must not be null");
-
-        return hscan(commands, key, Optional.of(scanArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over keys in a hash identified by {@code key}. This method uses {@code HSCAN NOVALUES} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the hash to scan.
-     * @param scanArgs the scan arguments, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link Flux}.
-     * @since 6.4
-     */
     public static <K, V> Flux<K> hscanNovalues(RedisHashReactiveCommands<K, V> commands, K key, ScanArgs scanArgs) {
-
-        LettuceAssert.notNull(scanArgs, "ScanArgs must not be null");
-
-        return hscanNovalues(commands, key, Optional.of(scanArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <K, V> Flux<KeyValue<K, V>> hscan(RedisHashReactiveCommands<K, V> commands, K key,
-            Optional<ScanArgs> scanArgs) {
-
+    private static <K, V> Flux<KeyValue<K, V>> hscan(RedisHashReactiveCommands<K, V> commands, K key, Optional<ScanArgs> scanArgs) {
         LettuceAssert.notNull(commands, "RedisHashReactiveCommands must not be null");
         LettuceAssert.notNull(key, "Key must not be null");
-
-        return scanArgs.map(it -> commands.hscan(key, it)).orElseGet(() -> commands.hscan(key))
-                .expand(c -> !c.isFinished()
-                        ? scanArgs.map(it -> commands.hscan(key, c, it)).orElseGet(() -> commands.hscan(key, c))
-                        : Mono.empty())
-                .flatMapIterable(c -> {
-                    List<KeyValue<K, V>> list = new ArrayList<>(c.getMap().size());
-
-                    for (Map.Entry<K, V> kvEntry : c.getMap().entrySet()) {
-                        list.add(KeyValue.fromNullable(kvEntry.getKey(), kvEntry.getValue()));
-                    }
-                    return list;
-                });
+        return scanArgs.map(it -> commands.hscan(key, it)).orElseGet(() -> commands.hscan(key)).expand(c -> !c.isFinished() ? scanArgs.map(it -> commands.hscan(key, c, it)).orElseGet(() -> commands.hscan(key, c)) : Mono.empty()).flatMapIterable(c -> {
+            List<KeyValue<K, V>> list = new ArrayList<>(c.getMap().size());
+            for (Map.Entry<K, V> kvEntry : c.getMap().entrySet()) {
+                list.add(KeyValue.fromNullable(kvEntry.getKey(), kvEntry.getValue()));
+            }
+            return list;
+        });
     }
 
     private static <K, V> Flux<K> hscanNovalues(RedisHashReactiveCommands<K, V> commands, K key, Optional<ScanArgs> scanArgs) {
-
         LettuceAssert.notNull(commands, "RedisHashReactiveCommands must not be null");
         LettuceAssert.notNull(key, "Key must not be null");
-
-        return scanArgs.map(it -> commands.hscanNovalues(key, it)).orElseGet(() -> commands.hscanNovalues(key))
-                .expand(c -> !c.isFinished()
-                        ? scanArgs.map(it -> commands.hscanNovalues(key, c, it)).orElseGet(() -> commands.hscanNovalues(key, c))
-                        : Mono.empty())
-                .flatMapIterable(c -> {
-                    List<K> list = new ArrayList<>(c.getKeys().size());
-                    list.addAll(c.getKeys());
-                    return list;
-                });
+        return scanArgs.map(it -> commands.hscanNovalues(key, it)).orElseGet(() -> commands.hscanNovalues(key)).expand(c -> !c.isFinished() ? scanArgs.map(it -> commands.hscanNovalues(key, c, it)).orElseGet(() -> commands.hscanNovalues(key, c)) : Mono.empty()).flatMapIterable(c -> {
+            List<K> list = new ArrayList<>(c.getKeys().size());
+            list.addAll(c.getKeys());
+            return list;
+        });
     }
 
-    /**
-     * Sequentially iterate over elements in a set identified by {@code key}. This method uses {@code SSCAN} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the set to scan.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link Flux}.
-     */
     public static <K, V> Flux<V> sscan(RedisSetReactiveCommands<K, V> commands, K key) {
-        return sscan(commands, key, Optional.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over elements in a set identified by {@code key}. This method uses {@code SSCAN} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the set to scan.
-     * @param scanArgs the scan arguments, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link Flux}.
-     */
     public static <K, V> Flux<V> sscan(RedisSetReactiveCommands<K, V> commands, K key, ScanArgs scanArgs) {
-
-        LettuceAssert.notNull(scanArgs, "ScanArgs must not be null");
-
-        return sscan(commands, key, Optional.of(scanArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <K, V> Flux<V> sscan(RedisSetReactiveCommands<K, V> commands, K key, Optional<ScanArgs> scanArgs) {
-
         LettuceAssert.notNull(commands, "RedisSetReactiveCommands must not be null");
         LettuceAssert.notNull(key, "Key must not be null");
-
-        return scanArgs.map(it -> commands.sscan(key, it)).orElseGet(() -> commands.sscan(key))
-                .expand(c -> !c.isFinished()
-                        ? scanArgs.map(it -> commands.sscan(key, c, it)).orElseGet(() -> commands.sscan(key, c))
-                        : Mono.empty())
-                .flatMapIterable(ValueScanCursor::getValues);
+        return scanArgs.map(it -> commands.sscan(key, it)).orElseGet(() -> commands.sscan(key)).expand(c -> !c.isFinished() ? scanArgs.map(it -> commands.sscan(key, c, it)).orElseGet(() -> commands.sscan(key, c)) : Mono.empty()).flatMapIterable(ValueScanCursor::getValues);
     }
 
-    /**
-     * Sequentially iterate over elements in a set identified by {@code key}. This method uses {@code SSCAN} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the sorted set to scan.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link Flux}.
-     */
     public static <K, V> Flux<ScoredValue<V>> zscan(RedisSortedSetReactiveCommands<K, V> commands, K key) {
-        return zscan(commands, key, Optional.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sequentially iterate over elements in a set identified by {@code key}. This method uses {@code SSCAN} to perform an
-     * iterative scan.
-     *
-     * @param commands the commands interface, must not be {@code null}.
-     * @param key the sorted set to scan.
-     * @param scanArgs the scan arguments, must not be {@code null}.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return a new {@link Flux}.
-     */
     public static <K, V> Flux<ScoredValue<V>> zscan(RedisSortedSetReactiveCommands<K, V> commands, K key, ScanArgs scanArgs) {
-
-        LettuceAssert.notNull(scanArgs, "ScanArgs must not be null");
-
-        return zscan(commands, key, Optional.of(scanArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <K, V> Flux<ScoredValue<V>> zscan(RedisSortedSetReactiveCommands<K, V> commands, K key,
-            Optional<ScanArgs> scanArgs) {
-
+    private static <K, V> Flux<ScoredValue<V>> zscan(RedisSortedSetReactiveCommands<K, V> commands, K key, Optional<ScanArgs> scanArgs) {
         LettuceAssert.notNull(commands, "RedisSortedSetReactiveCommands must not be null");
         LettuceAssert.notNull(key, "Key must not be null");
-
-        return scanArgs.map(it -> commands.zscan(key, it)).orElseGet(() -> commands.zscan(key))
-                .expand(c -> !c.isFinished()
-                        ? scanArgs.map(it -> commands.zscan(key, c, it)).orElseGet(() -> commands.zscan(key, c))
-                        : Mono.empty())
-                .flatMapIterable(ScoredValueScanCursor::getValues);
+        return scanArgs.map(it -> commands.zscan(key, it)).orElseGet(() -> commands.zscan(key)).expand(c -> !c.isFinished() ? scanArgs.map(it -> commands.zscan(key, c, it)).orElseGet(() -> commands.zscan(key, c)) : Mono.empty()).flatMapIterable(ScoredValueScanCursor::getValues);
     }
-
 }

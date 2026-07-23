@@ -22,44 +22,26 @@ class WildcardTypeInformation<S> extends TypeDiscoverer<S> {
      * @param typeVariableMap must not be {@code null}.
      */
     protected WildcardTypeInformation(WildcardType type, Map<TypeVariable<?>, Type> typeVariableMap) {
-
         super(type, typeVariableMap);
         this.type = type;
     }
 
     @Override
     public boolean isAssignableFrom(TypeInformation<?> target) {
-
-        for (TypeInformation<?> lowerBound : getLowerBounds()) {
-            if (!target.isAssignableFrom(lowerBound)) {
-                return false;
-            }
-        }
-
-        for (TypeInformation<?> upperBound : getUpperBounds()) {
-            if (!upperBound.isAssignableFrom(target)) {
-                return false;
-            }
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TypeInformation<?>> getUpperBounds() {
-        return getBounds(type.getUpperBounds());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TypeInformation<?>> getLowerBounds() {
-        return getBounds(type.getLowerBounds());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<TypeInformation<?>> getBounds(Type[] bounds) {
-
         List<TypeInformation<?>> typeInformations = new ArrayList<>(bounds.length);
-
         Arrays.stream(bounds).map(this::createInfo).forEach(typeInformations::add);
-
         return typeInformations;
     }
-
 }

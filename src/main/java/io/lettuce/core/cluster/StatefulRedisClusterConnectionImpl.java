@@ -21,7 +21,6 @@ package io.lettuce.core.cluster;
 
 import static io.lettuce.core.ClientOptions.DEFAULT_JSON_PARSER;
 import static io.lettuce.core.protocol.CommandType.*;
-
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
 import java.time.Duration;
@@ -32,7 +31,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
-
 import io.lettuce.core.AbstractRedisClient;
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.ConnectionState;
@@ -71,8 +69,7 @@ import reactor.core.publisher.Mono;
  * @author Mark Paluch
  * @since 4.0
  */
-public class StatefulRedisClusterConnectionImpl<K, V> extends RedisChannelHandler<K, V>
-        implements StatefulRedisClusterConnection<K, V> {
+public class StatefulRedisClusterConnectionImpl<K, V> extends RedisChannelHandler<K, V> implements StatefulRedisClusterConnection<K, V> {
 
     private final ClusterPushHandler pushHandler;
 
@@ -98,9 +95,7 @@ public class StatefulRedisClusterConnectionImpl<K, V> extends RedisChannelHandle
      * @param codec Codec used to encode/decode keys and values.
      * @param timeout Maximum time to wait for a response.
      */
-    public StatefulRedisClusterConnectionImpl(RedisChannelWriter writer, ClusterPushHandler pushHandler, RedisCodec<K, V> codec,
-            Duration timeout) {
-
+    public StatefulRedisClusterConnectionImpl(RedisChannelWriter writer, ClusterPushHandler pushHandler, RedisCodec<K, V> codec, Duration timeout) {
         this(writer, pushHandler, codec, timeout, DEFAULT_JSON_PARSER);
     }
 
@@ -113,14 +108,11 @@ public class StatefulRedisClusterConnectionImpl<K, V> extends RedisChannelHandle
      * @param timeout Maximum time to wait for a response.
      * @param parser the JSON parser
      */
-    public StatefulRedisClusterConnectionImpl(RedisChannelWriter writer, ClusterPushHandler pushHandler, RedisCodec<K, V> codec,
-            Duration timeout, Supplier<JsonParser> parser) {
-
+    public StatefulRedisClusterConnectionImpl(RedisChannelWriter writer, ClusterPushHandler pushHandler, RedisCodec<K, V> codec, Duration timeout, Supplier<JsonParser> parser) {
         super(writer, timeout);
         this.pushHandler = pushHandler;
         this.codec = codec;
         this.parser = parser;
-
         this.async = newRedisAdvancedClusterAsyncCommandsImpl();
         this.sync = newRedisAdvancedClusterCommandsImpl();
         this.reactive = newRedisAdvancedClusterReactiveCommandsImpl();
@@ -128,57 +120,55 @@ public class StatefulRedisClusterConnectionImpl<K, V> extends RedisChannelHandle
 
     @Override
     public RedisCodec<K, V> getCodec() {
-        return codec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected RedisAdvancedClusterReactiveCommandsImpl<K, V> newRedisAdvancedClusterReactiveCommandsImpl() {
-        return new RedisAdvancedClusterReactiveCommandsImpl<>((StatefulRedisClusterConnection<K, V>) this, codec, parser);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected RedisAdvancedClusterCommands<K, V> newRedisAdvancedClusterCommandsImpl() {
-        return clusterSyncHandler(RedisAdvancedClusterCommands.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected <T> T clusterSyncHandler(Class<?>... interfaces) {
-        return (T) Proxy.newProxyInstance(AbstractRedisClient.class.getClassLoader(), interfaces, syncInvocationHandler());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected RedisAdvancedClusterAsyncCommandsImpl<K, V> newRedisAdvancedClusterAsyncCommandsImpl() {
-        return new RedisAdvancedClusterAsyncCommandsImpl((StatefulRedisClusterConnection<K, V>) this, codec, parser);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisAdvancedClusterCommands<K, V> sync() {
-        return sync;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected InvocationHandler syncInvocationHandler() {
-        return new ClusterFutureSyncInvocationHandler<>(this, RedisClusterAsyncCommands.class, NodeSelection.class,
-                NodeSelectionCommands.class, async());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisAdvancedClusterAsyncCommands<K, V> async() {
-        return async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisAdvancedClusterReactiveCommands<K, V> reactive() {
-        return reactive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addListener(RedisClusterPushListener listener) {
-        pushHandler.addListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeListener(RedisClusterPushListener listener) {
-        pushHandler.removeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RedisURI lookup(String nodeId) {
-
         for (RedisClusterNode partition : partitions) {
             if (partition.getNodeId().equals(nodeId)) {
                 return partition.getUri();
@@ -189,96 +179,58 @@ public class StatefulRedisClusterConnectionImpl<K, V> extends RedisChannelHandle
 
     @Override
     public StatefulRedisConnection<K, V> getConnection(String nodeId, ConnectionIntent connectionIntent) {
-
-        RedisURI redisURI = lookup(nodeId);
-
-        if (redisURI == null) {
-            throw new RedisException("NodeId " + nodeId + " does not belong to the cluster");
-        }
-
-        return getClusterDistributionChannelWriter().getClusterConnectionProvider().getConnection(connectionIntent, nodeId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(String nodeId,
-            ConnectionIntent connectionIntent) {
-
-        RedisURI redisURI = lookup(nodeId);
-
-        if (redisURI == null) {
-            throw new RedisException("NodeId " + nodeId + " does not belong to the cluster");
-        }
-
-        AsyncClusterConnectionProvider provider = (AsyncClusterConnectionProvider) getClusterDistributionChannelWriter()
-                .getClusterConnectionProvider();
-
-        return provider.getConnectionAsync(connectionIntent, nodeId);
+    public CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(String nodeId, ConnectionIntent connectionIntent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StatefulRedisConnection<K, V> getConnection(String host, int port, ConnectionIntent connectionIntent) {
-
-        return getClusterDistributionChannelWriter().getClusterConnectionProvider().getConnection(connectionIntent, host, port);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(String host, int port,
-            ConnectionIntent connectionIntent) {
-
-        AsyncClusterConnectionProvider provider = (AsyncClusterConnectionProvider) getClusterDistributionChannelWriter()
-                .getClusterConnectionProvider();
-
-        return provider.getConnectionAsync(connectionIntent, host, port);
+    public CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(String host, int port, ConnectionIntent connectionIntent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void activated() {
-        super.activated();
-
-        async.clusterMyId().thenAccept(connectionState::setNodeId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ClusterDistributionChannelWriter getClusterDistributionChannelWriter() {
-        return (ClusterDistributionChannelWriter) super.getChannelWriter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> RedisCommand<K, V, T> dispatch(RedisCommand<K, V, T> command) {
-        return super.dispatch(preProcessCommand(command));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<RedisCommand<K, V, ?>> dispatch(Collection<? extends RedisCommand<K, V, ?>> commands) {
-
-        List<RedisCommand<K, V, ?>> commandsToSend = new ArrayList<>(commands.size());
-        for (RedisCommand<K, V, ?> command : commands) {
-            commandsToSend.add(preProcessCommand(command));
-        }
-
-        return super.dispatch(commandsToSend);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> RedisCommand<K, V, T> preProcessCommand(RedisCommand<K, V, T> command) {
-
         RedisCommand<K, V, T> local = command;
-
         if (local.getType().toString().equals(AUTH.name())) {
             local = attachOnComplete(local, status -> {
                 if (status.equals("OK")) {
                     List<char[]> args = CommandArgsAccessor.getCharArrayArguments(command.getArgs());
-
                     if (!args.isEmpty()) {
                         this.connectionState.setUserNamePassword(args);
                     } else {
-
                         List<String> stringArgs = CommandArgsAccessor.getStringArguments(command.getArgs());
-                        this.connectionState
-                                .setUserNamePassword(stringArgs.stream().map(String::toCharArray).collect(Collectors.toList()));
+                        this.connectionState.setUserNamePassword(stringArgs.stream().map(String::toCharArray).collect(Collectors.toList()));
                     }
                 }
             });
         }
-
         if (local.getType().toString().equals(READONLY.name())) {
             local = attachOnComplete(local, status -> {
                 if (status.equals("OK")) {
@@ -286,7 +238,6 @@ public class StatefulRedisClusterConnectionImpl<K, V> extends RedisChannelHandle
                 }
             });
         }
-
         if (local.getType().toString().equals(READWRITE.name())) {
             local = attachOnComplete(local, status -> {
                 if (status.equals("OK")) {
@@ -298,7 +249,6 @@ public class StatefulRedisClusterConnectionImpl<K, V> extends RedisChannelHandle
     }
 
     private <T> RedisCommand<K, V, T> attachOnComplete(RedisCommand<K, V, T> command, Consumer<T> consumer) {
-
         if (command instanceof CompleteableCommand) {
             CompleteableCommand<T> completeable = (CompleteableCommand<T>) command;
             completeable.onComplete(consumer);
@@ -307,39 +257,25 @@ public class StatefulRedisClusterConnectionImpl<K, V> extends RedisChannelHandle
     }
 
     public void setPartitions(Partitions partitions) {
-
-        LettuceAssert.notNull(partitions, "Partitions must not be null");
-
-        this.partitions = partitions;
-
-        String nodeId = connectionState.getNodeId();
-        if (nodeId != null && expireStaleConnections()) {
-
-            if (partitions.getPartitionByNodeId(nodeId) == null) {
-                getClusterDistributionChannelWriter().disconnectDefaultEndpoint();
-            }
-        }
-
-        getClusterDistributionChannelWriter().setPartitions(partitions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Partitions getPartitions() {
-        return partitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setReadFrom(ReadFrom readFrom) {
-        LettuceAssert.notNull(readFrom, "ReadFrom must not be null");
-        getClusterDistributionChannelWriter().setReadFrom(readFrom);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReadFrom getReadFrom() {
-        return getClusterDistributionChannelWriter().getReadFrom();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ConnectionState getConnectionState() {
-        return connectionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class ClusterConnectionState extends ConnectionState {
@@ -348,39 +284,35 @@ public class StatefulRedisClusterConnectionImpl<K, V> extends RedisChannelHandle
 
         @Override
         protected void setUserNamePassword(List<char[]> args) {
-            super.setUserNamePassword(args);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected void setDb(int db) {
-            super.setDb(db);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected void setReadOnly(boolean readOnly) {
-            super.setReadOnly(readOnly);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getNodeId() {
-            return nodeId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setNodeId(String nodeId) {
-            this.nodeId = nodeId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private boolean expireStaleConnections() {
-
         ClusterClientOptions options = getClusterClientOptions();
         return options == null || options.isCloseStaleConnections();
     }
 
     private ClusterClientOptions getClusterClientOptions() {
-
         ClientOptions options = getOptions();
         return options instanceof ClusterClientOptions ? (ClusterClientOptions) options : null;
     }
-
 }

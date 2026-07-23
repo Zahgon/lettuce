@@ -7,7 +7,7 @@ import java.util.function.Function;
 
 /**
  * Command output that can transform the output from an underlying command output by applying a mapping function.
- * 
+ *
  * @author Mark Paluch
  * @since 6.3
  */
@@ -26,97 +26,93 @@ public class TransformingOutput<K, V, S, T> extends CommandOutput<K, V, T> {
         this.accessor = new TransformingAccessor(delegate);
     }
 
-    /**
-     * Create a new transforming output.
-     */
-    public static <K, V, S, T> CommandOutput<K, V, T> transform(CommandOutput<K, V, S> delegate,
-            Function<TransformingAccessor, T> mappingFunction) {
-        return new TransformingOutput<>(delegate, mappingFunction);
+    public static <K, V, S, T> CommandOutput<K, V, T> transform(CommandOutput<K, V, S> delegate, Function<TransformingAccessor, T> mappingFunction) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(ByteBuffer bytes) {
-        delegate.set(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSingle(ByteBuffer bytes) {
-        delegate.setSingle(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBigNumber(ByteBuffer bytes) {
-        delegate.setBigNumber(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(long integer) {
-        delegate.set(integer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        delegate.set(number);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(boolean value) {
-        delegate.set(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setError(ByteBuffer error) {
-        delegate.setError(error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setError(String error) {
-        delegate.setError(error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasError() {
-        return delegate.hasError();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getError() {
-        return delegate.getError();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T get() {
-        return mappingFunction.apply(accessor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete(int depth) {
-        delegate.complete(depth);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-        delegate.multi(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multiArray(int count) {
-        delegate.multiArray(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multiPush(int count) {
-        delegate.multiPush(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multiMap(int count) {
-        delegate.multiMap(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multiSet(int count) {
-        delegate.multiSet(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,48 +127,20 @@ public class TransformingOutput<K, V, S, T> extends CommandOutput<K, V, T> {
             this.delegate = delegate;
         }
 
-        /**
-         * Obtain the output as inferred type.
-         * 
-         * @return
-         * @param <T>
-         */
         public <T> T get() {
-            return (T) delegate.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Obtain the output as {@link Map}.
-         * 
-         * @return
-         * @param <K>
-         * @param <V>
-         */
         public <K, V> Map<K, V> map() {
-            return (Map) delegate.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Obtain the output as {@link List}.
-         * 
-         * @return
-         * @param <T>
-         */
         public <T> List<T> list() {
-            return (List) delegate.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Obtain an item by {@code index} from the underlying output {@link List}.
-         * 
-         * @param index
-         * @return
-         * @param <T>
-         */
         public <T> T item(int index) {
-            return (T) list().get(index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

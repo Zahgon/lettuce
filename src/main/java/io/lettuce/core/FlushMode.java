@@ -20,7 +20,6 @@
 package io.lettuce.core;
 
 import java.nio.charset.StandardCharsets;
-
 import io.lettuce.core.protocol.ProtocolKeyword;
 
 /**
@@ -35,7 +34,6 @@ public enum FlushMode implements ProtocolKeyword {
      * flushes synchronously
      */
     SYNC,
-
     /**
      * flushes asynchronously
      */
@@ -49,7 +47,6 @@ public enum FlushMode implements ProtocolKeyword {
 
     @Override
     public byte[] getBytes() {
-        return bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

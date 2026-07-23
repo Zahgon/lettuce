@@ -4,13 +4,10 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search.arguments;
 
 import io.lettuce.core.protocol.CommandArgs;
-
 import java.util.Optional;
-
 import static io.lettuce.core.protocol.CommandKeyword.*;
 
 /**
@@ -37,62 +34,35 @@ public class TagFieldArgs<K> extends FieldArgs<K> {
 
     private boolean withSuffixTrie;
 
-    /**
-     * Create a new {@link TagFieldArgs} using the builder pattern.
-     * 
-     * @param <K> Key type
-     * @return a new {@link Builder}
-     */
     public static <K> Builder<K> builder() {
-        return new Builder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFieldType() {
-        return "TAG";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the separator for tag fields.
-     *
-     * @return the separator
-     */
     public Optional<String> getSeparator() {
-        return separator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if the field is case sensitive.
-     *
-     * @return true if case sensitive
-     */
     public boolean isCaseSensitive() {
-        return caseSensitive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if suffix trie is enabled.
-     *
-     * @return true if suffix trie is enabled
-     */
     public boolean isWithSuffixTrie() {
-        return withSuffixTrie;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void buildTypeSpecificArgs(CommandArgs<K, ?> args) {
-        separator.ifPresent(s -> args.add(SEPARATOR).add(s));
-        if (caseSensitive) {
-            args.add(CASESENSITIVE);
-        }
-        if (withSuffixTrie) {
-            args.add(WITHSUFFIXTRIE);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for {@link TagFieldArgs}.
-     * 
+     *
      * @param <K> Key type
      */
     public static class Builder<K> extends FieldArgs.Builder<K, TagFieldArgs<K>, Builder<K>> {
@@ -101,40 +71,16 @@ public class TagFieldArgs<K> extends FieldArgs<K> {
             super(new TagFieldArgs<>());
         }
 
-        /**
-         * The separator for TAG attributes. The default separator is a comma.
-         *
-         * @param separator the separator for tag fields
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> separator(String separator) {
-            instance.separator = Optional.of(separator);
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Keeps the original letter cases of the tags. If not specified, the characters are converted to lowercase. Works with
-         * TAG attributes.
-         *
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> caseSensitive() {
-            instance.caseSensitive = true;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * For TAG attributes, keeps a suffix trie with all terms which match the suffix. It is used to optimize contains
-         * (*foo*) and suffix (*foo) queries. Otherwise, a brute-force search on the trie is performed. If the suffix trie
-         * exists for some fields, these queries will be disabled for other fields.
-         *
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> withSuffixTrie() {
-            instance.withSuffixTrie = true;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

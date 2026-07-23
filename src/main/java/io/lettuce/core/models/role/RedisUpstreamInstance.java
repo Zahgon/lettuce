@@ -3,7 +3,6 @@ package io.lettuce.core.models.role;
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -34,17 +33,13 @@ public class RedisUpstreamInstance implements RedisInstance, Serializable {
         this.replicas = replicas;
     }
 
-    /**
-     *
-     * @return always {@link Role#UPSTREAM}
-     */
     @Override
     public Role getRole() {
-        return Role.UPSTREAM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getReplicationOffset() {
-        return replicationOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Deprecated
@@ -53,11 +48,11 @@ public class RedisUpstreamInstance implements RedisInstance, Serializable {
     }
 
     public List<ReplicationPartner> getReplicas() {
-        return replicas;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReplicationOffset(long replicationOffset) {
-        this.replicationOffset = replicationOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Deprecated
@@ -66,18 +61,11 @@ public class RedisUpstreamInstance implements RedisInstance, Serializable {
     }
 
     public void setReplicas(List<ReplicationPartner> replicas) {
-        LettuceAssert.notNull(replicas, "Replicas must not be null");
-        this.replicas = replicas;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [replicationOffset=").append(replicationOffset);
-        sb.append(", replicas=").append(replicas);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

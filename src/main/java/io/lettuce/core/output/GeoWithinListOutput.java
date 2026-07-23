@@ -1,10 +1,8 @@
 package io.lettuce.core.output;
 
 import static java.lang.Double.*;
-
 import java.nio.ByteBuffer;
 import java.util.List;
-
 import io.lettuce.core.GeoCoordinates;
 import io.lettuce.core.GeoWithin;
 import io.lettuce.core.codec.RedisCodec;
@@ -15,8 +13,7 @@ import io.lettuce.core.internal.LettuceAssert;
  *
  * @author Mark Paluch
  */
-public class GeoWithinListOutput<K, V> extends CommandOutput<K, V, List<GeoWithin<V>>>
-        implements StreamingOutput<GeoWithin<V>> {
+public class GeoWithinListOutput<K, V> extends CommandOutput<K, V, List<GeoWithin<V>>> implements StreamingOutput<GeoWithin<V>> {
 
     private V member;
 
@@ -52,79 +49,31 @@ public class GeoWithinListOutput<K, V> extends CommandOutput<K, V, List<GeoWithi
 
     @Override
     public void set(long integer) {
-
-        if (!hasMember) {
-            member = (V) (Long) integer;
-            hasMember = true;
-            return;
-        }
-
-        if (withHash) {
-            geohash = integer;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        if (!hasMember) {
-            member = codec.decodeValue(bytes);
-            hasMember = true;
-            return;
-        }
-
-        double value = (bytes == null) ? 0 : parseDouble(decodeString(bytes));
-        set(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-
-        if (withDistance) {
-            if (!hasDistance) {
-                distance = number;
-                hasDistance = true;
-                return;
-            }
-        }
-
-        if (withCoordinates) {
-            if (!hasX) {
-                x = number;
-                hasX = true;
-                return;
-            }
-
-            coordinates = new GeoCoordinates(x, number);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete(int depth) {
-
-        if (depth == 1) {
-            subscriber.onNext(output, new GeoWithin<V>(member, distance, geohash, coordinates));
-
-            member = null;
-            hasMember = false;
-            distance = null;
-            hasDistance = false;
-            geohash = null;
-            coordinates = null;
-            x = null;
-            hasX = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSubscriber(Subscriber<GeoWithin<V>> subscriber) {
-        LettuceAssert.notNull(subscriber, "Subscriber must not be null");
-        this.subscriber = subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Subscriber<GeoWithin<V>> getSubscriber() {
-        return subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

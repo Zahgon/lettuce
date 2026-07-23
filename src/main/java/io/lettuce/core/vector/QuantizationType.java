@@ -30,7 +30,6 @@ public enum QuantizationType {
      * Corresponds to the {@code NOQUANT} option in Redis commands.
      */
     NO_QUANTIZATION(CommandKeyword.NOQUANT.toString()),
-
     /**
      * Binary quantization. Vectors are stored as binary values (1 bit per dimension).
      * <p>
@@ -40,7 +39,6 @@ public enum QuantizationType {
      * Corresponds to the {@code BIN} option in Redis commands.
      */
     BINARY(CommandKeyword.BIN.toString()),
-
     /**
      * Signed 8-bit quantization. Vectors are stored as 8-bit integers.
      * <p>
@@ -62,13 +60,7 @@ public enum QuantizationType {
         this.keyword = keyword;
     }
 
-    /**
-     * Gets the command keyword string used in Redis commands for this quantization type.
-     *
-     * @return the command keyword string
-     */
     public String getKeyword() {
-        return keyword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

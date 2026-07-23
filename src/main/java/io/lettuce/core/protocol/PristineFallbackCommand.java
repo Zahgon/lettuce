@@ -3,7 +3,6 @@ package io.lettuce.core.protocol;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
-
 import io.lettuce.core.codec.StringCodec;
 import io.lettuce.core.output.CommandOutput;
 import io.netty.buffer.ByteBuf;
@@ -27,50 +26,52 @@ class PristineFallbackCommand implements RedisCommand<String, String, List<Strin
 
     @Override
     public CommandOutput<String, String, List<String>> getOutput() {
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete() {
-        complete = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void cancel() {
-        complete = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandArgs<String, String> getArgs() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean completeExceptionally(Throwable throwable) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProtocolKeyword getType() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void encode(ByteBuf buf) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCancelled() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDone() {
-        return complete;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setOutput(CommandOutput<String, String, List<String>> output) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class FallbackOutput extends CommandOutput<String, String, List<String>> {
@@ -81,14 +82,12 @@ class PristineFallbackCommand implements RedisCommand<String, String, List<Strin
 
         @Override
         public void set(ByteBuffer bytes) {
-            output.add(bytes != null ? codec.decodeKey(bytes) : null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void set(long integer) {
-            output.add("" + integer);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

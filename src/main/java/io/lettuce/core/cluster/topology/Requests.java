@@ -4,7 +4,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
-
 import io.lettuce.core.RedisURI;
 
 /**
@@ -25,36 +24,22 @@ class Requests {
     }
 
     protected void addRequest(RedisURI redisURI, TimedAsyncCommand<String, String, String> command) {
-        rawViews.put(redisURI, command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a marker future that completes when all of the futures in this {@link Requests} complete. The marker never fails
-     * exceptionally but signals completion only.
-     *
-     * @return
-     */
     public CompletableFuture<Void> allCompleted() {
-        return CompletableFuture.allOf(rawViews.values().stream().map(it -> it.exceptionally(throwable -> "ignore"))
-                .toArray(CompletableFuture[]::new));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Set<RedisURI> nodes() {
-        return rawViews.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected TimedAsyncCommand<String, String, String> getRequest(RedisURI redisURI) {
-        return rawViews.get(redisURI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Requests mergeWith(Requests requests) {
-
-        Map<RedisURI, TimedAsyncCommand<String, String, String>> result = new TreeMap<>(
-                TopologyComparators.RedisURIComparator.INSTANCE);
-        result.putAll(this.rawViews);
-        result.putAll(requests.rawViews);
-
-        return new Requests(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

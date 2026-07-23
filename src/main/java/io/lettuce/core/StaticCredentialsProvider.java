@@ -9,8 +9,7 @@ import io.lettuce.core.internal.LettuceAssert;
  * @author Mark Paluch
  * @since 6.2
  */
-public class StaticCredentialsProvider
-        implements RedisCredentialsProvider, RedisCredentialsProvider.ImmediateRedisCredentialsProvider {
+public class StaticCredentialsProvider implements RedisCredentialsProvider, RedisCredentialsProvider.ImmediateRedisCredentialsProvider {
 
     private final RedisCredentials credentials;
 
@@ -34,21 +33,18 @@ public class StaticCredentialsProvider
      * @param credentials must not be {@code null}.
      */
     public StaticCredentialsProvider(RedisCredentials credentials) {
-
         LettuceAssert.notNull(credentials, "RedisCredentials must not be null");
-
         this.credentials = RedisCredentials.just(credentials.getUsername(), credentials.getPassword());
         this.mono = Mono.just(credentials);
     }
 
     @Override
     public Mono<RedisCredentials> resolveCredentials() {
-        return mono;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisCredentials resolveCredentialsNow() {
-        return this.credentials;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

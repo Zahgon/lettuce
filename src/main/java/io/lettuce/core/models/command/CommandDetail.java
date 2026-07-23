@@ -20,7 +20,6 @@
 package io.lettuce.core.models.command;
 
 import io.lettuce.core.AclCategory;
-
 import java.io.Serializable;
 import java.util.Set;
 
@@ -79,8 +78,7 @@ public class CommandDetail implements Serializable {
      * @param aclCategories command ACL details
      * @since 6.1
      */
-    public CommandDetail(String name, int arity, Set<Flag> flags, int firstKeyPosition, int lastKeyPosition, int keyStepCount,
-            Set<AclCategory> aclCategories) {
+    public CommandDetail(String name, int arity, Set<Flag> flags, int firstKeyPosition, int lastKeyPosition, int keyStepCount, Set<AclCategory> aclCategories) {
         this.name = name;
         this.arity = arity;
         this.flags = flags;
@@ -91,74 +89,64 @@ public class CommandDetail implements Serializable {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getArity() {
-        return arity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<Flag> getFlags() {
-        return flags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getFirstKeyPosition() {
-        return firstKeyPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLastKeyPosition() {
-        return lastKeyPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getKeyStepCount() {
-        return keyStepCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setArity(int arity) {
-        this.arity = arity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFlags(Set<Flag> flags) {
-        this.flags = flags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFirstKeyPosition(int firstKeyPosition) {
-        this.firstKeyPosition = firstKeyPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLastKeyPosition(int lastKeyPosition) {
-        this.lastKeyPosition = lastKeyPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setKeyStepCount(int keyStepCount) {
-        this.keyStepCount = keyStepCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<AclCategory> getAclCategories() {
-        return aclCategories;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAclCategories(Set<AclCategory> aclCategories) {
-        this.aclCategories = aclCategories;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [name='").append(name).append('\'');
-        sb.append(", arity=").append(arity);
-        sb.append(", flags=").append(flags);
-        sb.append(", firstKeyPosition=").append(firstKeyPosition);
-        sb.append(", lastKeyPosition=").append(lastKeyPosition);
-        sb.append(", keyStepCount=").append(keyStepCount);
-        sb.append(", aclCategories=").append(aclCategories);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum Flag {
@@ -167,71 +155,57 @@ public class CommandDetail implements Serializable {
          * command may result in modifications.
          */
         WRITE,
-
         /**
          * command will never modify keys.
          */
         READONLY,
-
         /**
          * reject command if currently OOM.
          */
         DENYOOM,
-
         /**
          * server admin command.
          */
         ADMIN,
-
         /**
          * pubsub-related command.
          */
         PUBSUB,
-
         /**
          * deny this command from scripts.
          */
         NOSCRIPT,
-
         /**
          * command has random results, dangerous for scripts.
          */
         RANDOM,
-
         /**
          * if called from script, sort output.
          */
         SORT_FOR_SCRIPT,
-
         /**
          * allow command while database is loading.
          */
         LOADING,
-
         /**
          * allow command while replica has stale data.
          */
         STALE,
-
         /**
          * do not show this command in MONITOR.
          */
         SKIP_MONITOR,
-
         /**
          * cluster related - accept even if importing.
          */
         ASKING,
-
         /**
          * command operates in constant or log(N) time. Used for latency monitoring.
          */
         FAST,
-
         /**
          * keys have no pre-determined position. You must discover keys yourself.
          */
-        MOVABLEKEYS;
+        MOVABLEKEYS
     }
-
 }

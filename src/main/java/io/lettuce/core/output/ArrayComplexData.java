@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.output;
 
 import java.util.ArrayList;
@@ -45,46 +44,26 @@ class ArrayComplexData extends ComplexData {
 
     @Override
     public void storeObject(Object value) {
-        data.add(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Object> getDynamicList() {
-        return Collections.unmodifiableList(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Object> getDynamicSet() {
-        // RESP2 compatibility mode - assuming the caller is aware that the array really contains a set (because in RESP2 we
-        // lack support for this data type) we make the conversion here
-        Set<Object> set = new LinkedHashSet<>(data);
-        return Collections.unmodifiableSet(set);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<Object, Object> getDynamicMap() {
-        // RESP2 compatibility mode - assuming the caller is aware that the array really contains a map (because in RESP2 we
-        // lack support for this data type) we make the conversion here
-        Map<Object, Object> map = new LinkedHashMap<>();
-        final Boolean[] isKey = { true };
-        final Object[] key = new Object[1];
-
-        data.forEach(element -> {
-            if (isKey[0]) {
-                key[0] = element;
-                isKey[0] = false;
-            } else {
-                map.put(key[0], element);
-                isKey[0] = true;
-            }
-        });
-
-        return Collections.unmodifiableMap(map);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isList() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -16,14 +16,7 @@ public final class MetricsFactory {
     private MetricsFactory() {
     }
 
-    /**
-     * Create the default lock-free metrics implementation with the specified window size.
-     *
-     * @param windowSize the window size in seconds
-     * @return the default {@link CircuitBreakerMetrics} implementation
-     */
     public static CircuitBreakerMetrics createDefaultMetrics(int windowSize) {
-        return new LockFreeSlidingTimeWindowMetrics(windowSize, DEFAULT_CLOCK);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

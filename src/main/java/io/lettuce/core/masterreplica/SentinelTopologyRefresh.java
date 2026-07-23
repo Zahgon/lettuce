@@ -19,7 +19,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-
 import io.lettuce.core.ConnectionFuture;
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisURI;
@@ -47,8 +46,7 @@ class SentinelTopologyRefresh implements AsyncCloseable, Closeable {
 
     private static final StringCodec CODEC = new StringCodec(StandardCharsets.US_ASCII);
 
-    private static final Set<String> PROCESSING_CHANNELS = new HashSet<>(
-            Arrays.asList("failover-end", "failover-end-for-timeout"));
+    private static final Set<String> PROCESSING_CHANNELS = new HashSet<>(Arrays.asList("failover-end", "failover-end-for-timeout"));
 
     private final Map<RedisURI, ConnectionFuture<StatefulRedisPubSubConnection<String, String>>> pubSubConnections = new ConcurrentHashMap<>();
 
@@ -69,62 +67,24 @@ class SentinelTopologyRefresh implements AsyncCloseable, Closeable {
     private volatile boolean closed = false;
 
     SentinelTopologyRefresh(RedisClient redisClient, String masterId, List<RedisURI> sentinels) {
-
         this.redisClient = redisClient;
         this.sentinels = LettuceLists.newList(sentinels);
-        this.topologyRefresh = new PubSubMessageActionScheduler(redisClient.getResources().eventExecutorGroup(),
-                new TopologyRefreshMessagePredicate(masterId));
-        this.sentinelReconnect = new PubSubMessageActionScheduler(redisClient.getResources().eventExecutorGroup(),
-                new SentinelReconnectMessagePredicate());
+        this.topologyRefresh = new PubSubMessageActionScheduler(redisClient.getResources().eventExecutorGroup(), new TopologyRefreshMessagePredicate(masterId));
+        this.sentinelReconnect = new PubSubMessageActionScheduler(redisClient.getResources().eventExecutorGroup(), new SentinelReconnectMessagePredicate());
     }
 
     @Override
     public void close() {
-        closeAsync().join();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Void> closeAsync() {
-
-        if (closed) {
-            return closeFuture;
-        }
-
-        closed = true;
-
-        HashMap<RedisURI, ConnectionFuture<StatefulRedisPubSubConnection<String, String>>> connections = new HashMap<>(
-                pubSubConnections);
-        List<CompletableFuture<Void>> futures = new ArrayList<>();
-        connections.forEach((k, f) -> {
-
-            futures.add(f.exceptionally(t -> null).thenCompose(c -> {
-
-                if (c == null) {
-                    return CompletableFuture.completedFuture(null);
-                }
-                return c.closeAsync();
-            }).toCompletableFuture());
-
-            pubSubConnections.remove(k);
-        });
-
-        Futures.allOf(futures).whenComplete((aVoid, throwable) -> {
-
-            if (throwable != null) {
-                closeFuture.completeExceptionally(throwable);
-            } else {
-                closeFuture.complete(null);
-            }
-        });
-
-        return closeFuture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     CompletionStage<Void> bind(Runnable runnable) {
-
-        refreshRunnables.add(runnable);
-
-        return initializeSentinels();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,30 +93,20 @@ class SentinelTopologyRefresh implements AsyncCloseable, Closeable {
      * @return
      */
     private CompletionStage<Void> initializeSentinels() {
-
         if (closed) {
             return closeFuture;
         }
-
         Duration timeout = getTimeout();
-
         List<ConnectionFuture<StatefulRedisPubSubConnection<String, String>>> connectionFutures = potentiallyConnectSentinels();
-
         if (connectionFutures.isEmpty()) {
             return CompletableFuture.completedFuture(null);
         }
-
         if (closed) {
             return closeAsync();
         }
-
         SentinelTopologyRefreshConnections collector = collectConnections(connectionFutures);
-
-        CompletionStage<SentinelTopologyRefreshConnections> completionStage = collector.getOrTimeout(timeout,
-                redisClient.getResources().eventExecutorGroup());
-
+        CompletionStage<SentinelTopologyRefreshConnections> completionStage = collector.getOrTimeout(timeout, redisClient.getResources().eventExecutorGroup());
         return completionStage.whenComplete((aVoid, throwable) -> {
-
             if (throwable != null) {
                 closeAsync();
             }
@@ -169,62 +119,44 @@ class SentinelTopologyRefresh implements AsyncCloseable, Closeable {
      * @return list of futures that are notified with the connection progress.
      */
     private List<ConnectionFuture<StatefulRedisPubSubConnection<String, String>>> potentiallyConnectSentinels() {
-
         List<ConnectionFuture<StatefulRedisPubSubConnection<String, String>>> connectionFutures = new ArrayList<>();
         for (RedisURI sentinel : sentinels) {
-
             if (pubSubConnections.containsKey(sentinel)) {
                 continue;
             }
-
-            ConnectionFuture<StatefulRedisPubSubConnection<String, String>> future = redisClient.connectPubSubAsync(CODEC,
-                    sentinel);
+            ConnectionFuture<StatefulRedisPubSubConnection<String, String>> future = redisClient.connectPubSubAsync(CODEC, sentinel);
             pubSubConnections.put(sentinel, future);
-
             future.whenComplete((connection, throwable) -> {
-
                 if (throwable != null || closed) {
                     pubSubConnections.remove(sentinel);
                 }
-
                 if (closed) {
                     connection.closeAsync();
                 }
             });
-
             connectionFutures.add(future);
         }
-
         return connectionFutures;
     }
 
-    private SentinelTopologyRefreshConnections collectConnections(
-            List<ConnectionFuture<StatefulRedisPubSubConnection<String, String>>> connectionFutures) {
-
+    private SentinelTopologyRefreshConnections collectConnections(List<ConnectionFuture<StatefulRedisPubSubConnection<String, String>>> connectionFutures) {
         SentinelTopologyRefreshConnections collector = new SentinelTopologyRefreshConnections(connectionFutures.size());
-
         for (ConnectionFuture<StatefulRedisPubSubConnection<String, String>> connectionFuture : connectionFutures) {
-
             String source = connectionFuture.getRemoteAddress() != null ? connectionFuture.getRemoteAddress().toString() : null;
             connectionFuture.thenCompose(connection -> {
-
                 connection.addListener(new RedisPubSubAdapter<String, String>() {
 
                     @Override
                     public void message(String pattern, String channel, String message) {
-                        messageHandler.handle(source, channel, message);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-
                 });
-
                 return connection.async().psubscribe("*").thenApply(v -> connection).whenComplete((c, t) -> {
-
                     if (t != null) {
                         connection.closeAsync();
                     }
                 });
             }).whenComplete((connection, throwable) -> {
-
                 if (throwable != null) {
                     collector.accept(throwable);
                 } else {
@@ -232,7 +164,6 @@ class SentinelTopologyRefresh implements AsyncCloseable, Closeable {
                 }
             });
         }
-
         return collector;
     }
 
@@ -242,32 +173,24 @@ class SentinelTopologyRefresh implements AsyncCloseable, Closeable {
      * @see RedisURI#DEFAULT_TIMEOUT_DURATION
      */
     private Duration getTimeout() {
-
         for (RedisURI sentinel : sentinels) {
-
             if (!pubSubConnections.containsKey(sentinel)) {
                 return sentinel.getTimeout();
             }
         }
-
         for (RedisURI sentinel : sentinels) {
             return sentinel.getTimeout();
         }
-
         return RedisURI.DEFAULT_TIMEOUT_DURATION;
     }
 
     private void processMessage(String source, String channel, String message) {
-
         topologyRefresh.processMessage(source, channel, message, () -> {
             LOG.debug("Received topology changed signal from Redis Sentinel ({}), scheduling topology update", channel);
             return () -> refreshRunnables.forEach(Runnable::run);
         });
-
         sentinelReconnect.processMessage(source, channel, message, () -> {
-
             LOG.debug("Received sentinel state changed signal from Redis Sentinel, scheduling sentinel reconnect attempts");
-
             return this::initializeSentinels;
         });
     }
@@ -286,38 +209,18 @@ class SentinelTopologyRefresh implements AsyncCloseable, Closeable {
         }
 
         void processMessage(String source, String channel, String message, Supplier<Runnable> runnableSupplier) {
-
-            if (!processingAllowed(channel, message)) {
-                return;
-            }
-
-            timedSemaphore.onEvent(timeout -> {
-
-                Runnable runnable = runnableSupplier.get();
-
-                if (timeout == null) {
-                    EventRecorder.getInstance().record(new SentinelTopologyRefreshEvent(source, message, 0));
-                    eventExecutors.submit(runnable);
-                } else {
-                    EventRecorder.getInstance().record(new SentinelTopologyRefreshEvent(source, message, timeout.remaining()));
-                    eventExecutors.schedule(runnable, timeout.remaining(), TimeUnit.MILLISECONDS);
-                }
-            });
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private boolean processingAllowed(String channel, String message) {
-
             if (eventExecutors.isShuttingDown()) {
                 return false;
             }
-
             if (!filter.test(channel, message)) {
                 return false;
             }
-
             return true;
         }
-
     }
 
     /**
@@ -333,36 +236,15 @@ class SentinelTopologyRefresh implements AsyncCloseable, Closeable {
 
         private final TimeUnit timeUnit = TimeUnit.SECONDS;
 
-        /**
-         * Rate-limited method that notifies the given {@link Consumer} once the current {@link Timeout} is expired.
-         *
-         * @param timeoutConsumer callback.
-         */
         protected void onEvent(Consumer<Timeout> timeoutConsumer) {
-
-            Timeout existingTimeout = timeoutRef.get();
-
-            if (existingTimeout != null) {
-                if (!existingTimeout.isExpired()) {
-                    return;
-                }
-            }
-
-            Timeout timeout = new Timeout(this.timeout, this.timeUnit);
-            boolean state = timeoutRef.compareAndSet(existingTimeout, timeout);
-
-            if (state) {
-                timeoutConsumer.accept(timeout);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     interface MessagePredicate extends BiPredicate<String, String> {
 
         @Override
         boolean test(String message, String channel);
-
     }
 
     /**
@@ -373,8 +255,7 @@ class SentinelTopologyRefresh implements AsyncCloseable, Closeable {
 
         private final String masterId;
 
-        private Set<String> TOPOLOGY_CHANGE_CHANNELS = new HashSet<>(
-                Arrays.asList("+slave", "+sdown", "-sdown", "fix-slave-config", "+convert-to-slave", "+role-change"));
+        private Set<String> TOPOLOGY_CHANGE_CHANNELS = new HashSet<>(Arrays.asList("+slave", "+sdown", "-sdown", "fix-slave-config", "+convert-to-slave", "+role-change"));
 
         TopologyRefreshMessagePredicate(String masterId) {
             this.masterId = masterId;
@@ -382,29 +263,8 @@ class SentinelTopologyRefresh implements AsyncCloseable, Closeable {
 
         @Override
         public boolean test(String channel, String message) {
-
-            // trailing spaces after the master name are not bugs
-            if (channel.equals("+elected-leader") || channel.equals("+reset-master")) {
-                if (message.startsWith(String.format("master %s ", masterId))) {
-                    return true;
-                }
-            }
-
-            if (TOPOLOGY_CHANGE_CHANNELS.contains(channel)) {
-                if (message.contains(String.format("@ %s ", masterId))) {
-                    return true;
-                }
-            }
-
-            if (channel.equals("+switch-master")) {
-                if (message.startsWith(String.format("%s ", masterId))) {
-                    return true;
-                }
-            }
-
-            return PROCESSING_CHANNELS.contains(channel);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -415,26 +275,12 @@ class SentinelTopologyRefresh implements AsyncCloseable, Closeable {
 
         @Override
         public boolean test(String channel, String message) {
-
-            if (channel.equals("+sentinel")) {
-                return true;
-            }
-
-            if (channel.equals("-odown") || channel.equals("-sdown")) {
-                if (message.startsWith("sentinel ")) {
-                    return true;
-                }
-            }
-
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     interface PubSubMessageHandler {
 
         void handle(String source, String channel, String message);
-
     }
-
 }

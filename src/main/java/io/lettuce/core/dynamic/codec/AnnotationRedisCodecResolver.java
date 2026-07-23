@@ -21,7 +21,6 @@ package io.lettuce.core.dynamic.codec;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.dynamic.CommandMethod;
 import io.lettuce.core.dynamic.annotation.Key;
@@ -52,38 +51,13 @@ public class AnnotationRedisCodecResolver implements RedisCodecResolver {
      * @param codecs must not be {@code null}.
      */
     public AnnotationRedisCodecResolver(List<RedisCodec<?, ?>> codecs) {
-
         LettuceAssert.notNull(codecs, "List of RedisCodecs must not be null");
-
         this.codecs = LettuceLists.unmodifiableList(codecs);
     }
 
     @Override
     public RedisCodec<?, ?> resolve(CommandMethod commandMethod) {
-
-        LettuceAssert.notNull(commandMethod, "CommandMethod must not be null");
-
-        Set<Class<?>> keyTypes = findTypes(commandMethod, Key.class);
-        Set<Class<?>> valueTypes = findTypes(commandMethod, Value.class);
-
-        if (keyTypes.isEmpty() && valueTypes.isEmpty()) {
-
-            Voted<RedisCodec<?, ?>> voted = voteForTypeMajority(commandMethod);
-            if (voted != null) {
-                return voted.subject;
-            }
-
-            return codecs.get(0);
-        }
-
-        if ((keyTypes.size() == 1 && hasAtMostOne(valueTypes)) || (valueTypes.size() == 1 && hasAtMostOne(keyTypes))) {
-            RedisCodec<?, ?> resolvedCodec = resolveCodec(keyTypes, valueTypes);
-            if (resolvedCodec != null) {
-                return resolvedCodec;
-            }
-        }
-
-        throw new IllegalStateException(String.format("Cannot resolve Codec for method %s", commandMethod.getMethod()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean hasAtMostOne(Collection<?> collection) {
@@ -91,54 +65,38 @@ public class AnnotationRedisCodecResolver implements RedisCodecResolver {
     }
 
     private Voted<RedisCodec<?, ?>> voteForTypeMajority(CommandMethod commandMethod) {
-
-        List<Voted<RedisCodec<?, ?>>> votes = codecs.stream().map(redisCodec -> new Voted<RedisCodec<?, ?>>(redisCodec, 0))
-                .collect(Collectors.toList());
-
+        List<Voted<RedisCodec<?, ?>>> votes = codecs.stream().map(redisCodec -> new Voted<RedisCodec<?, ?>>(redisCodec, 0)).collect(Collectors.toList());
         commandMethod.getParameters().getBindableParameters().forEach(parameter -> {
             vote(votes, parameter);
         });
-
         Collections.sort(votes);
         if (votes.isEmpty()) {
             return null;
         }
-
         Voted<RedisCodec<?, ?>> voted = votes.get(votes.size() - 1);
-
         if (voted.votes == 0) {
             return null;
         }
-
         return voted;
     }
 
     @SuppressWarnings("rawtypes")
     private static void vote(List<Voted<RedisCodec<?, ?>>> votes, Parameter parameter) {
-
         for (Voted<RedisCodec<?, ?>> vote : votes) {
-
             ClassTypeInformation<? extends RedisCodec> typeInformation = ClassTypeInformation.from(vote.subject.getClass());
-
             TypeInformation<?> superTypeInformation = typeInformation.getSuperTypeInformation(RedisCodec.class);
-
             List<TypeInformation<?>> typeArguments = superTypeInformation.getTypeArguments();
-
             if (typeArguments.size() != 2) {
                 continue;
             }
-
             TypeInformation<?> parameterType = parameter.getTypeInformation();
             TypeInformation<?> parameterKeyType = ParameterWrappers.getKeyType(parameterType);
             TypeInformation<?> parameterValueType = ParameterWrappers.getValueType(parameterType);
-
             TypeInformation<?> keyType = typeArguments.get(0);
             TypeInformation<?> valueType = typeArguments.get(1);
-
             if (keyType.isAssignableFrom(parameterKeyType)) {
                 vote.votes++;
             }
-
             if (valueType.isAssignableFrom(parameterValueType)) {
                 vote.votes++;
             }
@@ -148,66 +106,36 @@ public class AnnotationRedisCodecResolver implements RedisCodecResolver {
     private RedisCodec<?, ?> resolveCodec(Set<Class<?>> keyTypes, Set<Class<?>> valueTypes) {
         Class<?> keyType = keyTypes.isEmpty() ? null : keyTypes.iterator().next();
         Class<?> valueType = valueTypes.isEmpty() ? null : valueTypes.iterator().next();
-
         for (RedisCodec<?, ?> codec : codecs) {
             ClassTypeInformation<?> typeInformation = ClassTypeInformation.from(codec.getClass());
             TypeInformation<?> keyTypeArgument = typeInformation.getTypeArgument(RedisCodec.class, 0);
             TypeInformation<?> valueTypeArgument = typeInformation.getTypeArgument(RedisCodec.class, 1);
-
             if (keyTypeArgument == null || valueTypeArgument == null) {
                 continue;
             }
-
             boolean keyMatch = false;
             boolean valueMatch = false;
-
             if (keyType != null) {
                 keyMatch = keyTypeArgument.isAssignableFrom(ClassTypeInformation.from(keyType));
             }
-
             if (valueType != null) {
                 valueMatch = valueTypeArgument.isAssignableFrom(ClassTypeInformation.from(valueType));
             }
-
             if (keyType != null && valueType != null && keyMatch && valueMatch) {
                 return codec;
             }
-
             if (keyType != null && valueType == null && keyMatch) {
                 return codec;
             }
-
             if (keyType == null && valueType != null && valueMatch) {
                 return codec;
             }
         }
-
         return null;
     }
 
     Set<Class<?>> findTypes(CommandMethod commandMethod, Class<?> annotation) {
-
-        Set<Class<?>> types = new LinkedHashSet<>();
-
-        for (Parameter parameter : commandMethod.getParameters().getBindableParameters()) {
-
-            types.addAll(parameter.getAnnotations().stream()
-                    .filter(parameterAnnotation -> annotation.isAssignableFrom(parameterAnnotation.getClass()))
-                    .map(parameterAnnotation -> {
-
-                        TypeInformation<?> typeInformation = parameter.getTypeInformation();
-
-                        if (annotation == Key.class && ParameterWrappers.hasKeyType(typeInformation)) {
-                            TypeInformation<?> parameterKeyType = ParameterWrappers.getKeyType(typeInformation);
-                            return parameterKeyType.getType();
-                        }
-
-                        return ParameterWrappers.getValueType(typeInformation).getType();
-
-                    }).collect(Collectors.toList()));
-        }
-
-        return types;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class Voted<T> implements Comparable<Voted<?>> {
@@ -223,9 +151,8 @@ public class AnnotationRedisCodecResolver implements RedisCodecResolver {
 
         @Override
         public int compareTo(Voted<?> o) {
-            return votes - o.votes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -240,88 +167,41 @@ public class AnnotationRedisCodecResolver implements RedisCodecResolver {
         private static final Set<Class<?>> WITH_VALUE_TYPE = new HashSet<>();
 
         static {
-
             WRAPPERS.add(io.lettuce.core.Value.class);
             WRAPPERS.add(io.lettuce.core.KeyValue.class);
             WRAPPERS.add(io.lettuce.core.ScoredValue.class);
             WRAPPERS.add(io.lettuce.core.Range.class);
-
             WRAPPERS.add(List.class);
             WRAPPERS.add(Collection.class);
             WRAPPERS.add(Set.class);
             WRAPPERS.add(Iterable.class);
             WRAPPERS.add(Map.class);
-
             WITH_VALUE_TYPE.add(io.lettuce.core.Value.class);
             WITH_VALUE_TYPE.add(io.lettuce.core.KeyValue.class);
             WITH_KEY_TYPE.add(io.lettuce.core.KeyValue.class);
             WITH_VALUE_TYPE.add(io.lettuce.core.ScoredValue.class);
-
             WITH_KEY_TYPE.add(Map.class);
             WITH_VALUE_TYPE.add(Map.class);
         }
 
-        /**
-         * @param typeInformation must not be {@code null}.
-         * @return {@code true} if {@code parameterClass} is a parameter wrapper.
-         */
         public static boolean supports(TypeInformation<?> typeInformation) {
-            return WRAPPERS.contains(typeInformation.getType())
-                    || (typeInformation.getType().isArray() && !(typeInformation.getType().equals(byte[].class)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @param typeInformation must not be {@code null}.
-         * @return {@code true} if the type has a key type variable.
-         */
         public static boolean hasKeyType(TypeInformation<?> typeInformation) {
-            return WITH_KEY_TYPE.contains(typeInformation.getType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @param typeInformation must not be {@code null}.
-         * @return {@code true} if the type has a value type variable.
-         */
         public static boolean hasValueType(TypeInformation<?> typeInformation) {
-            return WITH_VALUE_TYPE.contains(typeInformation.getType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @param typeInformation must not be {@code null}.
-         * @return the key type.
-         */
         public static TypeInformation<?> getKeyType(TypeInformation<?> typeInformation) {
-
-            if (!supports(typeInformation) || !hasKeyType(typeInformation)) {
-                return typeInformation;
-            }
-
-            return typeInformation.getComponentType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @param typeInformation must not be {@code null}.
-         * @return the value type.
-         */
         public static TypeInformation<?> getValueType(TypeInformation<?> typeInformation) {
-
-            if (!supports(typeInformation) || typeInformation.getComponentType() == null) {
-                return typeInformation;
-            }
-
-            if (!hasValueType(typeInformation)) {
-                return typeInformation.getComponentType();
-            }
-
-            List<TypeInformation<?>> typeArguments = typeInformation.getTypeArguments();
-
-            if (hasKeyType(typeInformation)) {
-                return typeArguments.get(1);
-            }
-
-            return typeArguments.get(0);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -4,7 +4,6 @@ import java.lang.reflect.Constructor;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
 import io.lettuce.core.event.Event;
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.internal.LettuceClassUtils;
@@ -28,65 +27,37 @@ class JfrEventRecorder implements EventRecorder {
 
     @Override
     public void record(Event event) {
-
-        LettuceAssert.notNull(event, "Event must not be null");
-
-        jdk.jfr.Event jfrEvent = createEvent(event);
-
-        if (jfrEvent != null) {
-            jfrEvent.commit();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RecordableEvent start(Event event) {
-
-        LettuceAssert.notNull(event, "Event must not be null");
-
-        jdk.jfr.Event jfrEvent = createEvent(event);
-
-        if (jfrEvent != null) {
-            jfrEvent.begin();
-            return new JfrRecordableEvent(jfrEvent);
-        }
-
-        return NoOpEventRecorder.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Constructor<?> getEventConstructor(Event event) throws NoSuchMethodException {
-
         Constructor<?> constructor = constructorMap.get(event.getClass());
-
         if (constructor == null) {
-
             String jfrClassName = event.getClass().getPackage().getName() + ".Jfr" + event.getClass().getSimpleName();
-
             Class<?> eventClass = LettuceClassUtils.findClass(jfrClassName);
-
             if (eventClass == null) {
                 constructor = Object.class.getConstructor();
             } else {
                 constructor = eventClass.getDeclaredConstructors()[0];
                 constructor.setAccessible(true);
             }
-
             constructorMap.put(event.getClass(), constructor);
         }
-
         return constructor;
     }
 
     private jdk.jfr.Event createEvent(Event event) {
-
         try {
             Constructor<?> constructor = getEventConstructor(event);
-
             if (constructor.getDeclaringClass() == Object.class) {
                 return null;
             }
-
             return (jdk.jfr.Event) constructor.newInstance(event);
-
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException(e);
         }
@@ -102,10 +73,7 @@ class JfrEventRecorder implements EventRecorder {
 
         @Override
         public void record() {
-            jfrEvent.end();
-            jfrEvent.commit();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

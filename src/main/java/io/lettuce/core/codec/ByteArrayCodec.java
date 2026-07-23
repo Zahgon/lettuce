@@ -20,7 +20,6 @@
 package io.lettuce.core.codec;
 
 import java.nio.ByteBuffer;
-
 import io.netty.buffer.ByteBuf;
 
 /**
@@ -38,70 +37,54 @@ public class ByteArrayCodec implements RedisCodec<byte[], byte[]>, ToByteBufEnco
 
     @Override
     public void encodeKey(byte[] key, ByteBuf target) {
-
-        if (key != null) {
-            target.writeBytes(key);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void encodeValue(byte[] value, ByteBuf target) {
-        encodeKey(value, target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int estimateSize(Object keyOrValue) {
-
-        if (keyOrValue == null) {
-            return 0;
-        }
-
-        return ((byte[]) keyOrValue).length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEstimateExact() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] decodeKey(ByteBuffer bytes) {
-        return getBytes(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] decodeValue(ByteBuffer bytes) {
-        return getBytes(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBuffer encodeKey(byte[] key) {
-
-        if (key == null) {
-            return ByteBuffer.wrap(EMPTY);
-        }
-
-        return ByteBuffer.wrap(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBuffer encodeValue(byte[] value) {
-        return encodeKey(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static byte[] getBytes(ByteBuffer buffer) {
         if (buffer == null) {
             return EMPTY;
         }
-
         int remaining = buffer.remaining();
         if (remaining == 0) {
             return EMPTY;
         }
-
         byte[] b = new byte[remaining];
         buffer.get(b);
         return b;
     }
-
 }

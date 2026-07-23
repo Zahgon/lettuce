@@ -20,13 +20,11 @@
 package io.lettuce.core.protocol;
 
 import static io.lettuce.core.TimeoutOptions.*;
-
 import java.time.Duration;
 import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.Delegating;
 import io.lettuce.core.RedisChannelWriter;
@@ -70,11 +68,9 @@ public class CommandExpiryWriter implements RedisChannelWriter, Delegating<Redis
      * @param clientResources must not be {@code null}.
      */
     public CommandExpiryWriter(RedisChannelWriter delegate, ClientOptions clientOptions, ClientResources clientResources) {
-
         LettuceAssert.notNull(delegate, "RedisChannelWriter must not be null");
         LettuceAssert.isTrue(isSupported(clientOptions), "Command timeout not enabled");
         LettuceAssert.notNull(clientResources, "ClientResources must not be null");
-
         TimeoutOptions timeoutOptions = clientOptions.getTimeoutOptions();
         this.delegate = delegate;
         this.source = timeoutOptions.getSource();
@@ -84,100 +80,65 @@ public class CommandExpiryWriter implements RedisChannelWriter, Delegating<Redis
         this.timer = clientResources.timer();
     }
 
-    /**
-     * Create a new {@link CommandExpiryWriter} or {@link MaintenanceAwareExpiryWriter} depending on the {@link ClientOptions}
-     * configuration.
-     *
-     * @param delegate must not be {@code null}.
-     * @param clientOptions must not be {@code null}.
-     * @param clientResources must not be {@code null}.
-     * @return the {@link CommandExpiryWriter} or {@link MaintenanceAwareExpiryWriter}.
-     * @since 7.0
-     */
-    public static RedisChannelWriter buildCommandExpiryWriter(RedisChannelWriter delegate, ClientOptions clientOptions,
-            ClientResources clientResources) {
-        if (clientOptions.getMaintNotificationsConfig().maintNotificationsEnabled()) {
-            return new MaintenanceAwareExpiryWriter(delegate, clientOptions, clientResources);
-        } else {
-            return new CommandExpiryWriter(delegate, clientOptions, clientResources);
-        }
+    public static RedisChannelWriter buildCommandExpiryWriter(RedisChannelWriter delegate, ClientOptions clientOptions, ClientResources clientResources) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check whether {@link ClientOptions} is configured to timeout commands.
-     *
-     * @param clientOptions must not be {@code null}.
-     * @return {@code true} if {@link ClientOptions} are configured to timeout commands.
-     */
     public static boolean isSupported(ClientOptions clientOptions) {
-
-        LettuceAssert.notNull(clientOptions, "ClientOptions must not be null");
-
-        return isSupported(clientOptions.getTimeoutOptions());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isSupported(TimeoutOptions timeoutOptions) {
-
         LettuceAssert.notNull(timeoutOptions, "TimeoutOptions must not be null");
-
         return timeoutOptions.isTimeoutCommands();
     }
 
     @Override
     public void setConnectionFacade(ConnectionFacade connectionFacade) {
-        delegate.setConnectionFacade(connectionFacade);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClientResources getClientResources() {
-        return delegate.getClientResources();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAutoFlushCommands(boolean autoFlush) {
-        delegate.setAutoFlushCommands(autoFlush);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V, T> RedisCommand<K, V, T> write(RedisCommand<K, V, T> command) {
-
-        potentiallyExpire(command, getExecutorService());
-        return delegate.write(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> Collection<RedisCommand<K, V, ?>> write(Collection<? extends RedisCommand<K, V, ?>> redisCommands) {
-
-        ScheduledExecutorService executorService = getExecutorService();
-
-        for (RedisCommand<K, V, ?> command : redisCommands) {
-            potentiallyExpire(command, executorService);
-        }
-
-        return delegate.write(redisCommands);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void flushCommands() {
-        delegate.flushCommands();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        delegate.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Void> closeAsync() {
-        return delegate.closeAsync();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimeout(Duration timeout) {
-        this.timeout = timeUnit.convert(timeout.toNanos(), TimeUnit.NANOSECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RedisChannelWriter getDelegate() {
-        return delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ScheduledExecutorService getExecutorService() {
@@ -185,25 +146,17 @@ public class CommandExpiryWriter implements RedisChannelWriter, Delegating<Redis
     }
 
     private void potentiallyExpire(RedisCommand<?, ?, ?> command, ScheduledExecutorService executors) {
-
         long timeout = applyConnectionTimeout ? this.timeout : source.getTimeout(command);
-
         if (timeout <= 0) {
             return;
         }
-
         Timeout commandTimeout = timer.newTimeout(t -> {
             if (!command.isDone()) {
-                executors.submit(() -> command.completeExceptionally(ExceptionFactory
-                        .createTimeoutException(command.getType().toString(), Duration.ofNanos(timeUnit.toNanos(timeout)))));
-
+                executors.submit(() -> command.completeExceptionally(ExceptionFactory.createTimeoutException(command.getType().toString(), Duration.ofNanos(timeUnit.toNanos(timeout)))));
             }
         }, timeout, timeUnit);
-
         if (command instanceof CompleteableCommand) {
             ((CompleteableCommand<?>) command).onComplete((o, o2) -> commandTimeout.cancel());
         }
-
     }
-
 }

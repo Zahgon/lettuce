@@ -2,7 +2,6 @@ package io.lettuce.core.event;
 
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.metrics.CommandLatencyCollectorOptions;
 
@@ -27,13 +26,8 @@ public class DefaultEventPublisherOptions implements EventPublisherOptions {
         this.eventEmitInterval = builder.eventEmitInterval;
     }
 
-    /**
-     * Returns a new {@link DefaultEventPublisherOptions.Builder} to construct {@link DefaultEventPublisherOptions}.
-     *
-     * @return a new {@link DefaultEventPublisherOptions.Builder} to construct {@link DefaultEventPublisherOptions}.
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,22 +40,8 @@ public class DefaultEventPublisherOptions implements EventPublisherOptions {
         private Builder() {
         }
 
-        /**
-         * Sets the emit interval and the interval unit. Event emission will be disabled if the {@code eventEmitInterval} is set
-         * to 0}. Defaults to 10} {@link TimeUnit#MINUTES}. See {@link DefaultEventPublisherOptions#DEFAULT_EMIT_INTERVAL}
-         * {@link DefaultEventPublisherOptions#DEFAULT_EMIT_INTERVAL_UNIT}.
-         *
-         * @param eventEmitInterval the event interval, must be greater or equal to 0}
-         * @return this
-         * @since 5.0
-         */
         public Builder eventEmitInterval(Duration eventEmitInterval) {
-
-            LettuceAssert.notNull(eventEmitInterval, "EventEmitInterval must not be null");
-            LettuceAssert.isTrue(!eventEmitInterval.isNegative(), "EventEmitInterval must be greater or equal to 0");
-
-            this.eventEmitInterval = eventEmitInterval;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -76,44 +56,26 @@ public class DefaultEventPublisherOptions implements EventPublisherOptions {
          */
         @Deprecated
         public Builder eventEmitInterval(long eventEmitInterval, TimeUnit eventEmitIntervalUnit) {
-
             LettuceAssert.isTrue(eventEmitInterval >= 0, "EventEmitInterval must be greater or equal to 0");
             LettuceAssert.notNull(eventEmitIntervalUnit, "EventEmitIntervalUnit must not be null");
-
             return eventEmitInterval(Duration.ofNanos(eventEmitIntervalUnit.toNanos(eventEmitInterval)));
         }
 
-        /**
-         *
-         * @return a new instance of {@link DefaultEventPublisherOptions}.
-         */
         public DefaultEventPublisherOptions build() {
-            return new DefaultEventPublisherOptions(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Override
     public Duration eventEmitInterval() {
-        return eventEmitInterval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new {@link DefaultEventPublisherOptions} using default settings.
-     *
-     * @return a new instance of a default {@link DefaultEventPublisherOptions} instance
-     */
     public static DefaultEventPublisherOptions create() {
-        return new Builder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a disabled {@link DefaultEventPublisherOptions} using default settings.
-     *
-     * @return a new instance of a default {@link DefaultEventPublisherOptions} instance with disabled event emission
-     */
     public static DefaultEventPublisherOptions disabled() {
-        return DISABLED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -22,7 +22,6 @@ package io.lettuce.core.pubsub;
 import java.nio.ByteBuffer;
 import java.util.HashSet;
 import java.util.Set;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.output.CommandOutput;
 
@@ -38,7 +37,15 @@ public class PubSubOutput<K, V> extends CommandOutput<K, V, V> implements PubSub
 
     public enum Type {
 
-        message, pmessage, psubscribe, punsubscribe, subscribe, unsubscribe, ssubscribe, smessage, sunsubscribe;
+        message,
+        pmessage,
+        psubscribe,
+        punsubscribe,
+        subscribe,
+        unsubscribe,
+        ssubscribe,
+        smessage,
+        sunsubscribe;
 
         private final static Set<String> names = new HashSet<>();
 
@@ -49,9 +56,8 @@ public class PubSubOutput<K, V> extends CommandOutput<K, V, V> implements PubSub
         }
 
         public static boolean isPubSubType(String name) {
-            return names.contains(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private Type type;
@@ -69,40 +75,30 @@ public class PubSubOutput<K, V> extends CommandOutput<K, V, V> implements PubSub
     }
 
     public Type type() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public K channel() {
-        return channel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public K pattern() {
-        return pattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long count() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings({ "fallthrough", "unchecked" })
     public void set(ByteBuffer bytes) {
-
-        if (bytes == null) {
-            return;
-        }
-
-        if (type == null) {
-            type = Type.valueOf(decodeString(bytes));
-            return;
-        }
-
-        handleOutput(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     private void handleOutput(ByteBuffer bytes) {
-        switch (type) {
+        switch(type) {
             case pmessage:
                 if (pattern == null) {
                     pattern = codec.decodeKey(bytes);
@@ -134,18 +130,15 @@ public class PubSubOutput<K, V> extends CommandOutput<K, V, V> implements PubSub
 
     @Override
     public void set(long integer) {
-        count = integer;
-        // count comes last in (p)(un)subscribe ack.
-        completed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isCompleted() {
-        return completed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V body() {
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

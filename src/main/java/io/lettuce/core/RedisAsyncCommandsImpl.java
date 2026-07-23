@@ -14,8 +14,7 @@ import java.util.function.Supplier;
  * @param <V> Value type.
  * @author Mark Paluch
  */
-public class RedisAsyncCommandsImpl<K, V> extends AbstractRedisAsyncCommands<K, V>
-        implements RedisAsyncCommands<K, V>, RedisClusterAsyncCommands<K, V> {
+public class RedisAsyncCommandsImpl<K, V> extends AbstractRedisAsyncCommands<K, V> implements RedisAsyncCommands<K, V>, RedisClusterAsyncCommands<K, V> {
 
     /**
      * Initialize a new instance.
@@ -24,8 +23,7 @@ public class RedisAsyncCommandsImpl<K, V> extends AbstractRedisAsyncCommands<K, 
      * @param codec the codec for command encoding
      * @param parser the implementation of the {@link JsonParser} to use
      */
-    public RedisAsyncCommandsImpl(StatefulRedisConnection<K, V> connection, RedisCodec<K, V> codec,
-            Supplier<JsonParser> parser) {
+    public RedisAsyncCommandsImpl(StatefulRedisConnection<K, V> connection, RedisCodec<K, V> codec, Supplier<JsonParser> parser) {
         super(connection, codec, parser);
     }
 
@@ -41,7 +39,6 @@ public class RedisAsyncCommandsImpl<K, V> extends AbstractRedisAsyncCommands<K, 
 
     @Override
     public StatefulRedisConnection<K, V> getStatefulConnection() {
-        return (StatefulRedisConnection<K, V>) super.getConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

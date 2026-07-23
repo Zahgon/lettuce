@@ -76,111 +76,64 @@ public class Command<K, V, T> implements RedisCommand<K, V, T> {
         this.args = args;
     }
 
-    /**
-     * Get the object that holds this command's output.
-     *
-     * @return The command output object.
-     */
     @Override
     public CommandOutput<K, V, T> getOutput() {
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean completeExceptionally(Throwable throwable) {
-        if (output != null) {
-            output.setError(throwable.getMessage());
-        }
-
-        exception = throwable;
-        this.status = ST_COMPLETED;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Mark this command complete and notify all waiting threads.
-     */
     @Override
     public void complete() {
-        this.status = ST_COMPLETED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void cancel() {
-        this.status = ST_CANCELLED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Encode and write this command to the supplied buffer using the new <a href="https://redis.io/topics/protocol">Unified
-     * Request Protocol</a>.
-     *
-     * @param buf Buffer to write to.
-     */
     public void encode(ByteBuf buf) {
-
-        buf.touch("Command.encode(…)");
-        buf.writeByte('*');
-        CommandArgs.IntegerArgument.writeInteger(buf, 1 + (args != null ? args.count() : 0));
-
-        buf.writeBytes(CommandArgs.CRLF);
-
-        CommandArgs.BytesArgument.writeBytes(buf, type.getBytes());
-
-        if (args != null) {
-            args.encode(buf);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getError() {
-        return output.getError();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandArgs<K, V> getArgs() {
-        return args;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the resut from the output.
-     */
     public T get() {
-        if (output != null) {
-            return output.get();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [type=").append(type);
-        sb.append(", output=").append(output);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOutput(CommandOutput<K, V, T> output) {
-        if (this.status != ST_INITIAL) {
-            throw new IllegalStateException("Command is completed/cancelled. Cannot set a new output");
-        }
-        this.output = output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProtocolKeyword getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCancelled() {
-        return status == ST_CANCELLED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDone() {
-        return status != ST_INITIAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

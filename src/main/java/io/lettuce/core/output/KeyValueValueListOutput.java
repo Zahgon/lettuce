@@ -3,7 +3,6 @@ package io.lettuce.core.output;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.KeyValue;
 import io.lettuce.core.codec.RedisCodec;
 
@@ -29,28 +28,16 @@ public class KeyValueValueListOutput<K, V> extends CommandOutput<K, V, KeyValue<
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        if (bytes != null) {
-            if (!hasKey) {
-                key = codec.decodeKey(bytes);
-                hasKey = true;
-            } else {
-                V value = codec.decodeValue(bytes);
-                values.add(value);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-        values = OutputFactory.newList(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete(int depth) {
-        if (depth == 0 && hasKey) {
-            output = KeyValue.just(key, values);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

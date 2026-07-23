@@ -26,7 +26,6 @@ import java.nio.charset.Charset;
 import java.nio.charset.CharsetEncoder;
 import java.nio.charset.CoderResult;
 import java.nio.charset.StandardCharsets;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufUtil;
@@ -73,15 +72,11 @@ public class StringCodec implements RedisCodec<String, String>, ToByteBufEncoder
      * @param charset must not be {@code null}.
      */
     public StringCodec(Charset charset) {
-
         LettuceAssert.notNull(charset, "Charset must not be null");
-
         this.charset = charset;
-
         CharsetEncoder encoder = CharsetUtil.encoder(charset);
         this.averageBytesPerChar = encoder.averageBytesPerChar();
         this.maxBytesPerChar = encoder.maxBytesPerChar();
-
         if (charset.name().equals("UTF-8")) {
             utf8 = true;
             ascii = false;
@@ -96,51 +91,42 @@ public class StringCodec implements RedisCodec<String, String>, ToByteBufEncoder
 
     @Override
     public void encodeKey(String key, ByteBuf target) {
-        encode(key, target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int estimateSize(Object keyOrValue) {
-
-        if (keyOrValue instanceof String) {
-            return sizeOf((String) keyOrValue, true);
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEstimateExact() {
-
-        if (ascii) {
-            return true;
-        }
-
-        return ToByteBufEncoder.super.isEstimateExact();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void encodeValue(String value, ByteBuf target) {
-        encode(value, target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String decodeKey(ByteBuffer bytes) {
-        return Unpooled.wrappedBuffer(bytes).toString(charset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String decodeValue(ByteBuffer bytes) {
-        return Unpooled.wrappedBuffer(bytes).toString(charset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBuffer encodeKey(String key) {
-        return encodeAndAllocateBuffer(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBuffer encodeValue(String value) {
-        return encodeAndAllocateBuffer(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,78 +136,22 @@ public class StringCodec implements RedisCodec<String, String>, ToByteBufEncoder
      * @return
      */
     private ByteBuffer encodeAndAllocateBuffer(String key) {
-
         if (key == null) {
             return ByteBuffer.wrap(EMPTY);
         }
-
         ByteBuffer buffer = ByteBuffer.allocate(sizeOf(key, false));
-
         ByteBuf byteBuf = Unpooled.wrappedBuffer(buffer);
         byteBuf.clear();
         encode(key, byteBuf);
         buffer.limit(byteBuf.writerIndex());
-
         return buffer;
     }
 
     public void encode(String str, ByteBuf target) {
-
-        if (str == null) {
-            return;
-        }
-
-        if (utf8) {
-            ByteBufUtil.writeUtf8(target, str);
-            return;
-        }
-
-        if (ascii) {
-            ByteBufUtil.writeAscii(target, str);
-            return;
-        }
-
-        CharsetEncoder encoder = CharsetUtil.encoder(charset);
-        int length = sizeOf(str, false);
-        target.ensureWritable(length);
-
-        try {
-            ByteBuffer dstBuf = target.nioBuffer(0, length);
-            int pos = dstBuf.position();
-
-            CoderResult cr = encoder.encode(CharBuffer.wrap(str), dstBuf, true);
-            if (!cr.isUnderflow()) {
-                cr.throwException();
-            }
-            cr = encoder.flush(dstBuf);
-            if (!cr.isUnderflow()) {
-                cr.throwException();
-            }
-            target.writerIndex(target.writerIndex() + dstBuf.position() - pos);
-        } catch (CharacterCodingException x) {
-            throw new IllegalStateException(x);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calculate either the maximum number of bytes a string may occupy in a given character set or the average number of bytes
-     * it may hold.
-     */
     int sizeOf(String value, boolean estimate) {
-
-        if (utf8) {
-            return ByteBufUtil.utf8MaxBytes(value);
-        }
-
-        if (ascii) {
-            return value.length();
-        }
-
-        if (estimate) {
-            return (int) averageBytesPerChar * value.length();
-        }
-
-        return (int) maxBytesPerChar * value.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

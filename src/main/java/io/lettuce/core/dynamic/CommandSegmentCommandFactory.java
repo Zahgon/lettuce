@@ -35,58 +35,36 @@ class CommandSegmentCommandFactory implements CommandFactory {
 
     private final TypeContext typeContext;
 
-    public CommandSegmentCommandFactory(CommandSegments commandSegments, CommandMethod commandMethod,
-            RedisCodec<?, ?> redisCodec, CommandOutputFactoryResolver outputResolver) {
-
+    public CommandSegmentCommandFactory(CommandSegments commandSegments, CommandMethod commandMethod, RedisCodec<?, ?> redisCodec, CommandOutputFactoryResolver outputResolver) {
         this.segments = commandSegments;
         this.commandMethod = commandMethod;
         this.redisCodec = (RedisCodec) redisCodec;
         this.outputResolver = outputResolver;
         this.typeContext = new TypeContext(redisCodec);
-
         OutputSelector outputSelector = new OutputSelector(commandMethod.getActualReturnType(), redisCodec);
         CommandOutputFactory factory = resolveCommandOutputFactory(outputSelector);
-
         if (factory == null) {
-            throw new IllegalArgumentException(String.format("Cannot resolve CommandOutput for result type %s on method %s",
-                    commandMethod.getActualReturnType(), commandMethod.getMethod()));
+            throw new IllegalArgumentException(String.format("Cannot resolve CommandOutput for result type %s on method %s", commandMethod.getActualReturnType(), commandMethod.getMethod()));
         }
-
         if (commandMethod.getParameters() instanceof ExecutionSpecificParameters) {
-
             ExecutionSpecificParameters executionAwareParameters = (ExecutionSpecificParameters) commandMethod.getParameters();
-
             if (commandMethod.isFutureExecution() && executionAwareParameters.hasTimeoutIndex()) {
-                throw new CommandCreationException(commandMethod,
-                        "Asynchronous command methods do not support Timeout parameters");
+                throw new CommandCreationException(commandMethod, "Asynchronous command methods do not support Timeout parameters");
             }
         }
-
         this.outputFactory = factory;
     }
 
     protected CommandOutputFactoryResolver getOutputResolver() {
-        return outputResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected CommandOutputFactory resolveCommandOutputFactory(OutputSelector outputSelector) {
-        return outputResolver.resolveCommandOutput(outputSelector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisCommand<Object, Object, Object> createCommand(Object[] parameters) {
-
-        MethodParametersAccessor parametersAccessor = new CodecAwareMethodParametersAccessor(
-                new DefaultMethodParametersAccessor(commandMethod.getParameters(), parameters), typeContext);
-
-        CommandArgs<Object, Object> args = new CommandArgs<>(redisCodec);
-
-        CommandOutput<Object, Object, ?> output = outputFactory.create(redisCodec);
-        Command<Object, Object, ?> command = new Command<>(this.segments.getCommandType(), output, args);
-
-        parameterBinder.bind(args, redisCodec, segments, parametersAccessor);
-
-        return (Command) command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

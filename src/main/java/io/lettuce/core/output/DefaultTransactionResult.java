@@ -3,7 +3,6 @@ package io.lettuce.core.output;
 import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Stream;
-
 import io.lettuce.core.TransactionResult;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -26,52 +25,43 @@ class DefaultTransactionResult implements Iterable<Object>, TransactionResult {
      * @param result the transaction result, must not be {@code null}.
      */
     public DefaultTransactionResult(boolean discarded, List<Object> result) {
-
         LettuceAssert.notNull(result, "Result must not be null");
-
         this.discarded = discarded;
         this.result = result;
     }
 
     @Override
     public boolean wasDiscarded() {
-        return discarded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<Object> iterator() {
-        return result.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return result.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return result.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T get(int index) {
-        return (T) result.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stream<Object> stream() {
-        return result.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [wasRolledBack=").append(discarded);
-        sb.append(", responses=").append(size());
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

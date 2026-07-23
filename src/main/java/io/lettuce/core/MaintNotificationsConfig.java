@@ -7,11 +7,9 @@
 package io.lettuce.core;
 
 import io.lettuce.core.internal.NetUtils;
-
 import java.net.SocketAddress;
 
 /**
- *
  * Configuration options for Redis maintenance events notifications.
  * <p>
  * Maintenance events allow clients to receive push notifications about server-side maintenance operations (moving, failing
@@ -21,9 +19,9 @@ import java.net.SocketAddress;
  * configure requested endpoint type for maintenance notifications.
  * </p>
  * <h3>Usage Examples:</h3>
- * 
+ *
  * <pre>
- * 
+ *
  * {
  *     &#64;code
  *     // Enable maintenance events with endpoint type automatically determined based on connection characteristics.
@@ -66,82 +64,35 @@ public class MaintNotificationsConfig {
     }
 
     public static MaintNotificationsConfig.Builder builder() {
-        return new MaintNotificationsConfig.Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a copy of the given {@link MaintNotificationsConfig}.
-     *
-     * @param source the configuration to copy
-     * @return a new instance with identical configuration
-     */
     public static MaintNotificationsConfig copyOf(MaintNotificationsConfig source) {
-        return new MaintNotificationsConfig(source);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new instance of {@link MaintNotificationsConfig} with default settings.
-     *
-     * @return a new instance of {@link MaintNotificationsConfig} with default settings.
-     */
     public static MaintNotificationsConfig create() {
-        return builder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates {@link MaintNotificationsConfig} with disabled support for maintenance notifications.
-     *
-     * <p>
-     * Client will not send MAIN_NOTIFICATIONS ON command and will not listen for maintenance notifications.
-     * </p>
-     *
-     * @return disabled maintenance events options
-     */
     public static MaintNotificationsConfig disabled() {
-        return builder().enableMaintNotifications(false).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates {@link MaintNotificationsConfig} with enabled support for maintenance notifications.
-     * <p>
-     * The maintenance notifications endpoint type is automatically determined based on connection characteristics.
-     *
-     * @return enabled options with auto-resolution
-     */
     public static MaintNotificationsConfig enabled() {
-        return builder().enableMaintNotifications().autoResolveEndpointType().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates maintenance events options with a fixed address type.
-     * <p>
-     * Always requests the specified endpoint type for maintenance notifications.
-     *
-     * @param endpointType the fixed endpoint type to request
-     * @return enabled options with fixed endpoint type
-     */
     public static MaintNotificationsConfig enabled(EndpointType endpointType) {
-        return builder().enableMaintNotifications().endpointType(endpointType).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if maintenance events are supported.
-     *
-     * @return true if maintenance events are supported
-     */
     public boolean maintNotificationsEnabled() {
-        return maintNotificationsEnabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the endpoint type source used to determine the requested endpoint type.
-     * <p>
-     * The endpoint type source determines what {@link EndpointType} to request for maintenance notifications.
-     *
-     * @return the endpoint type source, or {@code null} if maintenance events are disabled
-     */
     public EndpointTypeSource getEndpointTypeSource() {
-        return endpointTypeSource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
@@ -151,57 +102,24 @@ public class MaintNotificationsConfig {
         private EndpointTypeSource endpointTypeSource = DEFAULT_ENDPOINT_TYPE_SOURCE;
 
         public MaintNotificationsConfig.Builder enableMaintNotifications() {
-            return enableMaintNotifications(true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MaintNotificationsConfig.Builder enableMaintNotifications(boolean enabled) {
-            this.maintNotificationsEnabled = enabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configure a fixed endpoint type for all maintenance notifications.
-         * <p>
-         * Overrides automatic resolution and always requests the specified type.
-         *
-         * @param endpointType the {@link EndpointType} to request from server
-         * @return this builder
-         * @see EndpointType
-         */
         public Builder endpointType(EndpointType endpointType) {
-            this.endpointTypeSource = new FixedEndpointTypeSource(endpointType);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configure automatic {@link EndpointType} resolution based on connection characteristics.
-         * <p>
-         * <strong>Resolution logic:</strong>
-         * <ol>
-         * <li><strong>Network detection:</strong> If remote IP is private (see {@link NetUtils#isPrivateIp(SocketAddress)}),
-         * use INTERNAL_*, otherwise EXTERNAL_*</li>
-         * <li><strong>Format selection:</strong> If TLS is enabled, use *_FQDN, otherwise use *_IP</li>
-         * </ol>
-         * <p>
-         * <strong>Examples:</strong>
-         * <ul>
-         * <li>Private IP + no TLS → {@code INTERNAL_IP}</li>
-         * <li>Private IP + TLS → {@code INTERNAL_FQDN}</li>
-         * <li>Public IP + no TLS → {@code EXTERNAL_IP}</li>
-         * <li>Public IP + TLS → {@code EXTERNAL_FQDN}</li>
-         * </ul>
-         *
-         * @return this builder
-         */
         public Builder autoResolveEndpointType() {
-            this.endpointTypeSource = new AutoresolveEndpointTypeSource();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MaintNotificationsConfig build() {
-            return new MaintNotificationsConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -212,13 +130,22 @@ public class MaintNotificationsConfig {
      * @since 7.0
      */
     public enum EndpointType {
-        /** Internal IP address (for private network connections) */
+
+        /**
+         * Internal IP address (for private network connections)
+         */
         INTERNAL_IP,
-        /** Internal fully qualified domain name (for private network connections with TLS) */
+        /**
+         * Internal fully qualified domain name (for private network connections with TLS)
+         */
         INTERNAL_FQDN,
-        /** External IP address (for public network connections) */
+        /**
+         * External IP address (for public network connections)
+         */
         EXTERNAL_IP,
-        /** External fully qualified domain name (for public network connections with TLS) */
+        /**
+         * External fully qualified domain name (for public network connections with TLS)
+         */
         EXTERNAL_FQDN,
         /**
          * none indicates that the MOVING message doesn’t need to contain an endpoint. In such a case, the client is expected to
@@ -233,15 +160,13 @@ public class MaintNotificationsConfig {
         private final EndpointType endpointType;
 
         FixedEndpointTypeSource(EndpointType endpointType) {
-
             this.endpointType = endpointType;
         }
 
         @Override
         public EndpointType getEndpointType(SocketAddress socketAddress, boolean sslEnabled) {
-            return endpointType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static class AutoresolveEndpointTypeSource extends EndpointTypeSource {
@@ -251,23 +176,8 @@ public class MaintNotificationsConfig {
 
         @Override
         public EndpointType getEndpointType(SocketAddress socketAddress, boolean sslEnabled) {
-            if (NetUtils.isPrivateIp(socketAddress)) {
-                // use private
-                if (sslEnabled) {
-                    return EndpointType.INTERNAL_FQDN;
-                } else {
-                    return EndpointType.INTERNAL_IP;
-                }
-            } else {
-                // use public
-                if (sslEnabled) {
-                    return EndpointType.EXTERNAL_FQDN;
-                } else {
-                    return EndpointType.EXTERNAL_IP;
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -285,7 +195,5 @@ public class MaintNotificationsConfig {
          * @return the {@link EndpointType} type to request, or null if no specific type is needed
          */
         public abstract EndpointType getEndpointType(SocketAddress socketAddress, boolean sslEnabled);
-
     }
-
 }

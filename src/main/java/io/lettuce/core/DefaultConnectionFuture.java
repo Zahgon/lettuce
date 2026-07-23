@@ -20,24 +20,17 @@ class DefaultConnectionFuture<T> extends CompletableFuture<T> implements Connect
     private final CompletableFuture<T> delegate;
 
     public DefaultConnectionFuture(SocketAddress remoteAddress, CompletableFuture<T> delegate) {
-
         this.remoteAddress = CompletableFuture.completedFuture(remoteAddress);
         this.delegate = delegate;
     }
 
     public DefaultConnectionFuture(CompletableFuture<SocketAddress> remoteAddress, CompletableFuture<T> delegate) {
-
         this.remoteAddress = remoteAddress;
         this.delegate = delegate;
     }
 
     public SocketAddress getRemoteAddress() {
-
-        if (remoteAddress.isDone() && !remoteAddress.isCompletedExceptionally()) {
-            return remoteAddress.join();
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <U> DefaultConnectionFuture<U> adopt(CompletableFuture<U> newFuture) {
@@ -46,296 +39,261 @@ class DefaultConnectionFuture<T> extends CompletableFuture<T> implements Connect
 
     @Override
     public boolean isDone() {
-        return delegate.isDone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T get() throws InterruptedException, ExecutionException {
-        return delegate.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T get(long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
-        return delegate.get(timeout, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T join() {
-        return delegate.join();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T getNow(T valueIfAbsent) {
-        return delegate.getNow(valueIfAbsent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean complete(T value) {
-        return delegate.complete(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean completeExceptionally(Throwable ex) {
-        return delegate.completeExceptionally(ex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> DefaultConnectionFuture<U> thenApply(Function<? super T, ? extends U> fn) {
-        return adopt(delegate.thenApply(fn));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> DefaultConnectionFuture<U> thenApplyAsync(Function<? super T, ? extends U> fn) {
-        return adopt(delegate.thenApplyAsync(fn));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> DefaultConnectionFuture<U> thenApplyAsync(Function<? super T, ? extends U> fn, Executor executor) {
-        return adopt(delegate.thenApplyAsync(fn, executor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> thenAccept(Consumer<? super T> action) {
-        return adopt(delegate.thenAccept(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> thenAcceptAsync(Consumer<? super T> action) {
-        return adopt(delegate.thenAcceptAsync(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> thenAcceptAsync(Consumer<? super T> action, Executor executor) {
-        return adopt(delegate.thenAcceptAsync(action, executor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> thenRun(Runnable action) {
-        return adopt(delegate.thenRun(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> thenRunAsync(Runnable action) {
-        return adopt(delegate.thenRunAsync(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> thenRunAsync(Runnable action, Executor executor) {
-        return adopt(delegate.thenRunAsync(action, executor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U, V> DefaultConnectionFuture<V> thenCombine(CompletionStage<? extends U> other,
-            BiFunction<? super T, ? super U, ? extends V> fn) {
-        return adopt(delegate.thenCombine(other, fn));
+    public <U, V> DefaultConnectionFuture<V> thenCombine(CompletionStage<? extends U> other, BiFunction<? super T, ? super U, ? extends V> fn) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U, V> DefaultConnectionFuture<V> thenCombineAsync(CompletionStage<? extends U> other,
-            BiFunction<? super T, ? super U, ? extends V> fn) {
-        return adopt(delegate.thenCombineAsync(other, fn));
+    public <U, V> DefaultConnectionFuture<V> thenCombineAsync(CompletionStage<? extends U> other, BiFunction<? super T, ? super U, ? extends V> fn) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U, V> DefaultConnectionFuture<V> thenCombineAsync(CompletionStage<? extends U> other,
-            BiFunction<? super T, ? super U, ? extends V> fn, Executor executor) {
-        return adopt(delegate.thenCombineAsync(other, fn, executor));
+    public <U, V> DefaultConnectionFuture<V> thenCombineAsync(CompletionStage<? extends U> other, BiFunction<? super T, ? super U, ? extends V> fn, Executor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U> DefaultConnectionFuture<Void> thenAcceptBoth(CompletionStage<? extends U> other,
-            BiConsumer<? super T, ? super U> action) {
-        return adopt(delegate.thenAcceptBoth(other, action));
+    public <U> DefaultConnectionFuture<Void> thenAcceptBoth(CompletionStage<? extends U> other, BiConsumer<? super T, ? super U> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U> DefaultConnectionFuture<Void> thenAcceptBothAsync(CompletionStage<? extends U> other,
-            BiConsumer<? super T, ? super U> action) {
-        return adopt(delegate.thenAcceptBothAsync(other, action));
+    public <U> DefaultConnectionFuture<Void> thenAcceptBothAsync(CompletionStage<? extends U> other, BiConsumer<? super T, ? super U> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U> DefaultConnectionFuture<Void> thenAcceptBothAsync(CompletionStage<? extends U> other,
-            BiConsumer<? super T, ? super U> action, Executor executor) {
-        return adopt(delegate.thenAcceptBothAsync(other, action, executor));
+    public <U> DefaultConnectionFuture<Void> thenAcceptBothAsync(CompletionStage<? extends U> other, BiConsumer<? super T, ? super U> action, Executor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> runAfterBoth(CompletionStage<?> other, Runnable action) {
-        return adopt(delegate.runAfterBoth(other, action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> runAfterBothAsync(CompletionStage<?> other, Runnable action) {
-        return adopt(delegate.runAfterBothAsync(other, action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> runAfterBothAsync(CompletionStage<?> other, Runnable action, Executor executor) {
-        return adopt(delegate.runAfterBothAsync(other, action, executor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> DefaultConnectionFuture<U> applyToEither(CompletionStage<? extends T> other, Function<? super T, U> fn) {
-        return adopt(delegate.applyToEither(other, fn));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> DefaultConnectionFuture<U> applyToEitherAsync(CompletionStage<? extends T> other, Function<? super T, U> fn) {
-        return adopt(delegate.applyToEitherAsync(other, fn));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U> DefaultConnectionFuture<U> applyToEitherAsync(CompletionStage<? extends T> other, Function<? super T, U> fn,
-            Executor executor) {
-        return adopt(delegate.applyToEitherAsync(other, fn, executor));
+    public <U> DefaultConnectionFuture<U> applyToEitherAsync(CompletionStage<? extends T> other, Function<? super T, U> fn, Executor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> acceptEither(CompletionStage<? extends T> other, Consumer<? super T> action) {
-        return adopt(delegate.acceptEither(other, action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> acceptEitherAsync(CompletionStage<? extends T> other, Consumer<? super T> action) {
-        return adopt(delegate.acceptEitherAsync(other, action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public DefaultConnectionFuture<Void> acceptEitherAsync(CompletionStage<? extends T> other, Consumer<? super T> action,
-            Executor executor) {
-        return adopt(delegate.acceptEitherAsync(other, action, executor));
+    public DefaultConnectionFuture<Void> acceptEitherAsync(CompletionStage<? extends T> other, Consumer<? super T> action, Executor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> runAfterEither(CompletionStage<?> other, Runnable action) {
-        return adopt(delegate.runAfterEither(other, action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> runAfterEitherAsync(CompletionStage<?> other, Runnable action) {
-        return adopt(delegate.runAfterEitherAsync(other, action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<Void> runAfterEitherAsync(CompletionStage<?> other, Runnable action, Executor executor) {
-        return adopt(delegate.runAfterEitherAsync(other, action, executor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> DefaultConnectionFuture<U> thenCompose(Function<? super T, ? extends CompletionStage<U>> fn) {
-        return adopt(delegate.thenCompose(fn));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> ConnectionFuture<U> thenCompose(BiFunction<? super T, ? super Throwable, ? extends CompletionStage<U>> fn) {
-
-        CompletableFuture<U> future = new CompletableFuture<>();
-
-        delegate.whenComplete((v, e) -> {
-
-            try {
-                CompletionStage<U> apply = fn.apply(v, e);
-                apply.whenComplete((u, t) -> {
-
-                    if (t != null) {
-                        future.completeExceptionally(t);
-                    } else {
-                        future.complete(u);
-                    }
-                });
-            } catch (Exception ex) {
-                ExecutionException result = new ExecutionException("Exception while applying thenCompose", ex);
-
-                if (e != null) {
-                    result.addSuppressed(e);
-                }
-                future.completeExceptionally(result);
-            }
-        });
-
-        return adopt(future);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> DefaultConnectionFuture<U> thenComposeAsync(Function<? super T, ? extends CompletionStage<U>> fn) {
-        return adopt(delegate.thenComposeAsync(fn));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U> DefaultConnectionFuture<U> thenComposeAsync(Function<? super T, ? extends CompletionStage<U>> fn,
-            Executor executor) {
-        return adopt(delegate.thenComposeAsync(fn, executor));
+    public <U> DefaultConnectionFuture<U> thenComposeAsync(Function<? super T, ? extends CompletionStage<U>> fn, Executor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<T> whenComplete(BiConsumer<? super T, ? super Throwable> action) {
-        return adopt(delegate.whenComplete(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<T> whenCompleteAsync(BiConsumer<? super T, ? super Throwable> action) {
-        return adopt(delegate.whenCompleteAsync(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<T> whenCompleteAsync(BiConsumer<? super T, ? super Throwable> action, Executor executor) {
-        return adopt(delegate.whenCompleteAsync(action, executor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> DefaultConnectionFuture<U> handle(BiFunction<? super T, Throwable, ? extends U> fn) {
-        return adopt(delegate.handle(fn));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> DefaultConnectionFuture<U> handleAsync(BiFunction<? super T, Throwable, ? extends U> fn) {
-        return adopt(delegate.handleAsync(fn));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> DefaultConnectionFuture<U> handleAsync(BiFunction<? super T, Throwable, ? extends U> fn, Executor executor) {
-        return adopt(delegate.handleAsync(fn, executor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<T> toCompletableFuture() {
-        return delegate.toCompletableFuture();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DefaultConnectionFuture<T> exceptionally(Function<Throwable, ? extends T> fn) {
-        return adopt(delegate.exceptionally(fn));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean cancel(boolean mayInterruptIfRunning) {
-        return delegate.cancel(mayInterruptIfRunning);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCancelled() {
-        return delegate.isCancelled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCompletedExceptionally() {
-        return delegate.isCompletedExceptionally();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void obtrudeValue(T value) {
-        delegate.obtrudeValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void obtrudeException(Throwable ex) {
-        delegate.obtrudeException(ex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumberOfDependents() {
-        return delegate.getNumberOfDependents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

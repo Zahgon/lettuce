@@ -1,9 +1,7 @@
 package io.lettuce.core.dynamic;
 
 import java.util.function.Function;
-
 import org.reactivestreams.Publisher;
-
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import rx.Completable;
@@ -23,110 +21,13 @@ import io.reactivex.Maybe;
  */
 class ReactiveTypeAdapters {
 
-    /**
-     * Register adapters in the conversion service.
-     *
-     * @param conversionService
-     */
     static void registerIn(ConversionService conversionService) {
-
-        LettuceAssert.notNull(conversionService, "ConversionService must not be null!");
-
-        if (ReactiveTypes.isAvailable(ReactiveLibrary.PROJECT_REACTOR)) {
-
-            if (ReactiveTypes.isAvailable(ReactiveLibrary.RXJAVA1)) {
-
-                conversionService.addConverter(PublisherToRxJava1CompletableAdapter.INSTANCE);
-                conversionService.addConverter(RxJava1CompletableToPublisherAdapter.INSTANCE);
-                conversionService.addConverter(RxJava1CompletableToMonoAdapter.INSTANCE);
-
-                conversionService.addConverter(PublisherToRxJava1SingleAdapter.INSTANCE);
-                conversionService.addConverter(RxJava1SingleToPublisherAdapter.INSTANCE);
-                conversionService.addConverter(RxJava1SingleToMonoAdapter.INSTANCE);
-                conversionService.addConverter(RxJava1SingleToFluxAdapter.INSTANCE);
-
-                conversionService.addConverter(PublisherToRxJava1ObservableAdapter.INSTANCE);
-                conversionService.addConverter(RxJava1ObservableToPublisherAdapter.INSTANCE);
-                conversionService.addConverter(RxJava1ObservableToMonoAdapter.INSTANCE);
-                conversionService.addConverter(RxJava1ObservableToFluxAdapter.INSTANCE);
-            }
-
-            if (ReactiveTypes.isAvailable(ReactiveLibrary.RXJAVA2)) {
-
-                conversionService.addConverter(PublisherToRxJava2CompletableAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2CompletableToPublisherAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2CompletableToMonoAdapter.INSTANCE);
-
-                conversionService.addConverter(PublisherToRxJava2SingleAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2SingleToPublisherAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2SingleToMonoAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2SingleToFluxAdapter.INSTANCE);
-
-                conversionService.addConverter(PublisherToRxJava2ObservableAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2ObservableToPublisherAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2ObservableToMonoAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2ObservableToFluxAdapter.INSTANCE);
-
-                conversionService.addConverter(PublisherToRxJava2FlowableAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2FlowableToPublisherAdapter.INSTANCE);
-
-                conversionService.addConverter(PublisherToRxJava2MaybeAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2MaybeToPublisherAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2MaybeToMonoAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2MaybeToFluxAdapter.INSTANCE);
-            }
-
-            if (ReactiveTypes.isAvailable(ReactiveLibrary.RXJAVA3)) {
-
-                conversionService.addConverter(PublisherToRxJava3CompletableAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3CompletableToPublisherAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3CompletableToMonoAdapter.INSTANCE);
-
-                conversionService.addConverter(PublisherToRxJava3SingleAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3SingleToPublisherAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3SingleToMonoAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3SingleToFluxAdapter.INSTANCE);
-
-                conversionService.addConverter(PublisherToRxJava3ObservableAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3ObservableToPublisherAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3ObservableToMonoAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3ObservableToFluxAdapter.INSTANCE);
-
-                conversionService.addConverter(PublisherToRxJava3FlowableAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3FlowableToPublisherAdapter.INSTANCE);
-
-                conversionService.addConverter(PublisherToRxJava3MaybeAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3MaybeToPublisherAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3MaybeToMonoAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3MaybeToFluxAdapter.INSTANCE);
-            }
-
-            conversionService.addConverter(PublisherToMonoAdapter.INSTANCE);
-            conversionService.addConverter(PublisherToFluxAdapter.INSTANCE);
-
-            if (ReactiveTypes.isAvailable(ReactiveLibrary.RXJAVA1)) {
-                conversionService.addConverter(RxJava1SingleToObservableAdapter.INSTANCE);
-                conversionService.addConverter(RxJava1ObservableToSingleAdapter.INSTANCE);
-            }
-
-            if (ReactiveTypes.isAvailable(ReactiveLibrary.RXJAVA2)) {
-                conversionService.addConverter(RxJava2SingleToObservableAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2ObservableToSingleAdapter.INSTANCE);
-                conversionService.addConverter(RxJava2ObservableToMaybeAdapter.INSTANCE);
-            }
-
-            if (ReactiveTypes.isAvailable(ReactiveLibrary.RXJAVA3)) {
-                conversionService.addConverter(RxJava3SingleToObservableAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3ObservableToSingleAdapter.INSTANCE);
-                conversionService.addConverter(RxJava3ObservableToMaybeAdapter.INSTANCE);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -------------------------------------------------------------------------
     // ReactiveStreams adapters
     // -------------------------------------------------------------------------
-
     /**
      * An adapter {@link Function} to adopt a {@link Publisher} to {@link Flux}.
      */
@@ -136,9 +37,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Flux<?> apply(Publisher<?> source) {
-            return Flux.from(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -150,15 +50,13 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(Publisher<?> source) {
-            return Mono.from(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     // -------------------------------------------------------------------------
     // RxJava 1 adapters
     // -------------------------------------------------------------------------
-
     /**
      * An adapter {@link Function} to adopt a {@link Publisher} to {@link Single}.
      */
@@ -168,9 +66,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Single<?> apply(Publisher<?> source) {
-            return RxReactiveStreams.toSingle(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -182,9 +79,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Completable apply(Publisher<?> source) {
-            return RxReactiveStreams.toCompletable(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -196,9 +92,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Observable<?> apply(Publisher<?> source) {
-            return RxReactiveStreams.toObservable(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -210,9 +105,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(Single<?> source) {
-            return Flux.defer(() -> RxReactiveStreams.toPublisher(source));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -224,9 +118,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(Single<?> source) {
-            return Mono.defer(() -> Mono.from((Publisher<?>) RxReactiveStreams.toPublisher(source)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -238,9 +131,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Flux<?> apply(Single<?> source) {
-            return Flux.defer(() -> RxReactiveStreams.toPublisher(source));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -252,9 +144,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(Completable source) {
-            return Flux.defer(() -> RxReactiveStreams.toPublisher(source));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -266,9 +157,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(Completable source) {
-            return Mono.from(RxJava1CompletableToPublisherAdapter.INSTANCE.apply(source));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -280,9 +170,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(Observable<?> source) {
-            return Flux.defer(() -> new PublisherAdapter<>(source));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -294,9 +183,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(Observable<?> source) {
-            return Mono.defer(() -> Mono.from((Publisher<?>) RxReactiveStreams.toPublisher(source)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -308,9 +196,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Flux<?> apply(Observable<?> source) {
-            return Flux.defer(() -> Flux.from((Publisher<?>) RxReactiveStreams.toPublisher(source)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -322,9 +209,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Single<?> apply(Observable<?> source) {
-            return source.toSingle();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -336,15 +222,13 @@ class ReactiveTypeAdapters {
 
         @Override
         public Observable<?> apply(Single<?> source) {
-            return source.toObservable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     // -------------------------------------------------------------------------
     // RxJava 2 adapters
     // -------------------------------------------------------------------------
-
     /**
      * An adapter {@link Function} to adopt a {@link Publisher} to {@link io.reactivex.Single}.
      */
@@ -354,9 +238,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.Single<?> apply(Publisher<?> source) {
-            return io.reactivex.Single.fromPublisher(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -368,9 +251,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.Completable apply(Publisher<?> source) {
-            return io.reactivex.Completable.fromPublisher(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -382,9 +264,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.Observable<?> apply(Publisher<?> source) {
-            return io.reactivex.Observable.fromPublisher(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -396,9 +277,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(io.reactivex.Single<?> source) {
-            return source.toFlowable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -410,9 +290,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(io.reactivex.Single<?> source) {
-            return Mono.from(source.toFlowable());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -424,9 +303,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Flux<?> apply(io.reactivex.Single<?> source) {
-            return Flux.from(source.toFlowable());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -438,9 +316,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(io.reactivex.Completable source) {
-            return source.toFlowable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -452,9 +329,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(io.reactivex.Completable source) {
-            return Mono.from(RxJava2CompletableToPublisherAdapter.INSTANCE.apply(source));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -466,9 +342,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(io.reactivex.Observable<?> source) {
-            return source.toFlowable(BackpressureStrategy.BUFFER);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -480,9 +355,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(io.reactivex.Observable<?> source) {
-            return Mono.from(source.toFlowable(BackpressureStrategy.BUFFER));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -494,9 +368,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Flux<?> apply(io.reactivex.Observable<?> source) {
-            return Flux.from(source.toFlowable(BackpressureStrategy.BUFFER));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -508,9 +381,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.Flowable<?> apply(Publisher<?> source) {
-            return Flowable.fromPublisher(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -522,9 +394,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(io.reactivex.Flowable<?> source) {
-            return source;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -536,9 +407,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.Maybe<?> apply(Publisher<?> source) {
-            return Flowable.fromPublisher(source).singleElement();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -550,9 +420,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(io.reactivex.Maybe<?> source) {
-            return source.toFlowable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -564,9 +433,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(io.reactivex.Maybe<?> source) {
-            return Mono.from(source.toFlowable());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -578,9 +446,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Flux<?> apply(io.reactivex.Maybe<?> source) {
-            return Flux.from(source.toFlowable());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -592,9 +459,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.Single<?> apply(io.reactivex.Observable<?> source) {
-            return source.singleOrError();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -606,9 +472,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.Maybe<?> apply(io.reactivex.Observable<?> source) {
-            return source.singleElement();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -620,15 +485,13 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.Observable<?> apply(io.reactivex.Single<?> source) {
-            return source.toObservable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     // -------------------------------------------------------------------------
     // RxJava 3 adapters
     // -------------------------------------------------------------------------
-
     /**
      * An adapter {@link Function} to adopt a {@link Publisher} to {@link io.reactivex.Single}.
      */
@@ -638,9 +501,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.rxjava3.core.Single<?> apply(Publisher<?> source) {
-            return io.reactivex.rxjava3.core.Single.fromPublisher(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -652,9 +514,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.rxjava3.core.Completable apply(Publisher<?> source) {
-            return io.reactivex.rxjava3.core.Completable.fromPublisher(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -666,9 +527,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.rxjava3.core.Observable<?> apply(Publisher<?> source) {
-            return io.reactivex.rxjava3.core.Observable.fromPublisher(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -680,9 +540,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(io.reactivex.rxjava3.core.Single<?> source) {
-            return source.toFlowable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -694,9 +553,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(io.reactivex.rxjava3.core.Single<?> source) {
-            return Mono.from(source.toFlowable());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -708,9 +566,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Flux<?> apply(io.reactivex.rxjava3.core.Single<?> source) {
-            return Flux.from(source.toFlowable());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -722,9 +579,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(io.reactivex.rxjava3.core.Completable source) {
-            return source.toFlowable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -736,9 +592,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(io.reactivex.rxjava3.core.Completable source) {
-            return Mono.from(RxJava3CompletableToPublisherAdapter.INSTANCE.apply(source));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -750,9 +605,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(io.reactivex.rxjava3.core.Observable<?> source) {
-            return source.toFlowable(io.reactivex.rxjava3.core.BackpressureStrategy.BUFFER);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -764,9 +618,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(io.reactivex.rxjava3.core.Observable<?> source) {
-            return Mono.from(source.toFlowable(io.reactivex.rxjava3.core.BackpressureStrategy.BUFFER));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -778,9 +631,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Flux<?> apply(io.reactivex.rxjava3.core.Observable<?> source) {
-            return Flux.from(source.toFlowable(io.reactivex.rxjava3.core.BackpressureStrategy.BUFFER));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -792,9 +644,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.rxjava3.core.Flowable<?> apply(Publisher<?> source) {
-            return io.reactivex.rxjava3.core.Flowable.fromPublisher(source);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -806,9 +657,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(io.reactivex.rxjava3.core.Flowable<?> source) {
-            return source;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -820,9 +670,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public io.reactivex.rxjava3.core.Maybe<?> apply(Publisher<?> source) {
-            return io.reactivex.rxjava3.core.Flowable.fromPublisher(source).singleElement();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -834,9 +683,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Publisher<?> apply(io.reactivex.rxjava3.core.Maybe<?> source) {
-            return source.toFlowable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -848,9 +696,8 @@ class ReactiveTypeAdapters {
 
         @Override
         public Mono<?> apply(io.reactivex.rxjava3.core.Maybe<?> source) {
-            return Mono.from(source.toFlowable());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -862,54 +709,46 @@ class ReactiveTypeAdapters {
 
         @Override
         public Flux<?> apply(io.reactivex.rxjava3.core.Maybe<?> source) {
-            return Flux.from(source.toFlowable());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
      * An adapter {@link Function} to adopt a {@link Observable} to {@link Single}.
      */
-    public enum RxJava3ObservableToSingleAdapter
-            implements Function<io.reactivex.rxjava3.core.Observable<?>, io.reactivex.rxjava3.core.Single<?>> {
+    public enum RxJava3ObservableToSingleAdapter implements Function<io.reactivex.rxjava3.core.Observable<?>, io.reactivex.rxjava3.core.Single<?>> {
 
         INSTANCE;
 
         @Override
         public io.reactivex.rxjava3.core.Single<?> apply(io.reactivex.rxjava3.core.Observable<?> source) {
-            return source.singleOrError();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
      * An adapter {@link Function} to adopt a {@link Observable} to {@link Maybe}.
      */
-    public enum RxJava3ObservableToMaybeAdapter
-            implements Function<io.reactivex.rxjava3.core.Observable<?>, io.reactivex.rxjava3.core.Maybe<?>> {
+    public enum RxJava3ObservableToMaybeAdapter implements Function<io.reactivex.rxjava3.core.Observable<?>, io.reactivex.rxjava3.core.Maybe<?>> {
 
         INSTANCE;
 
         @Override
         public io.reactivex.rxjava3.core.Maybe<?> apply(io.reactivex.rxjava3.core.Observable<?> source) {
-            return source.singleElement();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
      * An adapter {@link Function} to adopt a {@link Single} to {@link Single}.
      */
-    public enum RxJava3SingleToObservableAdapter
-            implements Function<io.reactivex.rxjava3.core.Single<?>, io.reactivex.rxjava3.core.Observable<?>> {
+    public enum RxJava3SingleToObservableAdapter implements Function<io.reactivex.rxjava3.core.Single<?>, io.reactivex.rxjava3.core.Observable<?>> {
 
         INSTANCE;
 
         @Override
         public io.reactivex.rxjava3.core.Observable<?> apply(io.reactivex.rxjava3.core.Single<?> source) {
-            return source.toObservable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

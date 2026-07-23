@@ -21,11 +21,9 @@ package io.lettuce.core;
 
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
-
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
-
 import static io.lettuce.core.protocol.CommandKeyword.FNX;
 import static io.lettuce.core.protocol.CommandKeyword.FXX;
 
@@ -65,210 +63,65 @@ public class HSetExArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link HSetExArgs} and enable {@literal EX}.
-         *
-         * @param timeout expire time as duration.
-         * @return new {@link HSetExArgs} with {@literal EX} enabled.
-         * @see HSetExArgs#ex(long)
-         * @since 6.6
-         */
         public static HSetExArgs ex(Duration timeout) {
-            return new HSetExArgs().ex(timeout);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link HSetExArgs} and enable {@literal EXAT}.
-         *
-         * @param timestamp the timestamp type: posix time in seconds.
-         * @return new {@link HSetExArgs} with {@literal EXAT} enabled.
-         * @see HSetExArgs#exAt(Instant)
-         * @since 6.6
-         */
         public static HSetExArgs exAt(Instant timestamp) {
-            return new HSetExArgs().exAt(timestamp);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link HSetExArgs} and enable {@literal PX}.
-         *
-         * @param timeout expire time in milliseconds.
-         * @return new {@link HSetExArgs} with {@literal PX} enabled.
-         * @see HSetExArgs#px(long)
-         * @since 6.6
-         */
         public static HSetExArgs px(Duration timeout) {
-            return new HSetExArgs().px(timeout);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link HSetExArgs} and enable {@literal PXAT}.
-         *
-         * @param timestamp the timestamp type: posix time.
-         * @return new {@link HSetExArgs} with {@literal PXAT} enabled.
-         * @see HSetExArgs#pxAt(Instant)
-         * @since 6.6
-         */
         public static HSetExArgs pxAt(Instant timestamp) {
-            return new HSetExArgs().pxAt(timestamp);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link HSetExArgs} and enable {@literal NX}.
-         *
-         * @return new {@link HSetExArgs} with {@literal NX} enabled.
-         * @see HSetExArgs#fnx()
-         */
         public static HSetExArgs fnx() {
-            return new HSetExArgs().fnx();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link HSetExArgs} and enable {@literal XX}.
-         *
-         * @return new {@link HSetExArgs} with {@literal XX} enabled.
-         * @see HSetExArgs#fxx()
-         */
         public static HSetExArgs xx() {
-            return new HSetExArgs().fxx();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link HSetExArgs} and enable {@literal KEEPTTL}.
-         *
-         * @return new {@link HSetExArgs} with {@literal KEEPTTL} enabled.
-         * @see HSetExArgs#keepttl()
-         * @since 6.6
-         */
         public static HSetExArgs keepttl() {
-            return new HSetExArgs().keepttl();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Set the specified expire time, in seconds.
-     *
-     * @param timeout expire time in seconds.
-     * @return {@code this} {@link HSetExArgs}.
-     * @since 6.6
-     */
     public HSetExArgs ex(Duration timeout) {
-
-        LettuceAssert.notNull(timeout, "Timeout must not be null");
-
-        this.ex = timeout.getSeconds();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire at time using a posix {@code timestamp}.
-     *
-     * @param timestamp the timestamp type: posix time in seconds.
-     * @return {@code this} {@link HSetExArgs}.
-     * @since 6.6
-     */
     public HSetExArgs exAt(Instant timestamp) {
-
-        LettuceAssert.notNull(timestamp, "Timestamp must not be null");
-
-        this.exAt = timestamp.getEpochSecond();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire time, in milliseconds.
-     *
-     * @param timeout expire time in milliseconds.
-     * @return {@code this} {@link HSetExArgs}.
-     */
     public HSetExArgs px(Duration timeout) {
-
-        LettuceAssert.notNull(timeout, "Timeout must not be null");
-
-        this.px = timeout.toMillis();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the specified expire at time using a posix {@code timestamp}.
-     *
-     * @param timestamp the timestamp type: posix time in milliseconds.
-     * @return {@code this} {@link HSetExArgs}.
-     * @since 6.6
-     */
     public HSetExArgs pxAt(Instant timestamp) {
-
-        LettuceAssert.notNull(timestamp, "Timestamp must not be null");
-
-        this.pxAt = timestamp.toEpochMilli();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Only set the key if it does not already exist.
-     *
-     * @return {@code this} {@link HSetExArgs}.
-     */
     public HSetExArgs fnx() {
-
-        this.fnx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the value and retain the existing TTL.
-     *
-     * @return {@code this} {@link HSetExArgs}.
-     * @since 6.6
-     */
     public HSetExArgs keepttl() {
-
-        this.keepttl = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Only set the key if it already exists.
-     *
-     * @return {@code this} {@link HSetExArgs}.
-     */
     public HSetExArgs fxx() {
-
-        this.fxx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (ex != null) {
-            args.add("EX").add(ex);
-        }
-
-        if (exAt != null) {
-            args.add("EXAT").add(exAt);
-        }
-
-        if (px != null) {
-            args.add("PX").add(px);
-        }
-
-        if (pxAt != null) {
-            args.add("PXAT").add(pxAt);
-        }
-
-        if (fnx) {
-            args.add(FNX);
-        }
-
-        if (fxx) {
-            args.add(FXX);
-        }
-
-        if (keepttl) {
-            args.add("KEEPTTL");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

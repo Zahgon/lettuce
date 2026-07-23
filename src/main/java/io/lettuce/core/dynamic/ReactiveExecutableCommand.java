@@ -16,9 +16,7 @@ class ReactiveExecutableCommand implements ExecutableCommand {
 
     private final AbstractRedisReactiveCommands<Object, Object> redisReactiveCommands;
 
-    ReactiveExecutableCommand(CommandMethod commandMethod, ReactiveCommandSegmentCommandFactory commandFactory,
-            AbstractRedisReactiveCommands<Object, Object> redisReactiveCommands) {
-
+    ReactiveExecutableCommand(CommandMethod commandMethod, ReactiveCommandSegmentCommandFactory commandFactory, AbstractRedisReactiveCommands<Object, Object> redisReactiveCommands) {
         this.commandMethod = commandMethod;
         this.commandFactory = commandFactory;
         this.redisReactiveCommands = redisReactiveCommands;
@@ -26,25 +24,15 @@ class ReactiveExecutableCommand implements ExecutableCommand {
 
     @Override
     public Object execute(Object[] parameters) {
-        return dispatch(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Object dispatch(Object[] arguments) {
-
-        if (ReactiveTypes.isSingleValueType(commandMethod.getReturnType().getRawClass())) {
-            return redisReactiveCommands.createMono(() -> commandFactory.createCommand(arguments));
-        }
-
-        if (commandFactory.isStreamingExecution()) {
-            return redisReactiveCommands.createDissolvingFlux(() -> commandFactory.createCommand(arguments));
-        }
-
-        return redisReactiveCommands.createFlux(() -> commandFactory.createCommand(arguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandMethod getCommandMethod() {
-        return commandMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

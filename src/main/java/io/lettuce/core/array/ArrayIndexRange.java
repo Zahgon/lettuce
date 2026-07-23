@@ -31,49 +31,30 @@ public class ArrayIndexRange {
         this.upper = upper;
     }
 
-    /**
-     * Create a bounded index range.
-     *
-     * @param lower the lower bound (inclusive).
-     * @param upper the upper bound (inclusive).
-     * @return new {@link ArrayIndexRange}.
-     */
     public static ArrayIndexRange of(long lower, long upper) {
-        return new ArrayIndexRange(lower, upper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the lower bound (inclusive).
-     */
     public long getLower() {
-        return lower;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the upper bound (inclusive).
-     */
     public long getUpper() {
-        return upper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (!(o instanceof ArrayIndexRange))
-            return false;
-        ArrayIndexRange that = (ArrayIndexRange) o;
-        return lower == that.lower && upper == that.upper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Long.hashCode(lower) * 31 + Long.hashCode(upper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ArrayIndexRange [" + lower + " to " + upper + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

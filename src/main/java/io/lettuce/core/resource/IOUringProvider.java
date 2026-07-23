@@ -22,7 +22,6 @@ package io.lettuce.core.resource;
 import java.net.SocketAddress;
 import java.time.Duration;
 import java.util.concurrent.ThreadFactory;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
@@ -33,7 +32,6 @@ import io.netty.channel.unix.DomainSocketAddress;
 import io.netty.channel.uring.IoUring;
 import io.netty.channel.uring.IoUringChannelOption;
 import io.netty.channel.uring.IoUringDatagramChannel;
-
 import io.netty.channel.uring.IoUringIoHandler;
 import io.netty.channel.uring.IoUringSocketChannel;
 import io.netty.util.concurrent.EventExecutorGroup;
@@ -61,7 +59,6 @@ public class IOUringProvider {
     private static final EventLoopResources IOURING_RESOURCES;
 
     static {
-
         boolean availability;
         try {
             Class.forName("io.netty.channel.uring.IoUring");
@@ -69,68 +66,34 @@ public class IOUringProvider {
         } catch (ClassNotFoundException e) {
             availability = false;
         }
-
         IOURING_AVAILABLE = availability;
-
         if (IOURING_AVAILABLE) {
             logger.debug("Starting with io_uring library");
-            IOURING_RESOURCES = new EventLoopResourcesWrapper(IOUringResources.INSTANCE,
-                    IOUringProvider::checkForIOUringLibrary);
-
+            IOURING_RESOURCES = new EventLoopResourcesWrapper(IOUringResources.INSTANCE, IOUringProvider::checkForIOUringLibrary);
         } else {
             logger.debug("Starting without optional io_uring library");
-            IOURING_RESOURCES = new EventLoopResourcesWrapper(UnavailableResources.INSTANCE,
-                    IOUringProvider::checkForIOUringLibrary);
+            IOURING_RESOURCES = new EventLoopResourcesWrapper(UnavailableResources.INSTANCE, IOUringProvider::checkForIOUringLibrary);
         }
     }
 
-    /**
-     * @return {@code true} if io_uring is available.
-     */
     public static boolean isAvailable() {
-        return IOURING_AVAILABLE && IOURING_ENABLED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check whether the io_uring library is available on the class path.
-     *
-     * @throws IllegalStateException if the {@literal netty-incubator-transport-native-io_uring} library is not available
-     */
     static void checkForIOUringLibrary() {
-
-        LettuceAssert.assertState(IOURING_ENABLED,
-                String.format("io_uring use is disabled via System properties (%s)", IOURING_ENABLED_KEY));
-        LettuceAssert.assertState(isAvailable(),
-                "netty-incubator-transport-native-io_uring is not available. Make sure netty-incubator-transport-native-io_uring library on the class path and supported by your operating system.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link EventLoopResources} for io_uring-backed transport. Check availability with {@link #isAvailable()}
-     * prior to obtaining the resources.
-     *
-     * @return the {@link EventLoopResources}. May be unavailable.
-     */
     public static EventLoopResources getResources() {
-        return IOURING_RESOURCES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply Keep-Alive options.
-     *
-     * @since 6.1
-     */
     public static void applyKeepAlive(Bootstrap bootstrap, int count, Duration idle, Duration interval) {
-
-        bootstrap.option(IoUringChannelOption.TCP_KEEPCNT, count);
-        bootstrap.option(IoUringChannelOption.TCP_KEEPIDLE, Math.toIntExact(idle.getSeconds()));
-        bootstrap.option(IoUringChannelOption.TCP_KEEPINTVL, Math.toIntExact(interval.getSeconds()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply TcpUserTimeout options.
-     */
     public static void applyTcpUserTimeout(Bootstrap bootstrap, Duration timeout) {
-        bootstrap.option(IoUringChannelOption.TCP_USER_TIMEOUT, Math.toIntExact(timeout.toMillis()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,45 +105,37 @@ public class IOUringProvider {
 
         @Override
         public boolean matches(Class<? extends EventExecutorGroup> type) {
-
-            LettuceAssert.notNull(type, "EventLoopGroup type must not be null");
-
-            // In Netty 4.2, IoUringEventLoopGroup doesn't exist, only MultiThreadIoEventLoopGroup
-            return type.equals(MultiThreadIoEventLoopGroup.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends EventLoopGroup> eventLoopGroupClass() {
-            // Return the new recommended class, but keep backward compatibility
-            return MultiThreadIoEventLoopGroup.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public EventLoopGroup newEventLoopGroup(int nThreads, ThreadFactory threadFactory) {
-            // Use the new Netty 4.2 approach with IoHandlerFactory
-            return new MultiThreadIoEventLoopGroup(nThreads, threadFactory, IoUringIoHandler.newFactory());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends Channel> socketChannelClass() {
-            return IoUringSocketChannel.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends Channel> domainSocketChannelClass() {
-            return IoUringSocketChannel.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends DatagramChannel> datagramChannelClass() {
-            return IoUringDatagramChannel.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SocketAddress newSocketAddress(String socketPath) {
-            return new DomainSocketAddress(socketPath);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

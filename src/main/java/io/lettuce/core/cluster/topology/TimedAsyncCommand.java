@@ -24,24 +24,15 @@ class TimedAsyncCommand<K, V, T> extends AsyncCommand<K, V, T> {
 
     @Override
     public void encode(ByteBuf buf) {
-        completedAtNs = -1;
-        encodedAtNs = -1;
-
-        super.encode(buf);
-        encodedAtNs = System.nanoTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete() {
-        completedAtNs = System.nanoTime();
-        super.complete();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long duration() {
-        if (completedAtNs == -1 || encodedAtNs == -1) {
-            return -1;
-        }
-        return completedAtNs - encodedAtNs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

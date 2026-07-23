@@ -20,7 +20,7 @@ import io.lettuce.core.protocol.CommandKeyword;
  * <h3>Example Usage:</h3>
  *
  * <pre>
- * 
+ *
  * {
  *     &#64;code
  *     // Calculate total value from price and quantity
@@ -55,25 +55,12 @@ public class Apply<K, V> implements PostProcessingOperation<K, V> {
         this.name = name;
     }
 
-    /**
-     * Static factory method to create an Apply instance.
-     *
-     * @param expression the expression to apply
-     * @param name the name of the result field
-     * @param <K> Key type
-     * @param <V> Value type
-     * @return new Apply instance
-     */
     public static <K, V> Apply<K, V> of(V expression, K name) {
-        return new Apply<>(expression, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void build(CommandArgs<K, V> args) {
-        args.add(CommandKeyword.APPLY);
-        args.addValue(expression);
-        args.add(CommandKeyword.AS);
-        args.add(name.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

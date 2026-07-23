@@ -24,12 +24,8 @@ public class RedisMasterInstance extends RedisUpstreamInstance {
         super(replicationOffset, replicas);
     }
 
-    /**
-     * @return always {@link io.lettuce.core.models.role.RedisInstance.Role#MASTER}
-     */
     @Override
     public Role getRole() {
-        return Role.MASTER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

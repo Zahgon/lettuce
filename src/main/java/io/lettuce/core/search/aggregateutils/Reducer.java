@@ -7,7 +7,6 @@
 package io.lettuce.core.search.aggregateutils;
 
 import java.util.List;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
@@ -82,13 +81,8 @@ public abstract class Reducer<K> {
         this.function = function;
     }
 
-    /**
-     * Get the reduce function name.
-     *
-     * @return the reduce function name
-     */
     public final String getFunction() {
-        return function;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,42 +92,12 @@ public abstract class Reducer<K> {
      */
     protected abstract List<Object> getOwnArgs();
 
-    /**
-     * Set an alias for the reducer result using AS keyword.
-     *
-     * @param alias the alias name
-     * @return this reducer
-     */
     @SuppressWarnings("unchecked")
     public <T extends Reducer<K>> T as(K alias) {
-        LettuceAssert.notNull(alias, "Alias must not be null");
-        this.alias = alias;
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Build the reducer into command args.
-     * <p>
-     * Format: REDUCE function nargs arg [arg ...] [AS name]
-     * </p>
-     *
-     * @param args the command args to build into
-     * @param <V> value type
-     */
     public final <V> void build(CommandArgs<K, V> args) {
-        args.add(CommandKeyword.REDUCE);
-        args.add(function);
-
-        List<Object> ownArgs = getOwnArgs();
-        args.add(ownArgs.size());
-        for (Object arg : ownArgs) {
-            args.add(arg);
-        }
-
-        if (alias != null) {
-            args.add(CommandKeyword.AS);
-            args.addKey(alias);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

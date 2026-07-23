@@ -4,7 +4,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
-
 import io.lettuce.core.protocol.RedisCommand;
 
 /**
@@ -20,40 +19,25 @@ public class CommandSucceededEvent extends CommandBaseEvent {
 
     private final long completed;
 
-    public CommandSucceededEvent(RedisCommand<Object, Object, Object> command, Map<String, Object> context, long started,
-            long completed) {
+    public CommandSucceededEvent(RedisCommand<Object, Object, Object> command, Map<String, Object> context, long started, long completed) {
         super(command, context);
         this.started = started;
         this.completed = completed;
     }
 
-    /**
-     * @return execution duration.
-     */
     public Duration getDuration() {
-        return Duration.ofMillis(completed - started);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param unit requested {@link TimeUnit} to represent the duration.
-     * @return execution duration in {@link TimeUnit}.
-     */
     public long getDuration(TimeUnit unit) {
-        return unit.convert(completed - started, TimeUnit.MILLISECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return {@link Instant} when the command was started.
-     */
     public Instant getStarted() {
-        return Instant.ofEpochMilli(started);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return {@link Instant} when the command was completed.
-     */
     public Instant getCompleted() {
-        return Instant.ofEpochMilli(completed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,6 @@
 package io.lettuce.core.resource;
 
 import static io.lettuce.core.resource.PromiseAdapter.*;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -10,7 +9,6 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.netty.channel.EventLoopGroup;
 import io.netty.channel.nio.NioEventLoopGroup;
@@ -64,10 +62,8 @@ public class DefaultEventLoopGroupProvider implements EventLoopGroupProvider {
      * @since 6.0
      */
     public DefaultEventLoopGroupProvider(int numberOfThreads, ThreadFactoryProvider threadFactoryProvider) {
-
         LettuceAssert.isTrue(numberOfThreads > 0, "Number of threads must be greater than zero");
         LettuceAssert.notNull(threadFactoryProvider, "ThreadFactoryProvider must not be null");
-
         this.numberOfThreads = numberOfThreads;
         this.threadFactoryProvider = threadFactoryProvider;
     }
@@ -79,60 +75,44 @@ public class DefaultEventLoopGroupProvider implements EventLoopGroupProvider {
      * @param threadFactoryProvider provides access to {@link io.lettuce.core.resource.ThreadFactoryProvider}.
      * @since 6.1.1
      */
-    public DefaultEventLoopGroupProvider(int numberOfThreads,
-            io.lettuce.core.resource.ThreadFactoryProvider threadFactoryProvider) {
-
+    public DefaultEventLoopGroupProvider(int numberOfThreads, io.lettuce.core.resource.ThreadFactoryProvider threadFactoryProvider) {
         LettuceAssert.isTrue(numberOfThreads > 0, "Number of threads must be greater than zero");
         LettuceAssert.notNull(threadFactoryProvider, "ThreadFactoryProvider must not be null");
-
         this.numberOfThreads = numberOfThreads;
         this.threadFactoryProvider = threadFactoryProvider;
     }
 
     @Override
     public <T extends EventLoopGroup> T allocate(Class<T> type) {
-
-        lock.lock();
-        try {
-            logger.debug("Allocating executor {}", type.getName());
-            return addReference(getOrCreate(type));
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T extends ExecutorService> T addReference(T reference) {
-
         lock.lock();
         try {
             long counter = 0;
             if (refCounter.containsKey(reference)) {
                 counter = refCounter.get(reference);
             }
-
             logger.debug("Adding reference to {}, existing ref count {}", reference, counter);
             counter++;
             refCounter.put(reference, counter);
         } finally {
             lock.unlock();
         }
-
         return reference;
     }
 
     private <T extends ExecutorService> T release(T reference) {
-
         lock.lock();
         try {
             long counter = 0;
             if (refCounter.containsKey(reference)) {
                 counter = refCounter.get(reference);
             }
-
             if (counter < 1) {
                 logger.debug("Attempting to release {} but ref count is {}", reference, counter);
             }
-
             counter--;
             if (counter == 0) {
                 refCounter.remove(reference);
@@ -142,151 +122,51 @@ public class DefaultEventLoopGroupProvider implements EventLoopGroupProvider {
         } finally {
             lock.unlock();
         }
-
         return reference;
     }
 
     @SuppressWarnings("unchecked")
     private <T extends EventLoopGroup> T getOrCreate(Class<T> type) {
-
         if (shutdownCalled) {
             throw new IllegalStateException("Provider is shut down and can not longer provide resources");
         }
-
         if (!eventLoopGroups.containsKey(type)) {
             eventLoopGroups.put(type, doCreateEventLoopGroup(type, numberOfThreads, threadFactoryProvider));
         }
-
         return (T) eventLoopGroups.get(type);
     }
 
-    /**
-     * Customization hook for {@link EventLoopGroup} creation.
-     *
-     * @param <T>
-     * @param type requested event loop group type.
-     * @param numberOfThreads number of threads to create.
-     * @param threadFactoryProvider provider for {@link ThreadFactory}.
-     * @return
-     * @since 6.0
-     */
-    protected <T extends EventLoopGroup> EventExecutorGroup doCreateEventLoopGroup(Class<T> type, int numberOfThreads,
-            io.lettuce.core.resource.ThreadFactoryProvider threadFactoryProvider) {
-        return createEventLoopGroup(type, numberOfThreads, threadFactoryProvider);
+    protected <T extends EventLoopGroup> EventExecutorGroup doCreateEventLoopGroup(Class<T> type, int numberOfThreads, io.lettuce.core.resource.ThreadFactoryProvider threadFactoryProvider) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create an instance of a {@link EventExecutorGroup} using the default {@link ThreadFactoryProvider}. Supported types are:
-     * <ul>
-     * <li>DefaultEventExecutorGroup</li>
-     * <li>NioEventLoopGroup</li>
-     * <li>EpollEventLoopGroup</li>
-     * <li>KqueueEventLoopGroup</li>
-     * </ul>
-     *
-     * @param type the type
-     * @param numberOfThreads the number of threads to use for the {@link EventExecutorGroup}
-     * @param <T> type parameter
-     * @return a new instance of a {@link EventExecutorGroup}
-     * @throws IllegalArgumentException if the {@code type} is not supported.
-     */
     public static <T extends EventExecutorGroup> EventExecutorGroup createEventLoopGroup(Class<T> type, int numberOfThreads) {
-        return createEventLoopGroup(type, numberOfThreads, DefaultThreadFactoryProvider.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create an instance of a {@link EventExecutorGroup}. Supported types are:
-     * <ul>
-     * <li>DefaultEventExecutorGroup</li>
-     * <li>NioEventLoopGroup</li>
-     * <li>EpollEventLoopGroup</li>
-     * <li>KqueueEventLoopGroup</li>
-     * </ul>
-     *
-     * @param type the type
-     * @param numberOfThreads the number of threads to use for the {@link EventExecutorGroup}
-     * @param <T> type parameter
-     * @return a new instance of a {@link EventExecutorGroup}
-     * @throws IllegalArgumentException if the {@code type} is not supported.
-     * @since 5.3
-     */
-    static <T extends EventExecutorGroup> EventExecutorGroup createEventLoopGroup(Class<T> type, int numberOfThreads,
-            io.lettuce.core.resource.ThreadFactoryProvider factoryProvider) {
-
-        logger.debug("Creating executor {}", type.getName());
-
-        if (DefaultEventExecutorGroup.class.equals(type)) {
-            return new DefaultEventExecutorGroup(numberOfThreads,
-                    factoryProvider.getThreadFactory("lettuce-eventExecutorLoop"));
-        }
-
-        // Check native transports FIRST (priority order: Epoll > Kqueue > IOUring)
-        // This ensures native transports are used when available, even though all providers
-        // now match MultiThreadIoEventLoopGroup.class in Netty 4.2
-        if (EpollProvider.isAvailable()) {
-
-            EventLoopResources resources = EpollProvider.getResources();
-
-            if (resources.matches(type)) {
-                return resources.newEventLoopGroup(numberOfThreads, factoryProvider.getThreadFactory("lettuce-epollEventLoop"));
-            }
-        }
-
-        if (KqueueProvider.isAvailable()) {
-
-            EventLoopResources resources = KqueueProvider.getResources();
-
-            if (resources.matches(type)) {
-                return resources.newEventLoopGroup(numberOfThreads,
-                        factoryProvider.getThreadFactory("lettuce-kqueueEventLoop"));
-            }
-        }
-
-        if (IOUringProvider.isAvailable()) {
-
-            EventLoopResources resources = IOUringProvider.getResources();
-
-            if (resources.matches(type)) {
-                return resources.newEventLoopGroup(numberOfThreads,
-                        factoryProvider.getThreadFactory("lettuce-io_uringEventLoop"));
-            }
-        }
-
-        // NIO as fallback (checked LAST)
-        EventLoopResources nioResources = NioProvider.getResources();
-
-        if (nioResources.matches(type)) {
-            return nioResources.newEventLoopGroup(numberOfThreads, factoryProvider.getThreadFactory("lettuce-nioEventLoop"));
-        }
-
-        throw new IllegalArgumentException(String.format("Type %s not supported", type.getName()));
+    static <T extends EventExecutorGroup> EventExecutorGroup createEventLoopGroup(Class<T> type, int numberOfThreads, io.lettuce.core.resource.ThreadFactoryProvider factoryProvider) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Promise<Boolean> release(EventExecutorGroup eventLoopGroup, long quietPeriod, long timeout, TimeUnit unit) {
-        return toBooleanPromise(doRelease(eventLoopGroup, quietPeriod, timeout, unit));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Future<?> doRelease(EventExecutorGroup eventLoopGroup, long quietPeriod, long timeout, TimeUnit unit) {
-
         logger.debug("Release executor {}", eventLoopGroup);
-
         Class<?> key = getKey(release(eventLoopGroup));
-
         if ((key == null && eventLoopGroup.isShuttingDown()) || refCounter.containsKey(eventLoopGroup)) {
             return new SucceededFuture<>(ImmediateEventExecutor.INSTANCE, true);
         }
-
         if (key != null) {
             eventLoopGroups.remove(key);
         }
-
         return eventLoopGroup.shutdownGracefully(quietPeriod, timeout, unit);
     }
 
     private Class<?> getKey(EventExecutorGroup eventLoopGroup) {
         Class<?> key = null;
-
         Map<Class<? extends EventExecutorGroup>, EventExecutorGroup> copy = new HashMap<>(eventLoopGroups);
         for (Map.Entry<Class<? extends EventExecutorGroup>, EventExecutorGroup> entry : copy.entrySet()) {
             if (entry.getValue() == eventLoopGroup) {
@@ -299,28 +179,12 @@ public class DefaultEventLoopGroupProvider implements EventLoopGroupProvider {
 
     @Override
     public int threadPoolSize() {
-        return numberOfThreads;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Future<Boolean> shutdown(long quietPeriod, long timeout, TimeUnit timeUnit) {
-
-        logger.debug("Initiate shutdown ({}, {}, {})", quietPeriod, timeout, timeUnit);
-
-        shutdownCalled = true;
-
-        Map<Class<? extends EventExecutorGroup>, EventExecutorGroup> copy = new HashMap<>(eventLoopGroups);
-
-        DefaultPromise<Void> overall = new DefaultPromise<>(ImmediateEventExecutor.INSTANCE);
-        PromiseCombiner combiner = new PromiseCombiner(ImmediateEventExecutor.INSTANCE);
-
-        for (EventExecutorGroup executorGroup : copy.values()) {
-            combiner.add(doRelease(executorGroup, quietPeriod, timeout, timeUnit));
-        }
-
-        combiner.finish(overall);
-
-        return PromiseAdapter.toBooleanPromise(overall);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,7 +203,5 @@ public class DefaultEventLoopGroupProvider implements EventLoopGroupProvider {
          */
         @Override
         ThreadFactory getThreadFactory(String poolName);
-
     }
-
 }

@@ -3,7 +3,6 @@ package io.lettuce.core.internal;
 import java.util.concurrent.TimeUnit;
 import java.util.function.LongSupplier;
 import java.util.function.Supplier;
-
 import io.lettuce.core.TimeoutOptions;
 import io.lettuce.core.protocol.RedisCommand;
 
@@ -31,34 +30,14 @@ public class TimeoutProvider {
      * @param defaultTimeoutNsSupplier must not be {@code null}.
      */
     public TimeoutProvider(Supplier<TimeoutOptions> timeoutOptionsSupplier, LongSupplier defaultTimeoutNsSupplier) {
-
         LettuceAssert.notNull(timeoutOptionsSupplier, "TimeoutOptionsSupplier must not be null");
         LettuceAssert.notNull(defaultTimeoutNsSupplier, "Default TimeoutSupplier must not be null");
-
         this.timeoutOptionsSupplier = timeoutOptionsSupplier;
         this.defaultTimeoutSupplier = defaultTimeoutNsSupplier;
     }
 
-    /**
-     * Returns the timeout in {@link TimeUnit#NANOSECONDS} for {@link RedisCommand}.
-     *
-     * @param command the command.
-     * @return timeout in {@link TimeUnit#NANOSECONDS}.
-     */
     public long getTimeoutNs(RedisCommand<?, ?, ?> command) {
-
-        long timeoutNs = -1;
-
-        State state = this.state;
-        if (state == null) {
-            state = this.state = new State(timeoutOptionsSupplier.get());
-        }
-
-        if (!state.applyDefaultTimeout) {
-            timeoutNs = state.timeoutSource.getTimeUnit().toNanos(state.timeoutSource.getTimeout(command));
-        }
-
-        return timeoutNs >= 0 ? timeoutNs : defaultTimeoutSupplier.getAsLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class State {
@@ -68,16 +47,12 @@ public class TimeoutProvider {
         final TimeoutOptions.TimeoutSource timeoutSource;
 
         State(TimeoutOptions timeoutOptions) {
-
             this.timeoutSource = timeoutOptions.getSource();
-
             if (timeoutSource == null || !timeoutOptions.isTimeoutCommands() || timeoutOptions.isApplyConnectionTimeout()) {
                 this.applyDefaultTimeout = true;
             } else {
                 this.applyDefaultTimeout = false;
             }
         }
-
     }
-
 }

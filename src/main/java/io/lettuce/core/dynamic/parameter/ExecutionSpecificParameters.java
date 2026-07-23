@@ -3,7 +3,6 @@ package io.lettuce.core.dynamic.parameter;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.List;
-
 import io.lettuce.core.dynamic.batch.CommandBatching;
 import io.lettuce.core.dynamic.domain.Timeout;
 
@@ -30,66 +29,44 @@ public class ExecutionSpecificParameters extends Parameters<ExecutionSpecificPar
      * @param method must not be {@code null}.
      */
     public ExecutionSpecificParameters(Method method) {
-
         super(method);
-
         int timeoutIndex = -1;
         int commandBatchingIndex = -1;
-
         List<ExecutionAwareParameter> parameters = getParameters();
-
         for (int i = 0; i < method.getParameterCount(); i++) {
-
             Parameter methodParameter = parameters.get(i);
-
             if (methodParameter.isSpecialParameter()) {
                 if (methodParameter.isAssignableTo(Timeout.class)) {
                     timeoutIndex = i;
                 }
-
                 if (methodParameter.isAssignableTo(CommandBatching.class)) {
                     commandBatchingIndex = i;
                 }
             }
         }
-
         this.timeoutIndex = timeoutIndex;
         this.commandBatchingIndex = commandBatchingIndex;
     }
 
-    /**
-     * @return the timeout argument index if present, or {@literal -1} if the command method declares a {@link Timeout}
-     *         parameter.
-     */
     public int getTimeoutIndex() {
-        return timeoutIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the command batching argument index if present, or {@literal -1} if the command method declares a
-     *         {@link CommandBatching} parameter.
-     */
     public int getCommandBatchingIndex() {
-        return commandBatchingIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ExecutionAwareParameter createParameter(Method method, int parameterIndex) {
-        return new ExecutionAwareParameter(method, parameterIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return {@code true} if the method defines a {@link CommandBatching} parameter.
-     */
     public boolean hasCommandBatchingIndex() {
-        return commandBatchingIndex != -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return {@code true} if the method defines a {@link Timeout} parameter.
-     */
     public boolean hasTimeoutIndex() {
-        return getTimeoutIndex() != -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class ExecutionAwareParameter extends Parameter {
@@ -100,9 +77,7 @@ public class ExecutionSpecificParameters extends Parameters<ExecutionSpecificPar
 
         @Override
         public boolean isSpecialParameter() {
-            return super.isSpecialParameter() || TYPES.contains(getParameterType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

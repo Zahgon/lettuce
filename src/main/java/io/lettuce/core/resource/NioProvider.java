@@ -8,7 +8,6 @@ package io.lettuce.core.resource;
 
 import java.net.SocketAddress;
 import java.util.concurrent.ThreadFactory;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.netty.channel.Channel;
 import io.netty.channel.EventLoopGroup;
@@ -30,13 +29,8 @@ import io.netty.util.concurrent.EventExecutorGroup;
  */
 class NioProvider {
 
-    /**
-     * Returns the {@link EventLoopResources} for NIO-backed transport.
-     *
-     * @return the {@link EventLoopResources}.
-     */
     public static EventLoopResources getResources() {
-        return NioResources.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,45 +42,37 @@ class NioProvider {
 
         @Override
         public boolean matches(Class<? extends EventExecutorGroup> type) {
-
-            LettuceAssert.notNull(type, "EventLoopGroup type must not be null");
-
-            // Support both old deprecated NioEventLoopGroup and new MultiThreadIoEventLoopGroup
-            return type.equals(NioEventLoopGroup.class) || type.equals(MultiThreadIoEventLoopGroup.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends EventLoopGroup> eventLoopGroupClass() {
-            // Return the new recommended class, but keep backward compatibility
-            return MultiThreadIoEventLoopGroup.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public EventLoopGroup newEventLoopGroup(int nThreads, ThreadFactory threadFactory) {
-            // Use the new Netty 4.2 approach with IoHandlerFactory
-            return new MultiThreadIoEventLoopGroup(nThreads, threadFactory, NioIoHandler.newFactory());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends Channel> socketChannelClass() {
-            return NioSocketChannel.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends Channel> domainSocketChannelClass() {
-            throw new UnsupportedOperationException("Domain sockets are not supported with NIO transport");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends DatagramChannel> datagramChannelClass() {
-            return NioDatagramChannel.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SocketAddress newSocketAddress(String socketPath) {
-            throw new UnsupportedOperationException("Domain sockets are not supported with NIO transport");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

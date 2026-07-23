@@ -15,7 +15,6 @@ public class KeyScanCursor<K> extends ScanCursor {
     private final List<K> keys = new ArrayList<>();
 
     public List<K> getKeys() {
-        return keys;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

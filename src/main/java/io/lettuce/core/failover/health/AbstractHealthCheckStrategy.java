@@ -5,7 +5,7 @@ import io.lettuce.core.annotations.Experimental;
 
 /**
  * Abstract base class for health check strategies.
- * 
+ *
  * <p>
  * This class provides a basic implementation of the {@link HealthCheckStrategy} interface. It can be extended to implement
  * custom health check strategies.
@@ -16,7 +16,7 @@ import io.lettuce.core.annotations.Experimental;
  * <li>Integration with external monitoring systems</li>
  * <li>Custom performance or latency-based health checks</li>
  * </ul>
- * 
+ *
  * @author Ivo Gaydazhiev
  * @since 7.4
  */
@@ -29,41 +29,33 @@ public class AbstractHealthCheckStrategy implements HealthCheckStrategy {
         this.config = config;
     }
 
-    /**
-     * Implement custom health check logic
-     * 
-     * @param endpoint the endpoint to check
-     * @return one of HealthStatus.HEALTHY, HealthStatus.UNHEALTHY, or HealthStatus.UNKNOWN
-     */
     @Override
     public HealthStatus doHealthCheck(RedisURI endpoint) {
-        // Implement custom health check logic by overriding this method
-        return HealthStatus.HEALTHY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getInterval() {
-        return config.getInterval();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getTimeout() {
-        return config.getTimeout();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getNumProbes() {
-        return config.getNumProbes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getDelayInBetweenProbes() {
-        return config.getDelayInBetweenProbes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProbingPolicy getPolicy() {
-        return config.getPolicy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

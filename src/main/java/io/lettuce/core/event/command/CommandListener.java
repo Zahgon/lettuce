@@ -27,28 +27,15 @@ package io.lettuce.core.event.command;
  */
 public interface CommandListener {
 
-    /**
-     * Listener for command started events.
-     *
-     * @param event the event.
-     */
     default void commandStarted(CommandStartedEvent event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Listener for command completed events.
-     *
-     * @param event the event.
-     */
     default void commandSucceeded(CommandSucceededEvent event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Listener for command failure events.
-     *
-     * @param event the event.
-     */
     default void commandFailed(CommandFailedEvent event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

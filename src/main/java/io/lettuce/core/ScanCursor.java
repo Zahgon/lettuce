@@ -41,47 +41,24 @@ public class ScanCursor {
         this.finished = finished;
     }
 
-    /**
-     *
-     * @return cursor id
-     */
     public String getCursor() {
-        return cursor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the cursor
-     *
-     * @param cursor the cursor id
-     */
     public void setCursor(String cursor) {
-        LettuceAssert.notEmpty(cursor, "Cursor must not be empty");
-
-        this.cursor = cursor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return true if the scan operation of this cursor is finished.
-     */
     public boolean isFinished() {
-        return finished;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFinished(boolean finished) {
-        this.finished = finished;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Scan-Cursor reference.
-     *
-     * @param cursor the cursor id
-     * @return ScanCursor
-     */
     public static ScanCursor of(String cursor) {
-        ScanCursor scanCursor = new ScanCursor();
-        scanCursor.setCursor(cursor);
-        return scanCursor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class ImmutableScanCursor extends ScanCursor {
@@ -92,14 +69,12 @@ public class ScanCursor {
 
         @Override
         public void setCursor(String cursor) {
-            throw new UnsupportedOperationException("setCursor not supported on " + getClass().getSimpleName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setFinished(boolean finished) {
-            throw new UnsupportedOperationException("setFinished not supported on " + getClass().getSimpleName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

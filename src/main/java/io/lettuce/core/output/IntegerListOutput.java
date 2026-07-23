@@ -2,7 +2,6 @@ package io.lettuce.core.output;
 
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.internal.LettuceAssert;
-
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
@@ -28,37 +27,26 @@ public class IntegerListOutput<K, V> extends CommandOutput<K, V, List<Long>> imp
 
     @Override
     public void set(long integer) {
-        subscriber.onNext(output, integer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(ByteBuffer bytes) {
-        // nil results should produce an empty list
-        if (bytes == null) {
-            return;
-        }
-
-        super.set(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        if (!initialized) {
-            output = OutputFactory.newList(count);
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSubscriber(Subscriber<Long> subscriber) {
-        LettuceAssert.notNull(subscriber, "Subscriber must not be null");
-        this.subscriber = subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Subscriber<Long> getSubscriber() {
-        return subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -23,7 +23,6 @@ import java.net.SocketAddress;
 import java.util.Collection;
 import java.util.function.Function;
 import java.util.function.Supplier;
-
 import io.lettuce.core.cluster.models.partitions.Partitions;
 import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
 import io.lettuce.core.internal.LettuceAssert;
@@ -50,16 +49,11 @@ class RoundRobinSocketAddressSupplier implements Supplier<SocketAddress> {
     private final RoundRobin<RedisClusterNode> roundRobin;
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    public RoundRobinSocketAddressSupplier(Supplier<Partitions> partitions,
-            Function<? extends Collection<RedisClusterNode>, Collection<RedisClusterNode>> sortFunction,
-            ClientResources clientResources) {
-
+    public RoundRobinSocketAddressSupplier(Supplier<Partitions> partitions, Function<? extends Collection<RedisClusterNode>, Collection<RedisClusterNode>> sortFunction, ClientResources clientResources) {
         LettuceAssert.notNull(partitions, "Partitions must not be null");
         LettuceAssert.notNull(sortFunction, "Sort-Function must not be null");
-
         this.partitions = partitions;
-        this.roundRobin = new RoundRobin<>(
-                (l, r) -> l.getUri() == r.getUri() || (l.getUri() != null && l.getUri().equals(r.getUri())));
+        this.roundRobin = new RoundRobin<>((l, r) -> l.getUri() == r.getUri() || (l.getUri() != null && l.getUri().equals(r.getUri())));
         this.sortFunction = (Function) sortFunction;
         this.clientResources = clientResources;
         resetRoundRobin(partitions.get());
@@ -67,25 +61,14 @@ class RoundRobinSocketAddressSupplier implements Supplier<SocketAddress> {
 
     @Override
     public SocketAddress get() {
-
-        Partitions partitions = this.partitions.get();
-        if (!roundRobin.isConsistent(partitions)) {
-            resetRoundRobin(partitions);
-        }
-
-        RedisClusterNode redisClusterNode = roundRobin.next();
-        return getSocketAddress(redisClusterNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void resetRoundRobin(Partitions partitions) {
-        roundRobin.rebuild(sortFunction.apply(partitions));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected SocketAddress getSocketAddress(RedisClusterNode redisClusterNode) {
-
-        SocketAddress resolvedAddress = clientResources.socketAddressResolver().resolve(redisClusterNode.getUri());
-        logger.debug("Resolved SocketAddress {} using for Cluster node {}", resolvedAddress, redisClusterNode.getNodeId());
-        return resolvedAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

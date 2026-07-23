@@ -9,7 +9,6 @@ package io.lettuce.core.search.aggregateutils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -53,55 +52,54 @@ public final class Reducers {
     }
 
     public static <K> Count<K> count() {
-        return new Count<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <K> CountDistinct<K> countDistinct(K field) {
-        return new CountDistinct<>(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <K> CountDistinctish<K> countDistinctish(K field) {
-        return new CountDistinctish<>(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <K> Sum<K> sum(K field) {
-        return new Sum<>(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <K> Avg<K> avg(K field) {
-        return new Avg<>(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <K> Min<K> min(K field) {
-        return new Min<>(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <K> Max<K> max(K field) {
-        return new Max<>(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <K> Stddev<K> stddev(K field) {
-        return new Stddev<>(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <K> Quantile<K> quantile(K field, double quantile) {
-        return new Quantile<>(field, quantile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <K> ToList<K> toList(K field) {
-        return new ToList<>(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <K> FirstValue<K> firstValue(K field) {
-        return new FirstValue<>(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <K> RandomSample<K> randomSample(K field, int sampleSize) {
-        return new RandomSample<>(field, sampleSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ==================== Concrete Reducer Implementations ====================
-
     public static class Count<K> extends Reducer<K> {
 
         Count() {
@@ -110,9 +108,8 @@ public final class Reducers {
 
         @Override
         protected List<Object> getOwnArgs() {
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class CountDistinct<K> extends Reducer<K> {
@@ -127,9 +124,8 @@ public final class Reducers {
 
         @Override
         protected List<Object> getOwnArgs() {
-            return Collections.singletonList(field);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class CountDistinctish<K> extends Reducer<K> {
@@ -144,9 +140,8 @@ public final class Reducers {
 
         @Override
         protected List<Object> getOwnArgs() {
-            return Collections.singletonList(field);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class Sum<K> extends Reducer<K> {
@@ -161,9 +156,8 @@ public final class Reducers {
 
         @Override
         protected List<Object> getOwnArgs() {
-            return Collections.singletonList(field);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class Avg<K> extends Reducer<K> {
@@ -178,9 +172,8 @@ public final class Reducers {
 
         @Override
         protected List<Object> getOwnArgs() {
-            return Collections.singletonList(field);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class Min<K> extends Reducer<K> {
@@ -195,9 +188,8 @@ public final class Reducers {
 
         @Override
         protected List<Object> getOwnArgs() {
-            return Collections.singletonList(field);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class Max<K> extends Reducer<K> {
@@ -212,9 +204,8 @@ public final class Reducers {
 
         @Override
         protected List<Object> getOwnArgs() {
-            return Collections.singletonList(field);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class Stddev<K> extends Reducer<K> {
@@ -229,9 +220,8 @@ public final class Reducers {
 
         @Override
         protected List<Object> getOwnArgs() {
-            return Collections.singletonList(field);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class Quantile<K> extends Reducer<K> {
@@ -250,12 +240,8 @@ public final class Reducers {
 
         @Override
         protected List<Object> getOwnArgs() {
-            List<Object> args = new ArrayList<>();
-            args.add(field);
-            args.add(quantile);
-            return args;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class ToList<K> extends Reducer<K> {
@@ -270,9 +256,8 @@ public final class Reducers {
 
         @Override
         protected List<Object> getOwnArgs() {
-            return Collections.singletonList(field);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class FirstValue<K> extends Reducer<K> {
@@ -290,30 +275,17 @@ public final class Reducers {
         }
 
         public FirstValue<K> by(K byField) {
-            this.byField = byField;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public FirstValue<K> by(K byField, SortDirection direction) {
-            this.byField = byField;
-            this.byDirection = direction;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected List<Object> getOwnArgs() {
-            List<Object> args = new ArrayList<>();
-            args.add(field);
-            if (byField != null) {
-                args.add("BY");
-                args.add(byField);
-                if (byDirection != null) {
-                    args.add(byDirection.name());
-                }
-            }
-            return args;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class RandomSample<K> extends Reducer<K> {
@@ -332,12 +304,7 @@ public final class Reducers {
 
         @Override
         protected List<Object> getOwnArgs() {
-            List<Object> args = new ArrayList<>();
-            args.add(field);
-            args.add(sampleSize);
-            return args;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

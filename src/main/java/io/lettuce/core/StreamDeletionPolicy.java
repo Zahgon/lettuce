@@ -7,7 +7,6 @@
 package io.lettuce.core;
 
 import io.lettuce.core.protocol.ProtocolKeyword;
-
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -20,13 +19,11 @@ public enum StreamDeletionPolicy implements ProtocolKeyword {
      * Preserves existing references to entries in all consumer groups' PEL. This is the default behavior similar to XDEL.
      */
     KEEP_REFERENCES("KEEPREF"),
-
     /**
      * Removes all references to entries from all consumer groups' pending entry lists, effectively cleaning up all traces of
      * the messages.
      */
     DELETE_REFERENCES("DELREF"),
-
     /**
      * Only operates on entries that were read and acknowledged by all consumer groups.
      */
@@ -40,7 +37,6 @@ public enum StreamDeletionPolicy implements ProtocolKeyword {
 
     @Override
     public byte[] getBytes() {
-        return bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

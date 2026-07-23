@@ -3,7 +3,6 @@ package io.lettuce.core.dynamic;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
-
 import io.lettuce.core.*;
 import io.lettuce.core.dynamic.annotation.Key;
 import io.lettuce.core.dynamic.annotation.Value;
@@ -25,69 +24,48 @@ class DefaultMethodParametersAccessor implements MethodParametersAccessor {
     private final List<Object> values;
 
     DefaultMethodParametersAccessor(Parameters<? extends Parameter> parameters, Object... values) {
-
         LettuceAssert.notNull(parameters, "Parameters must not be null");
         LettuceAssert.notNull(values, "Values must not be null");
-
         this.parameters = parameters;
         this.values = Arrays.asList(values);
     }
 
     public int getParameterCount() {
-        return parameters.getBindableParameters().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getBindableValue(int index) {
-        return values.get(parameters.getBindableParameter(index).getParameterIndex());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isKey(int index) {
-        return parameters.getBindableParameter(index).findAnnotation(Key.class) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isValue(int index) {
-        return parameters.getBindableParameter(index).findAnnotation(Value.class) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<Object> iterator() {
-        return new BindableParameterIterator(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int resolveParameterIndex(String name) {
-
-        List<? extends Parameter> bindableParameters = parameters.getBindableParameters();
-
-        for (int i = 0; i < bindableParameters.size(); i++) {
-
-            if (name.equals(bindableParameters.get(i).getName())) {
-                return i;
-            }
-        }
-
-        throw new IllegalArgumentException(String.format("Cannot resolve named parameter %s", name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Parameters<? extends Parameter> getParameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isBindableNullValue(int index) {
-
-        Parameter bindableParameter = parameters.getBindableParameter(index);
-
-        if (bindableParameter.isAssignableTo(Limit.class) || bindableParameter.isAssignableTo(io.lettuce.core.Value.class)
-                || bindableParameter.isAssignableTo(KeyValue.class) || bindableParameter.isAssignableTo(ScoredValue.class)
-                || bindableParameter.isAssignableTo(GeoCoordinates.class) || bindableParameter.isAssignableTo(Range.class)) {
-            return false;
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,30 +85,21 @@ class DefaultMethodParametersAccessor implements MethodParametersAccessor {
          * @param accessor must not be {@code null}.
          */
         BindableParameterIterator(DefaultMethodParametersAccessor accessor) {
-
             LettuceAssert.notNull(accessor, "ParametersParameterAccessor must not be null!");
-
             this.accessor = accessor;
             this.bindableParameterCount = accessor.getParameters().getBindableParameters().size();
         }
 
-        /**
-         * Return the next bindable parameter.
-         *
-         * @return
-         */
         public Object next() {
-            return accessor.getBindableValue(currentIndex++);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean hasNext() {
-            return bindableParameterCount > currentIndex;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void remove() {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

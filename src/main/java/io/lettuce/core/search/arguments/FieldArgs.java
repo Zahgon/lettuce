@@ -4,13 +4,10 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search.arguments;
 
 import io.lettuce.core.protocol.CommandArgs;
-
 import java.util.Optional;
-
 import static io.lettuce.core.protocol.CommandKeyword.*;
 
 /**
@@ -50,98 +47,36 @@ public abstract class FieldArgs<K> {
      */
     public abstract String getFieldType();
 
-    /**
-     * Get the field name.
-     *
-     * @return the field name
-     */
     public K getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the field alias.
-     *
-     * @return the field alias
-     */
     public Optional<K> getAs() {
-        return as;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if the field is sortable.
-     *
-     * @return true if sortable
-     */
     public boolean isSortable() {
-        return sortable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if the field uses unnormalized form.
-     *
-     * @return true if unnormalized form
-     */
     public boolean isUnNormalizedForm() {
-        return unNormalizedForm;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if the field is not indexed.
-     *
-     * @return true if not indexed
-     */
     public boolean isNoIndex() {
-        return noIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if the field indexes empty values.
-     *
-     * @return true if indexes empty values
-     */
     public boolean isIndexEmpty() {
-        return indexEmpty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if the field indexes missing values.
-     *
-     * @return true if indexes missing values
-     */
     public boolean isIndexMissing() {
-        return indexMissing;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Build the field arguments into the command.
-     *
-     * @param args the command arguments to modify
-     */
     public final void build(CommandArgs<K, ?> args) {
-        args.add(name.toString());
-        as.ifPresent(a -> args.add(AS).add(a.toString()));
-        args.add(getFieldType());
-
-        // Add type-specific arguments
-        buildTypeSpecificArgs(args);
-
-        // Add common arguments
-        if (sortable) {
-            args.add(SORTABLE);
-            if (unNormalizedForm) {
-                args.add(UNF);
-            }
-        }
-        if (noIndex) {
-            args.add(NOINDEX);
-        }
-        if (indexEmpty) {
-            args.add(INDEXEMPTY);
-        }
-        if (indexMissing) {
-            args.add(INDEXMISSING);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,112 +106,41 @@ public abstract class FieldArgs<K> {
             this.instance = instance;
         }
 
-        /**
-         * Returns this builder instance for method chaining.
-         *
-         * @return this builder instance
-         */
         @SuppressWarnings("unchecked")
         protected B self() {
-            return (B) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * The name of the field in a hash the index is going to be based on.
-         *
-         * @param name the name of the field
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public B name(K name) {
-            instance.name = name;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Defines the attribute associated to the identifier. For example, you can use this feature to alias a complex JSONPath
-         * expression with more memorable (and easier to type) name.
-         *
-         * @param as the field name to be used in queries
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public B as(K as) {
-            instance.as = Optional.of(as);
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * NUMERIC, TAG, TEXT, or GEO attributes can have an optional SORTABLE argument. As the user sorts the results by the
-         * value of this attribute, the results are available with very low latency. Default is false (not sortable).
-         * <p/>
-         * Note that this adds memory overhead, so consider not declaring it on large text attributes. You can sort an attribute
-         * without the SORTABLE option, but the latency is not as good as with SORTABLE.
-         *
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public B sortable() {
-            instance.sortable = true;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * By default, for hashes (not with JSON) SORTABLE applies normalization to the indexed value (characters set to
-         * lowercase, removal of diacritics). When using the unnormalized form (UNF), you can disable the normalization and keep
-         * the original form of the value. With JSON, UNF is implicit with SORTABLE (normalization is disabled).
-         * <p/>
-         * Default is false (normalized form).
-         *
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public B unNormalizedForm() {
-            instance.sortable = true;
-            instance.unNormalizedForm = true;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Attributes can have the NOINDEX option, which means they will not be indexed. This is useful in conjunction with
-         * {@link Builder#sortable()}, to create attributes whose update using PARTIAL will not cause full reindexing of the
-         * document. If an attribute has NOINDEX and doesn't have SORTABLE, it will just be ignored by the index.
-         *
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public B noIndex() {
-            instance.noIndex = true;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * For TEXT and TAG attributes, introduced in v2.10, allows you to index and search for empty strings. By default, empty
-         * strings are not indexed.
-         *
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public B indexEmpty() {
-            instance.indexEmpty = true;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * For all field types, introduced in v2.10, allows you to search for missing values, that is, documents that do not
-         * contain a specific field. Note the difference between a field with an empty value and a document with a missing
-         * value. By default, missing values are not indexed.
-         *
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public B indexMissing() {
-            instance.indexMissing = true;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Build the field arguments.
-         *
-         * @return the field arguments instance
-         */
         public T build() {
-            return instance;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -2,7 +2,6 @@ package io.lettuce.core.cluster;
 
 import java.net.SocketAddress;
 import java.util.function.Supplier;
-
 import reactor.core.publisher.Mono;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.cluster.models.partitions.Partitions;
@@ -21,8 +20,7 @@ import io.netty.util.internal.logging.InternalLoggerFactory;
  */
 abstract class AbstractClusterNodeConnectionFactory<K, V> implements ClusterNodeConnectionFactory<K, V> {
 
-    private static final InternalLogger logger = InternalLoggerFactory
-            .getInstance(PooledClusterConnectionProvider.DefaultClusterNodeConnectionFactory.class);
+    private static final InternalLogger logger = InternalLoggerFactory.getInstance(PooledClusterConnectionProvider.DefaultClusterNodeConnectionFactory.class);
 
     private final ClientResources clientResources;
 
@@ -38,38 +36,15 @@ abstract class AbstractClusterNodeConnectionFactory<K, V> implements ClusterNode
     }
 
     public void setPartitions(Partitions partitions) {
-        this.partitions = partitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Partitions getPartitions() {
-        return partitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get a {@link Mono} of {@link SocketAddress} for a
-     * {@link io.lettuce.core.cluster.ClusterNodeConnectionFactory.ConnectionKey}.
-     * <p>
-     * This {@link Supplier} resolves the requested endpoint on each {@link Supplier#get()}.
-     *
-     * @param connectionKey must not be {@code null}.
-     * @return
-     */
     Mono<SocketAddress> getSocketAddressSupplier(ConnectionKey connectionKey) {
-
-        return Mono.fromCallable(() -> {
-
-            if (connectionKey.nodeId != null) {
-
-                SocketAddress socketAddress = getSocketAddress(connectionKey.nodeId);
-                logger.debug("Resolved SocketAddress {} using for Cluster node {}", socketAddress, connectionKey.nodeId);
-                return socketAddress;
-            }
-
-            SocketAddress socketAddress = resolve(RedisURI.create(connectionKey.host, connectionKey.port));
-            logger.debug("Resolved SocketAddress {} using for Cluster node at {}:{}", socketAddress, connectionKey.host,
-                    connectionKey.port);
-            return socketAddress;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,18 +55,15 @@ abstract class AbstractClusterNodeConnectionFactory<K, V> implements ClusterNode
      * @throws IllegalArgumentException if {@code nodeId} cannot be looked up.
      */
     private SocketAddress getSocketAddress(String nodeId) {
-
         for (RedisClusterNode partition : partitions) {
             if (partition.getNodeId().equals(nodeId)) {
                 return resolve(partition.getUri());
             }
         }
-
         throw new IllegalArgumentException(String.format("Cannot resolve a RedisClusterNode for nodeId %s", nodeId));
     }
 
     private SocketAddress resolve(RedisURI redisURI) {
         return clientResources.socketAddressResolver().resolve(redisURI);
     }
-
 }

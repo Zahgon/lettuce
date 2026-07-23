@@ -21,7 +21,6 @@ package io.lettuce.core.resource;
 
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
-
 import io.lettuce.core.resource.Delay.StatefulDelay;
 
 /**
@@ -65,15 +64,11 @@ class DecorrelatedJitterDelay extends Delay implements StatefulDelay {
 
     @Override
     public Duration createDelay(long attempt) {
-        long value = randomBetween(base, Math.max(base, prevDelay * 3));
-        Duration delay = applyBounds(Duration.ofNanos(targetTimeUnit.toNanos(value)), lower, upper);
-        prevDelay = targetTimeUnit.convert(delay.toNanos(), TimeUnit.NANOSECONDS);
-        return delay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void reset() {
-        prevDelay = 0L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -25,47 +25,25 @@ public class CommandMetrics {
         this.completion = completion;
     }
 
-    /**
-     *
-     * @return the count
-     */
     public long getCount() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the time unit for the {@link #getFirstResponse()} and {@link #getCompletion()} latencies.
-     */
     public TimeUnit getTimeUnit() {
-        return timeUnit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return latencies between send and the first command response
-     */
     public CommandLatency getFirstResponse() {
-        return firstResponse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return latencies between send and the command completion
-     */
     public CommandLatency getCompletion() {
-        return completion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("[count=").append(count);
-        sb.append(", timeUnit=").append(timeUnit);
-        sb.append(", firstResponse=").append(firstResponse);
-        sb.append(", completion=").append(completion);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class CommandLatency {
@@ -82,40 +60,21 @@ public class CommandMetrics {
             this.percentiles = percentiles;
         }
 
-        /**
-         *
-         * @return the minimum time
-         */
         public long getMin() {
-            return min;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         *
-         * @return the maximum time
-         */
         public long getMax() {
-            return max;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         *
-         * @return percentile mapping
-         */
         public Map<Double, Long> getPercentiles() {
-            return percentiles;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            StringBuilder sb = new StringBuilder();
-            sb.append("[min=").append(min);
-            sb.append(", max=").append(max);
-            sb.append(", percentiles=").append(percentiles);
-            sb.append(']');
-            return sb.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

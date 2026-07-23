@@ -1,7 +1,6 @@
 package io.lettuce.core.dynamic;
 
 import java.util.List;
-
 import io.lettuce.core.AbstractRedisReactiveCommands;
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.dynamic.codec.AnnotationRedisCodecResolver;
@@ -29,33 +28,18 @@ class ReactiveExecutableCommandLookupStrategy implements ExecutableCommandLookup
 
     private final CommandMethodVerifier commandMethodVerifier;
 
-    ReactiveExecutableCommandLookupStrategy(List<RedisCodec<?, ?>> redisCodecs,
-            CommandOutputFactoryResolver outputFactoryResolver, CommandMethodVerifier commandMethodVerifier,
-            AbstractRedisReactiveCommands<Object, Object> redisReactiveCommands) {
-
+    ReactiveExecutableCommandLookupStrategy(List<RedisCodec<?, ?>> redisCodecs, CommandOutputFactoryResolver outputFactoryResolver, CommandMethodVerifier commandMethodVerifier, AbstractRedisReactiveCommands<Object, Object> redisReactiveCommands) {
         this.redisReactiveCommands = redisReactiveCommands;
         this.redisCodecs = redisCodecs;
         this.outputFactoryResolver = outputFactoryResolver;
         this.commandMethodVerifier = commandMethodVerifier;
-
         ReactiveTypeAdapters.registerIn(this.conversionService);
         this.commandFactoryResolver = new ReactiveCommandFactoryResolver();
     }
 
     @Override
     public ExecutableCommand resolveCommandMethod(CommandMethod method, RedisCommandsMetadata commandsMetadata) {
-
-        LettuceAssert.isTrue(!method.isBatchExecution(),
-                () -> String.format("Command batching %s not supported with ReactiveExecutableCommandLookupStrategy", method));
-
-        LettuceAssert.isTrue(method.isReactiveExecution(),
-                () -> String.format("Command method %s not supported by ReactiveExecutableCommandLookupStrategy", method));
-
-        ReactiveCommandSegmentCommandFactory commandFactory = commandFactoryResolver.resolveRedisCommandFactory(method,
-                commandsMetadata);
-
-        return new ConvertingCommand(conversionService,
-                new ReactiveExecutableCommand(method, commandFactory, redisReactiveCommands));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class ReactiveCommandFactoryResolver implements CommandFactoryResolver {
@@ -68,25 +52,8 @@ class ReactiveExecutableCommandLookupStrategy implements ExecutableCommandLookup
             codecResolver = new AnnotationRedisCodecResolver(redisCodecs);
         }
 
-        public ReactiveCommandSegmentCommandFactory resolveRedisCommandFactory(CommandMethod commandMethod,
-                RedisCommandsMetadata redisCommandsMetadata) {
-
-            RedisCodec<?, ?> codec = codecResolver.resolve(commandMethod);
-
-            if (codec == null) {
-                throw new CommandCreationException(commandMethod, "Cannot resolve RedisCodec");
-            }
-
-            CommandSegments commandSegments = commandSegmentFactory.createCommandSegments(commandMethod);
-
-            commandMethodVerifier.validate(commandSegments, commandMethod);
-
-            CodecAwareOutputFactoryResolver outputFactoryResolver = new CodecAwareOutputFactoryResolver(
-                    ReactiveExecutableCommandLookupStrategy.this.outputFactoryResolver, codec);
-
-            return new ReactiveCommandSegmentCommandFactory(commandSegments, commandMethod, codec, outputFactoryResolver);
+        public ReactiveCommandSegmentCommandFactory resolveRedisCommandFactory(CommandMethod commandMethod, RedisCommandsMetadata redisCommandsMetadata) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

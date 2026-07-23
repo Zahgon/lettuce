@@ -4,11 +4,9 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.json;
 
 import io.lettuce.core.codec.StringCodec;
-
 import java.nio.ByteBuffer;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
@@ -45,119 +43,72 @@ class UnproccessedJsonValue implements JsonValue {
 
     @Override
     public String toString() {
-
-        if (unprocessedData == null) {
-            return null;
-        }
-
-        if (isDeserialized()) {
-            return jsonValue.toString();
-        }
-
-        lock.lock();
-        try {
-            if (isDeserialized()) {
-                return jsonValue.toString();
-            }
-
-            // if no deserialization took place, so no modification took place
-            // in this case we can decode the source data as is
-            return StringCodec.UTF8.decodeValue(unprocessedData);
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBuffer asByteBuffer() {
-        if (isDeserialized()) {
-            return jsonValue.asByteBuffer();
-        }
-
-        lock.lock();
-        try {
-            if (isDeserialized()) {
-                return jsonValue.asByteBuffer();
-            }
-
-            // if no deserialization took place, so no modification took place
-            // in this case we can decode the source data as is
-            return unprocessedData;
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isJsonArray() {
-        lazilyDeserialize();
-        return jsonValue.isJsonArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonArray asJsonArray() {
-        lazilyDeserialize();
-        return jsonValue.asJsonArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isJsonObject() {
-        lazilyDeserialize();
-        return jsonValue.isJsonObject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonObject asJsonObject() {
-        lazilyDeserialize();
-        return jsonValue.asJsonObject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isString() {
-        lazilyDeserialize();
-        return jsonValue.isString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        lazilyDeserialize();
-        return jsonValue.asString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNumber() {
-        lazilyDeserialize();
-        return jsonValue.isNumber();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number asNumber() {
-        lazilyDeserialize();
-        return jsonValue.asNumber();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isBoolean() {
-        lazilyDeserialize();
-        return jsonValue.isBoolean();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Boolean asBoolean() {
-        lazilyDeserialize();
-        return jsonValue.asBoolean();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNull() {
-        lazilyDeserialize();
-        return jsonValue.isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T toObject(Class<T> targetType) {
-        lazilyDeserialize();
-        return jsonValue.toObject(targetType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void lazilyDeserialize() {
@@ -176,11 +127,7 @@ class UnproccessedJsonValue implements JsonValue {
         }
     }
 
-    /**
-     * @return {@code true} if the data has been deserialized
-     */
     boolean isDeserialized() {
-        return jsonValue != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

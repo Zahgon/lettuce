@@ -3,7 +3,6 @@ package io.lettuce.core.output;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.Value;
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.internal.LettuceAssert;
@@ -29,32 +28,26 @@ public class ValueValueListOutput<K, V> extends CommandOutput<K, V, List<Value<V
 
     @Override
     public void set(ByteBuffer bytes) {
-        subscriber.onNext(output, Value.fromNullable(bytes == null ? null : codec.decodeValue(bytes)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(long integer) {
-        subscriber.onNext(output, Value.fromNullable((V) Long.valueOf(integer)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        if (!initialized) {
-            output = OutputFactory.newList(count);
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSubscriber(Subscriber<Value<V>> subscriber) {
-        LettuceAssert.notNull(subscriber, "Subscriber must not be null");
-        this.subscriber = subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Subscriber<Value<V>> getSubscriber() {
-        return subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

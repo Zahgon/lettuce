@@ -12,49 +12,20 @@ import io.lettuce.core.protocol.CommandArgs;
 public final class GeoSearch {
 
     // TODO: Should be V
-    /**
-     * Create a {@link GeoRef} from a Geo set {@code member}.
-     *
-     * @param member the Geo set member to use as search reference starting point.
-     * @return the {@link GeoRef}.
-     */
     public static <K> GeoRef<K> fromMember(K member) {
-        LettuceAssert.notNull(member, "Reference member must not be null");
-        return new FromMember<>(member);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a {@link GeoRef} from WGS84 coordinates {@code longitude} and {@code latitude}.
-     *
-     * @param longitude the longitude coordinate according to WGS84.
-     * @param latitude the latitude coordinate according to WGS84.
-     * @return the {@link GeoRef}.
-     */
     public static <K> GeoRef<K> fromCoordinates(double longitude, double latitude) {
-        return (GeoRef<K>) new FromCoordinates(longitude, latitude);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a {@link GeoPredicate} by specifying a radius {@code distance} and {@link GeoArgs.Unit}.
-     *
-     * @param distance the radius.
-     * @param unit size unit.
-     * @return the {@link GeoPredicate} for the specified radius.
-     */
     public static GeoPredicate byRadius(double distance, GeoArgs.Unit unit) {
-        return new Radius(distance, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a {@link GeoPredicate} by specifying a box of the size {@code width}, {@code height} and {@link GeoArgs.Unit}.
-     *
-     * @param width box width.
-     * @param height box height.
-     * @param unit size unit.
-     * @return the {@link GeoPredicate} for the specified box.
-     */
     public static GeoPredicate byBox(double width, double height, GeoArgs.Unit unit) {
-        return new Box(width, height, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +34,6 @@ public final class GeoSearch {
      * @param <K>
      */
     public interface GeoRef<K> extends CompositeArgument {
-
     }
 
     static class FromMember<K> implements GeoRef<K> {
@@ -77,9 +47,8 @@ public final class GeoSearch {
         @Override
         @SuppressWarnings("unchecked")
         public <K, V> void build(CommandArgs<K, V> args) {
-            args.add("FROMMEMBER").addKey((K) member);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class FromCoordinates implements GeoRef<Object> {
@@ -93,16 +62,14 @@ public final class GeoSearch {
 
         @Override
         public <K, V> void build(CommandArgs<K, V> args) {
-            args.add("FROMLONLAT").add(longitude).add(latitude);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
      * Geo predicate specifying a search scope.
      */
     public interface GeoPredicate extends CompositeArgument {
-
     }
 
     static class Radius implements GeoPredicate {
@@ -118,9 +85,8 @@ public final class GeoSearch {
 
         @Override
         public <K, V> void build(CommandArgs<K, V> args) {
-            args.add("BYRADIUS").add(distance).add(unit);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class Box implements GeoPredicate {
@@ -137,9 +103,7 @@ public final class GeoSearch {
 
         @Override
         public <K, V> void build(CommandArgs<K, V> args) {
-            args.add("BYBOX").add(width).add(height).add(unit);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

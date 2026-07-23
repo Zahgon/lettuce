@@ -22,7 +22,6 @@ package io.lettuce.core.resource;
 import java.net.SocketAddress;
 import java.time.Duration;
 import java.util.concurrent.ThreadFactory;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
@@ -63,7 +62,6 @@ public class EpollProvider {
     private static final EventLoopResources EPOLL_RESOURCES;
 
     static {
-
         boolean availability;
         try {
             Class.forName("io.netty.channel.epoll.Epoll");
@@ -71,68 +69,34 @@ public class EpollProvider {
         } catch (ClassNotFoundException e) {
             availability = false;
         }
-
         EPOLL_AVAILABLE = availability;
-
         if (EPOLL_AVAILABLE) {
             logger.debug("Starting with epoll library");
             EPOLL_RESOURCES = new EventLoopResourcesWrapper(EpollResources.INSTANCE, EpollProvider::checkForEpollLibrary);
-
         } else {
             logger.debug("Starting without optional epoll library");
             EPOLL_RESOURCES = new EventLoopResourcesWrapper(UnavailableResources.INSTANCE, EpollProvider::checkForEpollLibrary);
         }
     }
 
-    /**
-     * @return {@code true} if epoll is available.
-     */
     public static boolean isAvailable() {
-        return EPOLL_AVAILABLE && EPOLL_ENABLED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check whether the Epoll library is available on the class path.
-     *
-     * @throws IllegalStateException if the {@literal netty-transport-native-epoll} library is not available
-     */
     static void checkForEpollLibrary() {
-
-        LettuceAssert.assertState(EPOLL_ENABLED,
-                String.format("epoll use is disabled via System properties (%s)", EPOLL_ENABLED_KEY));
-        LettuceAssert.assertState(isAvailable(),
-                "netty-transport-native-epoll is not available. Make sure netty-transport-native-epoll library on the class path and supported by your operating system.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link EventLoopResources} for epoll-backed transport. Check availability with {@link #isAvailable()} prior
-     * to obtaining the resources.
-     *
-     * @return the {@link EventLoopResources}. May be unavailable.
-     *
-     * @since 6.0
-     */
     public static EventLoopResources getResources() {
-        return EPOLL_RESOURCES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply Keep-Alive options.
-     *
-     * @since 6.1
-     */
     public static void applyKeepAlive(Bootstrap bootstrap, int count, Duration idle, Duration interval) {
-
-        bootstrap.option(EpollChannelOption.TCP_KEEPCNT, count);
-        bootstrap.option(EpollChannelOption.TCP_KEEPIDLE, Math.toIntExact(idle.getSeconds()));
-        bootstrap.option(EpollChannelOption.TCP_KEEPINTVL, Math.toIntExact(interval.getSeconds()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply TcpUserTimeout options.
-     */
     public static void applyTcpUserTimeout(Bootstrap bootstrap, Duration timeout) {
-        bootstrap.option(EpollChannelOption.TCP_USER_TIMEOUT, Math.toIntExact(timeout.toMillis()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,45 +108,37 @@ public class EpollProvider {
 
         @Override
         public boolean matches(Class<? extends EventExecutorGroup> type) {
-
-            LettuceAssert.notNull(type, "EventLoopGroup type must not be null");
-
-            // Support both old deprecated EpollEventLoopGroup and new MultiThreadIoEventLoopGroup
-            return type.equals(EpollEventLoopGroup.class) || type.equals(MultiThreadIoEventLoopGroup.class);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends EventLoopGroup> eventLoopGroupClass() {
-            // Return the new recommended class, but keep backward compatibility
-            return MultiThreadIoEventLoopGroup.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public EventLoopGroup newEventLoopGroup(int nThreads, ThreadFactory threadFactory) {
-            // Use the new Netty 4.2 approach with IoHandlerFactory
-            return new MultiThreadIoEventLoopGroup(nThreads, threadFactory, EpollIoHandler.newFactory());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends Channel> socketChannelClass() {
-            return EpollSocketChannel.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends Channel> domainSocketChannelClass() {
-            return EpollDomainSocketChannel.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Class<? extends DatagramChannel> datagramChannelClass() {
-            return EpollDatagramChannel.class;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public SocketAddress newSocketAddress(String socketPath) {
-            return new DomainSocketAddress(socketPath);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -3,15 +3,13 @@ package io.lettuce.core.masterreplica;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import io.lettuce.core.RedisException;
 import io.lettuce.core.pubsub.StatefulRedisPubSubConnection;
 
 /**
  * @author Mark Paluch
  */
-class SentinelTopologyRefreshConnections extends
-        CompletableEventLatchSupport<StatefulRedisPubSubConnection<String, String>, SentinelTopologyRefreshConnections> {
+class SentinelTopologyRefreshConnections extends CompletableEventLatchSupport<StatefulRedisPubSubConnection<String, String>, SentinelTopologyRefreshConnections> {
 
     private final List<Throwable> exceptions = new CopyOnWriteArrayList<>();
 
@@ -28,25 +26,16 @@ class SentinelTopologyRefreshConnections extends
 
     @Override
     protected void onAccept(StatefulRedisPubSubConnection<String, String> value) {
-        success.incrementAndGet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void onError(Throwable value) {
-        exceptions.add(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void onEmit(Emission<SentinelTopologyRefreshConnections> emission) {
-
-        if (success.get() == 0) {
-
-            RedisException exception = new RedisException("Cannot attach to Redis Sentinel for topology refresh");
-            exceptions.forEach(exception::addSuppressed);
-            emission.error(exception);
-        } else {
-            emission.success(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -33,11 +33,7 @@ class JfrReauthFailedEvent extends Event {
         this.epId = event.getEpId();
     }
 
-    /**
-     * @return the connection endpoint ID
-     */
     public String getEpId() {
-        return epId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

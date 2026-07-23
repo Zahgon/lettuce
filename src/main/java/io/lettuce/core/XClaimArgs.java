@@ -3,7 +3,6 @@ package io.lettuce.core;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.TemporalAccessor;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
 import io.lettuce.core.protocol.CommandKeyword;
@@ -43,190 +42,60 @@ public class XClaimArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link XClaimArgs} and set the {@code JUSTID} flag to return just the message id and do not increment the
-         * retry counter. The message body is not returned when calling {@code XCLAIM}.
-         *
-         * @return new {@link XClaimArgs} with min idle time set.
-         * @see XClaimArgs#justid()
-         * @since 5.3
-         */
         public static XClaimArgs justid() {
-            return new XClaimArgs().justid();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static XClaimArgs minIdleTime(long milliseconds) {
-            return new XClaimArgs().minIdleTime(milliseconds);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link XClaimArgs} and set the minimum idle time.
-         *
-         * @return new {@link XClaimArgs} with min idle time set.
-         * @see XClaimArgs#minIdleTime(long)
-         */
         public static XClaimArgs minIdleTime(Duration minIdleTime) {
-
-            LettuceAssert.notNull(minIdleTime, "Min idle time must not be null");
-
-            return minIdleTime(minIdleTime.toMillis());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Set the {@code JUSTID} flag to return just the message id and do not increment the retry counter. The message body is not
-     * returned when calling {@code XCLAIM}.
-     *
-     * @return {@code this}.
-     * @since 5.3
-     */
     public XClaimArgs justid() {
-
-        this.justid = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return only messages that are idle for at least {@code milliseconds}.
-     *
-     * @param milliseconds min idle time.
-     * @return {@code this}.
-     */
     public XClaimArgs minIdleTime(long milliseconds) {
-
-        this.minIdleTime = milliseconds;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return only messages that are idle for at least {@code minIdleTime}.
-     *
-     * @param minIdleTime min idle time.
-     * @return {@code this}.
-     */
     public XClaimArgs minIdleTime(Duration minIdleTime) {
-
-        LettuceAssert.notNull(minIdleTime, "Min idle time must not be null");
-
-        return minIdleTime(minIdleTime.toMillis());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the idle time (last time it was delivered) of the message. If IDLE is not specified, an IDLE of 0 is assumed, that
-     * is, the time count is reset because the message has now a new owner trying to process it
-     *
-     * @param milliseconds idle time.
-     * @return {@code this}.
-     */
     public XClaimArgs idle(long milliseconds) {
-
-        this.idle = milliseconds;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the idle time (last time it was delivered) of the message. If IDLE is not specified, an IDLE of 0 is assumed, that
-     * is, the time count is reset because the message has now a new owner trying to process it
-     *
-     * @param idleTime idle time.
-     * @return {@code this}.
-     */
     public XClaimArgs idle(Duration idleTime) {
-
-        LettuceAssert.notNull(idleTime, "Idle time must not be null");
-
-        return idle(idleTime.toMillis());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * This is the same as IDLE but instead of a relative amount of milliseconds, it sets the idle time to a specific unix time
-     * (in milliseconds). This is useful in order to rewrite the AOF file generating XCLAIM commands.
-     *
-     * @param millisecondsUnixTime idle time.
-     * @return {@code this}.
-     */
     public XClaimArgs time(long millisecondsUnixTime) {
-
-        this.time = millisecondsUnixTime;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * This is the same as IDLE but instead of a relative amount of milliseconds, it sets the idle time to a specific unix time
-     * (in milliseconds). This is useful in order to rewrite the AOF file generating XCLAIM commands.
-     *
-     * @param timestamp idle time.
-     * @return {@code this}.
-     */
     public XClaimArgs time(TemporalAccessor timestamp) {
-
-        LettuceAssert.notNull(timestamp, "Timestamp must not be null");
-
-        return time(Instant.from(timestamp).toEpochMilli());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the retry counter to the specified value. This counter is incremented every time a message is delivered again.
-     * Normally {@code XCLAIM} does not alter this counter, which is just served to clients when the XPENDING command is called:
-     * this way clients can detect anomalies, like messages that are never processed for some reason after a big number of
-     * delivery attempts.
-     *
-     * @param retrycount number of retries.
-     * @return {@code this}.
-     */
     public XClaimArgs retryCount(long retrycount) {
-
-        this.retrycount = retrycount;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates the pending message entry in the PEL even if certain specified IDs are not already in the PEL assigned to a
-     * different client. However the message must be exist in the stream, otherwise the IDs of non existing messages are
-     * ignored.
-     *
-     * @return {@code this}.
-     */
     public XClaimArgs force() {
-        return force(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates the pending message entry in the PEL even if certain specified IDs are not already in the PEL assigned to a
-     * different client. However the message must be exist in the stream, otherwise the IDs of non existing messages are
-     * ignored.
-     *
-     * @param force {@code true} to enforce PEL creation.
-     * @return {@code this}.
-     */
     public XClaimArgs force(boolean force) {
-
-        this.force = force;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (idle != null) {
-            args.add(CommandKeyword.IDLE).add(idle);
-        }
-
-        if (time != null) {
-            args.add(CommandType.TIME).add(time);
-        }
-
-        if (retrycount != null) {
-            args.add(CommandKeyword.RETRYCOUNT).add(retrycount);
-        }
-
-        if (force) {
-            args.add(CommandKeyword.FORCE);
-        }
-
-        if (justid) {
-            args.add(CommandKeyword.JUSTID);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,6 @@
 package io.lettuce.core.failover.api;
 
 import java.util.concurrent.*;
-
 import io.lettuce.core.BaseConnectionFuture;
 import io.lettuce.core.annotations.Experimental;
 
@@ -26,22 +25,12 @@ public class MultiDbConnectionFuture<C extends BaseRedisMultiDbConnection> exten
         super(delegate);
     }
 
-    /**
-     * Create a {@link MultiDbConnectionFuture} from a {@link CompletableFuture}.
-     *
-     * @param future the CompletableFuture to wrap
-     * @param <C> Connection type
-     * @return the wrapped future
-     */
     public static <C extends BaseRedisMultiDbConnection> MultiDbConnectionFuture<C> from(CompletableFuture<C> future) {
-        return new MultiDbConnectionFuture<C>(future);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected <U> CompletionStage<U> wrap(CompletableFuture<U> future) {
-        // We can't preserve K,V type parameters when wrapping arbitrary U types,
-        // so we just return the CompletableFuture directly
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

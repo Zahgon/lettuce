@@ -3,7 +3,6 @@ package io.lettuce.core.output;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.codec.StringCodec;
 
@@ -25,53 +24,41 @@ public class ReplayOutput<K, V> extends CommandOutput<K, V, List<ReplayOutput.Si
 
     @Override
     public void set(ByteBuffer bytes) {
-        output.add(new BulkString(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(long integer) {
-        output.add(new Integer(integer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        output.add(new Double(number));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setError(ByteBuffer error) {
-        error.mark();
-        output.add(new ErrorBytes(error));
-        error.reset();
-        super.setError(error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setError(String error) {
-        output.add(new ErrorString(error));
-        super.setError(error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete(int depth) {
-        output.add(new Complete(depth));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-        output.add(new Multi(count));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Replay all captured signals on a {@link CommandOutput}.
-     *
-     * @param target the target {@link CommandOutput}.
-     */
     public void replay(CommandOutput<?, ?, ?> target) {
-
-        for (Signal signal : output) {
-            signal.replay(target);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +72,6 @@ public class ReplayOutput<K, V> extends CommandOutput<K, V, List<ReplayOutput.Si
          * @param target
          */
         protected abstract void replay(CommandOutput<?, ?, ?> target);
-
     }
 
     abstract static class BulkStringSupport extends Signal {
@@ -93,9 +79,7 @@ public class ReplayOutput<K, V> extends CommandOutput<K, V, List<ReplayOutput.Si
         final ByteBuffer message;
 
         BulkStringSupport(ByteBuffer message) {
-
             if (message != null) {
-
                 // need to copy the buffer to prevent buffer lifecycle mismatch
                 this.message = ByteBuffer.allocate(message.remaining());
                 this.message.put(message);
@@ -104,7 +88,6 @@ public class ReplayOutput<K, V> extends CommandOutput<K, V, List<ReplayOutput.Si
                 this.message = null;
             }
         }
-
     }
 
     public static class BulkString extends BulkStringSupport {
@@ -115,9 +98,8 @@ public class ReplayOutput<K, V> extends CommandOutput<K, V, List<ReplayOutput.Si
 
         @Override
         protected void replay(CommandOutput<?, ?, ?> target) {
-            target.set(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class Integer extends Signal {
@@ -130,9 +112,8 @@ public class ReplayOutput<K, V> extends CommandOutput<K, V, List<ReplayOutput.Si
 
         @Override
         protected void replay(CommandOutput<?, ?, ?> target) {
-            target.set(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class Double extends Signal {
@@ -145,9 +126,8 @@ public class ReplayOutput<K, V> extends CommandOutput<K, V, List<ReplayOutput.Si
 
         @Override
         protected void replay(CommandOutput<?, ?, ?> target) {
-            target.set(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class ErrorBytes extends BulkStringSupport {
@@ -158,9 +138,8 @@ public class ReplayOutput<K, V> extends CommandOutput<K, V, List<ReplayOutput.Si
 
         @Override
         protected void replay(CommandOutput<?, ?, ?> target) {
-            target.setError(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class ErrorString extends Signal {
@@ -173,9 +152,8 @@ public class ReplayOutput<K, V> extends CommandOutput<K, V, List<ReplayOutput.Si
 
         @Override
         protected void replay(CommandOutput<?, ?, ?> target) {
-            target.setError(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class Multi extends Signal {
@@ -188,9 +166,8 @@ public class ReplayOutput<K, V> extends CommandOutput<K, V, List<ReplayOutput.Si
 
         @Override
         protected void replay(CommandOutput<?, ?, ?> target) {
-            target.multi(count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class Complete extends Signal {
@@ -203,9 +180,7 @@ public class ReplayOutput<K, V> extends CommandOutput<K, V, List<ReplayOutput.Si
 
         @Override
         protected void replay(CommandOutput<?, ?, ?> target) {
-            target.complete(depth);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

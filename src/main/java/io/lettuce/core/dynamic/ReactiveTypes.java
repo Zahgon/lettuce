@@ -3,9 +3,7 @@ package io.lettuce.core.dynamic;
 import java.util.*;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
-
 import org.reactivestreams.Publisher;
-
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import rx.Completable;
@@ -53,166 +51,71 @@ class ReactiveTypes {
     private static final Map<Class<?>, Descriptor> REACTIVE_WRAPPERS;
 
     static {
-
         Map<Class<?>, Descriptor> reactiveWrappers = new LinkedHashMap<>(3);
-
         if (RXJAVA1_PRESENT) {
-
             reactiveWrappers.put(Single.class, new Descriptor(false, true, false));
             reactiveWrappers.put(Completable.class, new Descriptor(false, true, true));
             reactiveWrappers.put(Observable.class, new Descriptor(true, true, false));
         }
-
         if (RXJAVA2_PRESENT) {
-
             reactiveWrappers.put(io.reactivex.Single.class, new Descriptor(false, true, false));
             reactiveWrappers.put(io.reactivex.Maybe.class, new Descriptor(false, true, false));
             reactiveWrappers.put(io.reactivex.Completable.class, new Descriptor(false, true, true));
             reactiveWrappers.put(io.reactivex.Flowable.class, new Descriptor(true, true, false));
             reactiveWrappers.put(io.reactivex.Observable.class, new Descriptor(true, true, false));
         }
-
         if (RXJAVA3_PRESENT) {
-
             reactiveWrappers.put(io.reactivex.rxjava3.core.Single.class, new Descriptor(false, true, false));
             reactiveWrappers.put(io.reactivex.rxjava3.core.Maybe.class, new Descriptor(false, true, false));
             reactiveWrappers.put(io.reactivex.rxjava3.core.Completable.class, new Descriptor(false, true, true));
             reactiveWrappers.put(io.reactivex.rxjava3.core.Flowable.class, new Descriptor(true, true, false));
             reactiveWrappers.put(io.reactivex.rxjava3.core.Observable.class, new Descriptor(true, true, false));
         }
-
         if (PROJECT_REACTOR_PRESENT) {
-
             reactiveWrappers.put(Mono.class, new Descriptor(false, true, false));
             reactiveWrappers.put(Flux.class, new Descriptor(true, true, true));
             reactiveWrappers.put(Publisher.class, new Descriptor(true, true, true));
         }
-
         REACTIVE_WRAPPERS = Collections.unmodifiableMap(reactiveWrappers);
     }
 
-    /**
-     * Returns {@code true} if reactive support is available. More specifically, whether RxJava1/2 or Project Reactor libraries
-     * are on the class path.
-     *
-     * @return {@code true} if reactive support is available.
-     */
     public static boolean isAvailable() {
-        return isAvailable(ReactiveLibrary.PROJECT_REACTOR) || isAvailable(ReactiveLibrary.RXJAVA1)
-                || isAvailable(ReactiveLibrary.RXJAVA2) || isAvailable(ReactiveLibrary.RXJAVA3);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if the {@link ReactiveLibrary} is available.
-     *
-     * @param reactiveLibrary must not be {@code null}.
-     * @return {@code true} if the {@link ReactiveLibrary} is available.
-     */
     public static boolean isAvailable(ReactiveLibrary reactiveLibrary) {
-
-        LettuceAssert.notNull(reactiveLibrary, "ReactiveLibrary must not be null!");
-
-        switch (reactiveLibrary) {
-            case PROJECT_REACTOR:
-                return PROJECT_REACTOR_PRESENT;
-            case RXJAVA1:
-                return RXJAVA1_PRESENT;
-            case RXJAVA2:
-                return RXJAVA2_PRESENT;
-            case RXJAVA3:
-                return RXJAVA3_PRESENT;
-        }
-
-        throw new IllegalArgumentException(String.format("ReactiveLibrary %s not supported", reactiveLibrary));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if the {@code type} is a supported reactive wrapper type.
-     *
-     * @param type must not be {@code null}.
-     * @return {@code true} if the {@code type} is a supported reactive wrapper type.
-     */
     public static boolean supports(Class<?> type) {
-        return isNoValueType(type) || isSingleValueType(type) || isMultiValueType(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if {@code type} is a reactive wrapper type that contains no value.
-     *
-     * @param type must not be {@code null}.
-     * @return {@code true} if {@code type} is a reactive wrapper type that contains no value.
-     */
     public static boolean isNoValueType(Class<?> type) {
-
-        LettuceAssert.notNull(type, "Class must not be null!");
-
-        return findDescriptor(type).map(Descriptor::isNoValue).orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if {@code type} is a reactive wrapper type for a single value.
-     *
-     * @param type must not be {@code null}.
-     * @return {@code true} if {@code type} is a reactive wrapper type for a single value.
-     */
     public static boolean isSingleValueType(Class<?> type) {
-
-        LettuceAssert.notNull(type, "Class must not be null!");
-
-        return findDescriptor(type).map((descriptor) -> !descriptor.isMultiValue() && !descriptor.isNoValue()).orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if {@code type} is a reactive wrapper type supporting multiple values ({@code 0..N} elements).
-     *
-     * @param type must not be {@code null}.
-     * @return {@code true} if {@code type} is a reactive wrapper type supporting multiple values ({@code 0..N} elements).
-     */
     public static boolean isMultiValueType(Class<?> type) {
-
-        LettuceAssert.notNull(type, "Class must not be null!");
-
-        // Prevent single-types with a multi-hierarchy supertype to be reported as multi type
-        // See Mono implements Publisher
-        if (isSingleValueType(type)) {
-            return false;
-        }
-
-        return findDescriptor(type).map(Descriptor::isMultiValue).orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a collection of No-Value wrapper types.
-     *
-     * @return a collection of No-Value wrapper types.
-     */
     public static Collection<Class<?>> getNoValueTypes() {
-        return REACTIVE_WRAPPERS.entrySet().stream().filter(entry -> entry.getValue().isNoValue()).map(Entry::getKey)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a collection of Single-Value wrapper types.
-     *
-     * @return a collection of Single-Value wrapper types.
-     */
     public static Collection<Class<?>> getSingleValueTypes() {
-        return REACTIVE_WRAPPERS.entrySet().stream().filter(entry -> !entry.getValue().isMultiValue()).map(Entry::getKey)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a collection of Multi-Value wrapper types.
-     *
-     * @return a collection of Multi-Value wrapper types.
-     */
     public static Collection<Class<?>> getMultiValueTypes() {
-        return REACTIVE_WRAPPERS.entrySet().stream().filter(entry -> entry.getValue().isMultiValue()).map(Entry::getKey)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Optional<Descriptor> findDescriptor(Class<?> rhsType) {
-
         for (Class<?> type : REACTIVE_WRAPPERS.keySet()) {
             if (LettuceClassUtils.isAssignable(type, rhsType)) {
                 return Optional.ofNullable(REACTIVE_WRAPPERS.get(type));
@@ -227,7 +130,8 @@ class ReactiveTypes {
      * @author Mark Paluch
      */
     enum ReactiveLibrary {
-        PROJECT_REACTOR, RXJAVA1, RXJAVA2, RXJAVA3;
+
+        PROJECT_REACTOR, RXJAVA1, RXJAVA2, RXJAVA3
     }
 
     public static class Descriptor {
@@ -245,17 +149,15 @@ class ReactiveTypes {
         }
 
         public boolean isMultiValue() {
-            return this.isMultiValue;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean supportsEmpty() {
-            return this.supportsEmpty;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isNoValue() {
-            return this.isNoValue;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

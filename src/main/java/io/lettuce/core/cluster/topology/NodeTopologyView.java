@@ -22,7 +22,6 @@ package io.lettuce.core.cluster.topology;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import io.lettuce.core.RedisFuture;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.cluster.models.partitions.ClusterPartitionParser;
@@ -57,7 +56,6 @@ class NodeTopologyView {
     private static final Pattern MASTER_REPL_OFFSET_PATTERN = patternFor("master_repl_offset");
 
     private NodeTopologyView(RedisURI redisURI) {
-
         this.available = false;
         this.redisURI = redisURI;
         this.partitions = new Partitions();
@@ -69,10 +67,8 @@ class NodeTopologyView {
     }
 
     NodeTopologyView(RedisURI redisURI, String clusterNodes, String info, long latency) {
-
         this.available = true;
         this.redisURI = redisURI;
-
         this.partitions = ClusterPartitionParser.parse(clusterNodes);
         this.connectedClients = getClientCount(info);
         this.replicationOffset = getReplicationOffset(info);
@@ -94,33 +90,21 @@ class NodeTopologyView {
     }
 
     private static <T> T getMatchOrDefault(String haystack, Pattern pattern, Function<String, T> converter, T defaultValue) {
-
         if (haystack == null) {
             return defaultValue;
         }
-
         Matcher matcher = pattern.matcher(haystack);
-
         if (matcher.find() && LettuceStrings.isNotEmpty(matcher.group(1))) {
             return converter.apply(matcher.group(1));
         }
-
         return defaultValue;
     }
 
     static NodeTopologyView from(RedisURI redisURI, Requests clusterNodesRequests, Requests infoRequests) {
-
-        TimedAsyncCommand<String, String, String> nodes = clusterNodesRequests.getRequest(redisURI);
-        TimedAsyncCommand<String, String, String> info = infoRequests.getRequest(redisURI);
-
-        if (resultAvailable(nodes) && !nodes.isCompletedExceptionally() && resultAvailable(info)) {
-            return new NodeTopologyView(redisURI, nodes.join(), optionallyGet(info), nodes.duration());
-        }
-        return new NodeTopologyView(redisURI);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> T optionallyGet(TimedAsyncCommand<?, ?, T> command) {
-
         if (command.isCompletedExceptionally()) {
             return null;
         }
@@ -128,35 +112,22 @@ class NodeTopologyView {
     }
 
     private static boolean resultAvailable(RedisFuture<?> redisFuture) {
-
         if (redisFuture != null && redisFuture.isDone() && !redisFuture.isCancelled()) {
             return true;
         }
-
         return false;
     }
 
     String getNodeId() {
-        return getOwnPartition().getNodeId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     RedisURI getRedisURI() {
-
-        if (partitions.isEmpty()) {
-            return redisURI;
-        }
-
-        return getOwnPartition().getUri();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     RedisClusterNode getOwnPartition() {
-        RedisClusterNode own = findOwnPartition();
-
-        if (own != null) {
-            return own;
-        }
-
-        throw new IllegalStateException("Cannot determine own partition");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RedisClusterNode findOwnPartition() {
@@ -165,58 +136,46 @@ class NodeTopologyView {
                 return partition;
             }
         }
-
         return null;
     }
 
     void postProcessPartitions() {
-
-        TopologyComparators.SortAction sortAction = TopologyComparators.SortAction.getSortAction();
-
-        sortAction.sort(getPartitions());
-        getPartitions().updateCache();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean canContribute() {
-
-        RedisClusterNode ownPartition = findOwnPartition();
-
-        if (ownPartition == null) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     long getLatency() {
-        return latency;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isAvailable() {
-        return available;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Partitions getPartitions() {
-        return partitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int getConnectedClients() {
-        return connectedClients;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     long getReplicationOffset() {
-        return replicationOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String getInfo() {
-        return info;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String getClusterNodes() {
-        return clusterNodes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setPartitions(Partitions partitions) {
-        this.partitions = partitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

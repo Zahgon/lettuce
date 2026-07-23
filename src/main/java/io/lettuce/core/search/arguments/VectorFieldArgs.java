@@ -4,15 +4,12 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search.arguments;
 
 import io.lettuce.core.protocol.CommandArgs;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-
 import static io.lettuce.core.protocol.CommandKeyword.*;
 
 /**
@@ -78,15 +75,15 @@ public class VectorFieldArgs<K> extends FieldArgs<K> {
 
         @Override
         public String toString() {
-            return redisName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
      * Vector data types.
      */
     public enum VectorType {
+
         /**
          * 16-bit brain floating point. Requires RediSearch v2.10 or later.
          */
@@ -117,6 +114,7 @@ public class VectorFieldArgs<K> extends FieldArgs<K> {
      * Distance metrics for vector similarity.
      */
     public enum DistanceMetric {
+
         /**
          * Euclidean distance (L2 norm).
          */
@@ -135,55 +133,31 @@ public class VectorFieldArgs<K> extends FieldArgs<K> {
 
     private final Map<String, Object> attributes = new HashMap<>();
 
-    /**
-     * Create a new {@link VectorFieldArgs} using the builder pattern.
-     * 
-     * @param <K> Key type
-     * @return a new {@link Builder}
-     */
     public static <K> Builder<K> builder() {
-        return new Builder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFieldType() {
-        return "VECTOR";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the vector algorithm.
-     *
-     * @return the algorithm
-     */
     public Optional<Algorithm> getAlgorithm() {
-        return algorithm;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the vector attributes.
-     *
-     * @return the attributes
-     */
     public Map<String, Object> getAttributes() {
-        return new HashMap<>(attributes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void buildTypeSpecificArgs(CommandArgs<K, ?> args) {
-        algorithm.ifPresent(alg -> args.add(alg.toString()));
-
-        if (!attributes.isEmpty()) {
-            args.add(String.valueOf(attributes.size() * 2)); // count of attribute pairs
-            attributes.forEach((key, value) -> {
-                args.add(key);
-                args.add(value.toString());
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for {@link VectorFieldArgs}.
-     * 
+     *
      * @param <K> Key type
      */
     public static class Builder<K> extends FieldArgs.Builder<K, VectorFieldArgs<K>, Builder<K>> {
@@ -192,99 +166,36 @@ public class VectorFieldArgs<K> extends FieldArgs<K> {
             super(new VectorFieldArgs<>());
         }
 
-        /**
-         * Set the vector similarity index algorithm.
-         * 
-         * @param algorithm the algorithm
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> algorithm(Algorithm algorithm) {
-            instance.algorithm = Optional.of(algorithm);
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Use the FLAT (brute force) algorithm.
-         * 
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> flat() {
-            return algorithm(Algorithm.FLAT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Use the HNSW (hierarchical, navigable, small world) algorithm.
-         *
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> hnsw() {
-            return algorithm(Algorithm.HNSW);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Use the SVS-VAMANA algorithm for high-performance approximate vector search.
-         *
-         * <p>
-         * SVS-VAMANA provides advanced features including:
-         * <ul>
-         * <li>Vector compression support (LVQ, LeanVec)</li>
-         * <li>Configurable graph construction parameters</li>
-         * <li>Runtime search optimization</li>
-         * <li>Intel platform optimizations</li>
-         * </ul>
-         *
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         * @since Redis 8.2
-         */
         public Builder<K> svsVamana() {
-            return algorithm(Algorithm.SVS_VAMANA);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the vector data type.
-         * 
-         * @param type the vector data type
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> type(VectorType type) {
-            instance.attributes.put(TYPE.toString(), type.toString());
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the vector dimensionality.
-         * 
-         * @param dimensions the number of dimensions
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> dimensions(int dimensions) {
-            instance.attributes.put(DIM.toString(), dimensions);
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the distance metric.
-         * 
-         * @param metric the distance metric
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> distanceMetric(DistanceMetric metric) {
-            instance.attributes.put(DISTANCE_METRIC.toString(), metric.toString());
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Add a custom attribute.
-         *
-         * @param name the attribute name
-         * @param value the attribute value
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> attribute(String name, Object value) {
-            instance.attributes.put(name, value);
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

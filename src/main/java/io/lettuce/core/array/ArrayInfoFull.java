@@ -8,7 +8,6 @@ package io.lettuce.core.array;
 
 import java.util.Collections;
 import java.util.Map;
-
 import io.lettuce.core.annotations.Experimental;
 
 /**
@@ -63,39 +62,23 @@ public class ArrayInfoFull extends ArrayInfo {
         this.avgSparseSize = map.get(AVG_SPARSE_SIZE) != null ? map.get(AVG_SPARSE_SIZE).toString() : null;
     }
 
-    /**
-     * @return the number of dense slices, or {@code null} if not available.
-     */
     public Long getDenseSlices() {
-        return denseSlices;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the number of sparse slices, or {@code null} if not available.
-     */
     public Long getSparseSlices() {
-        return sparseSlices;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the average size of dense slices as a string, or {@code null} if not available.
-     */
     public String getAvgDenseSize() {
-        return avgDenseSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the average fill ratio of dense slices as a string, or {@code null} if not available.
-     */
     public String getAvgDenseFill() {
-        return avgDenseFill;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the average size of sparse slices as a string, or {@code null} if not available.
-     */
     public String getAvgSparseSize() {
-        return avgSparseSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -28,7 +28,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import io.lettuce.core.AclCategory;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -72,7 +71,6 @@ public class CommandDetailParser {
         flagMap.put("stale", CommandDetail.Flag.STALE);
         flagMap.put("write", CommandDetail.Flag.WRITE);
         FLAG_MAPPING = Collections.unmodifiableMap(flagMap);
-
         Map<String, AclCategory> aclCategoriesMap = new HashMap<>();
         aclCategoriesMap.put("@keyspace", AclCategory.KEYSPACE);
         aclCategoriesMap.put("@read", AclCategory.READ);
@@ -103,39 +101,14 @@ public class CommandDetailParser {
         aclCategoriesMap.put("@search", AclCategory.SEARCH);
         aclCategoriesMap.put("@timeseries", AclCategory.TIMESERIES);
         aclCategoriesMap.put("@json", AclCategory.JSON);
-
         ACL_CATEGORY_MAPPING = Collections.unmodifiableMap(aclCategoriesMap);
     }
 
     private CommandDetailParser() {
     }
 
-    /**
-     * Parse the output of the Redis COMMAND/COMMAND INFO command and convert to a list of {@link CommandDetail}.
-     *
-     * @param commandOutput the command output, must not be {@code null}
-     * @return RedisInstance
-     */
     public static List<CommandDetail> parse(List<?> commandOutput) {
-        LettuceAssert.notNull(commandOutput, "CommandOutput must not be null");
-
-        List<CommandDetail> result = new ArrayList<>();
-
-        for (Object o : commandOutput) {
-            if (!(o instanceof Collection<?>)) {
-                continue;
-            }
-
-            Collection<?> collection = (Collection<?>) o;
-            if (collection.size() < COMMAND_INFO_SIZE) {
-                continue;
-            }
-
-            CommandDetail commandDetail = parseCommandDetail(collection);
-            result.add(commandDetail);
-        }
-
-        return Collections.unmodifiableList(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static CommandDetail parseCommandDetail(Collection<?> collection) {
@@ -147,16 +120,13 @@ public class CommandDetailParser {
         int lastKey = Math.toIntExact(getLongFromIterator(iterator, 0));
         int keyStepCount = Math.toIntExact(getLongFromIterator(iterator, 0));
         Object categories = iterator.hasNext() ? iterator.next() : null;
-
         Set<CommandDetail.Flag> parsedFlags = parseFlags(flags);
         Set<AclCategory> parsedAclCategories = parseAclCategories(categories);
-
         return new CommandDetail(name, arity, parsedFlags, firstKey, lastKey, keyStepCount, parsedAclCategories);
     }
 
     private static Set<CommandDetail.Flag> parseFlags(Object flags) {
         Set<CommandDetail.Flag> result = new HashSet<>();
-
         if (flags instanceof Collection<?>) {
             Collection<?> collection = (Collection<?>) flags;
             for (Object o : collection) {
@@ -166,13 +136,11 @@ public class CommandDetailParser {
                 }
             }
         }
-
         return Collections.unmodifiableSet(result);
     }
 
     private static Set<AclCategory> parseAclCategories(Object aclCategories) {
         Set<AclCategory> result = new HashSet<>();
-
         if (aclCategories instanceof Collection<?>) {
             Collection<?> collection = (Collection<?>) aclCategories;
             for (Object o : collection) {
@@ -182,7 +150,6 @@ public class CommandDetailParser {
                 }
             }
         }
-
         return Collections.unmodifiableSet(result);
     }
 
@@ -192,12 +159,10 @@ public class CommandDetailParser {
             if (object instanceof String) {
                 return Long.parseLong((String) object);
             }
-
             if (object instanceof Number) {
                 return ((Number) object).longValue();
             }
         }
         return defaultValue;
     }
-
 }

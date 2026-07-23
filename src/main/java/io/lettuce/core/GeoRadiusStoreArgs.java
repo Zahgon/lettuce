@@ -34,148 +34,53 @@ public class GeoRadiusStoreArgs<K> implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link GeoRadiusStoreArgs} with {@literal STORE} enabled.
-         *
-         * @param key must not be {@code null}.
-         * @return new {@link GeoRadiusStoreArgs} with {@literal STORE} enabled.
-         * @see GeoRadiusStoreArgs#withStore(Object)
-         */
         public static <K> GeoRadiusStoreArgs store(K key) {
-            return new GeoRadiusStoreArgs<>().withStore(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link GeoRadiusStoreArgs} with {@literal STOREDIST} enabled.
-         *
-         * @param key must not be {@code null}.
-         * @return new {@link GeoRadiusStoreArgs} with {@literal STOREDIST} enabled.
-         * @see GeoRadiusStoreArgs#withStoreDist(Object)
-         */
         public static <K> GeoRadiusStoreArgs withStoreDist(K key) {
-            return new GeoRadiusStoreArgs<>().withStoreDist(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link GeoRadiusStoreArgs} with {@literal COUNT} set.
-         *
-         * @param count number greater 0.
-         * @return new {@link GeoRadiusStoreArgs} with {@literal COUNT} set.
-         * @see GeoRadiusStoreArgs#withStoreDist(Object)
-         */
         public static <K> GeoRadiusStoreArgs count(long count) {
-            return new GeoRadiusStoreArgs<>().withCount(count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Store the resulting members with their location in the new Geo set {@code storeKey}. Cannot be used together with
-     * {@link #withStoreDist(Object)}.
-     *
-     * @param storeKey the destination key.
-     * @return {@code this} {@link GeoRadiusStoreArgs}.
-     */
     public GeoRadiusStoreArgs withStore(K storeKey) {
-
-        LettuceAssert.notNull(storeKey, "StoreKey must not be null");
-
-        this.storeKey = storeKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Store the resulting members with their distance in the sorted set {@code storeKey}. Cannot be used together with
-     * {@link #withStore(Object)}.
-     *
-     * @param storeKey the destination key.
-     * @return {@code this} {@link GeoRadiusStoreArgs}.
-     */
     public GeoRadiusStoreArgs withStoreDist(K storeKey) {
-
-        LettuceAssert.notNull(storeKey, "StoreKey must not be null");
-
-        this.storeDistKey = storeKey;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Limit results to {@code count} entries.
-     *
-     * @param count number greater 0.
-     * @return {@code this} {@link GeoRadiusStoreArgs}.
-     */
     public GeoRadiusStoreArgs withCount(long count) {
-
-        LettuceAssert.isTrue(count > 0, "Count must be greater 0");
-
-        this.count = count;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sort results ascending.
-     *
-     * @return {@code this} {@link GeoRadiusStoreArgs}.
-     */
     public GeoRadiusStoreArgs asc() {
-        return sort(Sort.asc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sort results descending.
-     *
-     * @return {@code this} {@link GeoRadiusStoreArgs}.
-     */
     public GeoRadiusStoreArgs desc() {
-        return sort(Sort.desc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the key for storing results
-     */
     public K getStoreKey() {
-        return storeKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the key for storing distance results
-     */
     public K getStoreDistKey() {
-        return storeDistKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sort results.
-     *
-     * @param sort sort order, must not be {@code null}
-     * @return {@code this} {@link GeoRadiusStoreArgs}.
-     */
     public GeoRadiusStoreArgs sort(Sort sort) {
-        LettuceAssert.notNull(sort, "Sort must not be null");
-
-        this.sort = sort;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (sort != null && sort != Sort.none) {
-            args.add(sort.name());
-        }
-
-        if (count != null) {
-            args.add(CommandKeyword.COUNT).add(count);
-        }
-
-        if (storeKey != null) {
-            args.add("STORE").addKey((K) storeKey);
-        }
-
-        if (storeDistKey != null) {
-            args.add("STOREDIST").addKey((K) storeDistKey);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

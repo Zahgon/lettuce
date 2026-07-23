@@ -10,7 +10,6 @@ import io.lettuce.core.vector.QuantizationType;
 import io.lettuce.core.vector.VectorMetadata;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -63,68 +62,9 @@ public class VectorMetadataParser implements ComplexDataParser<VectorMetadata> {
     private VectorMetadataParser() {
     }
 
-    /**
-     * Parse the output of the Redis VINFO command and convert it to a {@link VectorMetadata} object.
-     * <p>
-     * The VINFO command returns an array of key-value pairs, where each pair consists of a field name followed by its value.
-     * This method extracts the relevant fields and populates a {@link VectorMetadata} object with the corresponding values.
-     *
-     * @param dynamicData output of VINFO command
-     * @return a {@link VectorMetadata} instance containing the parsed information
-     * @throws IllegalArgumentException if the input data is null, empty, or has an invalid format
-     */
     @Override
     public VectorMetadata parse(ComplexData dynamicData) {
-        List<Object> data = verifyStructure(dynamicData);
-
-        if (data == null) {
-            // Valid response for the case when a vector set does not exist
-            return null;
-        }
-
-        VectorMetadata metadata = new VectorMetadata();
-
-        // Parse the array of key-value pairs
-        for (int i = 0; i < data.size(); i += 2) {
-            if (i + 1 >= data.size()) {
-                break; // Avoid index out of bounds
-            }
-
-            String key = data.get(i).toString();
-            Object value = data.get(i + 1);
-
-            switch (key) {
-                case ATTRIBUTES_COUNT:
-                    metadata.setAttributesCount(parseInteger(value));
-                    break;
-                case SIZE:
-                    metadata.setSize(parseInteger(value));
-                    break;
-                case QUANT_TYPE:
-                    metadata.setType(parseQuantizationType(value.toString()));
-                    break;
-                case VECTOR_DIM:
-                    metadata.setDimensionality(parseInteger(value));
-                    break;
-                case MAX_LEVEL:
-                    metadata.setMaxLevel(parseInteger(value));
-                    break;
-                case MAX_NODES:
-                    metadata.setMaxNodes(parseInteger(value));
-                    break;
-                case MAX_NODE_UID:
-                    metadata.setMaxNodeUid(parseInteger(value));
-                    break;
-                case PROJECTION_INPUT_DIM:
-                    metadata.setProjectionInputDim(parseInteger(value));
-                    break;
-                case VSET_UID:
-                    metadata.setvSetUid(parseInteger(value));
-                    break;
-            }
-        }
-
-        return metadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +79,6 @@ public class VectorMetadataParser implements ComplexDataParser<VectorMetadata> {
             LOG.warn("Failed while parsing VINFO: vinfoOutput must not be null");
             return null;
         }
-
         List<Object> data;
         try {
             data = vinfoOutput.getDynamicList();
@@ -156,18 +95,15 @@ public class VectorMetadataParser implements ComplexDataParser<VectorMetadata> {
                 return new ArrayList<>();
             }
         }
-
         if (data == null || data.isEmpty()) {
             LOG.warn("Failed while parsing VINFO: data must not be null or empty");
             return new ArrayList<>();
         }
-
         // VINFO returns an array of key-value pairs, so the size must be even
         if (data.size() % 2 != 0) {
             LOG.warn("Failed while parsing VINFO: data must contain key-value pairs");
             return new ArrayList<>();
         }
-
         return data;
     }
 
@@ -198,7 +134,7 @@ public class VectorMetadataParser implements ComplexDataParser<VectorMetadata> {
      * @return the corresponding {@link QuantizationType} enum value, or null if the string does not match any known type
      */
     private QuantizationType parseQuantizationType(String quantTypeStr) {
-        switch (quantTypeStr.toLowerCase()) {
+        switch(quantTypeStr.toLowerCase()) {
             case INT8:
                 return QuantizationType.Q8;
             case FLOAT32:
@@ -209,5 +145,4 @@ public class VectorMetadataParser implements ComplexDataParser<VectorMetadata> {
                 return null;
         }
     }
-
 }

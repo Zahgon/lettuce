@@ -7,7 +7,6 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
-
 import reactor.core.publisher.Mono;
 import reactor.util.function.Tuple2;
 import io.lettuce.core.RedisClient;
@@ -48,11 +47,9 @@ class SentinelTopologyProvider implements TopologyProvider {
      * @param sentinelUri must not be {@code null}.
      */
     public SentinelTopologyProvider(String masterId, RedisClient redisClient, RedisURI sentinelUri) {
-
         LettuceAssert.notEmpty(masterId, "MasterId must not be empty");
         LettuceAssert.notNull(redisClient, "RedisClient must not be null");
         LettuceAssert.notNull(sentinelUri, "Sentinel URI must not be null");
-
         this.masterId = masterId;
         this.redisClient = redisClient;
         this.sentinelUri = sentinelUri;
@@ -61,50 +58,19 @@ class SentinelTopologyProvider implements TopologyProvider {
 
     @Override
     public List<RedisNodeDescription> getNodes() {
-
-        logger.debug("lookup topology for masterId {}", masterId);
-
-        try {
-            return getNodesAsync().get(timeout.toMillis(), TimeUnit.MILLISECONDS);
-        } catch (Exception e) {
-            throw Exceptions.bubble(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<List<RedisNodeDescription>> getNodesAsync() {
-
-        logger.debug("lookup topology for masterId {}", masterId);
-
-        Mono<StatefulRedisSentinelConnection<String, String>> connect = Mono
-                .fromFuture(redisClient.connectSentinelAsync(StringCodec.UTF8, sentinelUri));
-
-        return connect.flatMap(this::getNodes).toFuture();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Mono<List<RedisNodeDescription>> getNodes(StatefulRedisSentinelConnection<String, String> connection) {
-
-        RedisSentinelReactiveCommands<String, String> reactive = connection.reactive();
-
-        Mono<Tuple2<Map<String, String>, List<Map<String, String>>>> masterAndReplicas = reactive.master(masterId)
-                .zipWith(reactive.replicas(masterId).collectList()).timeout(this.timeout).flatMap(tuple -> {
-                    return ResumeAfter.close(connection).thenEmit(tuple);
-                }).doOnError(e -> connection.closeAsync());
-
-        return masterAndReplicas.map(tuple -> {
-
-            List<RedisNodeDescription> result = new ArrayList<>();
-
-            result.add(toNode(tuple.getT1(), RedisInstance.Role.UPSTREAM));
-            result.addAll(tuple.getT2().stream().filter(SentinelTopologyProvider::isAvailable)
-                    .map(map -> toNode(map, RedisInstance.Role.REPLICA)).collect(Collectors.toList()));
-
-            return result;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isAvailable(Map<String, String> map) {
-
         String flags = map.get("flags");
         if (flags != null) {
             if (flags.contains("s_down") || flags.contains("o_down") || flags.contains("disconnected")) {
@@ -115,10 +81,8 @@ class SentinelTopologyProvider implements TopologyProvider {
     }
 
     private RedisNodeDescription toNode(Map<String, String> map, RedisInstance.Role role) {
-
         String ip = map.get("ip");
         String port = map.get("port");
         return new RedisMasterReplicaNode(ip, Integer.parseInt(port), sentinelUri, role);
     }
-
 }

@@ -28,7 +28,6 @@ import java.util.concurrent.CompletionException;
 import java.util.concurrent.CompletionStage;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import io.lettuce.core.MaintNotificationsConfig.EndpointTypeSource;
 import io.lettuce.core.codec.StringCodec;
 import io.lettuce.core.internal.Futures;
@@ -43,7 +42,6 @@ import io.lettuce.core.protocol.ProtocolVersion;
 import io.netty.channel.Channel;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import static io.lettuce.core.protocol.CommandKeyword.MAINT_NOTIFICATIONS;
 import static io.lettuce.core.protocol.CommandType.CLIENT;
 
@@ -71,68 +69,33 @@ class RedisHandshake implements ConnectionInitializer {
 
     private final EndpointTypeSource endpointTypeSource;
 
-    RedisHandshake(ProtocolVersion requestedProtocolVersion, boolean pingOnConnect, ConnectionState connectionState,
-            EndpointTypeSource endpointTypeSource) {
-
+    RedisHandshake(ProtocolVersion requestedProtocolVersion, boolean pingOnConnect, ConnectionState connectionState, EndpointTypeSource endpointTypeSource) {
         this.endpointTypeSource = endpointTypeSource;
         this.requestedProtocolVersion = requestedProtocolVersion;
         this.pingOnConnect = pingOnConnect;
         this.connectionState = connectionState;
     }
 
-    /**
-     * @return the requested {@link ProtocolVersion}. May be {@code null} if not configured.
-     */
     public ProtocolVersion getRequestedProtocolVersion() {
-        return requestedProtocolVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the negotiated {@link ProtocolVersion} once the handshake is done.
-     */
     public ProtocolVersion getNegotiatedProtocolVersion() {
-        return negotiatedProtocolVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> initialize(Channel channel) {
-
-        CompletionStage<?> handshake;
-
-        if (this.requestedProtocolVersion == ProtocolVersion.RESP2) {
-            handshake = initializeResp2(channel);
-            negotiatedProtocolVersion = ProtocolVersion.RESP2;
-        } else if (this.requestedProtocolVersion == ProtocolVersion.RESP3) {
-            handshake = initializeResp3(channel);
-        } else if (this.requestedProtocolVersion == null) {
-            handshake = tryHandshakeResp3(channel);
-        } else {
-            handshake = Futures.failed(
-                    new RedisConnectionException("Protocol version" + this.requestedProtocolVersion + " not supported"));
-        }
-
-        return handshake
-                // post-handshake commands, whose execution failures would cause the connection to be considered
-                // unsuccessfully established
-                .thenCompose(ignore -> applyPostHandshake(channel))
-                // post-handshake commands, executed in a 'fire and forget' manner, to avoid having to react to different
-                // implementations or versions of the server runtime, and whose execution result (whether a success or a
-                // failure ) should not alter the outcome of the connection attempt
-                .thenCompose(ignore -> applyConnectionMetadataSafely(channel))
-                .thenCompose(ignore -> enableMaintNotifications(channel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CompletionStage<?> tryHandshakeResp3(Channel channel) {
-
         CompletableFuture<?> handshake = new CompletableFuture<>();
         CompletionStage<Map<String, Object>> hello = initiateHandshakeResp3(channel, connectionState.getCredentialsProvider());
-
         hello.whenComplete((settings, throwable) -> {
-
             if (throwable instanceof CompletionException) {
                 throwable = throwable.getCause();
             }
-
             if (throwable != null) {
                 if (isUnknownCommand(throwable) || isNoProto(throwable)) {
                     try {
@@ -153,14 +116,11 @@ class RedisHandshake implements ConnectionInitializer {
                 }
             }
         });
-
         return handshake;
     }
 
     private void fallbackToResp2(Channel channel, CompletableFuture<?> handshake) {
-
         initializeResp2(channel).whenComplete((o, nested) -> {
-
             if (nested != null) {
                 handshake.completeExceptionally(nested);
             } else {
@@ -170,12 +130,9 @@ class RedisHandshake implements ConnectionInitializer {
     }
 
     private CompletableFuture<?> initializeResp2(Channel channel) {
-
         return initiateHandshakeResp2(channel, connectionState.getCredentialsProvider()).thenRun(() -> {
             negotiatedProtocolVersion = ProtocolVersion.RESP2;
-
-            connectionState.setHandshakeResponse(
-                    new ConnectionState.HandshakeResponse(negotiatedProtocolVersion, null, null, null, null));
+            connectionState.setHandshakeResponse(new ConnectionState.HandshakeResponse(negotiatedProtocolVersion, null, null, null, null));
         });
     }
 
@@ -184,16 +141,12 @@ class RedisHandshake implements ConnectionInitializer {
     }
 
     private void onHelloResponse(Map<String, Object> response) {
-
         Long id = (Long) response.get("id");
         String mode = (String) response.get("mode");
         String version = (String) response.get("version");
         String role = (String) response.get("role");
-
         negotiatedProtocolVersion = ProtocolVersion.RESP3;
-
-        connectionState.setHandshakeResponse(
-                new ConnectionState.HandshakeResponse(negotiatedProtocolVersion, id, version, mode, role));
+        connectionState.setHandshakeResponse(new ConnectionState.HandshakeResponse(negotiatedProtocolVersion, id, version, mode, role));
     }
 
     /**
@@ -204,19 +157,14 @@ class RedisHandshake implements ConnectionInitializer {
      * @return
      */
     private CompletableFuture<?> initiateHandshakeResp2(Channel channel, RedisCredentialsProvider credentialsProvider) {
-
         if (credentialsProvider instanceof RedisCredentialsProvider.ImmediateRedisCredentialsProvider) {
-            return dispatchAuthOrPing(channel,
-                    ((RedisCredentialsProvider.ImmediateRedisCredentialsProvider) credentialsProvider).resolveCredentialsNow());
+            return dispatchAuthOrPing(channel, ((RedisCredentialsProvider.ImmediateRedisCredentialsProvider) credentialsProvider).resolveCredentialsNow());
         }
-
         CompletableFuture<RedisCredentials> credentialsFuture = credentialsProvider.resolveCredentials().toFuture();
-
         return credentialsFuture.thenComposeAsync(credentials -> dispatchAuthOrPing(channel, credentials));
     }
 
     private CompletableFuture<String> dispatchAuthOrPing(Channel channel, RedisCredentials credentials) {
-
         if (credentials.hasUsername()) {
             return dispatch(channel, this.commandBuilder.auth(credentials.getUsername(), credentials.getPassword()));
         } else if (credentials.hasPassword()) {
@@ -224,7 +172,6 @@ class RedisHandshake implements ConnectionInitializer {
         } else if (this.pingOnConnect) {
             return dispatch(channel, this.commandBuilder.ping());
         }
-
         return CompletableFuture.completedFuture(null);
     }
 
@@ -235,59 +182,41 @@ class RedisHandshake implements ConnectionInitializer {
      * @param credentialsProvider
      * @return
      */
-    private CompletionStage<Map<String, Object>> initiateHandshakeResp3(Channel channel,
-            RedisCredentialsProvider credentialsProvider) {
-
+    private CompletionStage<Map<String, Object>> initiateHandshakeResp3(Channel channel, RedisCredentialsProvider credentialsProvider) {
         if (credentialsProvider instanceof RedisCredentialsProvider.ImmediateRedisCredentialsProvider) {
-            return dispatchHello(channel,
-                    ((RedisCredentialsProvider.ImmediateRedisCredentialsProvider) credentialsProvider).resolveCredentialsNow());
+            return dispatchHello(channel, ((RedisCredentialsProvider.ImmediateRedisCredentialsProvider) credentialsProvider).resolveCredentialsNow());
         }
-
         CompletableFuture<RedisCredentials> credentialsFuture = credentialsProvider.resolveCredentials().toFuture();
-
         return credentialsFuture.thenComposeAsync(credentials -> dispatchHello(channel, credentials));
     }
 
     private AsyncCommand<String, String, Map<String, Object>> dispatchHello(Channel channel, RedisCredentials credentials) {
-
         if (credentials.hasPassword()) {
-            return dispatch(channel,
-                    this.commandBuilder.hello(3,
-                            LettuceStrings.isNotEmpty(credentials.getUsername()) ? credentials.getUsername() : "default",
-                            credentials.getPassword(), connectionState.getClientName()));
+            return dispatch(channel, this.commandBuilder.hello(3, LettuceStrings.isNotEmpty(credentials.getUsername()) ? credentials.getUsername() : "default", credentials.getPassword(), connectionState.getClientName()));
         }
-
         return dispatch(channel, this.commandBuilder.hello(3, null, null, connectionState.getClientName()));
     }
 
     private CompletableFuture<Void> applyPostHandshake(Channel channel) {
-
         List<AsyncCommand<?, ?, ?>> postHandshake = new ArrayList<>();
-
         if (connectionState.getDb() > 0) {
             postHandshake.add(new AsyncCommand<>(this.commandBuilder.select(connectionState.getDb())));
         }
-
         if (connectionState.isReadOnly()) {
             postHandshake.add(new AsyncCommand<>(this.commandBuilder.readOnly()));
         }
-
         if (postHandshake.isEmpty()) {
             return CompletableFuture.completedFuture(null);
         }
-
         return dispatch(channel, postHandshake);
     }
 
     private String movingEndpointType(Channel channel, ConnectionState state, EndpointTypeSource endpointTypeSource) {
-        MaintNotificationsConfig.EndpointType endpointType = endpointTypeSource.getEndpointType(channel.remoteAddress(),
-                state.getConnectionMetadata().isSslEnabled());
-
+        MaintNotificationsConfig.EndpointType endpointType = endpointTypeSource.getEndpointType(channel.remoteAddress(), state.getConnectionMetadata().isSslEnabled());
         if (endpointType == null) {
             return null;
         }
-
-        switch (endpointType) {
+        switch(endpointType) {
             case INTERNAL_IP:
                 return "internal-ip";
             case INTERNAL_FQDN:
@@ -313,28 +242,21 @@ class RedisHandshake implements ConnectionInitializer {
     }
 
     private CompletableFuture<Void> applyConnectionMetadata(Channel channel) {
-
         List<AsyncCommand<?, ?, ?>> postHandshake = new ArrayList<>();
-
         ConnectionMetadata metadata = connectionState.getConnectionMetadata();
         ProtocolVersion negotiatedProtocolVersion = getNegotiatedProtocolVersion();
-
         if (metadata.getClientName() != null && negotiatedProtocolVersion == ProtocolVersion.RESP2) {
             postHandshake.add(new AsyncCommand<>(this.commandBuilder.clientSetname(connectionState.getClientName())));
         }
-
         if (LettuceStrings.isNotEmpty(metadata.getLibraryName())) {
             postHandshake.add(new AsyncCommand<>(this.commandBuilder.clientSetinfo("lib-name", metadata.getLibraryName())));
         }
-
         if (LettuceStrings.isNotEmpty(metadata.getLibraryVersion())) {
             postHandshake.add(new AsyncCommand<>(this.commandBuilder.clientSetinfo("lib-ver", metadata.getLibraryVersion())));
         }
-
         if (postHandshake.isEmpty()) {
             return CompletableFuture.completedFuture(null);
         }
-
         return dispatch(channel, postHandshake);
     }
 
@@ -351,55 +273,42 @@ class RedisHandshake implements ConnectionInitializer {
 
     private CompletionStage<Void> sendMaintenanceNotificationsOn(Channel channel) {
         List<AsyncCommand<?, ?, ?>> postHandshake = new ArrayList<>();
-
         if (endpointTypeSource != null) {
             CommandArgs<String, String> args = new CommandArgs<>(StringCodec.UTF8).add(MAINT_NOTIFICATIONS).add("on");
             String endpointType = movingEndpointType(channel, connectionState, endpointTypeSource);
-
             if (endpointType != null) {
                 args.add("moving-endpoint-type").add(endpointType);
             }
-
-            Command<String, String, String> maintNotificationsOn = new Command<>(CLIENT, new StatusOutput<>(StringCodec.UTF8),
-                    args);
+            Command<String, String, String> maintNotificationsOn = new Command<>(CLIENT, new StatusOutput<>(StringCodec.UTF8), args);
             postHandshake.add(new AsyncCommand<>(maintNotificationsOn));
         }
-
         if (postHandshake.isEmpty()) {
             return CompletableFuture.completedFuture(null);
         }
-
         return dispatch(channel, postHandshake);
     }
 
     private CompletableFuture<Void> dispatch(Channel channel, List<AsyncCommand<?, ?, ?>> commands) {
-
         CompletionStage<Void> writeFuture = Futures.toCompletionStage(channel.writeAndFlush(commands));
         return CompletableFuture.allOf(Futures.allOf(commands), writeFuture.toCompletableFuture());
     }
 
     private <T> AsyncCommand<String, String, T> dispatch(Channel channel, Command<String, String, T> command) {
-
         AsyncCommand<String, String, T> future = new AsyncCommand<>(command);
-
         channel.writeAndFlush(future).addListener(writeFuture -> {
-
             if (!writeFuture.isSuccess()) {
                 future.completeExceptionally(writeFuture.cause());
             }
         });
-
         return future;
     }
 
     private static boolean isUnknownCommand(Throwable error) {
-        return error instanceof RedisException && LettuceStrings.isNotEmpty(error.getMessage())
-                && ((error.getMessage().startsWith("ERR") && error.getMessage().contains("unknown")));
+        return error instanceof RedisException && LettuceStrings.isNotEmpty(error.getMessage()) && ((error.getMessage().startsWith("ERR") && error.getMessage().contains("unknown")));
     }
 
     private static boolean isNoProto(Throwable error) {
-        return error instanceof RedisException && LettuceStrings.isNotEmpty(error.getMessage())
-                && error.getMessage().startsWith("NOPROTO");
+        return error instanceof RedisException && LettuceStrings.isNotEmpty(error.getMessage()) && error.getMessage().startsWith("NOPROTO");
     }
 
     /**
@@ -420,95 +329,66 @@ class RedisHandshake implements ConnectionInitializer {
         private final int bugfix;
 
         private RedisVersion(String version) {
-
             int major = 0;
             int minor = 0;
             int bugfix = 0;
-
             LettuceAssert.notNull(version, "Version must not be null");
-
             Matcher matcher = DECIMALS.matcher(version);
-
             if (matcher.find()) {
                 major = Integer.parseInt(matcher.group(1));
-
                 if (matcher.find()) {
                     minor = Integer.parseInt(matcher.group(1));
                 }
-
                 if (matcher.find()) {
                     bugfix = Integer.parseInt(matcher.group(1));
                 }
             }
-
             this.major = major;
             this.minor = minor;
             this.bugfix = bugfix;
         }
 
-        /**
-         * Construct a new {@link RedisVersion} from a version string containing major, minor and bugfix version such as
-         * {@code 7.2.0}.
-         *
-         * @param version
-         * @return
-         */
         public static RedisVersion of(String version) {
-            return new RedisVersion(version);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isGreaterThan(RedisVersion version) {
-            return this.compareTo(version) > 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isGreaterThanOrEqualTo(RedisVersion version) {
-            return this.compareTo(version) >= 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean is(RedisVersion version) {
-            return this.equals(version);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isLessThan(RedisVersion version) {
-            return this.compareTo(version) < 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isLessThanOrEqualTo(RedisVersion version) {
-            return this.compareTo(version) <= 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int compareTo(RedisVersion that) {
-            if (this.major != that.major) {
-                return this.major - that.major;
-            } else if (this.minor != that.minor) {
-                return this.minor - that.minor;
-            } else {
-                return this.bugfix - that.bugfix;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-            RedisVersion that = (RedisVersion) o;
-            return major == that.major && minor == that.minor && bugfix == that.bugfix;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(major, minor, bugfix);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return major + "." + minor + "." + bugfix;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

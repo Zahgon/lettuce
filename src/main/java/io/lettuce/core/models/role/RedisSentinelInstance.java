@@ -3,7 +3,6 @@ package io.lettuce.core.models.role;
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -30,35 +29,21 @@ public class RedisSentinelInstance implements RedisInstance, Serializable {
         this.monitoredMasters = monitoredMasters;
     }
 
-    /**
-     *
-     * @return always {@link io.lettuce.core.models.role.RedisInstance.Role#SENTINEL}
-     */
     @Override
     public Role getRole() {
-        return Role.SENTINEL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return List of monitored master names.
-     */
     public List<String> getMonitoredMasters() {
-        return monitoredMasters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMonitoredMasters(List<String> monitoredMasters) {
-        LettuceAssert.notNull(monitoredMasters, "List of monitoredMasters must not be null");
-        this.monitoredMasters = monitoredMasters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [monitoredMasters=").append(monitoredMasters);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

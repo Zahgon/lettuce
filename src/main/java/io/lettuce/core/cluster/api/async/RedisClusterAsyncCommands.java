@@ -22,7 +22,6 @@ package io.lettuce.core.cluster.api.async;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.HotkeysArgs;
 import io.lettuce.core.HotkeysReply;
 import io.lettuce.core.MSetExArgs;
@@ -40,13 +39,7 @@ import io.lettuce.core.json.JsonParser;
  * @author dengliming
  * @since 4.0
  */
-public interface RedisClusterAsyncCommands<K, V>
-        extends BaseRedisAsyncCommands<K, V>, RedisAclAsyncCommands<K, V>, RedisFunctionAsyncCommands<K, V>,
-        RedisGeoAsyncCommands<K, V>, RedisHashAsyncCommands<K, V>, RedisHLLAsyncCommands<K, V>, RedisKeyAsyncCommands<K, V>,
-        RedisListAsyncCommands<K, V>, RedisScriptingAsyncCommands<K, V>, RedisServerAsyncCommands<K, V>,
-        RedisSetAsyncCommands<K, V>, RedisSortedSetAsyncCommands<K, V>, RedisStreamAsyncCommands<K, V>,
-        RedisStringAsyncCommands<K, V>, RedisJsonAsyncCommands<K, V>, RedisVectorSetAsyncCommands<K, V>,
-        RediSearchAsyncCommands<K, V>, RedisArrayAsyncCommands<K, V> {
+public interface RedisClusterAsyncCommands<K, V> extends BaseRedisAsyncCommands<K, V>, RedisAclAsyncCommands<K, V>, RedisFunctionAsyncCommands<K, V>, RedisGeoAsyncCommands<K, V>, RedisHashAsyncCommands<K, V>, RedisHLLAsyncCommands<K, V>, RedisKeyAsyncCommands<K, V>, RedisListAsyncCommands<K, V>, RedisScriptingAsyncCommands<K, V>, RedisServerAsyncCommands<K, V>, RedisSetAsyncCommands<K, V>, RedisSortedSetAsyncCommands<K, V>, RedisStreamAsyncCommands<K, V>, RedisStringAsyncCommands<K, V>, RedisJsonAsyncCommands<K, V>, RedisVectorSetAsyncCommands<K, V>, RediSearchAsyncCommands<K, V>, RedisArrayAsyncCommands<K, V> {
 
     /**
      * Set the default timeout for operations. A zero timeout value indicates to not time out.
@@ -410,52 +403,23 @@ public interface RedisClusterAsyncCommands<K, V>
      */
     JsonParser getJsonParser();
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default RedisFuture<String> hotkeysStart(HotkeysArgs args) {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default RedisFuture<String> hotkeysStop() {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default RedisFuture<String> hotkeysReset() {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default RedisFuture<HotkeysReply> hotkeysGet() {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -23,7 +23,6 @@ import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -49,72 +48,27 @@ public class MapOutput<K, V> extends CommandOutput<K, V, Map<K, V>> {
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        if (!hasKey) {
-            key = (bytes == null) ? null : codec.decodeKey(bytes);
-            hasKey = true;
-            return;
-        }
-
-        V value = (bytes == null) ? null : codec.decodeValue(bytes);
-        output.put(key, value);
-        key = null;
-        hasKey = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public void set(long integer) {
-
-        if (!hasKey) {
-            key = (K) Long.valueOf(integer);
-            hasKey = true;
-            return;
-        }
-
-        V value = (V) Long.valueOf(integer);
-        output.put(key, value);
-        key = null;
-        hasKey = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-
-        if (!hasKey) {
-            key = (K) Double.valueOf(number);
-            hasKey = true;
-            return;
-        }
-
-        V value = (V) Double.valueOf(number);
-        output.put(key, value);
-        key = null;
-        hasKey = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(boolean flag) {
-
-        if (!hasKey) {
-            key = (K) Boolean.valueOf(flag);
-            hasKey = true;
-            return;
-        }
-
-        V value = (V) Boolean.valueOf(flag);
-        output.put(key, value);
-        key = null;
-        hasKey = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        if (!initialized) {
-            output = new LinkedHashMap<>(count / 2, 1);
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

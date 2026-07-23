@@ -14,8 +14,7 @@ public class ReconnectFailedEvent extends ConnectionEventSupport {
 
     private final int attempt;
 
-    public ReconnectFailedEvent(String redisUri, String epId, SocketAddress local, SocketAddress remote, Throwable cause,
-            int attempt) {
+    public ReconnectFailedEvent(String redisUri, String epId, SocketAddress local, SocketAddress remote, Throwable cause, int attempt) {
         super(redisUri, epId, null, local, remote);
         this.cause = cause;
         this.attempt = attempt;
@@ -27,23 +26,11 @@ public class ReconnectFailedEvent extends ConnectionEventSupport {
         this.attempt = attempt;
     }
 
-    /**
-     * Returns the {@link Throwable} that describes the reconnect cause.
-     *
-     * @return the {@link Throwable} that describes the reconnect cause.
-     */
     public Throwable getCause() {
-        return cause;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the reconnect attempt counter for the connection. Zero-based counter, {@code 0} represents the first attempt. The
-     * counter is reset upon successful reconnect.
-     *
-     * @return the reconnect attempt counter for the connection. Zero-based counter, {@code 0} represents the first attempt.
-     */
     public int getAttempt() {
-        return attempt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

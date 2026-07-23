@@ -26,27 +26,17 @@ public class OutputSelector {
      * @param redisCodec must not be {@code null}.
      */
     public OutputSelector(ResolvableType outputType, RedisCodec<?, ?> redisCodec) {
-
         LettuceAssert.notNull(outputType, "Output type must not be null!");
         LettuceAssert.notNull(redisCodec, "RedisCodec must not be null!");
-
         this.outputType = outputType;
         this.redisCodec = redisCodec;
     }
 
-    /**
-     * @return the output type.
-     */
     public ResolvableType getOutputType() {
-        return outputType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the associated codec.
-     */
     public RedisCodec<?, ?> getRedisCodec() {
-        return redisCodec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

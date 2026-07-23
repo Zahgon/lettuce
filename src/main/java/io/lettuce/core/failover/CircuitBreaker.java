@@ -1,7 +1,6 @@
 package io.lettuce.core.failover;
 
 import java.io.Closeable;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.failover.api.CircuitBreakerStateListener;
 import io.lettuce.core.failover.metrics.MetricsSnapshot;
@@ -87,9 +86,7 @@ public interface CircuitBreaker extends Closeable {
         CLOSED, OPEN;
 
         public boolean isClosed() {
-            return this == CLOSED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

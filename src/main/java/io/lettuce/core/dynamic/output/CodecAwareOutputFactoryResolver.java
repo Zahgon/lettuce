@@ -23,22 +23,19 @@ public class CodecAwareOutputFactoryResolver implements CommandOutputFactoryReso
      * @param redisCodec must not be {@code null}.
      */
     public CodecAwareOutputFactoryResolver(CommandOutputFactoryResolver delegate, RedisCodec<?, ?> redisCodec) {
-
         LettuceAssert.notNull(delegate, "CommandOutputFactoryResolver delegate must not be null");
         LettuceAssert.notNull(redisCodec, "RedisCodec must not be null");
-
         this.delegate = delegate;
         this.redisCodec = redisCodec;
     }
 
     @Override
     public CommandOutputFactory resolveCommandOutput(OutputSelector outputSelector) {
-        return delegate.resolveCommandOutput(new OutputSelector(outputSelector.getOutputType(), redisCodec));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandOutputFactory resolveStreamingCommandOutput(OutputSelector outputSelector) {
-        return delegate.resolveStreamingCommandOutput(new OutputSelector(outputSelector.getOutputType(), redisCodec));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -22,7 +22,6 @@ package io.lettuce.core.sentinel;
 import java.time.Duration;
 import java.util.Collection;
 import java.util.function.Supplier;
-
 import io.lettuce.core.ConnectionState;
 import io.lettuce.core.RedisChannelHandler;
 import io.lettuce.core.RedisChannelWriter;
@@ -35,14 +34,12 @@ import io.lettuce.core.sentinel.api.StatefulRedisSentinelConnection;
 import io.lettuce.core.sentinel.api.async.RedisSentinelAsyncCommands;
 import io.lettuce.core.sentinel.api.reactive.RedisSentinelReactiveCommands;
 import io.lettuce.core.sentinel.api.sync.RedisSentinelCommands;
-
 import static io.lettuce.core.ClientOptions.DEFAULT_JSON_PARSER;
 
 /**
  * @author Mark Paluch
  */
-public class StatefulRedisSentinelConnectionImpl<K, V> extends RedisChannelHandler<K, V>
-        implements StatefulRedisSentinelConnection<K, V> {
+public class StatefulRedisSentinelConnectionImpl<K, V> extends RedisChannelHandler<K, V> implements StatefulRedisSentinelConnection<K, V> {
 
     protected final RedisCodec<K, V> codec;
 
@@ -56,7 +53,7 @@ public class StatefulRedisSentinelConnectionImpl<K, V> extends RedisChannelHandl
 
     /**
      * Initialize a new Sentinel connection
-     * 
+     *
      * @param writer the writer used to write commands
      * @param codec Codec used to encode/decode keys and values.
      * @param timeout Maximum time to wait for a response.
@@ -67,17 +64,14 @@ public class StatefulRedisSentinelConnectionImpl<K, V> extends RedisChannelHandl
 
     /**
      * Initialize a new Sentinel connection
-     * 
+     *
      * @param writer the writer used to write commands
      * @param codec Codec used to encode/decode keys and values.
      * @param timeout Maximum time to wait for a response.
      * @param parser the parser used to parse JSON responses
      */
-    public StatefulRedisSentinelConnectionImpl(RedisChannelWriter writer, RedisCodec<K, V> codec, Duration timeout,
-            Supplier<JsonParser> parser) {
-
+    public StatefulRedisSentinelConnectionImpl(RedisChannelWriter writer, RedisCodec<K, V> codec, Duration timeout, Supplier<JsonParser> parser) {
         super(writer, timeout);
-
         this.codec = codec;
         this.async = new RedisSentinelAsyncCommandsImpl<>(this, codec);
         this.sync = syncHandler(async, RedisSentinelCommands.class);
@@ -86,27 +80,27 @@ public class StatefulRedisSentinelConnectionImpl<K, V> extends RedisChannelHandl
 
     @Override
     public <T> RedisCommand<K, V, T> dispatch(RedisCommand<K, V, T> command) {
-        return super.dispatch(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<RedisCommand<K, V, ?>> dispatch(Collection<? extends RedisCommand<K, V, ?>> commands) {
-        return super.dispatch(commands);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisSentinelCommands<K, V> sync() {
-        return sync;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisSentinelAsyncCommands<K, V> async() {
-        return async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisSentinelReactiveCommands<K, V> reactive() {
-        return reactive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,31 +109,26 @@ public class StatefulRedisSentinelConnectionImpl<K, V> extends RedisChannelHandl
      */
     @Deprecated
     public void setClientName(String clientName) {
-
         CommandArgs<String, String> args = new CommandArgs<>(StringCodec.UTF8).add(CommandKeyword.SETNAME).addValue(clientName);
-        AsyncCommand<String, String, String> async = new AsyncCommand<>(
-                new Command<>(CommandType.CLIENT, new StatusOutput<>(StringCodec.UTF8), args));
+        AsyncCommand<String, String, String> async = new AsyncCommand<>(new Command<>(CommandType.CLIENT, new StatusOutput<>(StringCodec.UTF8), args));
         connectionState.setClientName(clientName);
-
         dispatch((RedisCommand) async);
     }
 
     public ConnectionState getConnectionState() {
-        return connectionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisCodec<K, V> getCodec() {
-        return codec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class SentinelConnectionState extends ConnectionState {
 
         @Override
         protected void setClientName(String clientName) {
-            super.setClientName(clientName);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

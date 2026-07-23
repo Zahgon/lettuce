@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
-
 import io.lettuce.core.protocol.MaintenanceAwareComponent;
 import io.lettuce.core.protocol.MaintenanceAwareConnectionWatchdog;
 import reactor.core.publisher.Mono;
@@ -97,246 +96,111 @@ public class ConnectionBuilder {
     private RedisURI redisURI;
 
     public static ConnectionBuilder connectionBuilder() {
-        return new ConnectionBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply settings from {@link RedisURI}
-     *
-     * @param redisURI
-     */
     public void apply(RedisURI redisURI) {
-        this.redisURI = redisURI;
-        timeout(redisURI.getTimeout());
-
-        bootstrap.attr(REDIS_URI, redisURI.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<ChannelHandler> buildHandlers() {
-
-        LettuceAssert.assertState(channelGroup != null, "ChannelGroup must be set");
-        LettuceAssert.assertState(connectionEvents != null, "ConnectionEvents must be set");
-        LettuceAssert.assertState(connection != null, "Connection must be set");
-        LettuceAssert.assertState(clientResources != null, "ClientResources must be set");
-        LettuceAssert.assertState(endpoint != null, "Endpoint must be set");
-        LettuceAssert.assertState(connectionInitializer != null, "ConnectionInitializer must be set");
-
-        List<ChannelHandler> handlers = new ArrayList<>();
-
-        connection.setOptions(clientOptions);
-
-        handlers.add(new ChannelGroupListener(channelGroup, clientResources.eventBus()));
-        handlers.add(new CommandEncoder());
-        handlers.add(getHandshakeHandler());
-        handlers.add(commandHandlerSupplier.get());
-
-        handlers.add(new ConnectionEventTrigger(connectionEvents, connection, clientResources.eventBus()));
-
-        if (clientOptions.isAutoReconnect()) {
-            handlers.add(createConnectionWatchdog());
-        }
-
-        return handlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ChannelHandler getHandshakeHandler() {
-        return new RedisHandshakeHandler(connectionInitializer, clientResources, timeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ConnectionWatchdog createConnectionWatchdog() {
-
-        if (connectionWatchdog != null) {
-            return connectionWatchdog;
-        }
-
-        LettuceAssert.assertState(bootstrap != null, "Bootstrap must be set for autoReconnect=true");
-        LettuceAssert.assertState(socketAddressSupplier != null, "SocketAddressSupplier must be set for autoReconnect=true");
-
-        ConnectionWatchdog watchdog;
-        if (clientOptions.getMaintNotificationsConfig().maintNotificationsEnabled()) {
-            MaintenanceAwareConnectionWatchdog maintenanceAwareWatchdog = new MaintenanceAwareConnectionWatchdog(
-                    clientResources.reconnectDelay(), clientOptions, bootstrap, clientResources.timer(),
-                    clientResources.eventExecutorGroup(), socketAddressSupplier, reconnectionListener, connection,
-                    clientResources.eventBus(), endpoint);
-            if (connection.getChannelWriter() instanceof MaintenanceAwareComponent) {
-                maintenanceAwareWatchdog.setMaintenanceEventListener((MaintenanceAwareComponent) connection.getChannelWriter());
-            }
-            watchdog = maintenanceAwareWatchdog;
-        } else {
-            watchdog = new ConnectionWatchdog(clientResources.reconnectDelay(), clientOptions, bootstrap,
-                    clientResources.timer(), clientResources.eventExecutorGroup(), socketAddressSupplier, reconnectionListener,
-                    connection, clientResources.eventBus(), endpoint);
-        }
-
-        endpoint.registerConnectionWatchdog(watchdog);
-
-        connectionWatchdog = watchdog;
-        return watchdog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ChannelInitializer<Channel> build(SocketAddress socketAddress) {
-        return new PlainChannelInitializer(this::buildHandlers, clientResources);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder socketAddressSupplier(Mono<SocketAddress> socketAddressSupplier) {
-        this.socketAddressSupplier = socketAddressSupplier;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Mono<SocketAddress> socketAddress() {
-        LettuceAssert.assertState(socketAddressSupplier != null, "SocketAddressSupplier must be set");
-        return socketAddressSupplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder timeout(Duration timeout) {
-        this.timeout = timeout;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration getTimeout() {
-        return timeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder reconnectionListener(ReconnectionListener reconnectionListener) {
-
-        LettuceAssert.notNull(reconnectionListener, "ReconnectionListener must not be null");
-        this.reconnectionListener = reconnectionListener;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder clientOptions(ClientOptions clientOptions) {
-        this.clientOptions = clientOptions;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder connectionEvents(ConnectionEvents connectionEvents) {
-        this.connectionEvents = connectionEvents;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder connection(RedisChannelHandler<?, ?> connection) {
-        this.connection = connection;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder channelGroup(ChannelGroup channelGroup) {
-        this.channelGroup = channelGroup;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder commandHandler(Supplier<CommandHandler> supplier) {
-        this.commandHandlerSupplier = supplier;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder bootstrap(Bootstrap bootstrap) {
-        this.bootstrap = bootstrap;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder endpoint(Endpoint endpoint) {
-        this.endpoint = endpoint;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder clientResources(ClientResources clientResources) {
-        this.clientResources = clientResources;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionBuilder connectionInitializer(ConnectionInitializer connectionInitializer) {
-        this.connectionInitializer = connectionInitializer;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Initialize the {@link Bootstrap}.
-     *
-     * @since 6.1
-     */
-    public void configureBootstrap(boolean domainSocket,
-            Function<Class<? extends EventLoopGroup>, EventLoopGroup> eventLoopGroupProvider) {
-
-        LettuceAssert.assertState(bootstrap != null, "Bootstrap must be set");
-        LettuceAssert.assertState(clientOptions != null, "ClientOptions must be set");
-
-        Class<? extends EventLoopGroup> eventLoopGroupClass = Transports.eventLoopGroupClass();
-
-        Class<? extends Channel> channelClass = Transports.socketChannelClass();
-
-        if (domainSocket) {
-
-            Transports.NativeTransports.assertDomainSocketAvailable();
-            eventLoopGroupClass = Transports.NativeTransports.eventLoopGroupClass(true);
-            channelClass = Transports.NativeTransports.domainSocketChannelClass();
-        } else {
-            bootstrap.resolver(clientResources.addressResolverGroup());
-        }
-
-        SocketOptions options = clientOptions.getSocketOptions();
-        EventLoopGroup eventLoopGroup = eventLoopGroupProvider.apply(eventLoopGroupClass);
-
-        bootstrap.option(ChannelOption.CONNECT_TIMEOUT_MILLIS, Math.toIntExact(options.getConnectTimeout().toMillis()));
-
-        if (!domainSocket) {
-
-            bootstrap.option(ChannelOption.SO_KEEPALIVE, options.isKeepAlive());
-            bootstrap.option(ChannelOption.TCP_NODELAY, options.isTcpNoDelay());
-
-            if (options.isEnableTcpUserTimeout()) {
-
-                SocketOptions.TcpUserTimeoutOptions tcpUserTimeoutOptions = options.getTcpUserTimeout();
-
-                boolean applied = false;
-                if (IOUringProvider.isAvailable()) {
-                    IOUringProvider.applyTcpUserTimeout(bootstrap, tcpUserTimeoutOptions.getTcpUserTimeout());
-                    applied = true;
-                } else if (io.lettuce.core.resource.EpollProvider.isAvailable()) {
-                    EpollProvider.applyTcpUserTimeout(bootstrap, tcpUserTimeoutOptions.getTcpUserTimeout());
-                    applied = true;
-                }
-
-                LettuceAssert.assertState(applied,
-                        "TCP User Timeout options could not be applied. Native transports (io_uring or epoll) are required.");
-            }
-        }
-
-        bootstrap.channel(channelClass).group(eventLoopGroup);
-
-        if (options.isKeepAlive() && options.isExtendedKeepAlive()) {
-
-            SocketOptions.KeepAliveOptions keepAlive = options.getKeepAlive();
-            boolean applied = ExtendedKeepAliveSupport.applyKeepAlive(bootstrap, keepAlive.getCount(), keepAlive.getIdle(),
-                    keepAlive.getInterval());
-
-            LettuceAssert.assertState(applied,
-                    "Extended TCP keepalive options could not be applied. Native transports (io_uring or epoll) or a compatible NIO transport are required.");
-        }
-
+    public void configureBootstrap(boolean domainSocket, Function<Class<? extends EventLoopGroup>, EventLoopGroup> eventLoopGroupProvider) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RedisChannelHandler<?, ?> connection() {
-        return connection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Bootstrap bootstrap() {
-        return bootstrap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClientOptions clientOptions() {
-        return clientOptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClientResources clientResources() {
-        return clientResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Endpoint endpoint() {
-        return endpoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RedisURI getRedisURI() {
-        return redisURI;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class PlainChannelInitializer extends ChannelInitializer<Channel> {
@@ -352,24 +216,19 @@ public class ConnectionBuilder {
 
         @Override
         protected void initChannel(Channel channel) {
-            doInitialize(channel);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void doInitialize(Channel channel) {
-
             for (ChannelHandler handler : handlers.get()) {
                 channel.pipeline().addLast(handler);
             }
-
             clientResources.nettyCustomizer().afterChannelInitialized(channel);
         }
 
         @Override
         public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-            ctx.channel().attr(INIT_FAILURE).set(cause);
-            super.exceptionCaught(ctx, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

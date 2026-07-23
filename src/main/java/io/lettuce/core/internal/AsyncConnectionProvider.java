@@ -44,20 +44,12 @@ public class AsyncConnectionProvider<K, T extends AsyncCloseable, F extends Comp
      */
     @SuppressWarnings("unchecked")
     public AsyncConnectionProvider(Function<? extends K, ? extends F> connectionFactory) {
-
         LettuceAssert.notNull(connectionFactory, "AsyncConnectionProvider must not be null");
         this.connectionFactory = (Function<K, F>) connectionFactory;
     }
 
-    /**
-     * Request a connection for the given the connection {@code key} and return a {@link CompletionStage} that is notified about
-     * the connection outcome.
-     *
-     * @param key the connection {@code key}, must not be {@code null}.
-     * @return
-     */
     public F getConnection(K key) {
-        return getSynchronizer(key).getConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,129 +59,55 @@ public class AsyncConnectionProvider<K, T extends AsyncCloseable, F extends Comp
      * @return
      */
     private Sync<K, T, F> getSynchronizer(K key) {
-
         if (closed) {
             throw new IllegalStateException("ConnectionProvider is already closed");
         }
-
         Sync<K, T, F> sync = connections.get(key);
-
         if (sync != null) {
             return sync;
         }
-
         AtomicBoolean atomicBoolean = new AtomicBoolean();
-
         sync = connections.computeIfAbsent(key, connectionKey -> {
-
             Sync<K, T, F> createdSync = new Sync<>(key, connectionFactory.apply(key));
-
             if (closed) {
                 createdSync.cancel();
             }
-
             return createdSync;
         });
-
         if (atomicBoolean.compareAndSet(false, true)) {
-
             sync.getConnection().whenComplete((c, t) -> {
-
                 if (t != null) {
                     connections.remove(key);
                 }
             });
         }
-
         return sync;
     }
 
-    /**
-     * Register a connection identified by {@code key}. Overwrites existing entries.
-     *
-     * @param key the connection {@code key}.
-     * @param connection the connection object.
-     */
     public void register(K key, T connection) {
-        connections.put(key, new Sync<>(key, connection));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return number of established connections.
-     */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public int getConnectionCount() {
-
-        Sync[] syncs = connections.values().toArray(new Sync[0]);
-        int count = 0;
-
-        for (Sync sync : syncs) {
-            if (sync.isComplete()) {
-                count++;
-            }
-        }
-
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Close all connections. Pending connections are closed using future chaining.
-     */
     @SuppressWarnings("unchecked")
     public CompletableFuture<Void> close() {
-
-        this.closed = true;
-
-        List<CompletableFuture<Void>> futures = new ArrayList<>();
-
-        forEach((connectionKey, closeable) -> {
-
-            futures.add(closeable.closeAsync());
-            connections.remove(connectionKey);
-        });
-
-        return Futures.allOf(futures);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Close a connection by its connection {@code key}. Pending connections are closed using future chaining.
-     *
-     * @param key the connection {@code key}, must not be {@code null}.
-     */
     public void close(K key) {
-
-        LettuceAssert.notNull(key, "ConnectionKey must not be null!");
-
-        Sync<K, T, F> sync = connections.get(key);
-        if (sync != null) {
-            connections.remove(key);
-            sync.doWithConnection(AsyncCloseable::closeAsync);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Execute an action for all established and pending connections.
-     *
-     * @param action the action.
-     */
     public void forEach(Consumer<? super T> action) {
-
-        LettuceAssert.notNull(action, "Action must not be null!");
-
-        connections.values().forEach(sync -> {
-            if (sync != null) {
-                sync.doWithConnection(action);
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Execute an action for all established and pending {@link AsyncCloseable}s.
-     *
-     * @param action the action.
-     */
     public void forEach(BiConsumer<? super K, ? super T> action) {
-        connections.forEach((key, sync) -> sync.doWithConnection(action));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class Sync<K, T extends AsyncCloseable, F extends CompletionStage<T>> {
@@ -217,21 +135,15 @@ public class AsyncConnectionProvider<K, T extends AsyncCloseable, F extends Comp
 
         @SuppressWarnings("unchecked")
         public Sync(K key, F future) {
-
             this.key = key;
             this.future = (F) future.whenComplete((connection, throwable) -> {
-
                 if (throwable != null) {
-
                     if (throwable instanceof CancellationException) {
                         PHASE.compareAndSet(this, PHASE_IN_PROGRESS, PHASE_CANCELED);
                     }
-
                     PHASE.compareAndSet(this, PHASE_IN_PROGRESS, PHASE_FAILED);
                 }
-
                 if (PHASE.compareAndSet(this, PHASE_IN_PROGRESS, PHASE_COMPLETE)) {
-
                     if (connection != null) {
                         Sync.this.connection = connection;
                     }
@@ -241,7 +153,6 @@ public class AsyncConnectionProvider<K, T extends AsyncCloseable, F extends Comp
 
         @SuppressWarnings("unchecked")
         public Sync(K key, T value) {
-
             this.key = key;
             this.connection = value;
             this.future = (F) CompletableFuture.completedFuture(value);
@@ -249,36 +160,23 @@ public class AsyncConnectionProvider<K, T extends AsyncCloseable, F extends Comp
         }
 
         public void cancel() {
-            future.toCompletableFuture().cancel(false);
-            doWithConnection(AsyncCloseable::closeAsync);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public F getConnection() {
-            return future;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void doWithConnection(Consumer<? super T> action) {
-
-            if (isComplete()) {
-                action.accept(connection);
-            } else {
-                future.thenAccept(action);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void doWithConnection(BiConsumer<? super K, ? super T> action) {
-
-            if (isComplete()) {
-                action.accept(key, connection);
-            } else {
-                future.thenAccept(c -> action.accept(key, c));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private boolean isComplete() {
             return PHASE.get(this) == PHASE_COMPLETE;
         }
-
     }
-
 }

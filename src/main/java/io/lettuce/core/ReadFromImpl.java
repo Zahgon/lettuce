@@ -25,7 +25,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.internal.LettuceLists;
 import io.lettuce.core.internal.LettuceStrings;
@@ -53,16 +52,8 @@ class ReadFromImpl {
 
         @Override
         public List<RedisNodeDescription> select(Nodes nodes) {
-
-            for (RedisNodeDescription node : nodes) {
-                if (node.getRole().isUpstream()) {
-                    return LettuceLists.newList(node);
-                }
-            }
-
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -73,7 +64,6 @@ class ReadFromImpl {
         ReadFromUpstreamPreferred() {
             super(IS_UPSTREAM, IS_REPLICA);
         }
-
     }
 
     /**
@@ -84,7 +74,6 @@ class ReadFromImpl {
         ReadFromReplica() {
             super(IS_REPLICA);
         }
-
     }
 
     /**
@@ -95,7 +84,6 @@ class ReadFromImpl {
         ReadFromReplicaPreferred() {
             super(IS_REPLICA, IS_UPSTREAM);
         }
-
     }
 
     /**
@@ -107,14 +95,13 @@ class ReadFromImpl {
 
         @Override
         public List<RedisNodeDescription> select(Nodes nodes) {
-            return nodes.getNodes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected boolean isOrderSensitive() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -125,7 +112,6 @@ class ReadFromImpl {
         public ReadFromAnyNode() {
             super(x -> true);
         }
-
     }
 
     /**
@@ -138,7 +124,6 @@ class ReadFromImpl {
         public ReadFromAnyReplica() {
             super(IS_REPLICA);
         }
-
     }
 
     /**
@@ -155,19 +140,15 @@ class ReadFromImpl {
 
         private final List<SubnetRule> rules = new ArrayList<>();
 
-        private final ConcurrentLruCache<String, Integer> ipv4AddressCache = new ConcurrentLruCache<>(CACHE_SIZE,
-                Ipv4SubnetRule::toInt);
+        private final ConcurrentLruCache<String, Integer> ipv4AddressCache = new ConcurrentLruCache<>(CACHE_SIZE, Ipv4SubnetRule::toInt);
 
-        private final ConcurrentLruCache<String, BigInteger> ipv6AddressCache = new ConcurrentLruCache<>(CACHE_SIZE,
-                Ipv6SubnetRule::toBigInteger);
+        private final ConcurrentLruCache<String, BigInteger> ipv6AddressCache = new ConcurrentLruCache<>(CACHE_SIZE, Ipv6SubnetRule::toBigInteger);
 
         /**
          * @param cidrNotations CIDR-block notation strings, e.g., "192.168.0.0/16" or "2001:db8:abcd:0000::/52".
          */
         ReadFromSubnet(String... cidrNotations) {
-
             LettuceAssert.notEmpty(cidrNotations, "CIDR notations must not be empty");
-
             for (String cidrNotation : cidrNotations) {
                 rules.add(createSubnetRule(cidrNotation));
             }
@@ -175,53 +156,25 @@ class ReadFromImpl {
 
         @Override
         public List<RedisNodeDescription> select(Nodes nodes) {
-
-            List<RedisNodeDescription> result = new ArrayList<>(nodes.getNodes().size());
-
-            for (RedisNodeDescription node : nodes) {
-
-                if (test(node)) {
-                    result.add(node);
-
-                }
-            }
-
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private boolean test(RedisNodeDescription node) {
-
             for (SubnetRule rule : rules) {
                 if (rule.isInSubnet(node.getUri().getHost())) {
                     return true;
                 }
             }
-
             return false;
         }
 
         interface SubnetRule {
 
             boolean isInSubnet(String ipAddress);
-
         }
 
         SubnetRule createSubnetRule(String cidrNotation) {
-
-            String[] parts = cidrNotation.split("/");
-
-            LettuceAssert.isTrue(parts.length == 2, "CIDR notation must have exact one '/'");
-
-            String ipAddress = parts[0];
-            int cidrPrefix = Integer.parseInt(parts[1]);
-
-            if (NetUtil.isValidIpV4Address(ipAddress)) {
-                return new Ipv4SubnetRule(ipAddress, cidrPrefix, ipv4AddressCache);
-            } else if (NetUtil.isValidIpV6Address(ipAddress)) {
-                return new Ipv6SubnetRule(ipAddress, cidrPrefix, ipv6AddressCache);
-            } else {
-                throw new IllegalArgumentException("Invalid CIDR notation " + cidrNotation);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static class Ipv4SubnetRule implements SubnetRule {
@@ -235,31 +188,16 @@ class ReadFromImpl {
             private final ConcurrentLruCache<String, Integer> ipv4AddressCache;
 
             Ipv4SubnetRule(String ipAddress, int cidrPrefix, ConcurrentLruCache<String, Integer> ipv4AddressCache) {
-
-                LettuceAssert.isTrue(NetUtil.isValidIpV4Address(ipAddress),
-                        () -> String.format("Invalid IPv4 IP address %s", ipAddress));
-                LettuceAssert.isTrue(0 <= cidrPrefix && cidrPrefix <= 32,
-                        () -> String.format("Invalid CIDR prefix %d", cidrPrefix));
-
+                LettuceAssert.isTrue(NetUtil.isValidIpV4Address(ipAddress), () -> String.format("Invalid IPv4 IP address %s", ipAddress));
+                LettuceAssert.isTrue(0 <= cidrPrefix && cidrPrefix <= 32, () -> String.format("Invalid CIDR prefix %d", cidrPrefix));
                 this.subnetMask = toSubnetMask(cidrPrefix);
                 this.networkAddress = toNetworkAddress(ipAddress, this.subnetMask);
                 this.ipv4AddressCache = ipv4AddressCache;
             }
 
-            /**
-             * return {@code true} if the {@code ipAddress} is in this subnet. If {@code ipAddress} is not valid IPv4 style
-             * (e.g., IPv6 style) {@code false} is always returned.
-             */
             @Override
             public boolean isInSubnet(String ipAddress) {
-
-                if (LettuceStrings.isEmpty(ipAddress) || !NetUtil.isValidIpV4Address(ipAddress)) {
-                    return false;
-                }
-
-                Integer address = ipv4AddressCache.get(ipAddress);
-
-                return (address & subnetMask) == networkAddress;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             private int toSubnetMask(int cidrPrefix) {
@@ -271,15 +209,8 @@ class ReadFromImpl {
             }
 
             static int toInt(String ipAddress) {
-
-                byte[] octets = NetUtil.createByteArrayFromIpAddressString(ipAddress);
-
-                LettuceAssert.isTrue(octets != null && octets.length == IPV4_BYTE_COUNT,
-                        () -> String.format("Invalid IP address %s", ipAddress));
-
-                return ((octets[0] & 0xff) << 24) | ((octets[1] & 0xff) << 16) | ((octets[2] & 0xff) << 8) | (octets[3] & 0xff);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         static class Ipv6SubnetRule implements SubnetRule {
@@ -293,30 +224,16 @@ class ReadFromImpl {
             private final ConcurrentLruCache<String, BigInteger> ipv6AddressCache;
 
             public Ipv6SubnetRule(String ipAddress, int cidrPrefix, ConcurrentLruCache<String, BigInteger> ipv6AddressCache) {
-
-                LettuceAssert.isTrue(NetUtil.isValidIpV6Address(ipAddress),
-                        () -> String.format("Invalid IPv6 IP address %s", ipAddress));
-                LettuceAssert.isTrue(0 <= cidrPrefix && cidrPrefix <= 128,
-                        () -> String.format("Invalid CIDR prefix %d", cidrPrefix));
-
+                LettuceAssert.isTrue(NetUtil.isValidIpV6Address(ipAddress), () -> String.format("Invalid IPv6 IP address %s", ipAddress));
+                LettuceAssert.isTrue(0 <= cidrPrefix && cidrPrefix <= 128, () -> String.format("Invalid CIDR prefix %d", cidrPrefix));
                 this.subnetMask = toSubnetMask(cidrPrefix);
                 this.networkAddress = toNetworkAddress(ipAddress, this.subnetMask);
                 this.ipv6AddressCache = ipv6AddressCache;
             }
 
-            /**
-             * return {@code true} if the {@code ipAddress} is in this subnet. If {@code ipAddress} is not valid IPv6 style
-             * (e.g., IPv4 style) {@code false} is always returned.
-             */
             @Override
             public boolean isInSubnet(String ipAddress) {
-
-                if (LettuceStrings.isEmpty(ipAddress) || !NetUtil.isValidIpV6Address(ipAddress)) {
-                    return false;
-                }
-
-                BigInteger address = ipv6AddressCache.get(ipAddress);
-                return address.and(subnetMask).equals(networkAddress);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             private static BigInteger toSubnetMask(int cidrPrefix) {
@@ -328,17 +245,9 @@ class ReadFromImpl {
             }
 
             static BigInteger toBigInteger(String ipAddress) {
-
-                byte[] octets = NetUtil.createByteArrayFromIpAddressString(ipAddress);
-
-                LettuceAssert.isTrue(octets != null && octets.length == IPV6_BYTE_COUNT,
-                        () -> String.format("Invalid IP address %s", ipAddress));
-
-                return new BigInteger(octets);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
 
     /**
@@ -353,11 +262,8 @@ class ReadFromImpl {
         private final boolean orderSensitive;
 
         public ReadFromRegex(Pattern pattern, boolean orderSensitive) {
-
             LettuceAssert.notNull(pattern, "Pattern must not be null");
-
             this.orderSensitive = orderSensitive;
-
             delegate = new UnorderedPredicateReadFromAdapter(redisNodeDescription -> {
                 String host = redisNodeDescription.getUri().getHost();
                 if (LettuceStrings.isEmpty(host)) {
@@ -369,14 +275,13 @@ class ReadFromImpl {
 
         @Override
         public List<RedisNodeDescription> select(Nodes nodes) {
-            return delegate.select(nodes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected boolean isOrderSensitive() {
-            return orderSensitive;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -386,7 +291,7 @@ class ReadFromImpl {
      */
     static class OrderedPredicateReadFromAdapter extends ReadFrom {
 
-        private final Predicate<RedisNodeDescription> predicates[];
+        private final Predicate<RedisNodeDescription>[] predicates;
 
         @SafeVarargs
         OrderedPredicateReadFromAdapter(Predicate<RedisNodeDescription>... predicates) {
@@ -395,26 +300,13 @@ class ReadFromImpl {
 
         @Override
         public List<RedisNodeDescription> select(Nodes nodes) {
-
-            List<RedisNodeDescription> result = new ArrayList<>(nodes.getNodes().size());
-
-            for (Predicate<RedisNodeDescription> predicate : predicates) {
-
-                for (RedisNodeDescription node : nodes) {
-                    if (predicate.test(node)) {
-                        result.add(node);
-                    }
-                }
-            }
-
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected boolean isOrderSensitive() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -431,9 +323,7 @@ class ReadFromImpl {
 
         @Override
         protected boolean isOrderSensitive() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

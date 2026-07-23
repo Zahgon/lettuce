@@ -1,7 +1,6 @@
 package io.lettuce.core;
 
 import java.net.SocketAddress;
-
 import io.lettuce.core.event.EventBus;
 import io.lettuce.core.event.connection.ConnectionActivatedEvent;
 import io.lettuce.core.event.connection.ConnectionDeactivatedEvent;
@@ -31,60 +30,36 @@ class ConnectionEventTrigger extends ChannelInboundHandlerAdapter {
 
     @Override
     public void channelActive(ChannelHandlerContext ctx) throws Exception {
-        Channel channel = ctx.channel();
-        connectionEvents.fireEventRedisConnected(connection, channel.remoteAddress());
-
-        CommandHandler commandHandler = getCommandHandler(ctx);
-        String epid = commandHandler.getEndpoint().getId();
-        eventBus.publish(new ConnectionActivatedEvent(getRedisUri(channel), epid, commandHandler.getChannelId(), local(ctx),
-                remote(ctx)));
-        super.channelActive(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void channelInactive(ChannelHandlerContext ctx) throws Exception {
-        connectionEvents.fireEventRedisDisconnected(connection);
-
-        CommandHandler commandHandler = getCommandHandler(ctx);
-        String epid = commandHandler.getEndpoint().getId();
-        eventBus.publish(new ConnectionDeactivatedEvent(getRedisUri(ctx.channel()), epid, commandHandler.getChannelId(),
-                local(ctx), remote(ctx)));
-        super.channelInactive(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-        connectionEvents.fireEventRedisExceptionCaught(connection, cause);
-        super.exceptionCaught(ctx, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static SocketAddress remote(ChannelHandlerContext ctx) {
-        if (ctx.channel() != null && ctx.channel().remoteAddress() != null) {
-            return ctx.channel().remoteAddress();
-        }
-        return new LocalAddress("unknown");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static SocketAddress local(ChannelHandlerContext ctx) {
-        Channel channel = ctx.channel();
-        if (channel != null && channel.localAddress() != null) {
-            return channel.localAddress();
-        }
-        return LocalAddress.ANY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String getRedisUri(Channel channel) {
-
         String redisUri = null;
         if (channel.hasAttr(ConnectionBuilder.REDIS_URI)) {
             redisUri = channel.attr(ConnectionBuilder.REDIS_URI).get();
         }
-
         return redisUri;
     }
 
     private static CommandHandler getCommandHandler(ChannelHandlerContext ctx) {
         return ctx.pipeline().get(CommandHandler.class);
     }
-
 }

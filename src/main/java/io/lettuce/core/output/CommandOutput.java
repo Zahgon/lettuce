@@ -21,7 +21,6 @@ package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -62,185 +61,80 @@ public abstract class CommandOutput<K, V, T> {
         this.output = output;
     }
 
-    /**
-     * Get the command output.
-     *
-     * @return The command output.
-     */
     public T get() {
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Update the command output with a sequence of bytes, or {@code null}. Concrete {@link CommandOutput} implementations must
-     * override this method to decode {@code bulk}/bytes response values.
-     *
-     * @param bytes The command output, or null.
-     */
     public void set(ByteBuffer bytes) {
-        throw new UnsupportedOperationException(getClass().getName() + " does not support set(ByteBuffer)");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Update the command output with a sequence of bytes, or {@code null} representing a simple string. Concrete
-     * {@link CommandOutput} implementations must override this method to decode {@code single}/bytes response values.
-     *
-     * @param bytes The command output, or null.
-     */
     public void setSingle(ByteBuffer bytes) {
-        set(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Update the command output with a big number. Concrete {@link CommandOutput} implementations must override this method to
-     * decode {@code big number} response values.
-     *
-     * @param bytes The command output, or null.
-     * @since 6.0/RESP 3
-     */
     public void setBigNumber(ByteBuffer bytes) {
-        set(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Update the command output with a 64-bit signed integer. Concrete {@link CommandOutput} implementations must override this
-     * method to decode {@code number} (integer) response values.
-     *
-     * @param integer The command output.
-     */
     public void set(long integer) {
-        throw new UnsupportedOperationException(getClass().getName() + " does not support set(long)");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Update the command output with a floating-point number. Concrete {@link CommandOutput} implementations must override this
-     * method to decode {@code double} response values.
-     *
-     * @param number The command output.
-     * @since 6.0/RESP 3
-     */
     public void set(double number) {
-        throw new UnsupportedOperationException(getClass().getName() + " does not support set(double)");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Update the command output with a boolean. Concrete {@link CommandOutput} implementations must override this method to
-     * decode {@code boolean} response values.
-     *
-     * @param value The command output.
-     * @since 6.0/RESP 3
-     */
     public void set(boolean value) {
-        throw new UnsupportedOperationException(getClass().getName() + " does not support set(boolean)");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set command output to an error message from the server.
-     *
-     * @param error Error message.
-     */
     public void setError(ByteBuffer error) {
-        this.error = decodeString(error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set command output to an error message from the client.
-     *
-     * @param error Error message.
-     */
     public void setError(String error) {
-        this.error = error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if the command resulted in an error.
-     *
-     * @return true if command resulted in an error.
-     */
     public boolean hasError() {
-        return this.error != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the error that occurred.
-     *
-     * @return The error.
-     */
     public String getError() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Mark the command output complete.
-     *
-     * @param depth Remaining depth of output queue.
-     *
-     */
     public void complete(int depth) {
-        // nothing to do by default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String decodeString(ByteBuffer bytes) {
-        return bytes == null ? null : StandardCharsets.UTF_8.decode(bytes).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [output=").append(output);
-        sb.append(", error='").append(error).append('\'');
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Mark the beginning of a multi sequence (array).
-     *
-     * @param count expected number of elements in this multi sequence.
-     */
     public void multi(int count) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Mark the beginning of a multi sequence (array).
-     *
-     * @param count expected number of elements in this multi sequence.
-     * @since 6.0/RESP 3
-     */
     public void multiArray(int count) {
-        multi(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Mark the beginning of a multi sequence (push-array).
-     *
-     * @param count expected number of elements in this multi sequence.
-     * @since 6.0/RESP 3
-     */
     public void multiPush(int count) {
-        multi(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Mark the beginning of a multi sequence (map).
-     *
-     * @param count expected number of elements in this multi sequence.
-     * @since 6.0/RESP 3
-     */
     public void multiMap(int count) {
-        multi(count * 2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Mark the beginning of a set.
-     *
-     * @param count expected number of elements in this multi sequence.
-     * @since 6.0/RESP 3
-     */
     public void multiSet(int count) {
-        multi(count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

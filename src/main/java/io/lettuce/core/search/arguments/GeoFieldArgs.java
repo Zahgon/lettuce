@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search.arguments;
 
 import io.lettuce.core.protocol.CommandArgs;
@@ -25,29 +24,23 @@ import io.lettuce.core.protocol.CommandArgs;
  */
 public class GeoFieldArgs<K> extends FieldArgs<K> {
 
-    /**
-     * Create a new {@link GeoFieldArgs} using the builder pattern.
-     * 
-     * @param <K> Key type
-     * @return a new {@link Builder}
-     */
     public static <K> Builder<K> builder() {
-        return new Builder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFieldType() {
-        return "GEO";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void buildTypeSpecificArgs(CommandArgs<K, ?> args) {
-        // Geo fields have no type-specific arguments beyond the common ones
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for {@link GeoFieldArgs}.
-     * 
+     *
      * @param <K> Key type
      */
     public static class Builder<K> extends FieldArgs.Builder<K, GeoFieldArgs<K>, Builder<K>> {
@@ -55,7 +48,5 @@ public class GeoFieldArgs<K> extends FieldArgs<K> {
         public Builder() {
             super(new GeoFieldArgs<>());
         }
-
     }
-
 }

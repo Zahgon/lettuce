@@ -4,13 +4,10 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search.arguments;
 
 import io.lettuce.core.protocol.CommandArgs;
-
 import java.util.Optional;
-
 import static io.lettuce.core.protocol.CommandKeyword.*;
 
 /**
@@ -35,6 +32,7 @@ public class GeoshapeFieldArgs<K> extends FieldArgs<K> {
      * Coordinate system for geoshape fields.
      */
     public enum CoordinateSystem {
+
         /**
          * Cartesian (planar) coordinates.
          */
@@ -47,47 +45,27 @@ public class GeoshapeFieldArgs<K> extends FieldArgs<K> {
 
     private Optional<CoordinateSystem> coordinateSystem = Optional.empty();
 
-    /**
-     * Create a new {@link GeoshapeFieldArgs} using the builder pattern.
-     * 
-     * @param <K> Key type
-     * @return a new {@link Builder}
-     */
     public static <K> Builder<K> builder() {
-        return new Builder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFieldType() {
-        return "GEOSHAPE";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the coordinate system.
-     *
-     * @return the coordinate system
-     */
     public Optional<CoordinateSystem> getCoordinateSystem() {
-        return coordinateSystem;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void buildTypeSpecificArgs(CommandArgs<K, ?> args) {
-        coordinateSystem.ifPresent(cs -> {
-            switch (cs) {
-                case FLAT:
-                    args.add(FLAT);
-                    break;
-                case SPHERICAL:
-                    args.add(SPHERICAL);
-                    break;
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for {@link GeoshapeFieldArgs}.
-     * 
+     *
      * @param <K> Key type
      */
     public static class Builder<K> extends FieldArgs.Builder<K, GeoshapeFieldArgs<K>, Builder<K>> {
@@ -96,35 +74,16 @@ public class GeoshapeFieldArgs<K> extends FieldArgs<K> {
             super(new GeoshapeFieldArgs<>());
         }
 
-        /**
-         * Set the coordinate system for the geoshape field.
-         * 
-         * @param coordinateSystem the coordinate system
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> coordinateSystem(CoordinateSystem coordinateSystem) {
-            instance.coordinateSystem = Optional.of(coordinateSystem);
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Use Cartesian (planar) coordinates.
-         * 
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> flat() {
-            return coordinateSystem(CoordinateSystem.FLAT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Use spherical (geographical) coordinates. This is the default option.
-         * 
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> spherical() {
-            return coordinateSystem(CoordinateSystem.SPHERICAL);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

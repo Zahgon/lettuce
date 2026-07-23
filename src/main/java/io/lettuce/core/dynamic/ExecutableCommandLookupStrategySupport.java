@@ -1,7 +1,6 @@
 package io.lettuce.core.dynamic;
 
 import java.util.List;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.dynamic.codec.AnnotationRedisCodecResolver;
 import io.lettuce.core.dynamic.output.CodecAwareOutputFactoryResolver;
@@ -23,9 +22,7 @@ abstract class ExecutableCommandLookupStrategySupport implements ExecutableComma
 
     private final CommandMethodVerifier commandMethodVerifier;
 
-    public ExecutableCommandLookupStrategySupport(List<RedisCodec<?, ?>> redisCodecs,
-            CommandOutputFactoryResolver commandOutputFactoryResolver, CommandMethodVerifier commandMethodVerifier) {
-
+    public ExecutableCommandLookupStrategySupport(List<RedisCodec<?, ?>> redisCodecs, CommandOutputFactoryResolver commandOutputFactoryResolver, CommandMethodVerifier commandMethodVerifier) {
         this.redisCodecs = redisCodecs;
         this.commandOutputFactoryResolver = commandOutputFactoryResolver;
         this.commandMethodVerifier = commandMethodVerifier;
@@ -33,7 +30,7 @@ abstract class ExecutableCommandLookupStrategySupport implements ExecutableComma
     }
 
     protected CommandFactory resolveCommandFactory(CommandMethod commandMethod, RedisCommandsMetadata commandsMetadata) {
-        return commandFactoryResolver.resolveRedisCommandFactory(commandMethod, commandsMetadata);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -49,22 +46,7 @@ abstract class ExecutableCommandLookupStrategySupport implements ExecutableComma
 
         @Override
         public CommandFactory resolveRedisCommandFactory(CommandMethod commandMethod, RedisCommandsMetadata commandsMetadata) {
-
-            RedisCodec<?, ?> codec = codecResolver.resolve(commandMethod);
-
-            if (codec == null) {
-                throw new CommandCreationException(commandMethod, "Cannot resolve RedisCodec");
-            }
-
-            CodecAwareOutputFactoryResolver outputFactoryResolver = new CodecAwareOutputFactoryResolver(
-                    commandOutputFactoryResolver, codec);
-            CommandSegments commandSegments = commandSegmentFactory.createCommandSegments(commandMethod);
-
-            commandMethodVerifier.validate(commandSegments, commandMethod);
-
-            return new CommandSegmentCommandFactory(commandSegments, commandMethod, codec, outputFactoryResolver);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

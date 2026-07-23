@@ -18,18 +18,11 @@ class SocketAddressEndpoint implements Tracing.Endpoint {
     }
 
     public SocketAddress getSocketAddress() {
-        return socketAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-
-        if (socketAddress instanceof InetSocketAddress) {
-            InetSocketAddress inet = (InetSocketAddress) socketAddress;
-            return inet.getHostString() + ":" + inet.getPort();
-        }
-
-        return socketAddress.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

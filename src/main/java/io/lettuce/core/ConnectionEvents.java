@@ -16,29 +16,23 @@ public class ConnectionEvents {
     private final Set<RedisConnectionStateListener> listeners = ConcurrentHashMap.newKeySet();
 
     void fireEventRedisConnected(RedisChannelHandler<?, ?> connection, SocketAddress socketAddress) {
-        for (RedisConnectionStateListener listener : listeners) {
-            listener.onRedisConnected(connection, socketAddress);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void fireEventRedisDisconnected(RedisChannelHandler<?, ?> connection) {
-        for (RedisConnectionStateListener listener : listeners) {
-            listener.onRedisDisconnected(connection);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void fireEventRedisExceptionCaught(RedisChannelHandler<?, ?> connection, Throwable cause) {
-        for (RedisConnectionStateListener listener : listeners) {
-            listener.onRedisExceptionCaught(connection, cause);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addListener(RedisConnectionStateListener listener) {
-        listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeListener(RedisConnectionStateListener listener) {
-        listeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,13 +53,12 @@ public class ConnectionEvents {
         }
 
         public int getAttempt() {
-            return attempt;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static ConnectionEvents of(ConnectionEvents... delegates) {
-        return delegates.length == 1 ? delegates[0] : new MergedConnectionEvents(delegates);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class MergedConnectionEvents extends ConnectionEvents {
@@ -78,38 +71,27 @@ public class ConnectionEvents {
 
         @Override
         void fireEventRedisConnected(RedisChannelHandler<?, ?> connection, SocketAddress socketAddress) {
-
-            for (ConnectionEvents delegate : delegates) {
-                delegate.fireEventRedisConnected(connection, socketAddress);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         void fireEventRedisDisconnected(RedisChannelHandler<?, ?> connection) {
-
-            for (ConnectionEvents delegate : delegates) {
-                delegate.fireEventRedisDisconnected(connection);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         void fireEventRedisExceptionCaught(RedisChannelHandler<?, ?> connection, Throwable cause) {
-
-            for (ConnectionEvents delegate : delegates) {
-                delegate.fireEventRedisExceptionCaught(connection, cause);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void addListener(RedisConnectionStateListener listener) {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void removeListener(RedisConnectionStateListener listener) {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -21,7 +21,6 @@ package io.lettuce.core;
 
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
 
@@ -64,126 +63,54 @@ public class StrAlgoArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link StrAlgoArgs} by keys.
-         *
-         * @return new {@link StrAlgoArgs} with {@literal By KEYS} set.
-         */
         public static StrAlgoArgs keys(String... keys) {
-            return new StrAlgoArgs().by(By.KEYS, keys);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link StrAlgoArgs} by strings.
-         *
-         * @return new {@link StrAlgoArgs} with {@literal By STRINGS} set.
-         */
         public static StrAlgoArgs strings(String... strings) {
-            return new StrAlgoArgs().by(By.STRINGS, strings);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link StrAlgoArgs} by strings and charset.
-         *
-         * @return new {@link StrAlgoArgs} with {@literal By STRINGS} set.
-         */
         public static StrAlgoArgs strings(Charset charset, String... strings) {
-            return new StrAlgoArgs().by(By.STRINGS, strings).charset(charset);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * restrict the list of matches to the ones of a given minimal length.
-     *
-     * @return {@code this} {@link StrAlgoArgs}.
-     */
     public StrAlgoArgs minMatchLen(int minMatchLen) {
-        this.minMatchLen = minMatchLen;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Request just the length of the match for results.
-     *
-     * @return {@code this} {@link StrAlgoArgs}.
-     */
     public StrAlgoArgs justLen() {
-        justLen = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Request match len for results.
-     *
-     * @return {@code this} {@link StrAlgoArgs}.
-     */
     public StrAlgoArgs withMatchLen() {
-        withMatchLen = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Request match position in each strings for results.
-     *
-     * @return {@code this} {@link StrAlgoArgs}.
-     */
     public StrAlgoArgs withIdx() {
-        withIdx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StrAlgoArgs by(By by, String... keys) {
-        LettuceAssert.notNull(by, "By-selector must not be null");
-        LettuceAssert.notEmpty(keys, "Keys must not be empty");
-
-        this.by = by;
-        this.keys = keys;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWithIdx() {
-        return withIdx;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StrAlgoArgs charset(Charset charset) {
-        LettuceAssert.notNull(charset, "Charset must not be null");
-
-        this.charset = charset;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public enum By {
+
         STRINGS, KEYS
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        args.add("LCS");
-        args.add(by.name());
-        for (String key : keys) {
-            if (by == By.STRINGS) {
-                args.add(key.getBytes(charset));
-            } else {
-                args.add(key);
-            }
-        }
-        if (justLen) {
-            args.add("LEN");
-        }
-        if (withIdx) {
-            args.add("IDX");
-        }
-
-        if (minMatchLen > 0) {
-            args.add("MINMATCHLEN");
-            args.add(minMatchLen);
-        }
-
-        if (withMatchLen) {
-            args.add("WITHMATCHLEN");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

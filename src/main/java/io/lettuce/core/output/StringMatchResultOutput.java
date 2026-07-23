@@ -22,12 +22,10 @@ package io.lettuce.core.output;
 import io.lettuce.core.StringMatchResult;
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.protocol.CommandKeyword;
-
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-
 import static io.lettuce.core.StringMatchResult.MatchedPosition;
 import static io.lettuce.core.StringMatchResult.Position;
 
@@ -57,47 +55,26 @@ public class StringMatchResultOutput<K, V> extends CommandOutput<K, V, StringMat
 
     @Override
     public void set(ByteBuffer bytes) {
-        matchString = (String) codec.decodeKey(bytes);
-        readingLen = LEN.equals(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(long integer) {
-        if (readingLen) {
-            this.len = (int) integer;
-        } else {
-            if (positions == null) {
-                positions = new ArrayList<>();
-            }
-            positions.add(integer);
-        }
-        matchString = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete(int depth) {
-
-        if (depth == 2) {
-            matchedPositions.add(buildMatchedString(positions));
-            positions = null;
-        }
-
-        if (depth == 0) {
-            output = new StringMatchResult(matchString, matchedPositions, len);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static MatchedPosition buildMatchedString(List<Long> positions) {
-
         if (positions == null) {
             throw new IllegalStateException("No matched positions");
         }
-
         int size = positions.size();
         // not WITHMATCHLEN
         long matchLen = size % 2 == 0 ? 0L : positions.get(size - 1);
-        return new MatchedPosition(new Position(positions.get(0), positions.get(1)),
-                new Position(positions.get(2), positions.get(3)), matchLen);
+        return new MatchedPosition(new Position(positions.get(0), positions.get(1)), new Position(positions.get(2), positions.get(3)), matchLen);
     }
-
 }

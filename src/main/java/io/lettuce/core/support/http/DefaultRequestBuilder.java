@@ -4,11 +4,9 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.support.http;
 
 import io.lettuce.core.internal.LettuceAssert;
-
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -39,49 +37,33 @@ class DefaultRequestBuilder implements HttpClient.Request.RequestBuilder {
         this.path = path;
     }
 
-    /**
-     * Creates a new GET request builder with the specified path.
-     *
-     * @param path the request path, must not be {@code null}.
-     * @return a new GET request builder.
-     */
     public static DefaultRequestBuilder get(String path) {
-        return new DefaultRequestBuilder(HttpClient.Method.GET, path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HttpClient.Request.RequestBuilder queryParam(String name, String value) {
-        LettuceAssert.notNull(name, "Query parameter name must not be null");
-        LettuceAssert.notNull(value, "Query parameter value must not be null");
-        queryParams.put(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HttpClient.Request.RequestBuilder queryParams(Map<String, String> params) {
-        LettuceAssert.notNull(params, "Query parameters must not be null");
-        queryParams.putAll(params);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HttpClient.Request.RequestBuilder header(String name, String value) {
-        LettuceAssert.notNull(name, "Header name must not be null");
-        LettuceAssert.notNull(value, "Header value must not be null");
-        headers.put(name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HttpClient.Request.RequestBuilder headers(Map<String, String> headers) {
-        LettuceAssert.notNull(headers, "Headers must not be null");
-        this.headers.putAll(headers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HttpClient.Request build() {
-        return new DefaultRequest(method, path, queryParams, headers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,37 +91,35 @@ class DefaultRequestBuilder implements HttpClient.Request.RequestBuilder {
 
         @Override
         public HttpClient.Method getMethod() {
-            return method;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getPath() {
-            return path;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Map<String, String> getQueryParams() {
-            return queryParams;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Map<String, String> getHeaders() {
-            return headers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getUri() {
-            return uri;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static String buildUri(String path, Map<String, String> queryParams) {
             if (queryParams.isEmpty()) {
                 return path;
             }
-
             StringBuilder uri = new StringBuilder(path);
             uri.append('?');
-
             boolean first = true;
             for (Map.Entry<String, String> entry : queryParams.entrySet()) {
                 if (!first) {
@@ -150,7 +130,6 @@ class DefaultRequestBuilder implements HttpClient.Request.RequestBuilder {
                 uri.append(urlEncode(entry.getValue()));
                 first = false;
             }
-
             return uri.toString();
         }
 
@@ -162,7 +141,5 @@ class DefaultRequestBuilder implements HttpClient.Request.RequestBuilder {
                 throw new IllegalStateException("UTF-8 encoding not supported", e);
             }
         }
-
     }
-
 }

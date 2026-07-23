@@ -6,7 +6,6 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.codec.CRC16;
 import io.lettuce.core.codec.RedisCodec;
 
@@ -34,56 +33,18 @@ public class SlotHash {
     public static final int SLOT_COUNT = 16384;
 
     private SlotHash() {
-
     }
 
-    /**
-     * Calculate the slot from the given key.
-     *
-     * @param key the key
-     * @return slot
-     */
     public static int getSlot(String key) {
-        return getSlot(key.getBytes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calculate the slot from the given key.
-     *
-     * @param key the key
-     * @return slot
-     */
     public static int getSlot(byte[] key) {
-        return getSlot(ByteBuffer.wrap(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calculate the slot from the given key.
-     *
-     * @param key the key
-     * @return slot
-     */
     public static int getSlot(ByteBuffer key) {
-
-        int limit = key.limit();
-        int position = key.position();
-
-        int start = indexOf(key, SUBKEY_START);
-        if (start != -1) {
-            int end = indexOf(key, start + 1, SUBKEY_END);
-            if (end != -1 && end != start + 1) {
-                key.position(start + 1).limit(end);
-            }
-        }
-
-        try {
-            if (key.hasArray()) {
-                return CRC16.crc16(key.array(), key.position(), key.limit() - key.position()) % SLOT_COUNT;
-            }
-            return CRC16.crc16(key) % SLOT_COUNT;
-        } finally {
-            key.position(position).limit(limit);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static int indexOf(ByteBuffer haystack, byte needle) {
@@ -91,61 +52,19 @@ public class SlotHash {
     }
 
     private static int indexOf(ByteBuffer haystack, int start, byte needle) {
-
         for (int i = start; i < haystack.remaining(); i++) {
-
             if (haystack.get(i) == needle) {
                 return i;
             }
         }
-
         return -1;
     }
 
-    /**
-     * Partition keys by slot-hash. The resulting map honors order of the keys.
-     *
-     * @param codec codec to encode the key.
-     * @param keys iterable of keys.
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return map between slot-hash and an ordered list of keys.
-     */
     public static <K, V> Map<Integer, List<K>> partition(RedisCodec<K, V> codec, Iterable<K> keys) {
-
-        Map<Integer, List<K>> partitioned = new HashMap<>();
-
-        for (K key : keys) {
-            int slot = getSlot(codec.encodeKey(key));
-            if (!partitioned.containsKey(slot)) {
-                partitioned.put(slot, new ArrayList<>());
-            }
-            Collection<K> list = partitioned.get(slot);
-            list.add(key);
-        }
-
-        return partitioned;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create mapping between the Key and hash slot.
-     *
-     * @param partitioned map partitioned by slot-hash and keys.
-     * @return map of keys to their slot-hash.
-     * @param <K> key type
-     * @param <S> slot-hash number type.
-     */
     public static <S extends Number, K> Map<K, S> getSlots(Map<S, ? extends Iterable<K>> partitioned) {
-
-        Map<K, S> result = new HashMap<>();
-
-        for (Map.Entry<S, ? extends Iterable<K>> entry : partitioned.entrySet()) {
-            for (K key : entry.getValue()) {
-                result.put(key, entry.getKey());
-            }
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

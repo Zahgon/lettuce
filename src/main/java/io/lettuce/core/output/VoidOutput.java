@@ -1,7 +1,6 @@
 package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -20,14 +19,13 @@ public class VoidOutput<K, V> extends CommandOutput<K, V, Void> {
 
         @Override
         public void setError(String error) {
-            // no-op
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setError(ByteBuffer error) {
-            // no-op
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     };
 
     /**
@@ -47,48 +45,39 @@ public class VoidOutput<K, V> extends CommandOutput<K, V, Void> {
         super(codec, null);
     }
 
-    /**
-     * Returns an instance of {@link VoidOutput} coerced to the expected generics. Since this codec does not decode any data at
-     * all, it's safe to use this way. Note that this method is only suitable for fire-and-forget usage since errors are not
-     * decoded.
-     *
-     * @param <K> Key type.
-     * @param <V> Value type.
-     * @return the {@link VoidOutput} instance.
-     */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public static <K, V> VoidOutput<K, V> create() {
-        return (VoidOutput) INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(ByteBuffer bytes) {
-        // no-op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(long integer) {
-        // no-op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSingle(ByteBuffer bytes) {
-        // no-op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBigNumber(ByteBuffer bytes) {
-        // no-op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        // no-op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(boolean value) {
-        // no-op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     enum VoidCodec implements RedisCodec<Void, Void> {
@@ -97,24 +86,22 @@ public class VoidOutput<K, V> extends CommandOutput<K, V, Void> {
 
         @Override
         public Void decodeKey(ByteBuffer bytes) {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Void decodeValue(ByteBuffer bytes) {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ByteBuffer encodeKey(Void key) {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ByteBuffer encodeValue(Void value) {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

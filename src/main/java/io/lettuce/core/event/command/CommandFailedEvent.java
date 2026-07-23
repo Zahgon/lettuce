@@ -20,7 +20,6 @@
 package io.lettuce.core.event.command;
 
 import java.util.Map;
-
 import io.lettuce.core.protocol.RedisCommand;
 
 /**
@@ -38,11 +37,7 @@ public class CommandFailedEvent extends CommandBaseEvent {
         this.cause = cause;
     }
 
-    /**
-     * @return the exception.
-     */
     public Throwable getCause() {
-        return cause;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

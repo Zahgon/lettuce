@@ -9,7 +9,6 @@ package io.lettuce.core.output;
 import io.lettuce.core.codec.RedisCodec;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import java.nio.ByteBuffer;
 import java.text.NumberFormat;
 import java.text.ParseException;
@@ -36,30 +35,27 @@ public class NumberListOutput<K, V> extends CommandOutput<K, V, List<Number>> {
 
     @Override
     public void set(ByteBuffer bytes) {
-        output.add(bytes != null ? parseNumber(bytes) : null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        output.add(number);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(long integer) {
-        output.add(integer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBigNumber(ByteBuffer bytes) {
-        output.add(bytes != null ? parseNumber(bytes) : null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-        if (!initialized) {
-            output = OutputFactory.newList(count);
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Number parseNumber(ByteBuffer bytes) {
@@ -69,8 +65,6 @@ public class NumberListOutput<K, V> extends CommandOutput<K, V, List<Number>> {
         } catch (ParseException e) {
             LOG.warn("Failed to parse " + bytes, e);
         }
-
         return result;
     }
-
 }

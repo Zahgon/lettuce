@@ -2,7 +2,6 @@ package io.lettuce.core.cluster.event;
 
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
 import io.lettuce.core.event.Event;
 
@@ -29,32 +28,16 @@ public class ClusterTopologyChangedEvent implements Event {
         this.after = Collections.unmodifiableList(after);
     }
 
-    /**
-     * Returns the cluster topology view before the topology changed.
-     *
-     * @return the cluster topology view before the topology changed.
-     */
     public List<RedisClusterNode> before() {
-        return before;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the cluster topology view after the topology changed.
-     *
-     * @return the cluster topology view after the topology changed.
-     */
     public List<RedisClusterNode> after() {
-        return after;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [before=").append(before.size());
-        sb.append(", after=").append(after.size());
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

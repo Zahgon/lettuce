@@ -26,7 +26,6 @@ import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.codec.StringCodec;
 import io.lettuce.core.codec.ToByteBufEncoder;
@@ -64,302 +63,91 @@ public class CommandArgs<K, V> {
      * @param codec Codec used to encode/decode keys and values, must not be {@code null}.
      */
     public CommandArgs(RedisCodec<K, V> codec) {
-
         LettuceAssert.notNull(codec, "RedisCodec must not be null");
         this.codec = codec;
     }
 
-    /**
-     *
-     * @return the number of arguments.
-     */
     public int count() {
-        return singularArguments.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a key argument.
-     *
-     * @param key the key
-     * @return the command args.
-     */
     public CommandArgs<K, V> addKey(K key) {
-
-        singularArguments.add(KeyArgument.of(key, codec));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add multiple key arguments.
-     *
-     * @param keys must not be {@code null}.
-     * @return the command args.
-     */
     public CommandArgs<K, V> addKeys(Iterable<K> keys) {
-
-        LettuceAssert.notNull(keys, "Keys must not be null");
-
-        for (K key : keys) {
-            addKey(key);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add multiple key arguments.
-     *
-     * @param keys must not be {@code null}.
-     * @return the command args.
-     */
     @SafeVarargs
     public final CommandArgs<K, V> addKeys(K... keys) {
-
-        LettuceAssert.notNull(keys, "Keys must not be null");
-
-        for (K key : keys) {
-            addKey(key);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a value argument.
-     *
-     * @param value the value
-     * @return the command args.
-     */
     public CommandArgs<K, V> addValue(V value) {
-
-        singularArguments.add(ValueArgument.of(value, codec));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add multiple value arguments.
-     *
-     * @param values must not be {@code null}.
-     * @return the command args.
-     */
     public CommandArgs<K, V> addValues(Iterable<V> values) {
-
-        LettuceAssert.notNull(values, "Values must not be null");
-
-        for (V value : values) {
-            addValue(value);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add multiple value arguments.
-     *
-     * @param values must not be {@code null}.
-     * @return the command args.
-     */
     @SafeVarargs
     public final CommandArgs<K, V> addValues(V... values) {
-
-        LettuceAssert.notNull(values, "Values must not be null");
-
-        for (V value : values) {
-            addValue(value);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a map (hash) argument.
-     *
-     * @param map the map, must not be {@code null}.
-     * @return the command args.
-     */
     public CommandArgs<K, V> add(Map<K, V> map) {
-
-        LettuceAssert.notNull(map, "Map must not be null");
-
-        for (Map.Entry<K, V> entry : map.entrySet()) {
-            addKey(entry.getKey()).addValue(entry.getValue());
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a string argument. The argument is represented as bulk string.
-     *
-     * @param s the string.
-     * @return the command args.
-     */
     public CommandArgs<K, V> add(String s) {
-
-        singularArguments.add(StringArgument.of(s));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a string as char-array. The argument is represented as bulk string.
-     *
-     * @param cs the string.
-     * @return the command args.
-     */
     public CommandArgs<K, V> add(char[] cs) {
-
-        singularArguments.add(CharArrayArgument.of(cs));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an 64-bit integer (long) argument.
-     *
-     * @param n the argument.
-     * @return the command args.
-     */
     public CommandArgs<K, V> add(long n) {
-
-        singularArguments.add(IntegerArgument.of(n));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a double argument.
-     *
-     * @param n the double argument.
-     * @return the command args.
-     */
     public CommandArgs<K, V> add(double n) {
-
-        singularArguments.add(DoubleArgument.of(n));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a byte-array argument. The argument is represented as bulk string.
-     *
-     * @param value the byte-array.
-     * @return the command args.
-     */
     public CommandArgs<K, V> add(byte[] value) {
-
-        singularArguments.add(BytesArgument.of(value));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a {@link CommandKeyword} argument. The argument is represented as bulk string.
-     *
-     * @param keyword must not be {@code null}.
-     * @return the command args.
-     */
     public CommandArgs<K, V> add(CommandKeyword keyword) {
-
-        LettuceAssert.notNull(keyword, "CommandKeyword must not be null");
-        singularArguments.add(ProtocolKeywordArgument.of(keyword));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a {@link CommandType} argument. The argument is represented as bulk string.
-     *
-     * @param type must not be {@code null}.
-     * @return the command args.
-     */
     public CommandArgs<K, V> add(CommandType type) {
-
-        LettuceAssert.notNull(type, "CommandType must not be null");
-        singularArguments.add(ProtocolKeywordArgument.of(type));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a {@link ProtocolKeyword} argument. The argument is represented as bulk string.
-     *
-     * @param keyword the keyword, must not be {@code null}
-     * @return the command args.
-     */
     public CommandArgs<K, V> add(ProtocolKeyword keyword) {
-
-        LettuceAssert.notNull(keyword, "CommandKeyword must not be null");
-        singularArguments.add(ProtocolKeywordArgument.of(keyword));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an object argument. Dispatches to the appropriate typed add method based on runtime type.
-     * <p>
-     * Supports: {@link String}, {@link Long}, {@link Integer}, {@link Double}, {@link Float}, {@link ProtocolKeyword},
-     * {@code byte[]}. Other types are converted via {@link Object#toString()}.
-     * </p>
-     *
-     * @param obj the object to add, must not be {@code null}
-     * @return the command args.
-     * @since 7.5
-     */
     public CommandArgs<K, V> add(Object obj) {
-
-        LettuceAssert.notNull(obj, "Argument must not be null");
-
-        if (obj instanceof String) {
-            singularArguments.add(StringArgument.of((String) obj));
-        } else if (obj instanceof Long) {
-            singularArguments.add(IntegerArgument.of((Long) obj));
-        } else if (obj instanceof Integer) {
-            singularArguments.add(IntegerArgument.of((long) (Integer) obj));
-        } else if (obj instanceof Double) {
-            singularArguments.add(DoubleArgument.of((Double) obj));
-        } else if (obj instanceof Float) {
-            singularArguments.add(DoubleArgument.of((double) (Float) obj));
-        } else if (obj instanceof ProtocolKeyword) {
-            singularArguments.add(ProtocolKeywordArgument.of((ProtocolKeyword) obj));
-        } else if (obj instanceof byte[]) {
-            singularArguments.add(BytesArgument.of((byte[]) obj));
-        } else {
-            singularArguments.add(StringArgument.of(obj.toString()));
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add all arguments from {@link CommandArgs}
-     *
-     * @param args the args, must not be {@code null}
-     * @return the command args.
-     * @since 6.2
-     */
     public CommandArgs<K, V> addAll(CommandArgs<?, ?> args) {
-
-        LettuceAssert.notNull(args, "CommandArgs must not be null");
-        this.singularArguments.addAll(args.singularArguments);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-
-        final StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-
-        ByteBuf buffer = UnpooledByteBufAllocator.DEFAULT.buffer(singularArguments.size() * 10);
-        encode(buffer);
-        buffer.resetReaderIndex();
-
-        byte[] bytes = new byte[buffer.readableBytes()];
-        buffer.readBytes(bytes);
-        sb.append(" [buffer=").append(new String(bytes));
-        sb.append(']');
-        buffer.release();
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a command string representation of {@link CommandArgs} with annotated key and value parameters.
-     *
-     * {@code args.addKey("mykey").add(2.0)} will return {@code key<mykey> 2.0}.
-     *
-     * @return the command string representation.
-     */
     public String toCommandString() {
-        return LettuceStrings.collectionToDelimitedString(singularArguments, " ", "", "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -382,26 +170,12 @@ public class CommandArgs<K, V> {
         return CommandArgsAccessor.getFirstString(this);
     }
 
-    /**
-     * Returns the first key argument in its byte-encoded representation.
-     *
-     * @return the first key argument in its byte-encoded representation or {@code null}.
-     */
     public ByteBuffer getFirstEncodedKey() {
-        return CommandArgsAccessor.encodeFirstKey(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Encode the {@link CommandArgs} and write the arguments to the {@link ByteBuf}.
-     *
-     * @param buf the target buffer.
-     */
     public void encode(ByteBuf buf) {
-
-        buf.touch("CommandArgs.encode(…)");
-        for (SingularArgument singularArgument : singularArguments) {
-            singularArgument.encode(buf);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -415,7 +189,6 @@ public class CommandArgs<K, V> {
          * @param buffer
          */
         abstract void encode(ByteBuf buffer);
-
     }
 
     static class BytesArgument extends SingularArgument {
@@ -427,30 +200,22 @@ public class CommandArgs<K, V> {
         }
 
         static BytesArgument of(byte[] val) {
-            return new BytesArgument(val);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         void encode(ByteBuf buffer) {
-            writeBytes(buffer, val);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static void writeBytes(ByteBuf buffer, byte[] value) {
-
-            buffer.writeByte('$');
-
-            IntegerArgument.writeInteger(buffer, value.length);
-            buffer.writeBytes(CRLF);
-
-            buffer.writeBytes(value);
-            buffer.writeBytes(CRLF);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return Base64.getEncoder().encodeToString(val);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class ProtocolKeywordArgument extends BytesArgument {
@@ -463,79 +228,50 @@ public class CommandArgs<K, V> {
         }
 
         static BytesArgument of(ProtocolKeyword protocolKeyword) {
-
-            if (protocolKeyword instanceof CommandType) {
-                return CommandTypeCache.cache[((Enum) protocolKeyword).ordinal()];
-            }
-
-            if (protocolKeyword instanceof CommandKeyword) {
-                return CommandKeywordCache.cache[((Enum) protocolKeyword).ordinal()];
-            }
-
-            return ProtocolKeywordArgument.of(protocolKeyword.getBytes());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return protocolKeyword.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class CommandTypeCache {
 
-        static final ProtocolKeywordArgument cache[];
+        static final ProtocolKeywordArgument[] cache;
 
         static {
-
             CommandType[] values = CommandType.values();
             cache = new ProtocolKeywordArgument[values.length];
             for (int i = 0; i < cache.length; i++) {
                 cache[i] = new ProtocolKeywordArgument(values[i]);
             }
         }
-
     }
 
     static class CommandKeywordCache {
 
-        static final ProtocolKeywordArgument cache[];
+        static final ProtocolKeywordArgument[] cache;
 
         static {
-
             CommandKeyword[] values = CommandKeyword.values();
             cache = new ProtocolKeywordArgument[values.length];
             for (int i = 0; i < cache.length; i++) {
                 cache[i] = new ProtocolKeywordArgument(values[i]);
             }
         }
-
     }
 
     static class ByteBufferArgument {
 
         static void writeByteBuffer(ByteBuf target, ByteBuffer value) {
-
-            target.writeByte('$');
-
-            IntegerArgument.writeInteger(target, value.remaining());
-            target.writeBytes(CRLF);
-
-            target.writeBytes(value);
-            target.writeBytes(CRLF);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static void writeByteBuf(ByteBuf target, ByteBuf value) {
-
-            target.writeByte('$');
-
-            IntegerArgument.writeInteger(target, value.readableBytes());
-            target.writeBytes(CRLF);
-
-            target.writeBytes(value);
-            target.writeBytes(CRLF);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class IntegerArgument extends SingularArgument {
@@ -547,42 +283,22 @@ public class CommandArgs<K, V> {
         }
 
         static IntegerArgument of(long val) {
-
-            if (val >= 0 && val < IntegerCache.cache.length) {
-                return IntegerCache.cache[(int) val];
-            }
-
-            if (val < 0 && val > Integer.MIN_VALUE && -val < IntegerCache.cache.length) {
-                return IntegerCache.negativeCache[(int) -val];
-            }
-
-            return new IntegerArgument(val);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         void encode(ByteBuf target) {
-            StringArgument.writeString(target, Long.toString(val));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "" + val;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static void writeInteger(ByteBuf target, long value) {
-
-            if (value < 10) {
-                target.writeByte((byte) ('0' + value));
-                return;
-            }
-
-            String asString = Long.toString(value);
-
-            for (int i = 0; i < asString.length(); i++) {
-                target.writeByte((byte) asString.charAt(i));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class IntegerCache {
@@ -600,7 +316,6 @@ public class CommandArgs<K, V> {
                 negativeCache[i] = new IntegerArgument(-i);
             }
         }
-
     }
 
     static class DoubleArgument extends SingularArgument {
@@ -612,19 +327,18 @@ public class CommandArgs<K, V> {
         }
 
         static DoubleArgument of(double val) {
-            return new DoubleArgument(val);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         void encode(ByteBuf target) {
-            StringArgument.writeString(target, Double.toString(val));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "" + val;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class StringArgument extends SingularArgument {
@@ -636,25 +350,22 @@ public class CommandArgs<K, V> {
         }
 
         static StringArgument of(String val) {
-            return new StringArgument(val);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         void encode(ByteBuf target) {
-            writeString(target, val);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static void writeString(ByteBuf target, String value) {
-            byte[] output = value.getBytes(StandardCharsets.UTF_8);
-
-            BytesArgument.writeBytes(target, output);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return val;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class CharArrayArgument extends SingularArgument {
@@ -666,27 +377,22 @@ public class CommandArgs<K, V> {
         }
 
         static CharArrayArgument of(char[] val) {
-            return new CharArrayArgument(val);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         void encode(ByteBuf target) {
-            writeString(target, val);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static void writeString(ByteBuf target, char[] value) {
-            final ByteBuffer byteBuffer = StandardCharsets.UTF_8.encode(CharBuffer.wrap(value));
-            final byte[] output = new byte[byteBuffer.remaining()];
-            byteBuffer.get(output);
-
-            BytesArgument.writeBytes(target, output);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return new String(val);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class KeyArgument<K, V> extends SingularArgument {
@@ -701,26 +407,19 @@ public class CommandArgs<K, V> {
         }
 
         static <K, V> KeyArgument<K, V> of(K key, RedisCodec<K, V> codec) {
-            return new KeyArgument<>(key, codec);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         @Override
         void encode(ByteBuf target) {
-
-            if (codec instanceof ToByteBufEncoder) {
-                CommandArgs.encode(target, (ToByteBufEncoder<K, K>) codec, key, ToByteBufEncoder::encodeKey);
-                return;
-            }
-
-            ByteBufferArgument.writeByteBuffer(target, codec.encodeKey(key));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return String.format("key<%s>", new StringCodec().decodeKey(codec.encodeKey(key)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static class ValueArgument<K, V> extends SingularArgument {
@@ -735,55 +434,27 @@ public class CommandArgs<K, V> {
         }
 
         static <K, V> ValueArgument<K, V> of(V val, RedisCodec<K, V> codec) {
-            return new ValueArgument<>(val, codec);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         @Override
         void encode(ByteBuf target) {
-
-            if (codec instanceof ToByteBufEncoder) {
-                CommandArgs.encode(target, (ToByteBufEncoder<V, V>) codec, val, ToByteBufEncoder::encodeValue);
-                return;
-            }
-
-            ByteBufferArgument.writeByteBuffer(target, codec.encodeValue(val));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return String.format("value<%s>", new StringCodec().decodeValue(codec.encodeValue(val)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static <T> void encode(ByteBuf target, ToByteBufEncoder<T, T> encoder, T item, EncodeFunction<T> encodeFunction) {
-
-        if (encoder.isEstimateExact()) {
-
-            target.writeByte('$');
-            IntegerArgument.writeInteger(target, encoder.estimateSize(item));
-            target.writeBytes(CRLF);
-
-            encodeFunction.encode(encoder, item, target);
-            target.writeBytes(CRLF);
-        } else {
-
-            ByteBuf temporaryBuffer = target.alloc().buffer(encoder.estimateSize(item) + 6);
-
-            try {
-                encodeFunction.encode(encoder, item, temporaryBuffer);
-                ByteBufferArgument.writeByteBuf(target, temporaryBuffer);
-            } finally {
-                temporaryBuffer.release();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     interface EncodeFunction<T> {
 
         void encode(ToByteBufEncoder<T, T> encoder, T item, ByteBuf target);
-
     }
-
 }

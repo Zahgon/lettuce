@@ -14,19 +14,15 @@ class CloseEvents {
     private final Set<CloseListener> listeners = ConcurrentHashMap.newKeySet();
 
     public void fireEventClosed(Object resource) {
-        for (CloseListener listener : listeners) {
-            listener.resourceClosed(resource);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addListener(CloseListener listener) {
-        listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     interface CloseListener {
 
         void resourceClosed(Object resource);
-
     }
-
 }

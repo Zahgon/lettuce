@@ -15,13 +15,11 @@ import io.netty.util.Timeout;
 import io.netty.util.Timer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.net.SocketAddress;
 import java.time.Duration;
 import java.util.Collection;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
 import static io.lettuce.core.TimeoutOptions.TimeoutSource;
 
 /**
@@ -70,11 +68,8 @@ public class MaintenanceAwareExpiryWriter extends CommandExpiryWriter implements
      * @param clientOptions must not be {@code null}.
      * @param clientResources must not be {@code null}.
      */
-    public MaintenanceAwareExpiryWriter(RedisChannelWriter delegate, ClientOptions clientOptions,
-            ClientResources clientResources) {
-
+    public MaintenanceAwareExpiryWriter(RedisChannelWriter delegate, ClientOptions clientOptions, ClientResources clientResources) {
         super(delegate, clientOptions, clientResources);
-
         TimeoutOptions timeoutOptions = clientOptions.getTimeoutOptions();
         this.delegate = delegate;
         this.source = timeoutOptions.getSource();
@@ -87,59 +82,42 @@ public class MaintenanceAwareExpiryWriter extends CommandExpiryWriter implements
 
     @Override
     public <K, V, T> RedisCommand<K, V, T> write(RedisCommand<K, V, T> command) {
-
-        potentiallyExpire(command, executorService);
-        return delegate.write(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> Collection<RedisCommand<K, V, ?>> write(Collection<? extends RedisCommand<K, V, ?>> redisCommands) {
-
-        for (RedisCommand<K, V, ?> command : redisCommands) {
-            potentiallyExpire(command, executorService);
-        }
-
-        return delegate.write(redisCommands);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void potentiallyExpire(RedisCommand<?, ?, ?> command, ScheduledExecutorService executors) {
-
         long timeout = applyConnectionTimeout ? this.timeout : source.getTimeout(command);
-
         if (timeout <= 0) {
             return;
         }
-
         Timeout commandTimeout = timer.newTimeout(t -> {
             if (!command.isDone()) {
                 executors.submit(() -> {
                     if (relaxTimeouts) {
                         relaxedAttempt(command, executors, Duration.ofNanos(timeUnit.toNanos(timeout)));
                     } else {
-                        command.completeExceptionally(ExceptionFactory.createTimeoutException(command.getType().toString(),
-                                Duration.ofNanos(timeUnit.toNanos(timeout))));
+                        command.completeExceptionally(ExceptionFactory.createTimeoutException(command.getType().toString(), Duration.ofNanos(timeUnit.toNanos(timeout))));
                     }
                 });
-
             }
         }, timeout, timeUnit);
-
         if (command instanceof CompleteableCommand) {
             ((CompleteableCommand<?>) command).onComplete((o, o2) -> commandTimeout.cancel());
         }
-
     }
 
     // when relaxing the timeouts - instead of expiring immediately, we will start a new timer with 10 seconds
     private void relaxedAttempt(RedisCommand<?, ?, ?> command, ScheduledExecutorService executors, Duration initialTimeout) {
-
         Timeout commandTimeout = timer.newTimeout(t -> {
             if (!command.isDone()) {
-                executors.submit(() -> command
-                        .completeExceptionally(ExceptionFactory.createTimeoutException(initialTimeout.plus(relaxedTimeout))));
+                executors.submit(() -> command.completeExceptionally(ExceptionFactory.createTimeoutException(initialTimeout.plus(relaxedTimeout))));
             }
         }, relaxedTimeout.toMillis(), TimeUnit.MILLISECONDS);
-
         if (command instanceof CompleteableCommand) {
             ((CompleteableCommand<?>) command).onComplete((o, o2) -> commandTimeout.cancel());
         }
@@ -147,32 +125,32 @@ public class MaintenanceAwareExpiryWriter extends CommandExpiryWriter implements
 
     @Override
     public void onRebindStarted(Duration time, SocketAddress endpoint) {
-        enableRelaxedTimeout("Re-bind started");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onRebindCompleted() {
-        disableRelaxedTimeoutDelayed("Re-bind completed", relaxedTimeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onMigrateStarted(String shards) {
-        enableRelaxedTimeout("Migration started for shards: " + shards);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onMigrateCompleted(String shards) {
-        disableRelaxedTimeoutDelayed("Migration completed: " + shards, relaxedTimeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onFailoverStarted(String shards) {
-        enableRelaxedTimeout("Failover started for shards: " + shards);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onFailoverCompleted(String shards) {
-        disableRelaxedTimeoutDelayed("Failover completed: " + shards, relaxedTimeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void enableRelaxedTimeout(String reason) {
@@ -180,7 +158,6 @@ public class MaintenanceAwareExpiryWriter extends CommandExpiryWriter implements
             boolean canceled = relaxTimeout.cancel();
             log.debug("Canceled previous disable relax timeout task : {}", canceled);
         }
-
         if (!relaxedTimeout.isNegative()) {
             log.info("{}, relaxing timeouts with an additional {}ms", reason, relaxedTimeout.toMillis());
             this.relaxTimeouts = true;
@@ -195,7 +172,6 @@ public class MaintenanceAwareExpiryWriter extends CommandExpiryWriter implements
             boolean canceled = relaxTimeout.cancel();
             log.debug("Canceled previous disable relax timeout task : {}", canceled);
         }
-
         // Consider the operation complete after another relaxed timeout cycle.
         //
         // The reasoning behind that is we can't really be sure when all the enqueued commands have
@@ -206,5 +182,4 @@ public class MaintenanceAwareExpiryWriter extends CommandExpiryWriter implements
             this.relaxTimeouts = false;
         }), gracePeriod.toMillis(), TimeUnit.MILLISECONDS);
     }
-
 }

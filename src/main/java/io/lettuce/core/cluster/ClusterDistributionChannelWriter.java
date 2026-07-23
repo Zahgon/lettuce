@@ -20,7 +20,6 @@
 package io.lettuce.core.cluster;
 
 import static io.lettuce.core.cluster.SlotHash.*;
-
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,7 +29,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.IntStream;
-
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.CommandListenerWriter;
 import io.lettuce.core.ReadFrom;
@@ -88,15 +86,12 @@ class ClusterDistributionChannelWriter implements RedisChannelWriter {
 
     private volatile Partitions partitions;
 
-    ClusterDistributionChannelWriter(RedisChannelWriter defaultWriter, ClientOptions clientOptions,
-            ClusterEventListener clusterEventListener) {
-
+    ClusterDistributionChannelWriter(RedisChannelWriter defaultWriter, ClientOptions clientOptions, ClusterEventListener clusterEventListener) {
         if (clientOptions instanceof ClusterClientOptions) {
             this.executionLimit = ((ClusterClientOptions) clientOptions).getMaxRedirects();
         } else {
             this.executionLimit = 5;
         }
-
         this.defaultWriter = defaultWriter;
         this.clientOptions = clientOptions;
         this.readOnlyCommands = clientOptions.getReadOnlyCommands();
@@ -105,24 +100,13 @@ class ClusterDistributionChannelWriter implements RedisChannelWriter {
 
     @Override
     public <K, V, T> RedisCommand<K, V, T> write(RedisCommand<K, V, T> command) {
-
-        LettuceAssert.notNull(command, "Command must not be null");
-
-        if (closed) {
-            command.completeExceptionally(new RedisException("Connection is closed"));
-            return command;
-        }
-
-        return doWrite(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <K, V, T> RedisCommand<K, V, T> doWrite(RedisCommand<K, V, T> command) {
-
         if (command instanceof ClusterCommand && !command.isDone()) {
-
             ClusterCommand<K, V, T> clusterCommand = (ClusterCommand<K, V, T>) command;
             if (clusterCommand.isMoved() || clusterCommand.isAsk()) {
-
                 HostAndPort target;
                 boolean asking;
                 ByteBuffer firstEncodedKey = clusterCommand.getArgs().getFirstEncodedKey();
@@ -134,71 +118,49 @@ class ClusterDistributionChannelWriter implements RedisChannelWriter {
                     firstEncodedKey.reset();
                     slot = getSlot(firstEncodedKey);
                 }
-
                 if (clusterCommand.isMoved()) {
-
                     target = getMoveTarget(partitions, clusterCommand.getError());
                     clusterEventListener.onMovedRedirection();
                     asking = false;
-
-                    publish(new MovedRedirectionEvent(clusterCommand.getType().toString(), keyAsString, slot,
-                            clusterCommand.getError()));
+                    publish(new MovedRedirectionEvent(clusterCommand.getType().toString(), keyAsString, slot, clusterCommand.getError()));
                 } else {
                     target = getAskTarget(clusterCommand.getError());
                     asking = true;
                     clusterEventListener.onAskRedirection();
-                    publish(new AskRedirectionEvent(clusterCommand.getType().toString(), keyAsString, slot,
-                            clusterCommand.getError()));
+                    publish(new AskRedirectionEvent(clusterCommand.getType().toString(), keyAsString, slot, clusterCommand.getError()));
                 }
-
                 command.getOutput().setError((String) null);
-
-                CompletableFuture<StatefulRedisConnection<K, V>> connectFuture = asyncClusterConnectionProvider
-                        .getConnectionAsync(ConnectionIntent.WRITE, target.getHostText(), target.getPort());
-
+                CompletableFuture<StatefulRedisConnection<K, V>> connectFuture = asyncClusterConnectionProvider.getConnectionAsync(ConnectionIntent.WRITE, target.getHostText(), target.getPort());
                 if (isSuccessfullyCompleted(connectFuture)) {
                     writeCommand(command, asking, connectFuture.join(), null);
                 } else {
                     connectFuture.whenComplete((connection, throwable) -> writeCommand(command, asking, connection, throwable));
                 }
-
                 return command;
             }
         }
-
         ClusterCommand<K, V, T> commandToSend = getCommandToSend(command);
         CommandArgs<K, V> args = command.getArgs();
-
         // exclude CLIENT commands from cluster routing
         if (args != null && !CommandType.CLIENT.equals(commandToSend.getType())) {
-
             ByteBuffer encodedKey = args.getFirstEncodedKey();
             if (encodedKey != null) {
-
                 int hash = getSlot(encodedKey);
                 ConnectionIntent connectionIntent = getIntent(command);
-
-                CompletableFuture<StatefulRedisConnection<K, V>> connectFuture = ((AsyncClusterConnectionProvider) clusterConnectionProvider)
-                        .getConnectionAsync(connectionIntent, hash);
-
+                CompletableFuture<StatefulRedisConnection<K, V>> connectFuture = ((AsyncClusterConnectionProvider) clusterConnectionProvider).getConnectionAsync(connectionIntent, hash);
                 if (isSuccessfullyCompleted(connectFuture)) {
                     writeCommand(commandToSend, false, connectFuture.join(), null);
                 } else {
-                    connectFuture
-                            .whenComplete((connection, throwable) -> writeCommand(commandToSend, false, connection, throwable));
+                    connectFuture.whenComplete((connection, throwable) -> writeCommand(commandToSend, false, connection, throwable));
                 }
-
                 return commandToSend;
             }
         }
-
         writeCommand(commandToSend, defaultWriter);
-
         return commandToSend;
     }
 
     private void publish(Event event) {
-
         ClientResources clientResources = getClientResources();
         if (clientResources != null) {
             clientResources.eventBus().publish(event);
@@ -211,26 +173,21 @@ class ClusterDistributionChannelWriter implements RedisChannelWriter {
 
     @SuppressWarnings("unchecked")
     private <K, V, T> ClusterCommand<K, V, T> getCommandToSend(RedisCommand<K, V, T> command) {
-
         if (command instanceof ClusterCommand) {
             return (ClusterCommand<K, V, T>) command;
         }
-
         return new ClusterCommand<>(command, this, executionLimit);
     }
 
     @SuppressWarnings("unchecked")
-    private static <K, V> void writeCommand(RedisCommand<K, V, ?> command, boolean asking,
-            StatefulRedisConnection<K, V> connection, Throwable throwable) {
-
+    private static <K, V> void writeCommand(RedisCommand<K, V, ?> command, boolean asking, StatefulRedisConnection<K, V> connection, Throwable throwable) {
         if (throwable != null) {
             command.completeExceptionally(throwable);
             return;
         }
-
         try {
-
-            if (asking) { // set asking bit
+            if (asking) {
+                // set asking bit
                 writeCommands(Arrays.asList(asking(), command), ((RedisChannelHandler<K, V>) connection).getChannelWriter());
             } else {
                 writeCommand(command, ((RedisChannelHandler<K, V>) connection).getChannelWriter());
@@ -245,7 +202,6 @@ class ClusterDistributionChannelWriter implements RedisChannelWriter {
     }
 
     private static <K, V> void writeCommand(RedisCommand<K, V, ?> command, RedisChannelWriter writer) {
-
         try {
             getWriterToUse(writer).write(command);
         } catch (Exception e) {
@@ -254,7 +210,6 @@ class ClusterDistributionChannelWriter implements RedisChannelWriter {
     }
 
     private static <K, V> void writeCommands(Collection<RedisCommand<K, V, ?>> commands, RedisChannelWriter writer) {
-
         try {
             getWriterToUse(writer).write(commands);
         } catch (Exception e) {
@@ -263,9 +218,7 @@ class ClusterDistributionChannelWriter implements RedisChannelWriter {
     }
 
     private static RedisChannelWriter getWriterToUse(RedisChannelWriter writer) {
-
         RedisChannelWriter writerToUse = writer;
-
         if (writer instanceof ClusterDistributionChannelWriter) {
             writerToUse = ((ClusterDistributionChannelWriter) writer).defaultWriter;
         }
@@ -275,92 +228,11 @@ class ClusterDistributionChannelWriter implements RedisChannelWriter {
     @SuppressWarnings("unchecked")
     @Override
     public <K, V> Collection<RedisCommand<K, V, ?>> write(Collection<? extends RedisCommand<K, V, ?>> commands) {
-
-        LettuceAssert.notNull(commands, "Commands must not be null");
-
-        if (closed) {
-
-            commands.forEach(it -> it.completeExceptionally(new RedisException("Connection is closed")));
-            return (Collection<RedisCommand<K, V, ?>>) commands;
-        }
-
-        List<ClusterCommand<K, V, ?>> clusterCommands = new ArrayList<>(commands.size());
-        List<ClusterCommand<K, V, ?>> defaultCommands = new ArrayList<>(commands.size());
-        Map<SlotIntent, List<ClusterCommand<K, V, ?>>> partitions = new HashMap<>();
-
-        // TODO: Retain order or retain Intent preference?
-        // Currently: Retain order
-        ConnectionIntent connectionIntent = getIntent(commands);
-
-        for (RedisCommand<K, V, ?> cmd : commands) {
-
-            if (cmd instanceof ClusterCommand) {
-                clusterCommands.add((ClusterCommand) cmd);
-                continue;
-            }
-
-            CommandArgs<K, V> args = cmd.getArgs();
-            ByteBuffer firstEncodedKey = args != null ? args.getFirstEncodedKey() : null;
-
-            if (firstEncodedKey == null) {
-                defaultCommands.add(new ClusterCommand<>(cmd, this, executionLimit));
-                continue;
-            }
-
-            int hash = getSlot(args.getFirstEncodedKey());
-
-            List<ClusterCommand<K, V, ?>> commandPartition = partitions.computeIfAbsent(SlotIntent.of(connectionIntent, hash),
-                    slotIntent -> new ArrayList<>());
-
-            commandPartition.add(new ClusterCommand<>(cmd, this, executionLimit));
-        }
-
-        for (Map.Entry<SlotIntent, List<ClusterCommand<K, V, ?>>> entry : partitions.entrySet()) {
-
-            SlotIntent slotIntent = entry.getKey();
-            RedisChannelHandler<K, V> connection = (RedisChannelHandler<K, V>) clusterConnectionProvider
-                    .getConnection(slotIntent.connectionIntent, slotIntent.slotHash);
-
-            RedisChannelWriter channelWriter = connection.getChannelWriter();
-            if (channelWriter instanceof ClusterDistributionChannelWriter) {
-                ClusterDistributionChannelWriter writer = (ClusterDistributionChannelWriter) channelWriter;
-                channelWriter = writer.defaultWriter;
-            }
-
-            if (channelWriter != null && channelWriter != this && channelWriter != defaultWriter) {
-                channelWriter.write(entry.getValue());
-            }
-        }
-
-        clusterCommands.forEach(this::write);
-        defaultCommands.forEach(defaultWriter::write);
-
-        return (Collection) commands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Optimization: Determine command intents and optimize for bulk execution preferring one node.
-     * <p>
-     * If there is only one connectionIntent, then we take the connectionIntent derived from the commands. If there is more than
-     * one connectionIntent, then use {@link ConnectionIntent#WRITE}.
-     *
-     * @param commands {@link Collection} of {@link RedisCommand commands}.
-     * @return the connectionIntent.
-     */
     ConnectionIntent getIntent(Collection<? extends RedisCommand<?, ?, ?>> commands) {
-
-        if (commands.isEmpty()) {
-            return ConnectionIntent.WRITE;
-        }
-
-        for (RedisCommand<?, ?, ?> command : commands) {
-
-            if (!readOnlyCommands.isReadOnly(command)) {
-                return ConnectionIntent.WRITE;
-            }
-        }
-
-        return ConnectionIntent.READ;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ConnectionIntent getIntent(RedisCommand<?, ?, ?> command) {
@@ -368,170 +240,86 @@ class ClusterDistributionChannelWriter implements RedisChannelWriter {
     }
 
     static HostAndPort getMoveTarget(Partitions partitions, String errorMessage) {
-
-        LettuceAssert.notEmpty(errorMessage, "ErrorMessage must not be empty");
-        LettuceAssert.isTrue(errorMessage.startsWith(CommandKeyword.MOVED.name()),
-                "ErrorMessage must start with " + CommandKeyword.MOVED);
-
-        String[] movedMessageParts = errorMessage.split(" ");
-        LettuceAssert.isTrue(movedMessageParts.length >= 3, "ErrorMessage must consist of 3 tokens (" + errorMessage + ")");
-        String redirectTarget = movedMessageParts[2];
-
-        if (redirectTarget.startsWith(":")) {
-
-            // unknown redirection hostname. We attempt discovering the hostname from Partitions
-
-            int redirectPort = Integer.parseInt(redirectTarget.substring(1));
-            for (RedisClusterNode partition : partitions) {
-
-                RedisURI uri = partition.getUri();
-                if (uri.getPort() == redirectPort) {
-                    return HostAndPort.of(uri.getHost(), redirectPort);
-                }
-            }
-
-            int slot = Integer.parseInt(movedMessageParts[1]);
-            RedisClusterNode partition = partitions.getPartitionBySlot(slot);
-            if (partition != null) {
-                RedisURI uri = partition.getUri();
-                return HostAndPort.of(uri.getHost(), redirectPort);
-            }
-        }
-
-        return HostAndPort.parseCompat(redirectTarget);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static HostAndPort getAskTarget(String errorMessage) {
-
-        LettuceAssert.notEmpty(errorMessage, "ErrorMessage must not be empty");
-        LettuceAssert.isTrue(errorMessage.startsWith(CommandKeyword.ASK.name()),
-                "ErrorMessage must start with " + CommandKeyword.ASK);
-
-        String[] movedMessageParts = errorMessage.split(" ");
-        LettuceAssert.isTrue(movedMessageParts.length >= 3, "ErrorMessage must consist of 3 tokens (" + errorMessage + ")");
-
-        return HostAndPort.parseCompat(movedMessageParts[2]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-
-        if (closed) {
-            return;
-        }
-
-        closeAsync().join();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("rawtypes")
     public CompletableFuture<Void> closeAsync() {
-
-        if (closed) {
-            return CompletableFuture.completedFuture(null);
-        }
-
-        closed = true;
-
-        List<CompletableFuture<Void>> futures = new ArrayList<>();
-
-        if (defaultWriter != null) {
-            futures.add(defaultWriter.closeAsync());
-        }
-
-        if (clusterConnectionProvider != null) {
-            futures.add(clusterConnectionProvider.closeAsync());
-            clusterConnectionProvider = null;
-        }
-
-        return Futures.allOf(futures);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void disconnectDefaultEndpoint() {
-        unwrapDefaultEndpoint().disconnect();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private DefaultEndpoint unwrapDefaultEndpoint() {
-
         RedisChannelWriter writer = this.defaultWriter;
-
         while (!(writer instanceof DefaultEndpoint)) {
-
             if (writer instanceof CommandListenerWriter) {
                 writer = ((CommandListenerWriter) writer).getDelegate();
                 continue;
             }
-
             if (writer instanceof CommandExpiryWriter) {
                 writer = ((CommandExpiryWriter) writer).getDelegate();
                 continue;
             }
-
             throw new IllegalStateException(String.format("Cannot unwrap defaultWriter %s into DefaultEndpoint", writer));
         }
-
         return (DefaultEndpoint) writer;
     }
 
     @Override
     public void setConnectionFacade(ConnectionFacade redisChannelHandler) {
-        defaultWriter.setConnectionFacade(redisChannelHandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClientResources getClientResources() {
-        return defaultWriter.getClientResources();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAutoFlushCommands(boolean autoFlush) {
-        getClusterConnectionProvider().setAutoFlushCommands(autoFlush);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void flushCommands() {
-        getClusterConnectionProvider().flushCommands();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClusterConnectionProvider getClusterConnectionProvider() {
-        return clusterConnectionProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClusterConnectionProvider(ClusterConnectionProvider clusterConnectionProvider) {
-        this.clusterConnectionProvider = clusterConnectionProvider;
-        this.asyncClusterConnectionProvider = (AsyncClusterConnectionProvider) clusterConnectionProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPartitions(Partitions partitions) {
-
-        this.partitions = partitions;
-
-        if (clusterConnectionProvider != null) {
-            clusterConnectionProvider.setPartitions(partitions);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Partitions getPartitions() {
-        return partitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set from which nodes data is read. The setting is used as default for read operations on this connection. See the
-     * documentation for {@link ReadFrom} for more information.
-     *
-     * @param readFrom the read from setting, must not be {@code null}
-     */
     public void setReadFrom(ReadFrom readFrom) {
-        clusterConnectionProvider.setReadFrom(readFrom);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the {@link ReadFrom} setting for this connection. Defaults to {@link ReadFrom#UPSTREAM} if not set.
-     *
-     * @return the read from setting
-     */
     public ReadFrom getReadFrom() {
-        return clusterConnectionProvider.getReadFrom();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class SlotIntent {
@@ -547,13 +335,10 @@ class ClusterDistributionChannelWriter implements RedisChannelWriter {
         static {
             READ = new SlotIntent[SlotHash.SLOT_COUNT];
             WRITE = new SlotIntent[SlotHash.SLOT_COUNT];
-
             IntStream.range(0, SlotHash.SLOT_COUNT).forEach(i -> {
-
                 READ[i] = new SlotIntent(i, ConnectionIntent.READ);
                 WRITE[i] = new SlotIntent(i, ConnectionIntent.WRITE);
             });
-
         }
 
         private SlotIntent(int slotHash, ConnectionIntent connectionIntent) {
@@ -562,35 +347,17 @@ class ClusterDistributionChannelWriter implements RedisChannelWriter {
         }
 
         public static SlotIntent of(ConnectionIntent connectionIntent, int slot) {
-
-            if (connectionIntent == ConnectionIntent.READ) {
-                return READ[slot];
-            }
-
-            return WRITE[slot];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o)
-                return true;
-            if (!(o instanceof SlotIntent))
-                return false;
-
-            SlotIntent that = (SlotIntent) o;
-
-            if (slotHash != that.slotHash)
-                return false;
-            return connectionIntent == that.connectionIntent;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            int result = slotHash;
-            result = 31 * result + connectionIntent.hashCode();
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

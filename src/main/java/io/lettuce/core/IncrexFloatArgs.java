@@ -27,74 +27,59 @@ public class IncrexFloatArgs extends BaseIncrexArgs<IncrexFloatArgs> {
     private Double ubound;
 
     // ── Static Builder ─────────────────────────────
-
     public static class Builder {
 
         private Builder() {
         }
 
         public static IncrexFloatArgs lbound(double lbound) {
-            return new IncrexFloatArgs().lbound(lbound);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static IncrexFloatArgs ubound(double ubound) {
-            return new IncrexFloatArgs().ubound(ubound);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static IncrexFloatArgs saturate() {
-            return new IncrexFloatArgs().saturate();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static IncrexFloatArgs ex(long seconds) {
-            return new IncrexFloatArgs().ex(seconds);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static IncrexFloatArgs px(long milliseconds) {
-            return new IncrexFloatArgs().px(milliseconds);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static IncrexFloatArgs exAt(long timestampSeconds) {
-            return new IncrexFloatArgs().exAt(timestampSeconds);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static IncrexFloatArgs pxAt(long timestampMilliseconds) {
-            return new IncrexFloatArgs().pxAt(timestampMilliseconds);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static IncrexFloatArgs persist() {
-            return new IncrexFloatArgs().persist();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static IncrexFloatArgs enx() {
-            return new IncrexFloatArgs().enx();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     // ── Fluent Setters ─────────────────────────────
-
     public IncrexFloatArgs lbound(double lbound) {
-        this.lbound = lbound;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public IncrexFloatArgs ubound(double ubound) {
-        this.ubound = ubound;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected <K, V> void buildBounds(CommandArgs<K, V> args) {
-
-        if (lbound != null) {
-            args.add(CommandKeyword.LBOUND);
-            args.add(lbound);
-        }
-
-        if (ubound != null) {
-            args.add(CommandKeyword.UBOUND);
-            args.add(ubound);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,6 @@
 package io.lettuce.core.masterreplica;
 
 import java.util.concurrent.CompletableFuture;
-
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.api.StatefulRedisConnection;
@@ -21,9 +20,7 @@ class RedisClientNodeConnectionFactory implements NodeConnectionFactory {
     }
 
     @Override
-    public <K, V> CompletableFuture<StatefulRedisConnection<K, V>> connectToNodeAsync(RedisCodec<K, V> codec,
-            RedisURI redisURI) {
-        return client.connectAsync(codec, redisURI).toCompletableFuture();
+    public <K, V> CompletableFuture<StatefulRedisConnection<K, V>> connectToNodeAsync(RedisCodec<K, V> codec, RedisURI redisURI) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

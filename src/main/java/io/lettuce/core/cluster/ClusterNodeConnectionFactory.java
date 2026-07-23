@@ -21,7 +21,6 @@ package io.lettuce.core.cluster;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
-
 import io.lettuce.core.ConnectionFuture;
 import io.lettuce.core.api.StatefulRedisConnection;
 import io.lettuce.core.cluster.models.partitions.Partitions;
@@ -34,8 +33,7 @@ import io.lettuce.core.protocol.ConnectionIntent;
  * @author Mark Paluch
  * @since 5.0
  */
-interface ClusterNodeConnectionFactory<K, V>
-        extends Function<ClusterNodeConnectionFactory.ConnectionKey, ConnectionFuture<StatefulRedisConnection<K, V>>> {
+interface ClusterNodeConnectionFactory<K, V> extends Function<ClusterNodeConnectionFactory.ConnectionKey, ConnectionFuture<StatefulRedisConnection<K, V>>> {
 
     /**
      * Set the {@link Partitions}.
@@ -73,46 +71,17 @@ interface ClusterNodeConnectionFactory<K, V>
 
         @Override
         public boolean equals(Object o) {
-
-            if (this == o)
-                return true;
-            if (!(o instanceof ConnectionKey))
-                return false;
-
-            ConnectionKey key = (ConnectionKey) o;
-
-            if (port != key.port)
-                return false;
-            if (connectionIntent != key.connectionIntent)
-                return false;
-            if (nodeId != null ? !nodeId.equals(key.nodeId) : key.nodeId != null)
-                return false;
-            return !(host != null ? !host.equals(key.host) : key.host != null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-
-            int result = connectionIntent != null ? connectionIntent.name().hashCode() : 0;
-            result = 31 * result + (nodeId != null ? nodeId.hashCode() : 0);
-            result = 31 * result + (host != null ? host.hashCode() : 0);
-            result = 31 * result + port;
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-
-            StringBuffer sb = new StringBuffer();
-            sb.append(getClass().getSimpleName());
-            sb.append(" [connectionIntent=").append(connectionIntent);
-            sb.append(", nodeId='").append(nodeId).append('\'');
-            sb.append(", host='").append(host).append('\'');
-            sb.append(", port=").append(port);
-            sb.append(']');
-            return sb.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

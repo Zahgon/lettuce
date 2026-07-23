@@ -9,7 +9,6 @@ package io.lettuce.core.search.arguments.hybrid;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandKeyword;
@@ -46,24 +45,12 @@ public final class Combiners {
     private Combiners() {
     }
 
-    /**
-     * Create an RRF (Reciprocal Rank Fusion) combiner.
-     *
-     * @param <K> Key type
-     * @return a new RRF combiner
-     */
     public static <K> RRF<K> rrf() {
-        return new RRF<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a Linear combination combiner.
-     *
-     * @param <K> Key type
-     * @return a new Linear combiner
-     */
     public static <K> Linear<K> linear() {
-        return new Linear<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,47 +72,18 @@ public final class Combiners {
             super("RRF");
         }
 
-        /**
-         * Set the WINDOW parameter - number of top results to consider from each ranking.
-         *
-         * @param window number of top results
-         * @return this RRF instance
-         */
         public RRF<K> window(int window) {
-            LettuceAssert.isTrue(window > 0, "Window must be positive");
-            this.window = window;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the CONSTANT parameter - constant added to rank to prevent division by zero.
-         *
-         * @param constant constant value (typically 60)
-         * @return this RRF instance
-         */
         public RRF<K> constant(double constant) {
-            LettuceAssert.isTrue(constant > 0, "Constant must be positive");
-            this.constant = constant;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected List<Object> getOwnArgs() {
-            if (window == null && constant == null) {
-                return Collections.emptyList();
-            }
-            List<Object> args = new ArrayList<>();
-            if (window != null) {
-                args.add(CommandKeyword.WINDOW);
-                args.add(window);
-            }
-            if (constant != null) {
-                args.add(CommandKeyword.CONSTANT);
-                args.add(constant);
-            }
-            return args;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -149,60 +107,21 @@ public final class Combiners {
             super("LINEAR");
         }
 
-        /**
-         * Set the WINDOW parameter - number of top results to consider from each ranking.
-         *
-         * @param window number of top results
-         * @return this Linear instance
-         */
         public Linear<K> window(int window) {
-            LettuceAssert.isTrue(window > 0, "Window must be positive");
-            this.window = window;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the ALPHA parameter - weight for text search score.
-         *
-         * @param alpha weight for text score (0.0 to 1.0)
-         * @return this Linear instance
-         */
         public Linear<K> alpha(double alpha) {
-            LettuceAssert.isTrue(alpha >= 0, "Alpha must be non-negative");
-            this.alpha = alpha;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the BETA parameter - weight for vector search score.
-         *
-         * @param beta weight for vector score (0.0 to 1.0)
-         * @return this Linear instance
-         */
         public Linear<K> beta(double beta) {
-            LettuceAssert.isTrue(beta >= 0, "Beta must be non-negative");
-            this.beta = beta;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected List<Object> getOwnArgs() {
-            List<Object> args = new ArrayList<>();
-            if (alpha != null) {
-                args.add(CommandKeyword.ALPHA);
-                args.add(alpha);
-            }
-            if (beta != null) {
-                args.add(CommandKeyword.BETA);
-                args.add(beta);
-            }
-            if (window != null) {
-                args.add(CommandKeyword.WINDOW);
-                args.add(window);
-            }
-            return args;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

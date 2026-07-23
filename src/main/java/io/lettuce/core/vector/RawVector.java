@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.vector;
 
 import java.nio.ByteBuffer;
@@ -91,47 +90,19 @@ public class RawVector {
         // Default constructor
     }
 
-    /**
-     * Gets the quantization type used for storing the vector.
-     *
-     * @return the quantization type, or {@code null} if not available
-     */
     public QuantizationType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the raw binary data of the vector.
-     * <p>
-     * The format of this data depends on the quantization type.
-     *
-     * @return the raw binary data of the vector, or {@code null} if not available
-     */
     public ByteBuffer getVector() {
-        return vector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the L2 norm of the vector before normalization.
-     * <p>
-     * This value represents the original magnitude of the vector before it was normalized for storage in the vector set.
-     *
-     * @return the L2 norm of the vector before normalization, or {@code null} if not available
-     */
     public Double beforeNormalization() {
-        return beforeNormalization;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the quantization range used for Q8 quantization.
-     * <p>
-     * This value is only present for vectors with Q8 quantization and is used to convert between the 8-bit integer
-     * representation and the original floating point values.
-     *
-     * @return the quantization range, or {@code null} if not available or not using Q8 quantization
-     */
     public Double getQuantizationRange() {
-        return quantizationRange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

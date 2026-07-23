@@ -14,15 +14,11 @@ class ByteBufferInputStream extends InputStream {
 
     @Override
     public int available() throws IOException {
-        return buffer.remaining();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int read() throws IOException {
-        if (buffer.remaining() > 0) {
-            return (buffer.get() & 0xFF);
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

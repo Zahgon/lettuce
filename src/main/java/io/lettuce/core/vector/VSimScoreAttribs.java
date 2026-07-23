@@ -22,11 +22,10 @@ public final class VSimScoreAttribs {
     }
 
     public double getScore() {
-        return score;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAttributes() {
-        return attributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

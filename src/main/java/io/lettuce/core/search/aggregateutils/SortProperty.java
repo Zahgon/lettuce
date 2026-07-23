@@ -35,34 +35,15 @@ public class SortProperty<K> {
         this.direction = direction;
     }
 
-    /**
-     * Static factory method to create a SortProperty instance.
-     *
-     * @param property the property to sort by
-     * @param direction the sort direction
-     * @param <K> Key type
-     * @return new SortProperty instance
-     */
     public static <K> SortProperty<K> of(K property, SortDirection direction) {
-        return new SortProperty<>(property, direction);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the property to sort by.
-     *
-     * @return the property
-     */
     public K getProperty() {
-        return property;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the sort direction.
-     *
-     * @return the sort direction
-     */
     public SortDirection getDirection() {
-        return direction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

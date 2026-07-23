@@ -11,11 +11,7 @@ package io.lettuce.core;
 @Deprecated
 public class KqueueProvider {
 
-    /**
-     * @return {@code true} if kqueue is available.
-     */
     public static boolean isAvailable() {
-        return io.lettuce.core.resource.KqueueProvider.isAvailable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

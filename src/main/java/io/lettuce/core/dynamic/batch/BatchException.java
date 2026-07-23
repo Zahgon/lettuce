@@ -2,7 +2,6 @@ package io.lettuce.core.dynamic.batch;
 
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.RedisCommandExecutionException;
 import io.lettuce.core.protocol.RedisCommand;
 
@@ -32,11 +31,7 @@ public class BatchException extends RedisCommandExecutionException {
         this.failedCommands = Collections.unmodifiableList(failedCommands);
     }
 
-    /**
-     * @return the failed commands.
-     */
     public List<RedisCommand<?, ?, ?>> getFailedCommands() {
-        return failedCommands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

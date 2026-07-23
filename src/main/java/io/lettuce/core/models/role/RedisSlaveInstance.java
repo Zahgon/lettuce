@@ -1,7 +1,6 @@
 package io.lettuce.core.models.role;
 
 import java.io.Serializable;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -28,25 +27,16 @@ public class RedisSlaveInstance extends RedisReplicaInstance implements RedisIns
         super(master, state);
     }
 
-    /**
-     * @return always {@link io.lettuce.core.models.role.RedisInstance.Role#SLAVE}
-     */
     @Override
     public Role getRole() {
-        return Role.SLAVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the replication master.
-     */
     public ReplicationPartner getMaster() {
-        return getUpstream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaster(ReplicationPartner master) {
-        LettuceAssert.notNull(master, "Master must not be null");
-        setUpstream(master);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

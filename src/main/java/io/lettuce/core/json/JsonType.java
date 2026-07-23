@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.json;
 
 /**
@@ -16,25 +15,15 @@ package io.lettuce.core.json;
  */
 public enum JsonType {
 
-    OBJECT, ARRAY, STRING, INTEGER, NUMBER, BOOLEAN, UNKNOWN;
+    OBJECT,
+    ARRAY,
+    STRING,
+    INTEGER,
+    NUMBER,
+    BOOLEAN,
+    UNKNOWN;
 
     public static JsonType fromString(String s) {
-        switch (s) {
-            case "object":
-                return OBJECT;
-            case "array":
-                return ARRAY;
-            case "string":
-                return STRING;
-            case "integer":
-                return INTEGER;
-            case "number":
-                return NUMBER;
-            case "boolean":
-                return BOOLEAN;
-            default:
-                return UNKNOWN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

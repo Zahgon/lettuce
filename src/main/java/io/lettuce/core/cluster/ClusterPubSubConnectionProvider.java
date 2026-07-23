@@ -39,12 +39,8 @@ class ClusterPubSubConnectionProvider<K, V> extends PooledClusterConnectionProvi
      * @param notificationTarget must not be {@code null}.
      * @param clusterEventListener must not be {@code null}.
      */
-    ClusterPubSubConnectionProvider(RedisClusterClient redisClusterClient, RedisChannelWriter clusterWriter,
-            RedisCodec<K, V> redisCodec, RedisClusterPubSubListener<K, V> notificationTarget,
-            ClusterEventListener clusterEventListener) {
-
+    ClusterPubSubConnectionProvider(RedisClusterClient redisClusterClient, RedisChannelWriter clusterWriter, RedisCodec<K, V> redisCodec, RedisClusterPubSubListener<K, V> notificationTarget, ClusterEventListener clusterEventListener) {
         super(redisClusterClient, clusterWriter, redisCodec, clusterEventListener);
-
         this.redisClusterClient = redisClusterClient;
         this.redisCodec = redisCodec;
         this.notifications = notificationTarget;
@@ -52,7 +48,7 @@ class ClusterPubSubConnectionProvider<K, V> extends PooledClusterConnectionProvi
 
     @Override
     protected ClusterNodeConnectionFactory<K, V> getConnectionFactory(RedisClusterClient redisClusterClient) {
-        return new DecoratingClusterNodeConnectionFactory(new PubSubNodeConnectionFactory(redisClusterClient.getResources()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -64,19 +60,8 @@ class ClusterPubSubConnectionProvider<K, V> extends PooledClusterConnectionProvi
 
         @Override
         public ConnectionFuture<StatefulRedisConnection<K, V>> apply(ConnectionKey key) {
-
-            if (key.nodeId != null) {
-
-                // NodeId connections do not provide command recovery due to cluster reconfiguration
-                return redisClusterClient.connectPubSubToNodeAsync((RedisCodec) redisCodec, key.nodeId,
-                        getSocketAddressSupplier(key));
-            }
-
-            // Host and port connections do provide command recovery due to cluster reconfiguration
-            return redisClusterClient.connectPubSubToNodeAsync((RedisCodec) redisCodec, key.host + ":" + key.port,
-                    getSocketAddressSupplier(key));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @SuppressWarnings("unchecked")
@@ -90,29 +75,13 @@ class ClusterPubSubConnectionProvider<K, V> extends PooledClusterConnectionProvi
 
         @Override
         public void setPartitions(Partitions partitions) {
-            delegate.setPartitions(partitions);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ConnectionFuture<StatefulRedisConnection<K, V>> apply(ConnectionKey key) {
-
-            ConnectionFuture<StatefulRedisConnection<K, V>> future = delegate.apply(key);
-            if (key.nodeId != null) {
-                return future.thenApply(connection -> {
-                    ((StatefulRedisPubSubConnection) connection)
-                            .addListener(new DelegatingRedisClusterPubSubListener(key.nodeId));
-                    return connection;
-                });
-            }
-
-            return future.thenApply(connection -> {
-                ((StatefulRedisPubSubConnection) connection)
-                        .addListener(new DelegatingRedisClusterPubSubListener(key.host, key.port));
-
-                return connection;
-            });
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     class DelegatingRedisClusterPubSubListener extends RedisPubSubAdapter<K, V> {
@@ -124,14 +93,12 @@ class ClusterPubSubConnectionProvider<K, V> extends PooledClusterConnectionProvi
         private final int port;
 
         DelegatingRedisClusterPubSubListener(String nodeId) {
-
             this.nodeId = nodeId;
             this.host = null;
             this.port = 0;
         }
 
         DelegatingRedisClusterPubSubListener(String host, int port) {
-
             this.nodeId = null;
             this.host = host;
             this.port = port;
@@ -139,53 +106,51 @@ class ClusterPubSubConnectionProvider<K, V> extends PooledClusterConnectionProvi
 
         @Override
         public void message(K channel, V message) {
-            notifications.message(getNode(), channel, message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void message(K pattern, K channel, V message) {
-            notifications.message(getNode(), pattern, channel, message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void subscribed(K channel, long count) {
-            notifications.subscribed(getNode(), channel, count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void psubscribed(K pattern, long count) {
-            notifications.psubscribed(getNode(), pattern, count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void unsubscribed(K channel, long count) {
-            notifications.unsubscribed(getNode(), channel, count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void punsubscribed(K pattern, long count) {
-            notifications.punsubscribed(getNode(), pattern, count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void smessage(K shardChannel, V message) {
-            notifications.smessage(getNode(), shardChannel, message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void ssubscribed(K channel, long count) {
-            notifications.ssubscribed(getNode(), channel, count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void sunsubscribed(K channel, long count) {
-            notifications.sunsubscribed(getNode(), channel, count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private RedisClusterNode getNode() {
             return nodeId != null ? getPartitions().getPartitionByNodeId(nodeId) : getPartitions().getPartition(host, port);
         }
-
     }
-
 }

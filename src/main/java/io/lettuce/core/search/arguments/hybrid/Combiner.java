@@ -7,7 +7,6 @@
 package io.lettuce.core.search.arguments.hybrid;
 
 import java.util.List;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.protocol.CommandArgs;
 import io.lettuce.core.protocol.CommandKeyword;
@@ -59,25 +58,13 @@ public abstract class Combiner<K> {
         this.name = name;
     }
 
-    /**
-     * Get the combiner name.
-     *
-     * @return the combiner name
-     */
     public final String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set an alias for the combined score field using YIELD_SCORE_AS.
-     *
-     * @param alias the field name to use for the combined score
-     * @return this instance
-     */
     @SuppressWarnings("unchecked")
     public final <T extends Combiner<K>> T as(K alias) {
-        this.scoreAlias = alias;
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,25 +74,7 @@ public abstract class Combiner<K> {
      */
     protected abstract List<Object> getOwnArgs();
 
-    /**
-     * Build the combiner arguments into the command.
-     *
-     * @param args the {@link CommandArgs} to append to
-     * @param <V> value type
-     */
     public final <V> void build(CommandArgs<K, V> args) {
-        args.add(name);
-
-        List<Object> ownArgs = getOwnArgs();
-        args.add(ownArgs.size());
-        for (Object arg : ownArgs) {
-            args.add(arg);
-        }
-
-        if (scoreAlias != null) {
-            args.add(CommandKeyword.YIELD_SCORE_AS);
-            args.addKey(scoreAlias);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

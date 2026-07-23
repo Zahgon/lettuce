@@ -2,7 +2,6 @@ package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
 import java.util.Iterator;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -37,25 +36,6 @@ public class KeyValueStreamingOutput<K, V> extends CommandOutput<K, V, Long> {
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        if (keys == null) {
-            if (!hasKey) {
-                key = codec.decodeKey(bytes);
-                hasKey = true;
-                return;
-            }
-        } else {
-            if (keyIterator == null) {
-                keyIterator = keys.iterator();
-            }
-            key = keyIterator.next();
-        }
-
-        V value = (bytes == null) ? null : codec.decodeValue(bytes);
-        channel.onKeyValue(key, value);
-        output = output.longValue() + 1;
-        key = null;
-        hasKey = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

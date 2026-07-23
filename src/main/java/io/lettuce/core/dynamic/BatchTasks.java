@@ -3,7 +3,6 @@ package io.lettuce.core.dynamic;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-
 import io.lettuce.core.protocol.RedisCommand;
 
 /**
@@ -24,12 +23,11 @@ class BatchTasks implements Iterable<RedisCommand<?, ?, ?>> {
 
     @Override
     public Iterator<RedisCommand<?, ?, ?>> iterator() {
-        return futures.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("rawtypes")
     public RedisCommand<?, ?, ?>[] toArray() {
-        return futures.toArray(new RedisCommand[0]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

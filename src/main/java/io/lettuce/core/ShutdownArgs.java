@@ -52,110 +52,41 @@ public class ShutdownArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link ShutdownArgs} and setting {@literal SAVE}.
-         *
-         * @return new {@link ShutdownArgs} with {@literal SAVE} set.
-         * @see ShutdownArgs#save(boolean)
-         */
         public static ShutdownArgs save(boolean save) {
-            return new ShutdownArgs().save(save);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ShutdownArgs} and setting {@literal NOW}.
-         *
-         * @return new {@link ShutdownArgs} with {@literal NOW} set.
-         * @see ShutdownArgs#now()
-         */
         public static ShutdownArgs now() {
-            return new ShutdownArgs().now();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ShutdownArgs} and setting {@literal FORCE}.
-         *
-         * @return new {@link ShutdownArgs} with {@literal FORCE} set.
-         * @see ShutdownArgs#force()
-         */
         public static ShutdownArgs force() {
-            return new ShutdownArgs().force();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ShutdownArgs} and setting {@literal ABORT}.
-         *
-         * @return new {@link ShutdownArgs} with {@literal ABORT} set.
-         * @see ShutdownArgs#abort()
-         */
         public static ShutdownArgs abort() {
-            return new ShutdownArgs().abort();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Will force a DB saving operation even if no save points are configured.
-     *
-     * @param save {@code true} force save operation.
-     * @return {@code this}
-     */
     public ShutdownArgs save(boolean save) {
-        this.save = save;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Skips waiting for lagging replicas, i.e. it bypasses the first step in the shutdown sequence.
-     *
-     * @return {@code this}
-     */
     public ShutdownArgs now() {
-
-        this.now = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Ignores any errors that would normally prevent the server from exiting.
-     *
-     * @return {@code this}
-     */
     public ShutdownArgs force() {
-
-        this.force = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Cancels an ongoing shutdown and cannot be combined with other flags.
-     *
-     * @return {@code this}
-     */
     public ShutdownArgs abort() {
-
-        this.abort = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (save) {
-            args.add(CommandKeyword.SAVE);
-        } else {
-            args.add(CommandKeyword.NOSAVE);
-        }
-
-        if (now) {
-            args.add("NOW");
-        }
-        if (force) {
-            args.add(CommandKeyword.FORCE);
-        }
-        if (abort) {
-            args.add("ABORT");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

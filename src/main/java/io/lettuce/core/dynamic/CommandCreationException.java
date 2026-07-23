@@ -20,16 +20,11 @@ public class CommandCreationException extends RedisException {
      * @param msg must not be {@code null}.
      */
     public CommandCreationException(CommandMethod commandMethod, String msg) {
-
         super(String.format("%s Offending method: %s", msg, commandMethod));
         this.commandMethod = commandMethod;
     }
 
-    /**
-     * @return the offending {@link CommandMethod}.
-     */
     public CommandMethod getCommandMethod() {
-        return commandMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

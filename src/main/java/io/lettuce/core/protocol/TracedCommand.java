@@ -24,28 +24,19 @@ public class TracedCommand<K, V, T> extends CommandWrapper<K, V, T> implements T
 
     @Override
     public TraceContext getTraceContext() {
-        return traceContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Tracer.Span getSpan() {
-        return span;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSpan(Tracer.Span span) {
-        this.span = span;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void encode(ByteBuf buf) {
-
-        if (span != null) {
-            span.annotate("redis.encode.start");
-        }
-        super.encode(buf);
-
-        if (span != null) {
-            span.annotate("redis.encode.end");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

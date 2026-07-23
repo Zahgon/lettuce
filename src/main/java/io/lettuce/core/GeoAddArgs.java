@@ -1,7 +1,6 @@
 package io.lettuce.core;
 
 import static io.lettuce.core.protocol.CommandKeyword.*;
-
 import io.lettuce.core.protocol.CommandArgs;
 
 /**
@@ -32,84 +31,32 @@ public class GeoAddArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link GeoAddArgs} and enabling {@literal NX}.
-         *
-         * @return new {@link GeoAddArgs} with {@literal NX} enabled.
-         * @see GeoAddArgs#nx()
-         */
         public static GeoAddArgs nx() {
-            return new GeoAddArgs().nx();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link GeoAddArgs} and enabling {@literal XX}.
-         *
-         * @return new {@link GeoAddArgs} with {@literal XX} enabled.
-         * @see GeoAddArgs#xx()
-         */
         public static GeoAddArgs xx() {
-            return new GeoAddArgs().xx();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link GeoAddArgs} and enabling {@literal CH}.
-         *
-         * @return new {@link GeoAddArgs} with {@literal CH} enabled.
-         * @see GeoAddArgs#ch()
-         */
         public static GeoAddArgs ch() {
-            return new GeoAddArgs().ch();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Don't update already existing elements. Always add new elements.
-     *
-     * @return {@code this} {@link GeoAddArgs}.
-     */
     public GeoAddArgs nx() {
-
-        this.nx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Only update elements that already exist. Never add elements.
-     *
-     * @return {@code this} {@link GeoAddArgs}.
-     */
     public GeoAddArgs xx() {
-
-        this.xx = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Modify the return value from the number of new elements added, to the total number of elements changed.
-     *
-     * @return {@code this} {@link GeoAddArgs}.
-     */
     public GeoAddArgs ch() {
-
-        this.ch = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (nx) {
-            args.add(NX);
-        }
-
-        if (xx) {
-            args.add(XX);
-        }
-
-        if (ch) {
-            args.add(CH);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

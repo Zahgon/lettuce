@@ -28,34 +28,16 @@ import java.util.concurrent.TimeUnit;
  */
 public interface CommandLatencyCollectorOptions {
 
-    /**
-     * Create a new {@link CommandLatencyCollectorOptions} instance using default settings.
-     *
-     * @return a new instance of {@link CommandLatencyCollectorOptions} instance using default settings
-     * @since 5.1
-     */
     static CommandLatencyCollectorOptions create() {
-        return builder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a {@link CommandLatencyCollectorOptions} instance with disabled event emission.
-     *
-     * @return a new instance of {@link CommandLatencyCollectorOptions} with disabled event emission
-     * @since 5.1
-     */
     static CommandLatencyCollectorOptions disabled() {
-        return DefaultCommandLatencyCollectorOptions.disabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new {@link CommandLatencyCollectorOptions.Builder} to construct {@link CommandLatencyCollectorOptions}.
-     *
-     * @return a new {@link CommandLatencyCollectorOptions.Builder} to construct {@link CommandLatencyCollectorOptions}.
-     * @since 5.1
-     */
     static CommandLatencyCollectorOptions.Builder builder() {
-        return DefaultCommandLatencyCollectorOptions.builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,7 +174,6 @@ public interface CommandLatencyCollectorOptions {
          *
          * @param targetUnit the target unit, must not be {@code null}.
          * @return this {@link Builder}.
-         *
          */
         Builder targetUnit(TimeUnit targetUnit);
 
@@ -200,7 +181,5 @@ public interface CommandLatencyCollectorOptions {
          * @return a new instance of {@link CommandLatencyCollectorOptions}.
          */
         CommandLatencyCollectorOptions build();
-
     }
-
 }

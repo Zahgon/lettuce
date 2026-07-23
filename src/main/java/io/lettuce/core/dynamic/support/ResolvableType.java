@@ -3,7 +3,6 @@ package io.lettuce.core.dynamic.support;
 import java.io.Serializable;
 import java.lang.reflect.*;
 import java.util.*;
-
 import io.lettuce.core.internal.LettuceStrings;
 import io.lettuce.core.dynamic.support.TypeWrapper.MethodParameterTypeProvider;
 import io.lettuce.core.dynamic.support.TypeWrapper.TypeProvider;
@@ -72,9 +71,7 @@ public class ResolvableType implements Serializable {
      * Private constructor used to create a new {@link ResolvableType} for uncached purposes, with upfront resolution but lazily
      * calculated hash.
      */
-    private ResolvableType(Type type, TypeProvider typeProvider, VariableResolver variableResolver,
-            ResolvableType componentType) {
-
+    private ResolvableType(Type type, TypeProvider typeProvider, VariableResolver variableResolver, ResolvableType componentType) {
         this.type = type;
         this.typeProvider = typeProvider;
         this.variableResolver = variableResolver;
@@ -94,107 +91,57 @@ public class ResolvableType implements Serializable {
         this.componentType = null;
     }
 
-    /**
-     * Return the underling Java {@link Type} being managed. With the exception of the {@link #NONE} constant, this method will
-     * never return {@code null}.
-     */
     public Type getType() {
-        return TypeWrapper.unwrap(this.type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the underlying Java {@link Class} being managed, if available; otherwise {@code null}.
-     */
     public Class<?> getRawClass() {
-        if (this.type == this.resolved) {
-            return this.resolved;
-        }
-        Type rawType = this.type;
-        if (rawType instanceof ParameterizedType) {
-            rawType = ((ParameterizedType) rawType).getRawType();
-        }
-        return (rawType instanceof Class ? (Class<?>) rawType : null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the underlying source of the resolvable type. Will return a {@link Field}, {@link MethodParameter} or {@link Type}
-     * depending on how the {@link ResolvableType} was constructed. With the exception of the {@link #NONE} constant, this
-     * method will never return {@code null}. This method is primarily to provide access to additional type information or
-     * meta-data that alternative JVM languages may provide.
-     */
     public Object getSource() {
-        Object source = (this.typeProvider != null ? this.typeProvider.getSource() : null);
-        return (source != null ? source : this.type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determine whether the given object is an instance of this {@code ResolvableType}.
-     *
-     * @param obj the object to check
-     * @see #isAssignableFrom(Class)
-     */
     public boolean isInstance(Object obj) {
-        return (obj != null && isAssignableFrom(obj.getClass()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determine whether this {@code ResolvableType} is assignable from the specified other type.
-     *
-     * @param other the type to be checked against (as a {@code Class})
-     * @see #isAssignableFrom(ResolvableType)
-     */
     public boolean isAssignableFrom(Class<?> other) {
-        return isAssignableFrom(forClass(other), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determine whether this {@code ResolvableType} is assignable from the specified other type.
-     * <p>
-     * Attempts to follow the same rules as the Java compiler, considering whether both the {@link #resolve() resolved}
-     * {@code Class} is {@link Class#isAssignableFrom(Class) assignable from} the given type as well as whether all
-     * {@link #getGenerics() generics} are assignable.
-     *
-     * @param other the type to be checked against (as a {@code ResolvableType})
-     * @return {@code true} if the specified other type can be assigned to this {@code ResolvableType}; {@code false} otherwise
-     */
     public boolean isAssignableFrom(ResolvableType other) {
-        return isAssignableFrom(other, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isAssignableFrom(ResolvableType other, Map<Type, Type> matchedBefore) {
         LettuceAssert.notNull(other, "ResolvableType must not be null");
-
         // If we cannot resolve types, we are not assignable
         if (this == NONE || other == NONE) {
             return false;
         }
-
         // Deal with array by delegating to the component type
         if (isArray()) {
             return (other.isArray() && getComponentType().isAssignableFrom(other.getComponentType()));
         }
-
         if (matchedBefore != null && matchedBefore.get(this.type) == other.type) {
             return true;
         }
-
         // Deal with wildcard bounds
         WildcardBounds ourBounds = WildcardBounds.get(this);
         WildcardBounds typeBounds = WildcardBounds.get(other);
-
         // In the from X is assignable to <? extends Number>
         if (typeBounds != null) {
-            return (ourBounds != null && ourBounds.isSameKind(typeBounds)
-                    && ourBounds.isAssignableFrom(typeBounds.getBounds()));
+            return (ourBounds != null && ourBounds.isSameKind(typeBounds) && ourBounds.isAssignableFrom(typeBounds.getBounds()));
         }
-
         // In the form <? extends Number> is assignable to X...
         if (ourBounds != null) {
             return ourBounds.isAssignableFrom(other);
         }
-
         // Main assignability check about to follow
-        boolean exactMatch = (matchedBefore != null); // We're checking nested generic variables now...
+        // We're checking nested generic variables now...
+        boolean exactMatch = (matchedBefore != null);
         boolean checkGenerics = true;
         Class<?> ourResolved = null;
         if (this.type instanceof TypeVariable) {
@@ -225,13 +172,11 @@ public class ResolvableType implements Serializable {
             ourResolved = resolve(Object.class);
         }
         Class<?> otherResolved = other.resolve(Object.class);
-
         // We need an exact type match for generics
         // List<CharSequence> is not assignable from List<String>
         if (exactMatch ? !ourResolved.equals(otherResolved) : !LettuceClassUtils.isAssignable(ourResolved, otherResolved)) {
             return false;
         }
-
         if (checkGenerics) {
             // Recursively check each generic
             ResolvableType[] ourGenerics = getGenerics();
@@ -249,186 +194,47 @@ public class ResolvableType implements Serializable {
                 }
             }
         }
-
         return true;
     }
 
-    /**
-     * Return {@code true} if this type resolves to a Class that represents an array.
-     *
-     * @see #getComponentType()
-     */
     public boolean isArray() {
-        if (this == NONE) {
-            return false;
-        }
-        return (((this.type instanceof Class && ((Class<?>) this.type).isArray())) || this.type instanceof GenericArrayType
-                || resolveType().isArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the ResolvableType representing the component type of the array or {@link #NONE} if this type does not represent
-     * an array.
-     *
-     * @see #isArray()
-     */
     public ResolvableType getComponentType() {
-        if (this == NONE) {
-            return NONE;
-        }
-        if (this.componentType != null) {
-            return this.componentType;
-        }
-        if (this.type instanceof Class) {
-            Class<?> componentType = ((Class<?>) this.type).getComponentType();
-            return forType(componentType, this.variableResolver);
-        }
-        if (this.type instanceof GenericArrayType) {
-            return forType(((GenericArrayType) this.type).getGenericComponentType(), this.variableResolver);
-        }
-        return resolveType().getComponentType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convenience method to return this type as a resolvable {@link Collection} type. Returns {@link #NONE} if this type does
-     * not implement or extend {@link Collection}.
-     *
-     * @see #as(Class)
-     * @see #asMap()
-     */
     public ResolvableType asCollection() {
-        return as(Collection.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convenience method to return this type as a resolvable {@link Map} type. Returns {@link #NONE} if this type does not
-     * implement or extend {@link Map}.
-     *
-     * @see #as(Class)
-     * @see #asCollection()
-     */
     public ResolvableType asMap() {
-        return as(Map.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return this type as a {@link ResolvableType} of the specified class. Searches {@link #getSuperType() supertype} and
-     * {@link #getInterfaces() interface} hierarchies to find a match, returning {@link #NONE} if this type does not implement
-     * or extend the specified class.
-     *
-     * @param type the required class type
-     * @return a {@link ResolvableType} representing this object as the specified type, or {@link #NONE} if not resolvable as
-     *         that type
-     * @see #asCollection()
-     * @see #asMap()
-     * @see #getSuperType()
-     * @see #getInterfaces()
-     */
     public ResolvableType as(Class<?> type) {
-        if (this == NONE) {
-            return NONE;
-        }
-        if (nullSafeEquals(resolve(), type)) {
-            return this;
-        }
-        for (ResolvableType interfaceType : getInterfaces()) {
-            ResolvableType interfaceAsType = interfaceType.as(type);
-            if (interfaceAsType != NONE) {
-                return interfaceAsType;
-            }
-        }
-        return getSuperType().as(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} representing the direct supertype of this type. If no supertype is available this method
-     * returns {@link #NONE}.
-     *
-     * @see #getInterfaces()
-     */
     public ResolvableType getSuperType() {
-        Class<?> resolved = resolve();
-        if (resolved == null || resolved.getGenericSuperclass() == null) {
-            return NONE;
-        }
-        if (this.superType == null) {
-            this.superType = forType(TypeWrapper.forGenericSuperclass(resolved), asVariableResolver());
-        }
-        return this.superType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} array representing the direct interfaces implemented by this type. If this type does not
-     * implement any interfaces an empty array is returned.
-     *
-     * @see #getSuperType()
-     */
     public ResolvableType[] getInterfaces() {
-        Class<?> resolved = resolve();
-        Object[] array = resolved.getGenericInterfaces();
-        if (array == null || array.length == 0) {
-            return EMPTY_TYPES_ARRAY;
-        }
-        if (this.interfaces == null) {
-            this.interfaces = forTypes(TypeWrapper.forGenericInterfaces(resolved), asVariableResolver());
-        }
-        return this.interfaces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return {@code true} if this type contains generic parameters.
-     *
-     * @see #getGeneric(int...)
-     * @see #getGenerics()
-     */
     public boolean hasGenerics() {
-        return (getGenerics().length > 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return {@code true} if this type contains unresolvable generics only, that is, no substitute for any of its declared type
-     * variables.
-     */
     boolean isEntirelyUnresolvable() {
-        if (this == NONE) {
-            return false;
-        }
-        ResolvableType[] generics = getGenerics();
-        for (ResolvableType generic : generics) {
-            if (!generic.isUnresolvableTypeVariable() && !generic.isWildcardWithoutBounds()) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Determine whether the underlying type has any unresolvable generics: either through an unresolvable type variable on the
-     * type itself or through implementing a generic interface in a raw fashion, i.e. without substituting that interface's type
-     * variables. The result will be {@code true} only in those two scenarios.
-     */
     public boolean hasUnresolvableGenerics() {
-        if (this == NONE) {
-            return false;
-        }
-        ResolvableType[] generics = getGenerics();
-        for (ResolvableType generic : generics) {
-            if (generic.isUnresolvableTypeVariable() || generic.isWildcardWithoutBounds()) {
-                return true;
-            }
-        }
-        Class<?> resolved = resolve();
-        if (resolved != null) {
-            for (Type genericInterface : resolved.getGenericInterfaces()) {
-                if (genericInterface instanceof Class) {
-                    if (forClass((Class<?>) genericInterface).hasGenerics()) {
-                        return true;
-                    }
-                }
-            }
-            return getSuperType().hasUnresolvableGenerics();
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -466,189 +272,40 @@ public class ResolvableType implements Serializable {
         return false;
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified nesting level. See {@link #getNested(int, Map)} for details.
-     *
-     * @param nestingLevel the nesting level
-     * @return the {@link ResolvableType} type, or {@code #NONE}
-     */
     public ResolvableType getNested(int nestingLevel) {
-        return getNested(nestingLevel, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified nesting level. The nesting level refers to the specific generic
-     * parameter that should be returned. A nesting level of 1 indicates this type; 2 indicates the first nested generic; 3 the
-     * second; and so on. For example, given {@code List<Set<Integer>>} level 1 refers to the {@code List}, level 2 the
-     * {@code Set}, and level 3 the {@code Integer}.
-     * <p>
-     * The {@code typeIndexesPerLevel} map can be used to reference a specific generic for the given level. For example, an
-     * index of 0 would refer to a {@code Map} key; whereas, 1 would refer to the value. If the map does not contain a value for
-     * a specific level the last generic will be used (e.g. a {@code Map} value).
-     * <p>
-     * Nesting levels may also apply to array types; for example given {@code String[]}, a nesting level of 2 refers to
-     * {@code String}.
-     * <p>
-     * If a type does not {@link #hasGenerics() contain} generics the {@link #getSuperType() supertype} hierarchy will be
-     * considered.
-     *
-     * @param nestingLevel the required nesting level, indexed from 1 for the current type, 2 for the first nested generic, 3
-     *        for the second and so on
-     * @param typeIndexesPerLevel a map containing the generic index for a given nesting level (may be {@code null})
-     * @return a {@link ResolvableType} for the nested level or {@link #NONE}
-     */
     public ResolvableType getNested(int nestingLevel, Map<Integer, Integer> typeIndexesPerLevel) {
-        ResolvableType result = this;
-        for (int i = 2; i <= nestingLevel; i++) {
-            if (result.isArray()) {
-                result = result.getComponentType();
-            } else {
-                // Handle derived types
-                while (result != ResolvableType.NONE && !result.hasGenerics()) {
-                    result = result.getSuperType();
-                }
-                Integer index = (typeIndexesPerLevel != null ? typeIndexesPerLevel.get(i) : null);
-                index = (index == null ? result.getGenerics().length - 1 : index);
-                result = result.getGeneric(index);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} representing the generic parameter for the given indexes. Indexes are zero based; for
-     * example given the type {@code Map<Integer, List<String>>}, {@code getGeneric(0)} will access the {@code Integer}. Nested
-     * generics can be accessed by specifying multiple indexes; for example {@code getGeneric(1, 0)} will access the
-     * {@code String} from the nested {@code List}. For convenience, if no indexes are specified the first generic is returned.
-     * <p>
-     * If no generic is available at the specified indexes {@link #NONE} is returned.
-     *
-     * @param indexes the indexes that refer to the generic parameter (may be omitted to return the first generic)
-     * @return a {@link ResolvableType} for the specified generic or {@link #NONE}
-     * @see #hasGenerics()
-     * @see #getGenerics()
-     * @see #resolveGeneric(int...)
-     * @see #resolveGenerics()
-     */
     public ResolvableType getGeneric(int... indexes) {
-        try {
-            if (indexes == null || indexes.length == 0) {
-                return getGenerics()[0];
-            }
-            ResolvableType generic = this;
-            for (int index : indexes) {
-                generic = generic.getGenerics()[index];
-            }
-            return generic;
-        } catch (IndexOutOfBoundsException ex) {
-            return NONE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return an array of {@link ResolvableType}s representing the generic parameters of this type. If no generics are available
-     * an empty array is returned. If you need to access a specific generic consider using the {@link #getGeneric(int...)}
-     * method as it allows access to nested generics and protects against {@code IndexOutOfBoundsExceptions}.
-     *
-     * @return an array of {@link ResolvableType}s representing the generic parameters (never {@code null})
-     * @see #hasGenerics()
-     * @see #getGeneric(int...)
-     * @see #resolveGeneric(int...)
-     * @see #resolveGenerics()
-     */
     public ResolvableType[] getGenerics() {
-        if (this == NONE) {
-            return EMPTY_TYPES_ARRAY;
-        }
-        if (this.generics == null) {
-            if (this.type instanceof Class) {
-                Class<?> typeClass = (Class<?>) this.type;
-                this.generics = forTypes(TypeWrapper.forTypeParameters(typeClass), this.variableResolver);
-            } else if (this.type instanceof ParameterizedType) {
-                Type[] actualTypeArguments = ((ParameterizedType) this.type).getActualTypeArguments();
-                ResolvableType[] generics = new ResolvableType[actualTypeArguments.length];
-                for (int i = 0; i < actualTypeArguments.length; i++) {
-                    generics[i] = forType(actualTypeArguments[i], this.variableResolver);
-                }
-                this.generics = generics;
-            } else {
-                this.generics = resolveType().getGenerics();
-            }
-        }
-        return this.generics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convenience method that will {@link #getGenerics() get} and {@link #resolve() resolve} generic parameters.
-     *
-     * @return an array of resolved generic parameters (the resulting array will never be {@code null}, but it may contain
-     *         {@code null} elements})
-     * @see #getGenerics()
-     * @see #resolve()
-     */
     public Class<?>[] resolveGenerics() {
-        return resolveGenerics(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convenience method that will {@link #getGenerics() get} and {@link #resolve() resolve} generic parameters, using the
-     * specified {@code fallback} if any type cannot be resolved.
-     *
-     * @param fallback the fallback class to use if resolution fails (may be {@code null})
-     * @return an array of resolved generic parameters (the resulting array will never be {@code null}, but it may contain
-     *         {@code null} elements})
-     * @see #getGenerics()
-     * @see #resolve()
-     */
     public Class<?>[] resolveGenerics(Class<?> fallback) {
-        ResolvableType[] generics = getGenerics();
-        Class<?>[] resolvedGenerics = new Class<?>[generics.length];
-        for (int i = 0; i < generics.length; i++) {
-            resolvedGenerics[i] = generics[i].resolve(fallback);
-        }
-        return resolvedGenerics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Convenience method that will {@link #getGeneric(int...) get} and {@link #resolve() resolve} a specific generic
-     * parameters.
-     *
-     * @param indexes the indexes that refer to the generic parameter (may be omitted to return the first generic)
-     * @return a resolved {@link Class} or {@code null}
-     * @see #getGeneric(int...)
-     * @see #resolve()
-     */
     public Class<?> resolveGeneric(int... indexes) {
-        return getGeneric(indexes).resolve();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resolve this type to a {@link java.lang.Class}, returning {@code null} if the type cannot be resolved. This method will
-     * consider bounds of {@link TypeVariable}s and {@link WildcardType}s if direct resolution fails; however, bounds of
-     * {@code Object.class} will be ignored.
-     *
-     * @return the resolved {@link Class}, or {@code null} if not resolvable
-     * @see #resolve(Class)
-     * @see #resolveGeneric(int...)
-     * @see #resolveGenerics()
-     */
     public Class<?> resolve() {
-        return resolve(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resolve this type to a {@link java.lang.Class}, returning the specified {@code fallback} if the type cannot be resolved.
-     * This method will consider bounds of {@link TypeVariable}s and {@link WildcardType}s if direct resolution fails; however,
-     * bounds of {@code Object.class} will be ignored.
-     *
-     * @param fallback the fallback class to use if resolution fails (may be {@code null})
-     * @return the resolved {@link Class} or the {@code fallback}
-     * @see #resolve()
-     * @see #resolveGeneric(int...)
-     * @see #resolveGenerics()
-     */
     public Class<?> resolve(Class<?> fallback) {
-        return (this.resolved != null ? this.resolved : fallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Class<?> resolveClass() {
@@ -662,35 +319,8 @@ public class ResolvableType implements Serializable {
         return resolveType().resolve();
     }
 
-    /**
-     * Resolve this type by a single level, returning the resolved value or {@link #NONE}.
-     * <p>
-     * Note: The returned {@link ResolvableType} should only be used as an intermediary as it cannot be serialized.
-     */
     public ResolvableType resolveType() {
-        if (this.type instanceof ParameterizedType) {
-            return forType(((ParameterizedType) this.type).getRawType(), this.variableResolver);
-        }
-        if (this.type instanceof WildcardType) {
-            Type resolved = resolveBounds(((WildcardType) this.type).getUpperBounds());
-            if (resolved == null) {
-                resolved = resolveBounds(((WildcardType) this.type).getLowerBounds());
-            }
-            return forType(resolved, this.variableResolver);
-        }
-        if (this.type instanceof TypeVariable) {
-            TypeVariable<?> variable = (TypeVariable<?>) this.type;
-            // Try default variable resolution
-            if (this.variableResolver != null) {
-                ResolvableType resolved = this.variableResolver.resolveVariable(variable);
-                if (resolved != null) {
-                    return resolved;
-                }
-            }
-            // Fallback to bounds
-            return forType(resolveBounds(variable.getBounds()), this.variableResolver);
-        }
-        return NONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Type resolveBounds(Type[] bounds) {
@@ -725,48 +355,16 @@ public class ResolvableType implements Serializable {
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) {
-            return true;
-        }
-        if (!(other instanceof ResolvableType)) {
-            return false;
-        }
-
-        ResolvableType otherType = (ResolvableType) other;
-        if (!nullSafeEquals(this.type, otherType.type)) {
-            return false;
-        }
-        if (this.typeProvider != otherType.typeProvider && (this.typeProvider == null || otherType.typeProvider == null
-                || !nullSafeEquals(this.typeProvider.getSource(), otherType.typeProvider.getSource()))) {
-            return false;
-        }
-        if (this.variableResolver != otherType.variableResolver
-                && (this.variableResolver == null || otherType.variableResolver == null
-                        || !nullSafeEquals(this.variableResolver.getSource(), otherType.variableResolver.getSource()))) {
-            return false;
-        }
-        if (!nullSafeEquals(this.componentType, otherType.componentType)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = Objects.hash(type, typeProvider, variableResolver, componentType, resolved, superType);
-        result = 31 * result + Arrays.hashCode(interfaces);
-        result = 31 * result + Arrays.hashCode(generics);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adapts this {@link ResolvableType} to a {@link VariableResolver}.
-     */
     VariableResolver asVariableResolver() {
-        if (this == NONE) {
-            return null;
-        }
-        return new DefaultVariableResolver();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -776,260 +374,66 @@ public class ResolvableType implements Serializable {
         return (this.type == null ? NONE : this);
     }
 
-    /**
-     * Return a String representation of this type in its fully resolved form (including any generic parameters).
-     */
     @Override
     public String toString() {
-        if (isArray()) {
-            return getComponentType() + "[]";
-        }
-        if (this.resolved == null) {
-            return "?";
-        }
-        if (this.type instanceof TypeVariable) {
-            TypeVariable<?> variable = (TypeVariable<?>) this.type;
-            if (this.variableResolver == null || this.variableResolver.resolveVariable(variable) == null) {
-                // Don't bother with variable boundaries for toString()...
-                // Can cause infinite recursions in case of self-references
-                return "?";
-            }
-        }
-        StringBuilder result = new StringBuilder(this.resolved.getName());
-        if (hasGenerics()) {
-            result.append('<');
-            result.append(LettuceStrings.arrayToDelimitedString(getGenerics(), ", "));
-            result.append('>');
-        }
-        return result.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Factory methods
-
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Class}, using the full generic type information for
-     * assignability checks. For example: {@code ResolvableType.forClass(MyArrayList.class)}.
-     *
-     * @param sourceClass the source class ({@code null} is semantically equivalent to {@code Object.class} for typical use
-     *        cases here}
-     * @return a {@link ResolvableType} for the specified class
-     * @see #forClass(Class, Class)
-     * @see #forClassWithGenerics(Class, Class...)
-     */
     public static ResolvableType forClass(Class<?> sourceClass) {
-        return new ResolvableType(sourceClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Class}, doing assignability checks against the raw class only
-     * (analogous to {@link Class#isAssignableFrom}, which this serves as a wrapper for. For example:
-     * {@code ResolvableType.forClass(MyArrayList.class)}.
-     *
-     * @param sourceClass the source class ({@code null} is semantically equivalent to {@code Object.class} for typical use
-     *        cases here}
-     * @return a {@link ResolvableType} for the specified class
-     * @see #forClass(Class)
-     * @see #getRawClass()
-     */
     public static ResolvableType forRawClass(Class<?> sourceClass) {
-        return new ResolvableType(sourceClass) {
-
-            @Override
-            public boolean isAssignableFrom(Class<?> other) {
-                return LettuceClassUtils.isAssignable(getRawClass(), other);
-            }
-
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Class} with a given implementation. For example:
-     * {@code ResolvableType.forClass(List.class, MyArrayList.class)}.
-     *
-     * @param sourceClass the source class (must not be {@code null}
-     * @param implementationClass the implementation class
-     * @return a {@link ResolvableType} for the specified class backed by the given implementation class
-     * @see #forClass(Class)
-     * @see #forClassWithGenerics(Class, Class...)
-     */
     public static ResolvableType forClass(Class<?> sourceClass, Class<?> implementationClass) {
-        LettuceAssert.notNull(sourceClass, "Source class must not be null");
-        ResolvableType asType = forType(implementationClass).as(sourceClass);
-        return (asType == NONE ? forType(sourceClass) : asType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Class} with pre-declared generics.
-     *
-     * @param sourceClass the source class
-     * @param generics the generics of the class
-     * @return a {@link ResolvableType} for the specific class and generics
-     * @see #forClassWithGenerics(Class, ResolvableType...)
-     */
     public static ResolvableType forClassWithGenerics(Class<?> sourceClass, Class<?>... generics) {
-        LettuceAssert.notNull(sourceClass, "Source class must not be null");
-        LettuceAssert.notNull(generics, "Generics must not be null");
-        ResolvableType[] resolvableGenerics = new ResolvableType[generics.length];
-        for (int i = 0; i < generics.length; i++) {
-            resolvableGenerics[i] = forClass(generics[i]);
-        }
-        return forClassWithGenerics(sourceClass, resolvableGenerics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Class} with pre-declared generics.
-     *
-     * @param sourceClass the source class
-     * @param generics the generics of the class
-     * @return a {@link ResolvableType} for the specific class and generics
-     * @see #forClassWithGenerics(Class, Class...)
-     */
     public static ResolvableType forClassWithGenerics(Class<?> sourceClass, ResolvableType... generics) {
-        LettuceAssert.notNull(sourceClass, "Source class must not be null");
-        LettuceAssert.notNull(generics, "Generics must not be null");
-        TypeVariable<?>[] variables = sourceClass.getTypeParameters();
-        LettuceAssert.isTrue(variables.length == generics.length, "Mismatched number of generics specified");
-
-        Type[] arguments = new Type[generics.length];
-        for (int i = 0; i < generics.length; i++) {
-            ResolvableType generic = generics[i];
-            Type argument = (generic != null ? generic.getType() : null);
-            arguments[i] = (argument != null ? argument : variables[i]);
-        }
-
-        ParameterizedType syntheticType = new SyntheticParameterizedType(sourceClass, arguments);
-        return forType(syntheticType, new TypeVariablesVariableResolver(variables, generics));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Method} return type.
-     *
-     * @param method the source for the method return type
-     * @return a {@link ResolvableType} for the specified method return
-     * @see #forMethodReturnType(Method, Class)
-     */
     public static ResolvableType forMethodReturnType(Method method) {
-        LettuceAssert.notNull(method, "Method must not be null");
-        return forMethodParameter(new MethodParameter(method, -1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Method} return type. Use this variant when the class that
-     * declares the method includes generic parameter variables that are satisfied by the implementation class.
-     *
-     * @param method the source for the method return type
-     * @param implementationClass the implementation class
-     * @return a {@link ResolvableType} for the specified method return
-     * @see #forMethodReturnType(Method)
-     */
     public static ResolvableType forMethodReturnType(Method method, Class<?> implementationClass) {
-        LettuceAssert.notNull(method, "Method must not be null");
-        MethodParameter methodParameter = new MethodParameter(method, -1);
-        methodParameter.setContainingClass(implementationClass);
-        return forMethodParameter(methodParameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Method} parameter.
-     *
-     * @param method the source method (must not be {@code null})
-     * @param parameterIndex the parameter index
-     * @return a {@link ResolvableType} for the specified method parameter
-     * @see #forMethodParameter(Method, int, Class)
-     * @see #forMethodParameter(MethodParameter)
-     */
     public static ResolvableType forMethodParameter(Method method, int parameterIndex) {
-        LettuceAssert.notNull(method, "Method must not be null");
-        return forMethodParameter(new MethodParameter(method, parameterIndex));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Method} parameter with a given implementation. Use this variant
-     * when the class that declares the method includes generic parameter variables that are satisfied by the implementation
-     * class.
-     *
-     * @param method the source method (must not be {@code null})
-     * @param parameterIndex the parameter index
-     * @param implementationClass the implementation class
-     * @return a {@link ResolvableType} for the specified method parameter
-     * @see #forMethodParameter(Method, int, Class)
-     * @see #forMethodParameter(MethodParameter)
-     */
     public static ResolvableType forMethodParameter(Method method, int parameterIndex, Class<?> implementationClass) {
-        LettuceAssert.notNull(method, "Method must not be null");
-        MethodParameter methodParameter = new MethodParameter(method, parameterIndex);
-        methodParameter.setContainingClass(implementationClass);
-        return forMethodParameter(methodParameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link MethodParameter}.
-     *
-     * @param methodParameter the source method parameter (must not be {@code null})
-     * @return a {@link ResolvableType} for the specified method parameter
-     * @see #forMethodParameter(Method, int)
-     */
     public static ResolvableType forMethodParameter(MethodParameter methodParameter) {
-        return forMethodParameter(methodParameter, (Type) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link MethodParameter} with a given implementation type. Use this
-     * variant when the class that declares the method includes generic parameter variables that are satisfied by the
-     * implementation type.
-     *
-     * @param methodParameter the source method parameter (must not be {@code null})
-     * @param implementationType the implementation type
-     * @return a {@link ResolvableType} for the specified method parameter
-     * @see #forMethodParameter(MethodParameter)
-     */
     public static ResolvableType forMethodParameter(MethodParameter methodParameter, ResolvableType implementationType) {
-        LettuceAssert.notNull(methodParameter, "MethodParameter must not be null");
-        implementationType = (implementationType != null ? implementationType : forType(methodParameter.getContainingClass()));
-        ResolvableType owner = implementationType.as(methodParameter.getDeclaringClass());
-        return forType(null, new MethodParameterTypeProvider(methodParameter), owner.asVariableResolver())
-                .getNested(methodParameter.getNestingLevel(), methodParameter.typeIndexesPerLevel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link MethodParameter}, overriding the target type to resolve with a
-     * specific given type.
-     *
-     * @param methodParameter the source method parameter (must not be {@code null})
-     * @param targetType the type to resolve (a part of the method parameter's type)
-     * @return a {@link ResolvableType} for the specified method parameter
-     * @see #forMethodParameter(Method, int)
-     */
     public static ResolvableType forMethodParameter(MethodParameter methodParameter, Type targetType) {
-        LettuceAssert.notNull(methodParameter, "MethodParameter must not be null");
-        ResolvableType owner = forType(methodParameter.getContainingClass()).as(methodParameter.getDeclaringClass());
-        return forType(targetType, new MethodParameterTypeProvider(methodParameter), owner.asVariableResolver())
-                .getNested(methodParameter.getNestingLevel(), methodParameter.typeIndexesPerLevel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resolve the top-level parameter type of the given {@code MethodParameter}.
-     *
-     * @param methodParameter the method parameter to resolve
-     * @see MethodParameter#setParameterType
-     */
     static void resolveMethodParameter(MethodParameter methodParameter) {
-        LettuceAssert.notNull(methodParameter, "MethodParameter must not be null");
-        ResolvableType owner = forType(methodParameter.getContainingClass()).as(methodParameter.getDeclaringClass());
-        methodParameter.setParameterType(
-                forType(null, new MethodParameterTypeProvider(methodParameter), owner.asVariableResolver()).resolve());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} as a array of the specified {@code componentType}.
-     *
-     * @param componentType the component type
-     * @return a {@link ResolvableType} as an array of the specified component type
-     */
     public static ResolvableType forArrayComponent(ResolvableType componentType) {
-        LettuceAssert.notNull(componentType, "Component type must not be null");
-        Class<?> arrayClass = Array.newInstance(componentType.resolve(), 0).getClass();
-        return new ResolvableType(arrayClass, null, null, componentType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ResolvableType[] forTypes(Type[] types, VariableResolver owner) {
@@ -1040,69 +444,20 @@ public class ResolvableType implements Serializable {
         return result;
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Type}. Note: The resulting {@link ResolvableType} may not be
-     * {@link Serializable}.
-     *
-     * @param type the source type or {@code null}
-     * @return a {@link ResolvableType} for the specified {@link Type}
-     * @see #forType(Type, ResolvableType)
-     */
     public static ResolvableType forType(Type type) {
-        return forType(type, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Type} backed by the given owner type. Note: The resulting
-     * {@link ResolvableType} may not be {@link Serializable}.
-     *
-     * @param type the source type or {@code null}
-     * @param owner the owner type used to resolve variables
-     * @return a {@link ResolvableType} for the specified {@link Type} and owner
-     * @see #forType(Type)
-     */
     public static ResolvableType forType(Type type, ResolvableType owner) {
-        VariableResolver variableResolver = null;
-        if (owner != null) {
-            variableResolver = owner.asVariableResolver();
-        }
-        return forType(type, variableResolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Type} backed by a given {@link VariableResolver}.
-     *
-     * @param type the source type or {@code null}
-     * @param variableResolver the variable resolver or {@code null}
-     * @return a {@link ResolvableType} for the specified {@link Type} and {@link VariableResolver}
-     */
     public static ResolvableType forType(Type type, VariableResolver variableResolver) {
-        return forType(type, null, variableResolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ResolvableType} for the specified {@link Type} backed by a given {@link VariableResolver}.
-     *
-     * @param type the source type or {@code null}
-     * @param typeProvider the type provider or {@code null}
-     * @param variableResolver the variable resolver or {@code null}
-     * @return a {@link ResolvableType} for the specified {@link Type} and {@link VariableResolver}
-     */
     static ResolvableType forType(Type type, TypeProvider typeProvider, VariableResolver variableResolver) {
-        if (type == null && typeProvider != null) {
-            type = TypeWrapper.forTypeProvider(typeProvider);
-        }
-        if (type == null) {
-            return NONE;
-        }
-
-        // For simple Class references, build the wrapper right away -
-        // no expensive resolution necessary, so not worth caching...
-        if (type instanceof Class) {
-            return new ResolvableType(type, typeProvider, variableResolver, null);
-        }
-
-        return new ResolvableType(type, typeProvider, variableResolver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1122,7 +477,6 @@ public class ResolvableType implements Serializable {
          * @return the resolved variable, or {@code null} if not found
          */
         ResolvableType resolveVariable(TypeVariable<?> variable);
-
     }
 
     @SuppressWarnings("serial")
@@ -1130,14 +484,13 @@ public class ResolvableType implements Serializable {
 
         @Override
         public ResolvableType resolveVariable(TypeVariable<?> variable) {
-            return ResolvableType.this.resolveVariable(variable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object getSource() {
-            return ResolvableType.this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @SuppressWarnings("serial")
@@ -1154,19 +507,13 @@ public class ResolvableType implements Serializable {
 
         @Override
         public ResolvableType resolveVariable(TypeVariable<?> variable) {
-            for (int i = 0; i < this.variables.length; i++) {
-                if (TypeWrapper.unwrap(this.variables[i]).equals(TypeWrapper.unwrap(variable))) {
-                    return this.generics[i];
-                }
-            }
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object getSource() {
-            return this.generics;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static final class SyntheticParameterizedType implements ParameterizedType, Serializable {
@@ -1182,37 +529,28 @@ public class ResolvableType implements Serializable {
 
         @Override
         public Type getOwnerType() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Type getRawType() {
-            return this.rawType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Type[] getActualTypeArguments() {
-            return this.typeArguments;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object other) {
-            if (this == other) {
-                return true;
-            }
-            if (!(other instanceof ParameterizedType)) {
-                return false;
-            }
-            ParameterizedType otherType = (ParameterizedType) other;
-            return (otherType.getOwnerType() == null && this.rawType.equals(otherType.getRawType())
-                    && Arrays.equals(this.typeArguments, otherType.getActualTypeArguments()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return (this.rawType.hashCode() * 31 + Arrays.hashCode(this.typeArguments));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -1236,73 +574,33 @@ public class ResolvableType implements Serializable {
             this.bounds = bounds;
         }
 
-        /**
-         * Return {@code true} if this bounds is the same kind as the specified bounds.
-         */
         public boolean isSameKind(WildcardBounds bounds) {
-            return this.kind == bounds.kind;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Return {@code true} if this bounds is assignable to all the specified types.
-         *
-         * @param types the types to test against
-         * @return {@code true} if this bounds is assignable to all types
-         */
         public boolean isAssignableFrom(ResolvableType... types) {
-            for (ResolvableType bound : this.bounds) {
-                for (ResolvableType type : types) {
-                    if (!isAssignable(bound, type)) {
-                        return false;
-                    }
-                }
-            }
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private boolean isAssignable(ResolvableType source, ResolvableType from) {
             return (this.kind == Kind.UPPER ? source.isAssignableFrom(from) : from.isAssignableFrom(source));
         }
 
-        /**
-         * Return the underlying bounds.
-         */
         public ResolvableType[] getBounds() {
-            return this.bounds;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Get a {@link WildcardBounds} instance for the specified type, returning {@code null} if the specified type cannot be
-         * resolved to a {@link WildcardType}.
-         *
-         * @param type the source type
-         * @return a {@link WildcardBounds} instance or {@code null}
-         */
         public static WildcardBounds get(ResolvableType type) {
-            ResolvableType resolveToWildcard = type;
-            while (!(resolveToWildcard.getType() instanceof WildcardType)) {
-                if (resolveToWildcard == NONE) {
-                    return null;
-                }
-                resolveToWildcard = resolveToWildcard.resolveType();
-            }
-            WildcardType wildcardType = (WildcardType) resolveToWildcard.type;
-            Kind boundsType = (wildcardType.getLowerBounds().length > 0 ? Kind.LOWER : Kind.UPPER);
-            Type[] bounds = boundsType == Kind.UPPER ? wildcardType.getUpperBounds() : wildcardType.getLowerBounds();
-            ResolvableType[] resolvableBounds = new ResolvableType[bounds.length];
-            for (int i = 0; i < bounds.length; i++) {
-                resolvableBounds[i] = ResolvableType.forType(bounds[i], type.variableResolver);
-            }
-            return new WildcardBounds(boundsType, resolvableBounds);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * The various kinds of bounds.
          */
         enum Kind {
+
             UPPER, LOWER
         }
-
     }
 
     /**
@@ -1358,5 +656,4 @@ public class ResolvableType implements Serializable {
         }
         return false;
     }
-
 }

@@ -34,38 +34,16 @@ public class SynUpdateArgs<K, V> {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link SynUpdateArgs} setting {@literal SKIPINITIALSCAN}.
-         *
-         * @return new {@link SynUpdateArgs} with {@literal SKIPINITIALSCAN} set.
-         * @see SynUpdateArgs#skipInitialScan()
-         */
         public static <K, V> SynUpdateArgs<K, V> skipInitialScan() {
-            return new SynUpdateArgs<K, V>().skipInitialScan();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Skip the initial scan of all documents when updating the synonym group. Only documents that are indexed after the update
-     * are affected.
-     *
-     * @return {@code this} {@link SynUpdateArgs}.
-     */
     public SynUpdateArgs<K, V> skipInitialScan() {
-        this.skipInitialScan = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Builds the arguments and appends them to the {@link CommandArgs}.
-     *
-     * @param args the command arguments to append to.
-     */
     public void build(CommandArgs<K, V> args) {
-        if (skipInitialScan) {
-            args.add("SKIPINITIALSCAN");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

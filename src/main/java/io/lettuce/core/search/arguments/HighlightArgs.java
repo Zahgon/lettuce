@@ -4,12 +4,10 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search.arguments;
 
 import io.lettuce.core.protocol.CommandArgs;
 import io.lettuce.core.protocol.CommandKeyword;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -31,14 +29,8 @@ public class HighlightArgs<K, V> {
 
     private Optional<Tags<V>> tags = Optional.empty();
 
-    /**
-     * Used to build a new instance of the {@link HighlightArgs}.
-     *
-     * @return a {@link HighlightArgs.Builder} that provides the option to build up a new instance of the {@link SearchArgs}
-     * @param <K> the key type
-     */
     public static <K, V> HighlightArgs.Builder<K, V> builder() {
-        return new HighlightArgs.Builder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,61 +46,21 @@ public class HighlightArgs<K, V> {
 
         private final HighlightArgs<K, V> highlightArgs = new HighlightArgs<>();
 
-        /**
-         * Add a field to highlight. If no FIELDS directive is passed, then all returned fields are highlighted.
-         *
-         * @param field the field to summarize
-         * @return the instance of the current {@link HighlightArgs.Builder} for the purpose of method chaining
-         */
         public HighlightArgs.Builder<K, V> field(K field) {
-            highlightArgs.fields.add(field);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Tags to surround the matched terms with. If no TAGS are specified, a built-in tag pair is prepended and appended to
-         * each matched term.
-         *
-         * @param startTag the string is prepended to each matched term
-         * @param endTag the string is appended to each matched term
-         * @return the instance of the current {@link HighlightArgs.Builder} for the purpose of method chaining
-         */
         public HighlightArgs.Builder<K, V> tags(V startTag, V endTag) {
-            highlightArgs.tags = Optional.of(new Tags<>(startTag, endTag));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Build the {@link HighlightArgs}.
-         *
-         * @return the {@link HighlightArgs}
-         */
         public HighlightArgs<K, V> build() {
-            return highlightArgs;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Build a {@link CommandArgs} object that contains all the arguments.
-     *
-     * @param args the {@link CommandArgs} object
-     */
     public void build(CommandArgs<K, V> args) {
-        args.add(CommandKeyword.HIGHLIGHT);
-
-        if (!fields.isEmpty()) {
-            args.add(CommandKeyword.FIELDS);
-            args.add(fields.size());
-            args.addKeys(fields);
-        }
-
-        tags.ifPresent(tags -> {
-            args.add(CommandKeyword.TAGS);
-            args.addValue(tags.startTag);
-            args.addValue(tags.endTag);
-        });
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class Tags<V> {
@@ -121,7 +73,5 @@ public class HighlightArgs<K, V> {
             this.startTag = startTag;
             this.endTag = endTag;
         }
-
     }
-
 }

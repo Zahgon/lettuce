@@ -8,7 +8,6 @@ package io.lettuce.core.search.aggregateutils;
 
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.annotations.Experimental;
 
 /**
@@ -26,38 +25,36 @@ public class Scorers {
 
             @Override
             protected List<Object> getOwnArgs() {
-                return Collections.emptyList();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         };
     }
 
     public static Scorer tfidf() {
-        return simpleScorer("TFIDF");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Scorer tfidfDocNorm() {
-        return simpleScorer("TFIDF.DOCNORM");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Scorer bm25() {
-        return simpleScorer("BM25STD");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Scorer bm25Norm() {
-        return simpleScorer("BM25STD_NORM");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Scorer dismax() {
-        return simpleScorer("DISMAX");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Scorer docscore() {
-        return simpleScorer("DOCSCORE");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Scorer hamming() {
-        return simpleScorer("HAMMING");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

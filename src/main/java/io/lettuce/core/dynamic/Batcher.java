@@ -30,11 +30,7 @@ public interface Batcher {
      */
     BatchTasks batch(RedisCommand<Object, Object, Object> command, CommandBatching batching);
 
-    /**
-     * Force-flush the batch. Has no effect if the queue is empty.
-     */
     default BatchTasks flush() {
-        return BatchTasks.EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

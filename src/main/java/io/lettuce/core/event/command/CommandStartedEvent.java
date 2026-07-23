@@ -21,7 +21,6 @@ package io.lettuce.core.event.command;
 
 import java.time.Instant;
 import java.util.HashMap;
-
 import io.lettuce.core.protocol.RedisCommand;
 
 /**
@@ -39,11 +38,7 @@ public class CommandStartedEvent extends CommandBaseEvent {
         this.startedAt = startedAt;
     }
 
-    /**
-     * @return {@link Instant} when the command was started.
-     */
     public Instant getStartedAt() {
-        return Instant.ofEpochMilli(startedAt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

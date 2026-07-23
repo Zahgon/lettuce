@@ -1,7 +1,6 @@
 package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.KeyScanCursor;
 import io.lettuce.core.codec.RedisCodec;
 
@@ -20,7 +19,6 @@ public class KeyScanOutput<K, V> extends ScanOutput<K, V, KeyScanCursor<K>> {
 
     @Override
     protected void setOutput(ByteBuffer bytes) {
-        output.getKeys().add(bytes == null ? null : codec.decodeKey(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

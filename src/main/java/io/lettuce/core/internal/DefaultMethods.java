@@ -20,18 +20,8 @@ public class DefaultMethods {
 
     private static final MethodHandleLookup methodHandleLookup = MethodHandleLookup.getMethodHandleLookup();
 
-    /**
-     * Lookup a {@link MethodHandle} for a default {@link Method}.
-     *
-     * @param method must be a {@link Method#isDefault() default} {@link Method}.
-     * @return the {@link MethodHandle}.
-     */
     public static MethodHandle lookupMethodHandle(Method method) throws ReflectiveOperationException {
-
-        LettuceAssert.notNull(method, "Method must not be null");
-        LettuceAssert.isTrue(method.isDefault(), "Method is not a default method");
-
-        return methodHandleLookup.lookup(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,20 +39,15 @@ public class DefaultMethods {
 
             @Override
             MethodHandle lookup(Method method) throws ReflectiveOperationException {
-
-                Constructor<Lookup> constructor = this.constructor
-                        .orElseThrow(() -> new IllegalStateException("Could not obtain MethodHandles.lookup constructor"));
-
-                return constructor.newInstance(method.getDeclaringClass()).unreflectSpecial(method, method.getDeclaringClass());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             boolean isAvailable() {
-                return constructor.isPresent();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Encapsulated {@link MethodHandle} lookup working on Java 9.
          */
@@ -72,15 +57,10 @@ public class DefaultMethods {
 
             @Override
             MethodHandle lookup(Method method) throws ReflectiveOperationException {
-
-                MethodType methodType = MethodType.methodType(method.getReturnType(), method.getParameterTypes());
-
-                return getLookup(method.getDeclaringClass()).findSpecial(method.getDeclaringClass(), method.getName(),
-                        methodType, method.getDeclaringClass());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             private Method findBridgeMethod() {
-
                 try {
                     return MethodHandles.class.getDeclaredMethod("privateLookupIn", Class.class, Lookup.class);
                 } catch (ReflectiveOperationException e) {
@@ -89,9 +69,7 @@ public class DefaultMethods {
             }
 
             private Lookup getLookup(Class<?> declaringClass) {
-
                 Lookup lookup = MethodHandles.lookup();
-
                 if (privateLookupIn != null) {
                     try {
                         return (Lookup) privateLookupIn.invoke(null, declaringClass, lookup);
@@ -99,16 +77,15 @@ public class DefaultMethods {
                         return lookup;
                     }
                 }
-
                 return lookup;
             }
 
             @Override
             boolean isAvailable() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        };
+        }
+        ;
 
         /**
          * Lookup a {@link MethodHandle} given {@link Method} to look up.
@@ -124,40 +101,24 @@ public class DefaultMethods {
          */
         abstract boolean isAvailable();
 
-        /**
-         * Obtain the first available {@link MethodHandleLookup}.
-         *
-         * @return the {@link MethodHandleLookup}
-         * @throws IllegalStateException if no {@link MethodHandleLookup} is available.
-         */
         public static MethodHandleLookup getMethodHandleLookup() {
-
-            return Arrays.stream(MethodHandleLookup.values()).filter(MethodHandleLookup::isAvailable).findFirst()
-                    .orElseThrow(() -> new IllegalStateException("No MethodHandleLookup available!"));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static Optional<Constructor<Lookup>> getLookupConstructor() {
-
             try {
-
                 Constructor<Lookup> constructor = Lookup.class.getDeclaredConstructor(Class.class);
                 if (!constructor.isAccessible()) {
                     constructor.setAccessible(true);
                 }
-
                 return Optional.of(constructor);
-
             } catch (Exception ex) {
-
                 // this is the signal that we are on Java 9 (encapsulated) and can't use the accessible constructor approach.
                 if (ex.getClass().getName().equals("java.lang.reflect.InaccessibleObjectException")) {
                     return Optional.empty();
                 }
-
                 throw new IllegalStateException(ex);
             }
         }
-
     }
-
 }

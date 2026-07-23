@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
 import java.lang.reflect.*;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -21,116 +20,41 @@ import io.lettuce.core.internal.LettuceAssert;
  * {@link ParameterizedType}, {@link TypeVariable} or {@link WildcardType}. With the exception of {@link Class} (which is final)
  * calls to methods that return further {@link Type}s (for example {@link GenericArrayType#getGenericComponentType()}) will be
  * automatically wrapped.
- *
  */
 abstract class TypeWrapper {
 
-    private static final Class<?>[] SUPPORTED_SERIALIZABLE_TYPES = { GenericArrayType.class, ParameterizedType.class,
-            TypeVariable.class, WildcardType.class };
+    private static final Class<?>[] SUPPORTED_SERIALIZABLE_TYPES = { GenericArrayType.class, ParameterizedType.class, TypeVariable.class, WildcardType.class };
 
-    /**
-     * Return a {@link Serializable} variant of {@link Field#getGenericType()}.
-     */
     public static Type forField(Field field) {
-        LettuceAssert.notNull(field, "Field must not be null");
-        return forTypeProvider(new FieldTypeProvider(field));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link Serializable} variant of {@link MethodParameter#getGenericParameterType()}.
-     */
     public static Type forMethodParameter(MethodParameter methodParameter) {
-        return forTypeProvider(new MethodParameterTypeProvider(methodParameter));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link Serializable} variant of {@link Class#getGenericSuperclass()}.
-     */
     @SuppressWarnings("serial")
     public static Type forGenericSuperclass(final Class<?> type) {
-        return forTypeProvider(new DefaultTypeProvider() {
-
-            @Override
-            public Type getType() {
-                return type.getGenericSuperclass();
-            }
-
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link Serializable} variant of {@link Class#getGenericInterfaces()}.
-     */
     @SuppressWarnings("serial")
     public static Type[] forGenericInterfaces(final Class<?> type) {
-        Type[] result = new Type[type.getGenericInterfaces().length];
-        for (int i = 0; i < result.length; i++) {
-            final int index = i;
-            result[i] = forTypeProvider(new DefaultTypeProvider() {
-
-                @Override
-                public Type getType() {
-                    return type.getGenericInterfaces()[index];
-                }
-
-            });
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link Serializable} variant of {@link Class#getTypeParameters()}.
-     */
     @SuppressWarnings("serial")
     public static Type[] forTypeParameters(final Class<?> type) {
-        Type[] result = new Type[type.getTypeParameters().length];
-        for (int i = 0; i < result.length; i++) {
-            final int index = i;
-            result[i] = forTypeProvider(new DefaultTypeProvider() {
-
-                @Override
-                public Type getType() {
-                    return type.getTypeParameters()[index];
-                }
-
-            });
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Unwrap the given type, effectively returning the original non-serializable type.
-     *
-     * @param type the type to unwrap
-     * @return the original non-serializable type
-     */
     @SuppressWarnings("unchecked")
     public static <T extends Type> T unwrap(T type) {
-        Type unwrapped = type;
-        while (unwrapped instanceof SerializableTypeProxy) {
-            unwrapped = ((SerializableTypeProxy) type).getTypeProvider().getType();
-        }
-        return (T) unwrapped;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link Serializable} {@link Type} backed by a {@link TypeProvider} .
-     */
     static Type forTypeProvider(final TypeProvider provider) {
-        LettuceAssert.notNull(provider, "Provider must not be null");
-        if (provider.getType() instanceof Serializable || provider.getType() == null) {
-            return provider.getType();
-        }
-
-        for (Class<?> type : SUPPORTED_SERIALIZABLE_TYPES) {
-            if (type.isAssignableFrom(provider.getType().getClass())) {
-                ClassLoader classLoader = provider.getClass().getClassLoader();
-                Class<?>[] interfaces = new Class<?>[] { type, SerializableTypeProxy.class, Serializable.class };
-                InvocationHandler handler = new TypeProxyInvocationHandler(provider);
-                return (Type) Proxy.newProxyInstance(classLoader, interfaces, handler);
-            }
-        }
-        throw new IllegalArgumentException("Unsupported Type class: " + provider.getType().getClass().getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +66,6 @@ abstract class TypeWrapper {
          * Return the underlying type provider.
          */
         TypeProvider getTypeProvider();
-
     }
 
     /**
@@ -159,7 +82,6 @@ abstract class TypeWrapper {
          * Return the source of the type or {@code null}.
          */
         Object getSource();
-
     }
 
     /**
@@ -170,9 +92,8 @@ abstract class TypeWrapper {
 
         @Override
         public Object getSource() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -190,36 +111,8 @@ abstract class TypeWrapper {
 
         @Override
         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-            if (method.getName().equals("equals")) {
-                Object other = args[0];
-                // Unwrap proxies for speed
-                if (other instanceof Type) {
-                    other = unwrap((Type) other);
-                }
-                return this.provider.getType().equals(other);
-            } else if (method.getName().equals("hashCode")) {
-                return this.provider.getType().hashCode();
-            } else if (method.getName().equals("getTypeProvider")) {
-                return this.provider;
-            }
-
-            if (Type.class == method.getReturnType()) {
-                return forTypeProvider(new MethodInvokeTypeProvider(this.provider, method, -1));
-            } else if (Type[].class == method.getReturnType()) {
-                Type[] result = new Type[((Type[]) method.invoke(this.provider.getType(), args)).length];
-                for (int i = 0; i < result.length; i++) {
-                    result[i] = forTypeProvider(new MethodInvokeTypeProvider(this.provider, method, i));
-                }
-                return result;
-            }
-
-            try {
-                return method.invoke(this.provider.getType(), args);
-            } catch (InvocationTargetException ex) {
-                throw ex.getTargetException();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -242,12 +135,12 @@ abstract class TypeWrapper {
 
         @Override
         public Type getType() {
-            return this.field.getGenericType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object getSource() {
-            return this.field;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void readObject(ObjectInputStream inputStream) throws IOException, ClassNotFoundException {
@@ -258,7 +151,6 @@ abstract class TypeWrapper {
                 throw new IllegalStateException("Could not find original class structure", ex);
             }
         }
-
     }
 
     /**
@@ -292,29 +184,26 @@ abstract class TypeWrapper {
 
         @Override
         public Type getType() {
-            return this.methodParameter.getGenericParameterType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object getSource() {
-            return this.methodParameter;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void readObject(ObjectInputStream inputStream) throws IOException, ClassNotFoundException {
             inputStream.defaultReadObject();
             try {
                 if (this.methodName != null) {
-                    this.methodParameter = new MethodParameter(
-                            this.declaringClass.getDeclaredMethod(this.methodName, this.parameterTypes), this.parameterIndex);
+                    this.methodParameter = new MethodParameter(this.declaringClass.getDeclaredMethod(this.methodName, this.parameterTypes), this.parameterIndex);
                 } else {
-                    this.methodParameter = new MethodParameter(this.declaringClass.getDeclaredConstructor(this.parameterTypes),
-                            this.parameterIndex);
+                    this.methodParameter = new MethodParameter(this.declaringClass.getDeclaredConstructor(this.parameterTypes), this.parameterIndex);
                 }
             } catch (Throwable ex) {
                 throw new IllegalStateException("Could not find original class structure", ex);
             }
         }
-
     }
 
     /**
@@ -342,21 +231,12 @@ abstract class TypeWrapper {
 
         @Override
         public Type getType() {
-            Object result = this.result;
-            if (result == null) {
-                // Lazy invocation of the target method on the provided type
-                result = ReflectionUtils.invokeMethod(this.method, this.provider.getType());
-                // Cache the result for further calls to getType()
-                this.result = result;
-            }
-            return (result instanceof Type[] ? ((Type[]) result)[this.index] : (Type) result);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object getSource() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

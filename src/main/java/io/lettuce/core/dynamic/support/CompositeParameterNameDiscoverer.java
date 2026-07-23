@@ -24,28 +24,11 @@ public class CompositeParameterNameDiscoverer implements ParameterNameDiscoverer
 
     @Override
     public String[] getParameterNames(Method method) {
-
-        for (ParameterNameDiscoverer parameterNameDiscoverer : parameterNameDiscoverers) {
-            String[] parameterNames = parameterNameDiscoverer.getParameterNames(method);
-            if (parameterNames != null) {
-                return parameterNames;
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] getParameterNames(Constructor<?> ctor) {
-
-        for (ParameterNameDiscoverer parameterNameDiscoverer : parameterNameDiscoverers) {
-            String[] parameterNames = parameterNameDiscoverer.getParameterNames(ctor);
-            if (parameterNames != null) {
-                return parameterNames;
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

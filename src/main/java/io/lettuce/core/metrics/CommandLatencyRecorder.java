@@ -1,4 +1,3 @@
-
 /*
  * Copyright 2020-2024 the original author or authors.
  *
@@ -17,7 +16,6 @@
 package io.lettuce.core.metrics;
 
 import java.net.SocketAddress;
-
 import io.lettuce.core.protocol.ProtocolKeyword;
 import io.lettuce.core.protocol.RedisCommand;
 
@@ -31,43 +29,12 @@ import io.lettuce.core.protocol.RedisCommand;
 @FunctionalInterface
 public interface CommandLatencyRecorder {
 
-    /**
-     * Returns a disabled no-op {@link CommandLatencyRecorder}.
-     *
-     * @return a disabled {@link CommandLatencyRecorder}.
-     */
     static CommandLatencyRecorder disabled() {
-
-        return new CommandLatencyRecorder() {
-
-            @Override
-            public void recordCommandLatency(SocketAddress local, SocketAddress remote, ProtocolKeyword commandType,
-                    long firstResponseLatency, long completionLatency) {
-            }
-
-            @Override
-            public boolean isEnabled() {
-                return false;
-            }
-
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Record the command latency per {@code connectionPoint} and {@code commandType}.
-     *
-     * @param local the local address
-     * @param remote the remote address
-     * @param command the command
-     * @param firstResponseLatency latency value in {@link java.util.concurrent.TimeUnit#NANOSECONDS} from send to the first
-     *        response
-     * @param completionLatency latency value in {@link java.util.concurrent.TimeUnit#NANOSECONDS} from send to the command
-     *        completion
-     * @since 6.3
-     */
-    default void recordCommandLatency(SocketAddress local, SocketAddress remote, RedisCommand<?, ?, ?> command,
-            long firstResponseLatency, long completionLatency) {
-        recordCommandLatency(local, remote, command.getType(), firstResponseLatency, completionLatency);
+    default void recordCommandLatency(SocketAddress local, SocketAddress remote, RedisCommand<?, ?, ?> command, long firstResponseLatency, long completionLatency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,16 +48,9 @@ public interface CommandLatencyRecorder {
      * @param completionLatency latency value in {@link java.util.concurrent.TimeUnit#NANOSECONDS} from send to the command
      *        completion
      */
-    void recordCommandLatency(SocketAddress local, SocketAddress remote, ProtocolKeyword commandType, long firstResponseLatency,
-            long completionLatency);
+    void recordCommandLatency(SocketAddress local, SocketAddress remote, ProtocolKeyword commandType, long firstResponseLatency, long completionLatency);
 
-    /**
-     * Returns {@code true} if the metric collector is enabled.
-     *
-     * @return {@code true} if the metric collector is enabled
-     */
     default boolean isEnabled() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

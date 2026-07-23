@@ -29,63 +29,19 @@ public class RedisConnectionException extends RedisException {
         super(msg, cause);
     }
 
-    /**
-     * Create a new {@link RedisConnectionException} given {@link SocketAddress} and the {@link Throwable cause}.
-     *
-     * @param remoteAddress remote socket address.
-     * @param cause the nested exception.
-     * @return the {@link RedisConnectionException}.
-     * @since 4.4
-     */
     public static RedisConnectionException create(SocketAddress remoteAddress, Throwable cause) {
-        return create(remoteAddress == null ? null : remoteAddress.toString(), cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new {@link RedisConnectionException} given {@code remoteAddress} and the {@link Throwable cause}.
-     *
-     * @param remoteAddress remote address.
-     * @param cause the nested exception.
-     * @return the {@link RedisConnectionException}.
-     * @since 5.1
-     */
     public static RedisConnectionException create(String remoteAddress, Throwable cause) {
-
-        if (remoteAddress == null) {
-
-            if (cause instanceof RedisConnectionException) {
-                return new RedisConnectionException(cause.getMessage(), cause.getCause());
-            }
-
-            return new RedisConnectionException(null, cause);
-        }
-
-        return new RedisConnectionException(String.format("Unable to connect to %s", remoteAddress), cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new {@link RedisConnectionException} given {@link Throwable cause}.
-     *
-     * @param cause the exception.
-     * @return the {@link RedisConnectionException}.
-     * @since 5.1
-     */
     public static RedisConnectionException create(Throwable cause) {
-
-        if (cause instanceof RedisConnectionException) {
-            return new RedisConnectionException(cause.getMessage(), cause.getCause());
-        }
-
-        return new RedisConnectionException("Unable to connect", cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param error the error message.
-     * @return {@code true} if the {@code error} message indicates Redis protected mode.
-     * @since 5.0.1
-     */
     public static boolean isProtectedMode(String error) {
-        return error != null && error.startsWith("DENIED");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

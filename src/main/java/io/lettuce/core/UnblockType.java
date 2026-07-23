@@ -1,7 +1,6 @@
 package io.lettuce.core;
 
 import java.nio.charset.StandardCharsets;
-
 import io.lettuce.core.protocol.ProtocolKeyword;
 
 /**
@@ -22,7 +21,6 @@ public enum UnblockType implements ProtocolKeyword {
 
     @Override
     public byte[] getBytes() {
-        return bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

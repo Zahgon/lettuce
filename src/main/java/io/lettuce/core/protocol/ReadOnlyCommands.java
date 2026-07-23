@@ -22,7 +22,6 @@ package io.lettuce.core.protocol;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -44,47 +43,214 @@ public class ReadOnlyCommands {
         }
     }
 
-    /**
-     * @param protocolKeyword must not be {@code null}.
-     * @return {@code true} if {@link ProtocolKeyword} is a read-only command.
-     */
     public static boolean isReadOnlyCommand(ProtocolKeyword protocolKeyword) {
-        return READ_ONLY_COMMANDS.contains(protocolKeyword);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return an unmodifiable {@link Set} of {@link CommandType read-only} commands.
-     */
     public static Set<CommandType> getReadOnlyCommands() {
-        return Collections.unmodifiableSet(READ_ONLY_COMMANDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return a {@link ReadOnlyPredicate} to test against the underlying {@link #isReadOnlyCommand(ProtocolKeyword) known
-     * commands}.
-     *
-     * @return a {@link ReadOnlyPredicate} to test against the underlying {@link #isReadOnlyCommand(ProtocolKeyword) known
-     *         commands}.
-     */
     public static ReadOnlyPredicate asPredicate() {
-        return PREDICATE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     enum CommandName {
-        ARCOUNT, ARGET, ARGETRANGE, ARGREP, ARINFO, ARLASTITEMS, ARLEN, ARMGET, ARNEXT, AROP, ARSCAN, //
-        ASKING, BITCOUNT, BITPOS, CLIENT, COMMAND, DUMP, ECHO, EVAL_RO, EVALSHA_RO, EXISTS, FCALL_RO, //
-        GEODIST, GEOPOS, GEORADIUS_RO, GEORADIUSBYMEMBER_RO, GEOSEARCH, GEOHASH, GET, DIGEST, GETBIT, //
-        GETRANGE, HEXISTS, HGET, HGETALL, HKEYS, HLEN, HMGET, HRANDFIELD, HSCAN, HSTRLEN, //
-        HVALS, INFO, KEYS, LINDEX, LLEN, LPOS, LRANGE, SORT_RO, MGET, PFCOUNT, PTTL, //
-        RANDOMKEY, READWRITE, SCAN, SCARD, SCRIPT, //
-        SDIFF, SINTER, SISMEMBER, SMISMEMBER, SMEMBERS, SRANDMEMBER, SSCAN, STRLEN, //
-        SUNION, TIME, TTL, TYPE, //
-        XINFO, XLEN, XPENDING, XRANGE, XREVRANGE, XREAD, //
-        JSON_ARRINDEX, JSON_ARRLEN, JSON_GET, JSON_MGET, JSON_OBJKEYS, JSON_OBJLEN, JSON_STRLEN, JSON_TYPE, //
-        ZCARD, ZCOUNT, ZLEXCOUNT, ZRANGE, //
-        ZRANDMEMBER, ZRANGEBYLEX, ZRANGEBYSCORE, ZRANK, ZREVRANGE, ZREVRANGEBYLEX, ZREVRANGEBYSCORE, ZREVRANK, ZSCAN, ZSCORE,
+
+        //
+        ARCOUNT,
+        //
+        ARGET,
+        //
+        ARGETRANGE,
+        //
+        ARGREP,
+        //
+        ARINFO,
+        //
+        ARLASTITEMS,
+        //
+        ARLEN,
+        //
+        ARMGET,
+        //
+        ARNEXT,
+        //
+        AROP,
+        //
+        ARSCAN,
+        //
+        ASKING,
+        //
+        BITCOUNT,
+        //
+        BITPOS,
+        //
+        CLIENT,
+        //
+        COMMAND,
+        //
+        DUMP,
+        //
+        ECHO,
+        //
+        EVAL_RO,
+        //
+        EVALSHA_RO,
+        //
+        EXISTS,
+        //
+        FCALL_RO,
+        //
+        GEODIST,
+        //
+        GEOPOS,
+        //
+        GEORADIUS_RO,
+        //
+        GEORADIUSBYMEMBER_RO,
+        //
+        GEOSEARCH,
+        //
+        GEOHASH,
+        //
+        GET,
+        //
+        DIGEST,
+        //
+        GETBIT,
+        //
+        GETRANGE,
+        //
+        HEXISTS,
+        //
+        HGET,
+        //
+        HGETALL,
+        //
+        HKEYS,
+        //
+        HLEN,
+        //
+        HMGET,
+        //
+        HRANDFIELD,
+        //
+        HSCAN,
+        //
+        HSTRLEN,
+        //
+        HVALS,
+        //
+        INFO,
+        //
+        KEYS,
+        //
+        LINDEX,
+        //
+        LLEN,
+        //
+        LPOS,
+        //
+        LRANGE,
+        //
+        SORT_RO,
+        //
+        MGET,
+        //
+        PFCOUNT,
+        //
+        PTTL,
+        //
+        RANDOMKEY,
+        //
+        READWRITE,
+        //
+        SCAN,
+        //
+        SCARD,
+        //
+        SCRIPT,
+        //
+        SDIFF,
+        //
+        SINTER,
+        //
+        SISMEMBER,
+        //
+        SMISMEMBER,
+        //
+        SMEMBERS,
+        //
+        SRANDMEMBER,
+        //
+        SSCAN,
+        //
+        STRLEN,
+        //
+        SUNION,
+        //
+        TIME,
+        //
+        TTL,
+        //
+        TYPE,
+        //
+        XINFO,
+        //
+        XLEN,
+        //
+        XPENDING,
+        //
+        XRANGE,
+        //
+        XREVRANGE,
+        //
+        XREAD,
+        //
+        JSON_ARRINDEX,
+        //
+        JSON_ARRLEN,
+        //
+        JSON_GET,
+        //
+        JSON_MGET,
+        //
+        JSON_OBJKEYS,
+        //
+        JSON_OBJLEN,
+        //
+        JSON_STRLEN,
+        //
+        JSON_TYPE,
+        //
+        ZCARD,
+        //
+        ZCOUNT,
+        //
+        ZLEXCOUNT,
+        //
+        ZRANGE,
+        ZRANDMEMBER,
+        ZRANGEBYLEX,
+        ZRANGEBYSCORE,
+        ZRANK,
+        ZREVRANGE,
+        ZREVRANGEBYLEX,
+        ZREVRANGEBYSCORE,
+        ZREVRANK,
+        ZSCAN,
+        ZSCORE,
         // RediSearch (keyless read-only)
-        FT_AGGREGATE, FT_SEARCH, FT_HYBRID, FT_EXPLAIN, FT_SPELLCHECK, FT_TAGVALS, FT_SYNDUMP, FT_LIST, FT_DICTDUMP,
+        FT_AGGREGATE,
+        FT_SEARCH,
+        FT_HYBRID,
+        FT_EXPLAIN,
+        FT_SPELLCHECK,
+        FT_TAGVALS,
+        FT_SYNDUMP,
+        FT_LIST,
+        FT_DICTDUMP
     }
 
     /**
@@ -103,57 +269,16 @@ public class ReadOnlyCommands {
          */
         boolean isReadOnly(RedisCommand<?, ?, ?> command);
 
-        /**
-         * Returns a composed predicate that represents a short-circuiting logical AND of this predicate and another. When
-         * evaluating the composed predicate, if this predicate is {@code false}, then the {@code other} predicate is not
-         * evaluated.
-         *
-         * <p>
-         * Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this
-         * predicate throws an exception, the {@code other} predicate will not be evaluated.
-         *
-         * @param other a predicate that will be logically-ANDed with this predicate.
-         * @return a composed predicate that represents the short-circuiting logical AND of this predicate and the {@code other}
-         *         predicate.
-         * @throws IllegalArgumentException if other is {@code null}.
-         */
         default ReadOnlyPredicate and(ReadOnlyPredicate other) {
-
-            LettuceAssert.notNull(other, "Other ReadOnlyPredicate must not be null");
-
-            return (t) -> isReadOnly(t) && other.isReadOnly(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a predicate that represents the logical negation of this predicate.
-         *
-         * @return a predicate that represents the logical negation of this predicate.
-         */
         default ReadOnlyPredicate negate() {
-            return (t) -> !isReadOnly(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns a composed predicate that represents a short-circuiting logical OR of this predicate and another. When
-         * evaluating the composed predicate, if this predicate is {@code true}, then the {@code other} predicate is not
-         * evaluated.
-         *
-         * <p>
-         * Any exceptions thrown during evaluation of either predicate are relayed to the caller; if evaluation of this
-         * predicate throws an exception, the {@code other} predicate will not be evaluated.
-         *
-         * @param other a predicate that will be logically-ORed with this predicate.
-         * @return a composed predicate that represents the short-circuiting logical OR of this predicate and the {@code other}
-         *         predicate.
-         * @throws IllegalArgumentException if other is {@code null}.
-         */
         default ReadOnlyPredicate or(ReadOnlyPredicate other) {
-
-            LettuceAssert.notNull(other, "Other ReadOnlyPredicate must not be null");
-
-            return (t) -> isReadOnly(t) || other.isReadOnly(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -37,50 +37,31 @@ public class OutputType {
      * @param streaming {@code true} if the type descriptor concerns the {@link io.lettuce.core.output.StreamingOutput}
      */
     OutputType(Class<? extends CommandOutput> commandOutputClass, TypeInformation<?> typeInformation, boolean streaming) {
-
         LettuceAssert.notNull(commandOutputClass, "CommandOutput class must not be null");
         LettuceAssert.notNull(typeInformation, "TypeInformation must not be null");
-
         this.commandOutputClass = commandOutputClass;
         this.typeInformation = typeInformation;
         this.streaming = streaming;
     }
 
-    /**
-     * @return
-     */
     public TypeInformation<?> getTypeInformation() {
-        return typeInformation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return
-     */
     public boolean isStreaming() {
-        return streaming;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ResolvableType withCodec(RedisCodec<?, ?> codec) {
-        return ResolvableType.forClass(typeInformation.getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return
-     */
     public Class<?> getCommandOutputClass() {
-        return commandOutputClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [commandOutputClass=").append(commandOutputClass);
-        sb.append(", typeInformation=").append(typeInformation);
-        sb.append(", streaming=").append(streaming);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -19,7 +19,6 @@ class ClusterCommand<K, V, T> extends CommandWrapper<K, V, T> implements RedisCo
     private boolean completed;
 
     /**
-     *
      * @param command
      * @param retry
      * @param maxRedirections
@@ -32,89 +31,52 @@ class ClusterCommand<K, V, T> extends CommandWrapper<K, V, T> implements RedisCo
 
     @Override
     public void complete() {
-
-        if (isMoved() || isAsk()) {
-
-            boolean retryCommand = maxRedirections > redirections;
-            redirections++;
-
-            if (retryCommand) {
-                try {
-                    retry.write(this);
-                } catch (Exception e) {
-                    completeExceptionally(e);
-                }
-                return;
-            }
-        }
-        super.complete();
-        completed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMoved() {
-
-        if (getError() != null && getError().startsWith(CommandKeyword.MOVED.name())) {
-            return true;
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAsk() {
-
-        if (getError() != null && getError().startsWith(CommandKeyword.ASK.name())) {
-            return true;
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandArgs<K, V> getArgs() {
-        return command.getArgs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void encode(ByteBuf buf) {
-        command.encode(buf);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean completeExceptionally(Throwable ex) {
-        completed = true;
-        return super.completeExceptionally(ex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProtocolKeyword getType() {
-        return command.getType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCompleted() {
-        return completed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDone() {
-        return isCompleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getError() {
-        if (command.getOutput() != null) {
-            return command.getOutput().getError();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [command=").append(command);
-        sb.append(", redirections=").append(redirections);
-        sb.append(", maxRedirections=").append(maxRedirections);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

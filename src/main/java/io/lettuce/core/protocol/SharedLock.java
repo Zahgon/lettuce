@@ -5,7 +5,6 @@ import java.util.concurrent.atomic.AtomicLongFieldUpdater;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Supplier;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -31,96 +30,30 @@ import io.lettuce.core.internal.LettuceAssert;
  */
 class SharedLock {
 
-    private static final AtomicLongFieldUpdater<SharedLock> WRITERS = AtomicLongFieldUpdater.newUpdater(SharedLock.class,
-            "writers");
+    private static final AtomicLongFieldUpdater<SharedLock> WRITERS = AtomicLongFieldUpdater.newUpdater(SharedLock.class, "writers");
 
     private final Lock lock = new ReentrantLock();
 
-    private static final ThreadLocal<WeakHashMap<SharedLock, Integer>> THREAD_WRITERS = ThreadLocal
-            .withInitial(WeakHashMap::new);
+    private static final ThreadLocal<WeakHashMap<SharedLock, Integer>> THREAD_WRITERS = ThreadLocal.withInitial(WeakHashMap::new);
 
     private volatile long writers = 0;
 
     private volatile Thread exclusiveLockOwner;
 
-    /**
-     * Wait for stateLock and increment writers. Will wait if stateLock is locked and if writer counter is negative.
-     */
     void incrementWriters() {
-
-        if (exclusiveLockOwner == Thread.currentThread()) {
-            return;
-        }
-
-        lock.lock();
-        try {
-            for (;;) {
-
-                if (WRITERS.get(this) >= 0) {
-                    WRITERS.incrementAndGet(this);
-                    WeakHashMap<SharedLock, Integer> map = THREAD_WRITERS.get();
-                    map.merge(this, 1, Integer::sum);
-                    return;
-                }
-            }
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Decrement writers without any wait.
-     */
     void decrementWriters() {
-
-        if (exclusiveLockOwner == Thread.currentThread()) {
-            return;
-        }
-
-        WRITERS.decrementAndGet(this);
-        WeakHashMap<SharedLock, Integer> map = THREAD_WRITERS.get();
-        map.computeIfPresent(this, (lock, count) -> count <= 1 ? null : count - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Execute a {@link Runnable} guarded by an exclusive lock.
-     *
-     * @param runnable the runnable, must not be {@code null}.
-     */
     void doExclusive(Runnable runnable) {
-
-        LettuceAssert.notNull(runnable, "Runnable must not be null");
-
-        doExclusive(() -> {
-            runnable.run();
-            return null;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve a value produced by a {@link Supplier} guarded by an exclusive lock.
-     *
-     * @param supplier the {@link Supplier}, must not be {@code null}.
-     * @param <T> the return type
-     * @return the return value
-     */
     <T> T doExclusive(Supplier<T> supplier) {
-
-        LettuceAssert.notNull(supplier, "Supplier must not be null");
-
-        lock.lock();
-        try {
-
-            try {
-
-                lockWritersExclusive();
-                return supplier.get();
-            } finally {
-                unlockWritersExclusive();
-            }
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,16 +61,13 @@ class SharedLock {
      * methods using writers. Sets writers to a negative value to create a lock for {@link #incrementWriters()}.
      */
     private void lockWritersExclusive() {
-
         if (exclusiveLockOwner == Thread.currentThread()) {
             WRITERS.decrementAndGet(this);
             return;
         }
-
         lock.lock();
         try {
-            for (;;) {
-
+            for (; ; ) {
                 // allow reentrant exclusive lock by comparing writers count and threadWriters count
                 int threadWriterCount = getThreadWriterCount();
                 if (WRITERS.compareAndSet(this, threadWriterCount, -1)) {
@@ -154,10 +84,8 @@ class SharedLock {
      * Unlock writers.
      */
     private void unlockWritersExclusive() {
-
         if (exclusiveLockOwner == Thread.currentThread()) {
             int threadWriterCount = getThreadWriterCount();
-
             // check exclusive look not reentrant first
             if (WRITERS.compareAndSet(this, -1, threadWriterCount)) {
                 exclusiveLockOwner = null;
@@ -171,5 +99,4 @@ class SharedLock {
     private int getThreadWriterCount() {
         return THREAD_WRITERS.get().getOrDefault(this, 0);
     }
-
 }

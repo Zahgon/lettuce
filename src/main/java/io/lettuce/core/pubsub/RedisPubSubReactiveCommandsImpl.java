@@ -20,7 +20,6 @@
 package io.lettuce.core.pubsub;
 
 import java.util.Map;
-
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.FluxSink;
 import reactor.core.publisher.Mono;
@@ -40,8 +39,7 @@ import io.lettuce.core.pubsub.api.reactive.RedisPubSubReactiveCommands;
  * @author Ali Takavci
  * @since 5.0
  */
-public class RedisPubSubReactiveCommandsImpl<K, V> extends RedisReactiveCommandsImpl<K, V>
-        implements RedisPubSubReactiveCommands<K, V> {
+public class RedisPubSubReactiveCommandsImpl<K, V> extends RedisReactiveCommandsImpl<K, V> implements RedisPubSubReactiveCommands<K, V> {
 
     private final PubSubCommandBuilder<K, V> commandBuilder;
 
@@ -58,126 +56,87 @@ public class RedisPubSubReactiveCommandsImpl<K, V> extends RedisReactiveCommands
 
     @Override
     public Flux<PatternMessage<K, V>> observePatterns() {
-        return observePatterns(FluxSink.OverflowStrategy.BUFFER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Flux<PatternMessage<K, V>> observePatterns(FluxSink.OverflowStrategy overflowStrategy) {
-
-        return Flux.create(sink -> {
-
-            RedisPubSubAdapter<K, V> listener = new RedisPubSubAdapter<K, V>() {
-
-                @Override
-                public void message(K pattern, K channel, V message) {
-                    sink.next(new PatternMessage<>(pattern, channel, message));
-                }
-
-            };
-
-            StatefulRedisPubSubConnection<K, V> statefulConnection = getStatefulConnection();
-            statefulConnection.addListener(listener);
-
-            sink.onDispose(() -> {
-                statefulConnection.removeListener(listener);
-            });
-
-        }, overflowStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Flux<ChannelMessage<K, V>> observeChannels() {
-        return observeChannels(FluxSink.OverflowStrategy.BUFFER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Flux<ChannelMessage<K, V>> observeChannels(FluxSink.OverflowStrategy overflowStrategy) {
-
-        return Flux.create(sink -> {
-
-            RedisPubSubAdapter<K, V> listener = new RedisPubSubAdapter<K, V>() {
-
-                @Override
-                public void message(K channel, V message) {
-                    sink.next(new ChannelMessage<>(channel, message));
-                }
-
-            };
-
-            StatefulRedisPubSubConnection<K, V> statefulConnection = getStatefulConnection();
-            statefulConnection.addListener(listener);
-
-            sink.onDispose(() -> {
-                statefulConnection.removeListener(listener);
-            });
-
-        }, overflowStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Void> psubscribe(K... patterns) {
-        return createMono(() -> commandBuilder.psubscribe(patterns)).then();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Void> punsubscribe(K... patterns) {
-        return createFlux(() -> commandBuilder.punsubscribe(patterns)).then();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Void> subscribe(K... channels) {
-        return createFlux(() -> commandBuilder.subscribe(channels)).then();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Void> unsubscribe(K... channels) {
-        return createFlux(() -> commandBuilder.unsubscribe(channels)).then();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Long> publish(K channel, V message) {
-        return createMono(() -> commandBuilder.publish(channel, message));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Flux<K> pubsubChannels(K channel) {
-        return createDissolvingFlux(() -> commandBuilder.pubsubChannels(channel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Map<K, Long>> pubsubNumsub(K... channels) {
-        return createMono(() -> commandBuilder.pubsubNumsub(channels));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Flux<K> pubsubShardChannels(K channel) {
-        return createDissolvingFlux(() -> commandBuilder.pubsubShardChannels(channel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Map<K, Long>> pubsubShardNumsub(K... shardChannels) {
-        return createMono(() -> commandBuilder.pubsubShardNumsub(shardChannels));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Long> spublish(K shardChannel, V message) {
-        return createMono(() -> commandBuilder.spublish(shardChannel, message));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Void> ssubscribe(K... shardChannels) {
-        return createFlux(() -> commandBuilder.ssubscribe(shardChannels)).then();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Void> sunsubscribe(K... shardChannels) {
-        return createFlux(() -> commandBuilder.sunsubscribe(shardChannels)).then();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public StatefulRedisPubSubConnection<K, V> getStatefulConnection() {
-        return (StatefulRedisPubSubConnection<K, V>) super.getStatefulConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

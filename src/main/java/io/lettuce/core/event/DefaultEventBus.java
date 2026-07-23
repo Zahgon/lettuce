@@ -27,23 +27,11 @@ public class DefaultEventBus implements EventBus {
 
     @Override
     public Flux<Event> get() {
-        return bus.asFlux().onBackpressureDrop().publishOn(scheduler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void publish(Event event) {
-
-        recorder.record(event);
-
-        Sinks.EmitResult emitResult;
-
-        while ((emitResult = bus.tryEmitNext(event)) == Sinks.EmitResult.FAIL_NON_SERIALIZED) {
-            // busy-loop
-        }
-
-        if (emitResult != Sinks.EmitResult.FAIL_ZERO_SUBSCRIBER) {
-            emitResult.orThrow();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

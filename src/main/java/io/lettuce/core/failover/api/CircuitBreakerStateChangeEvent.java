@@ -27,54 +27,31 @@ public class CircuitBreakerStateChangeEvent {
      * @param previousState the previous state
      * @param newState the new state
      */
-    public CircuitBreakerStateChangeEvent(CircuitBreaker circuitBreaker, CircuitBreaker.State previousState,
-            CircuitBreaker.State newState) {
+    public CircuitBreakerStateChangeEvent(CircuitBreaker circuitBreaker, CircuitBreaker.State previousState, CircuitBreaker.State newState) {
         this.circuitBreaker = circuitBreaker;
         this.previousState = previousState;
         this.newState = newState;
         this.timestamp = System.currentTimeMillis();
     }
 
-    /**
-     * Get the circuit breaker instance that changed state.
-     *
-     * @return the circuit breaker instance
-     */
     public CircuitBreaker getCircuitBreaker() {
-        return circuitBreaker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the previous state before the transition.
-     *
-     * @return the previous state
-     */
     public CircuitBreaker.State getPreviousState() {
-        return previousState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the new state after the transition.
-     *
-     * @return the new state
-     */
     public CircuitBreaker.State getNewState() {
-        return newState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the timestamp when the state change occurred.
-     *
-     * @return the timestamp in milliseconds since epoch
-     */
     public long getTimestamp() {
-        return timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "CircuitBreakerStateChangeEvent{" + "previousState=" + previousState + ", newState=" + newState + ", timestamp="
-                + timestamp + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -21,7 +21,6 @@ package io.lettuce.core.masterreplica;
 
 import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
-
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.ReadFrom;
 import io.lettuce.core.RedisChannelWriter;
@@ -54,8 +53,7 @@ class MasterReplicaChannelWriter implements RedisChannelWriter {
 
     private boolean inTransaction;
 
-    MasterReplicaChannelWriter(MasterReplicaConnectionProvider<?, ?> masterReplicaConnectionProvider,
-            ClientResources clientResources, ClientOptions clientOptions) {
+    MasterReplicaChannelWriter(MasterReplicaConnectionProvider<?, ?> masterReplicaConnectionProvider, ClientResources clientResources, ClientOptions clientOptions) {
         this.masterReplicaConnectionProvider = masterReplicaConnectionProvider;
         this.clientResources = clientResources;
         this.clientOptions = clientOptions;
@@ -65,44 +63,15 @@ class MasterReplicaChannelWriter implements RedisChannelWriter {
     @Override
     @SuppressWarnings("unchecked")
     public <K, V, T> RedisCommand<K, V, T> write(RedisCommand<K, V, T> command) {
-
-        LettuceAssert.notNull(command, "Command must not be null");
-
-        if (closed) {
-            throw new RedisException("Connection is closed");
-        }
-
-        if (isStartTransaction(command.getType())) {
-            inTransaction = true;
-        }
-
-        ConnectionIntent connectionIntent = inTransaction ? ConnectionIntent.WRITE
-                : (readOnlyCommands.isReadOnly(command) ? ConnectionIntent.READ : ConnectionIntent.WRITE);
-        CompletableFuture<StatefulRedisConnection<K, V>> future = (CompletableFuture) masterReplicaConnectionProvider
-                .getConnectionAsync(connectionIntent);
-
-        if (isEndTransaction(command.getType())) {
-            inTransaction = false;
-        }
-
-        if (isSuccessfullyCompleted(future)) {
-            writeCommand(command, future.join(), null);
-        } else {
-            future.whenComplete((c, t) -> writeCommand(command, c, t));
-        }
-
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
-    private static <K, V> void writeCommand(RedisCommand<K, V, ?> command, StatefulRedisConnection<K, V> connection,
-            Throwable throwable) {
-
+    private static <K, V> void writeCommand(RedisCommand<K, V, ?> command, StatefulRedisConnection<K, V> connection, Throwable throwable) {
         if (throwable != null) {
             command.completeExceptionally(throwable);
             return;
         }
-
         try {
             connection.dispatch(command);
         } catch (Exception e) {
@@ -113,52 +82,15 @@ class MasterReplicaChannelWriter implements RedisChannelWriter {
     @Override
     @SuppressWarnings("unchecked")
     public <K, V> Collection<RedisCommand<K, V, ?>> write(Collection<? extends RedisCommand<K, V, ?>> commands) {
-
-        LettuceAssert.notNull(commands, "Commands must not be null");
-
-        if (closed) {
-            throw new RedisException("Connection is closed");
-        }
-
-        for (RedisCommand<K, V, ?> command : commands) {
-            if (isStartTransaction(command.getType())) {
-                inTransaction = true;
-                break;
-            }
-        }
-
-        // TODO: Retain order or retain ConnectionIntent preference?
-        // Currently: Retain order
-        ConnectionIntent connectionIntent = inTransaction ? ConnectionIntent.WRITE : getIntent(commands);
-
-        CompletableFuture<StatefulRedisConnection<K, V>> future = (CompletableFuture) masterReplicaConnectionProvider
-                .getConnectionAsync(connectionIntent);
-
-        for (RedisCommand<K, V, ?> command : commands) {
-            if (isEndTransaction(command.getType())) {
-                inTransaction = false;
-                break;
-            }
-        }
-
-        if (isSuccessfullyCompleted(future)) {
-            writeCommands(commands, future.join(), null);
-        } else {
-            future.whenComplete((c, t) -> writeCommands(commands, c, t));
-        }
-
-        return (Collection) commands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
-    private static <K, V> void writeCommands(Collection<? extends RedisCommand<K, V, ?>> commands,
-            StatefulRedisConnection<K, V> connection, Throwable throwable) {
-
+    private static <K, V> void writeCommands(Collection<? extends RedisCommand<K, V, ?>> commands, StatefulRedisConnection<K, V> connection, Throwable throwable) {
         if (throwable != null) {
             commands.forEach(c -> c.completeExceptionally(throwable));
             return;
         }
-
         try {
             connection.dispatch(commands);
         } catch (Exception e) {
@@ -166,99 +98,50 @@ class MasterReplicaChannelWriter implements RedisChannelWriter {
         }
     }
 
-    /**
-     * Optimization: Determine command intents and optimize for bulk execution preferring one node.
-     * <p>
-     * If there is only one ConnectionIntent, then we take the ConnectionIntent derived from the commands. If there is more than
-     * one ConnectionIntent, then use {@link ConnectionIntent#WRITE}.
-     *
-     * @param commands {@link Collection} of {@link RedisCommand commands}.
-     * @return the ConnectionIntent.
-     */
     ConnectionIntent getIntent(Collection<? extends RedisCommand<?, ?, ?>> commands) {
-
-        if (commands.isEmpty()) {
-            return ConnectionIntent.WRITE;
-        }
-
-        for (RedisCommand<?, ?, ?> command : commands) {
-
-            if (!readOnlyCommands.isReadOnly(command)) {
-                return ConnectionIntent.WRITE;
-            }
-        }
-
-        return ConnectionIntent.READ;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        closeAsync().join();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Void> closeAsync() {
-
-        if (closed) {
-            return CompletableFuture.completedFuture(null);
-        }
-
-        closed = true;
-
-        CompletableFuture<Void> future = null;
-
-        if (masterReplicaConnectionProvider != null) {
-            future = masterReplicaConnectionProvider.closeAsync();
-            masterReplicaConnectionProvider = null;
-        }
-
-        if (future == null) {
-            future = CompletableFuture.completedFuture(null);
-        }
-
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     MasterReplicaConnectionProvider<?, ?> getUpstreamReplicaConnectionProvider() {
-        return masterReplicaConnectionProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setConnectionFacade(ConnectionFacade connection) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClientResources getClientResources() {
-        return clientResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAutoFlushCommands(boolean autoFlush) {
-        masterReplicaConnectionProvider.setAutoFlushCommands(autoFlush);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void flushCommands() {
-        masterReplicaConnectionProvider.flushCommands();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set from which nodes data is read. The setting is used as default for read operations on this connection. See the
-     * documentation for {@link ReadFrom} for more information.
-     *
-     * @param readFrom the read from setting, must not be {@code null}
-     */
     public void setReadFrom(ReadFrom readFrom) {
-        masterReplicaConnectionProvider.setReadFrom(readFrom);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the {@link ReadFrom} setting for this connection. Defaults to {@link ReadFrom#UPSTREAM} if not set.
-     *
-     * @return the read from setting
-     */
     public ReadFrom getReadFrom() {
-        return masterReplicaConnectionProvider.getReadFrom();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isSuccessfullyCompleted(CompletableFuture<?> connectFuture) {
@@ -272,5 +155,4 @@ class MasterReplicaChannelWriter implements RedisChannelWriter {
     private boolean isEndTransaction(ProtocolKeyword command) {
         return command.toString().equals("EXEC") || command.toString().equals("DISCARD");
     }
-
 }

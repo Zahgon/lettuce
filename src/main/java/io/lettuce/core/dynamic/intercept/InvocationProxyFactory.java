@@ -4,7 +4,6 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.List;
-
 import io.lettuce.core.internal.AbstractInvocationHandler;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -29,46 +28,17 @@ public class InvocationProxyFactory {
 
     private final List<Class<?>> interfaces = new ArrayList<>();
 
-    /**
-     * Create a proxy instance give a {@link ClassLoader}.
-     *
-     * @param classLoader must not be {@code null}.
-     * @param <T> inferred result type.
-     * @return the invocation proxy instance.
-     */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public <T> T createProxy(ClassLoader classLoader) {
-
-        LettuceAssert.notNull(classLoader, "ClassLoader must not be null");
-
-        Class<?>[] interfaces = this.interfaces.toArray(new Class[0]);
-
-        return (T) Proxy.newProxyInstance(classLoader, interfaces, new InterceptorChainInvocationHandler(interceptors));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a interface type that should be implemented by the resulting invocation proxy.
-     *
-     * @param ifc must not be {@code null} and must be an interface type.
-     */
     public void addInterface(Class<?> ifc) {
-
-        LettuceAssert.notNull(ifc, "Interface type must not be null");
-        LettuceAssert.isTrue(ifc.isInterface(), "Type must be an interface");
-
-        this.interfaces.add(ifc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a {@link MethodInterceptor} to the interceptor chain.
-     *
-     * @param interceptor notNull
-     */
     public void addInterceptor(MethodInterceptor interceptor) {
-
-        LettuceAssert.notNull(interceptor, "MethodInterceptor must not be null");
-
-        this.interceptors.add(interceptor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,9 +54,7 @@ public class InvocationProxyFactory {
 
         @Override
         protected Object handleInvocation(Object proxy, Method method, Object[] args) throws Throwable {
-            return context.invoke(proxy, method, args);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

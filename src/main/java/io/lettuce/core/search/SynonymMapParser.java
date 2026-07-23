@@ -11,14 +11,13 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.output.ComplexData;
 import io.lettuce.core.output.ComplexDataParser;
 
 /**
  * Parser for FT.SYNDUMP command results that handles both RESP2 and RESP3 protocol responses.
- * 
+ *
  * <p>
  * This parser automatically detects the Redis protocol version and switches between RESP2 and RESP3 parsing strategies.
  * </p>
@@ -41,24 +40,9 @@ public class SynonymMapParser<K, V> implements ComplexDataParser<Map<V, List<V>>
         this.codec = codec;
     }
 
-    /**
-     * Parse the FT.SYNDUMP response data, automatically detecting RESP2 vs RESP3 format.
-     *
-     * @param data the response data from Redis
-     * @return a map where keys are terms and values are lists of synonyms for each term
-     */
     @Override
     public Map<V, List<V>> parse(ComplexData data) {
-
-        if (data == null) {
-            return new LinkedHashMap<>();
-        }
-
-        if (data.isList()) {
-            return parseResp2(data);
-        }
-
-        return parseResp3(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,26 +51,21 @@ public class SynonymMapParser<K, V> implements ComplexDataParser<Map<V, List<V>>
     private Map<V, List<V>> parseResp2(ComplexData data) {
         List<Object> synonymArray = data.getDynamicList();
         Map<V, List<V>> synonymMap = new LinkedHashMap<>();
-
         // RESP2: Parse alternating key-value pairs
         // Structure: [term1, [synonym1, synonym2], term2, [synonym3, synonym4], ...]
-        for (int i = 0; i < synonymArray.size();) {
+        for (int i = 0; i < synonymArray.size(); ) {
             if (i + 2 > synonymArray.size()) {
-                break; // Incomplete pair, skip
+                // Incomplete pair, skip
+                break;
             }
-
             // Decode the term (key)
             V term = codec.decodeValue((ByteBuffer) synonymArray.get(i++));
-
             // Decode the synonyms (value - should be a list)
             ComplexData synonymsData = (ComplexData) synonymArray.get(i++);
             List<Object> synonims = synonymsData.getDynamicList();
-
-            List<V> decodedSynonyms = synonims.stream().map(synonym -> codec.decodeValue((ByteBuffer) synonym))
-                    .collect(Collectors.toList());
+            List<V> decodedSynonyms = synonims.stream().map(synonym -> codec.decodeValue((ByteBuffer) synonym)).collect(Collectors.toList());
             synonymMap.put(term, decodedSynonyms);
         }
-
         return synonymMap;
     }
 
@@ -96,24 +75,17 @@ public class SynonymMapParser<K, V> implements ComplexDataParser<Map<V, List<V>>
     private Map<V, List<V>> parseResp3(ComplexData data) {
         Map<Object, Object> synonymMapRaw = data.getDynamicMap();
         Map<V, List<V>> synonymMap = new LinkedHashMap<>();
-
         // RESP3: Parse native map structure
         // Structure: {term1: [synonym1, synonym2], term2: [synonym3, synonym4], ...}
         for (Map.Entry<Object, Object> entry : synonymMapRaw.entrySet()) {
             // Decode the term (key)
             V term = codec.decodeValue((ByteBuffer) entry.getKey());
-
             // Decode the synonyms (value - should be a list)
             Object synonymsData = entry.getValue();
-
             List<Object> synonymsList = ((ComplexData) synonymsData).getDynamicList();
-            List<V> synonyms = synonymsList.stream().map(synonym -> codec.decodeValue((ByteBuffer) synonym))
-                    .collect(Collectors.toList());
-
+            List<V> synonyms = synonymsList.stream().map(synonym -> codec.decodeValue((ByteBuffer) synonym)).collect(Collectors.toList());
             synonymMap.put(term, synonyms);
         }
-
         return synonymMap;
     }
-
 }

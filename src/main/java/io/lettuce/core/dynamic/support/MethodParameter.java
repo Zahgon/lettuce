@@ -4,7 +4,6 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.*;
 import java.util.HashMap;
 import java.util.Map;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -21,7 +20,9 @@ public class MethodParameter {
 
     private int nestingLevel = 1;
 
-    /** Map from Integer level to Integer type index */
+    /**
+     * Map from Integer level to Integer type index
+     */
     Map<Integer, Integer> typeIndexesPerLevel;
 
     private volatile Class<?> containingClass;
@@ -57,9 +58,7 @@ public class MethodParameter {
      *        the nested List, whereas 2 would indicate the element of the nested List)
      */
     public MethodParameter(Method method, int parameterIndex, int nestingLevel) {
-
         LettuceAssert.notNull(method, "Method must not be null");
-
         this.method = method;
         this.parameterIndex = parameterIndex;
         this.nestingLevel = nestingLevel;
@@ -113,131 +112,52 @@ public class MethodParameter {
         this.parameterName = original.parameterName;
     }
 
-    /**
-     * Return the wrapped Method, if any.
-     * <p>
-     * Note: Either Method or Constructor is available.
-     *
-     * @return the Method, or {@code null} if none
-     */
     public Method getMethod() {
-        return this.method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the wrapped Constructor, if any.
-     * <p>
-     * Note: Either Method or Constructor is available.
-     *
-     * @return the Constructor, or {@code null} if none
-     */
     public Constructor<?> getConstructor() {
-        return this.constructor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the wrapped member.
-     *
-     * @return the Method or Constructor as Member
-     */
     public Member getMember() {
-        // NOTE: no ternary expression to retain JDK <8 compatibility even when using
-        // the JDK 8 compiler (potentially selecting java.lang.reflect.Executable
-        // as common type, with that new base class not available on older JDKs)
-        if (this.method != null) {
-            return this.method;
-        } else {
-            return this.constructor;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the wrapped annotated element.
-     *
-     * @return the Method or Constructor as AnnotatedElement
-     */
     public AnnotatedElement getAnnotatedElement() {
-        // NOTE: no ternary expression to retain JDK <8 compatibility even when using
-        // the JDK 8 compiler (potentially selecting java.lang.reflect.Executable
-        // as common type, with that new base class not available on older JDKs)
-        if (this.method != null) {
-            return this.method;
-        } else {
-            return this.constructor;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the class that declares the underlying Method or Constructor.
-     */
     public Class<?> getDeclaringClass() {
-        return getMember().getDeclaringClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the index of the method/constructor parameter.
-     *
-     * @return the parameter index (-1 in case of the return type)
-     */
     public int getParameterIndex() {
-        return this.parameterIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Increase this parameter's nesting level.
-     *
-     * @see #getNestingLevel()
-     */
     public void increaseNestingLevel() {
-        this.nestingLevel++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Decrease this parameter's nesting level.
-     *
-     * @see #getNestingLevel()
-     */
     public void decreaseNestingLevel() {
-        getTypeIndexesPerLevel().remove(this.nestingLevel);
-        this.nestingLevel--;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the nesting level of the target type (typically 1; e.g. in case of a List of Lists, 1 would indicate the nested
-     * List, whereas 2 would indicate the element of the nested List).
-     */
     public int getNestingLevel() {
-        return this.nestingLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the type index for the current nesting level.
-     *
-     * @param typeIndex the corresponding type index (or {@code null} for the default type index)
-     * @see #getNestingLevel()
-     */
     public void setTypeIndexForCurrentLevel(int typeIndex) {
-        getTypeIndexesPerLevel().put(this.nestingLevel, typeIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the type index for the current nesting level.
-     *
-     * @return the corresponding type index, or {@code null} if none specified (indicating the default type index)
-     * @see #getNestingLevel()
-     */
     public Integer getTypeIndexForCurrentLevel() {
-        return getTypeIndexForLevel(this.nestingLevel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the type index for the specified nesting level.
-     *
-     * @param nestingLevel the nesting level to check
-     * @return the corresponding type index, or {@code null} if none specified (indicating the default type index)
-     */
     public Integer getTypeIndexForLevel(int nestingLevel) {
-        return getTypeIndexesPerLevel().get(nestingLevel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,262 +170,86 @@ public class MethodParameter {
         return this.typeIndexesPerLevel;
     }
 
-    /**
-     * Set a containing class to resolve the parameter type against.
-     */
     void setContainingClass(Class<?> containingClass) {
-        this.containingClass = containingClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getContainingClass() {
-        return (this.containingClass != null ? this.containingClass : getDeclaringClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set a resolved (generic) parameter type.
-     */
     void setParameterType(Class<?> parameterType) {
-        this.parameterType = parameterType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the type of the method/constructor parameter.
-     *
-     * @return the parameter type (never {@code null})
-     */
     public Class<?> getParameterType() {
-        if (this.parameterType == null) {
-            if (this.parameterIndex < 0) {
-                this.parameterType = (this.method != null ? this.method.getReturnType() : null);
-            } else {
-                this.parameterType = (this.method != null ? this.method.getParameterTypes()[this.parameterIndex]
-                        : this.constructor.getParameterTypes()[this.parameterIndex]);
-            }
-        }
-        return this.parameterType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the generic type of the method/constructor parameter.
-     *
-     * @return the parameter type (never {@code null})
-     */
     public Type getGenericParameterType() {
-        if (this.genericParameterType == null) {
-            if (this.parameterIndex < 0) {
-                this.genericParameterType = (this.method != null ? this.method.getGenericReturnType() : null);
-            } else {
-                this.genericParameterType = (this.method != null ? this.method.getGenericParameterTypes()[this.parameterIndex]
-                        : this.constructor.getGenericParameterTypes()[this.parameterIndex]);
-            }
-        }
-        return this.genericParameterType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the nested type of the method/constructor parameter.
-     *
-     * @return the parameter type (never {@code null})
-     * @see #getNestingLevel()
-     */
     public Class<?> getNestedParameterType() {
-        if (this.nestingLevel > 1) {
-            Type type = getGenericParameterType();
-            for (int i = 2; i <= this.nestingLevel; i++) {
-                if (type instanceof ParameterizedType) {
-                    Type[] args = ((ParameterizedType) type).getActualTypeArguments();
-                    Integer index = getTypeIndexForLevel(i);
-                    type = args[index != null ? index : args.length - 1];
-                }
-            }
-            if (type instanceof Class) {
-                return (Class<?>) type;
-            } else if (type instanceof ParameterizedType) {
-                Type arg = ((ParameterizedType) type).getRawType();
-                if (arg instanceof Class) {
-                    return (Class<?>) arg;
-                }
-            }
-            return Object.class;
-        } else {
-            return getParameterType();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the nested generic type of the method/constructor parameter.
-     *
-     * @return the parameter type (never {@code null})
-     * @see #getNestingLevel()
-     */
     public Type getNestedGenericParameterType() {
-        if (this.nestingLevel > 1) {
-            Type type = getGenericParameterType();
-            for (int i = 2; i <= this.nestingLevel; i++) {
-                if (type instanceof ParameterizedType) {
-                    Type[] args = ((ParameterizedType) type).getActualTypeArguments();
-                    Integer index = getTypeIndexForLevel(i);
-                    type = args[index != null ? index : args.length - 1];
-                }
-            }
-            return type;
-        } else {
-            return getGenericParameterType();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the annotations associated with the target method/constructor itself.
-     */
     public Annotation[] getMethodAnnotations() {
-        return adaptAnnotationArray(getAnnotatedElement().getAnnotations());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the method/constructor annotation of the given type, if available.
-     *
-     * @param annotationType the annotation type to look for
-     * @return the annotation object, or {@code null} if not found
-     */
     public <A extends Annotation> A getMethodAnnotation(Class<A> annotationType) {
-        return adaptAnnotation(getAnnotatedElement().getAnnotation(annotationType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the annotations associated with the specific method/constructor parameter.
-     */
     public Annotation[] getParameterAnnotations() {
-        if (this.parameterAnnotations == null) {
-            Annotation[][] annotationArray = (this.method != null ? this.method.getParameterAnnotations()
-                    : this.constructor.getParameterAnnotations());
-            if (this.parameterIndex >= 0 && this.parameterIndex < annotationArray.length) {
-                this.parameterAnnotations = adaptAnnotationArray(annotationArray[this.parameterIndex]);
-            } else {
-                this.parameterAnnotations = new Annotation[0];
-            }
-        }
-        return this.parameterAnnotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the parameter annotation of the given type, if available.
-     *
-     * @param annotationType the annotation type to look for
-     * @return the annotation object, or {@code null} if not found
-     */
     @SuppressWarnings("unchecked")
     public <T extends Annotation> T getParameterAnnotation(Class<T> annotationType) {
-        Annotation[] anns = getParameterAnnotations();
-        for (Annotation ann : anns) {
-            if (annotationType.isInstance(ann)) {
-                return (T) ann;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return true if the parameter has at least one annotation, false if it has none.
-     */
     public boolean hasParameterAnnotations() {
-        return (getParameterAnnotations().length != 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return true if the parameter has the given annotation type, and false if it doesn't.
-     */
     public <T extends Annotation> boolean hasParameterAnnotation(Class<T> annotationType) {
-        return (getParameterAnnotation(annotationType) != null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Initialize parameter name discovery for this method parameter.
-     * <p>
-     * This method does not actually try to retrieve the parameter name at this point; it just allows discovery to happen when
-     * the application calls {@link #getParameterName()} (if ever).
-     */
     public void initParameterNameDiscovery(ParameterNameDiscoverer parameterNameDiscoverer) {
-        this.parameterNameDiscoverer = parameterNameDiscoverer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the name of the method/constructor parameter.
-     *
-     * @return the parameter name (may be {@code null} if no parameter name metadata is contained in the class file or no
-     *         {@link #initParameterNameDiscovery ParameterNameDiscoverer} has been set to begin with)
-     */
     public String getParameterName() {
-        ParameterNameDiscoverer discoverer = this.parameterNameDiscoverer;
-        if (discoverer != null) {
-            String[] parameterNames = (this.method != null ? discoverer.getParameterNames(this.method)
-                    : discoverer.getParameterNames(this.constructor));
-            if (parameterNames != null) {
-                this.parameterName = parameterNames[this.parameterIndex];
-            }
-            this.parameterNameDiscoverer = null;
-        }
-        return this.parameterName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * A template method to post-process a given annotation instance before returning it to the caller.
-     * <p>
-     * The default implementation simply returns the given annotation as-is.
-     *
-     * @param annotation the annotation about to be returned
-     * @return the post-processed annotation (or simply the original one)
-     */
     protected <A extends Annotation> A adaptAnnotation(A annotation) {
-        return annotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * A template method to post-process a given annotation array before returning it to the caller.
-     * <p>
-     * The default implementation simply returns the given annotation array as-is.
-     *
-     * @param annotations the annotation array about to be returned
-     * @return the post-processed annotation array (or simply the original one)
-     */
     protected Annotation[] adaptAnnotationArray(Annotation[] annotations) {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) {
-            return true;
-        }
-        if (!(other instanceof MethodParameter)) {
-            return false;
-        }
-        MethodParameter otherParam = (MethodParameter) other;
-        return (this.parameterIndex == otherParam.parameterIndex && getMember().equals(otherParam.getMember()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return (getMember().hashCode() * 31 + this.parameterIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new MethodParameter for the given method or constructor.
-     * <p>
-     * This is a convenience constructor for scenarios where a Method or Constructor reference is treated in a generic fashion.
-     *
-     * @param methodOrConstructor the Method or Constructor to specify a parameter for
-     * @param parameterIndex the index of the parameter
-     * @return the corresponding MethodParameter instance
-     */
     public static MethodParameter forMethodOrConstructor(Object methodOrConstructor, int parameterIndex) {
-        if (methodOrConstructor instanceof Method) {
-            return new MethodParameter((Method) methodOrConstructor, parameterIndex);
-        } else if (methodOrConstructor instanceof Constructor) {
-            return new MethodParameter((Constructor<?>) methodOrConstructor, parameterIndex);
-        } else {
-            throw new IllegalArgumentException(
-                    "Given object [" + methodOrConstructor + "] is neither a Method nor a Constructor");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

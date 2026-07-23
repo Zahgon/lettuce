@@ -8,12 +8,10 @@ package io.lettuce.core.search;
 
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.search.AggregationReply.Cursor;
-
 import io.lettuce.core.output.ComplexData;
 import io.lettuce.core.output.ComplexDataParser;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import java.util.List;
 
 /**
@@ -44,59 +42,8 @@ public class AggregateReplyParser<K, V> implements ComplexDataParser<Aggregation
         this.withCursor = withCursor;
     }
 
-    /**
-     * Parses the complex data from FT.AGGREGATE command into a list of SearchReply objects.
-     * <p>
-     * The method expects the data to be an array where each element is itself a complex data structure that can be parsed by
-     * {@link SearchReplyParser}. If the input data is null, empty, or cannot be converted to a list, an empty list is returned.
-     *
-     * @param data the complex data from the FT.AGGREGATE command response
-     * @return a list of SearchReply objects, one for each aggregation result
-     */
     @Override
     public AggregationReply<K, V> parse(ComplexData data) {
-        AggregationReply<K, V> reply = new AggregationReply<>();
-
-        if (data == null) {
-            return reply;
-        }
-
-        try {
-            if (!withCursor) {
-                SearchReply<K, V> searchReply = searchReplyParser.parse(data);
-                reply.addSearchReply(searchReply);
-                return reply;
-            }
-
-            List<Object> aggregateResults = data.getDynamicList();
-            if (aggregateResults == null || aggregateResults.isEmpty()) {
-                return reply;
-            }
-
-            boolean replyRead = false;
-
-            for (Object aggregateResult : aggregateResults) {
-                if (aggregateResult instanceof Number) {
-                    if (replyRead) {
-                        long id = ((Number) aggregateResult).longValue();
-                        reply.setCursor(Cursor.of(id, null));
-                    } else {
-                        reply.setGroupCount(((Number) aggregateResult).longValue());
-                    }
-                } else if (aggregateResult instanceof ComplexData) {
-                    // Each element should be a ComplexData that can be parsed by SearchReplyParser
-                    SearchReply<K, V> searchReply = searchReplyParser.parse((ComplexData) aggregateResult);
-                    reply.addSearchReply(searchReply);
-                    replyRead = true;
-                }
-            }
-
-            return reply;
-
-        } catch (Exception e) {
-            LOG.warn("Error while parsing the result returned from Redis", e);
-            return reply;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

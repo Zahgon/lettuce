@@ -8,7 +8,6 @@ package io.lettuce.core.output;
 
 import io.lettuce.core.vector.QuantizationType;
 import io.lettuce.core.vector.RawVector;
-
 import java.nio.ByteBuffer;
 import java.util.List;
 
@@ -47,42 +46,9 @@ public class RawVectorParser implements ComplexDataParser<RawVector> {
     private RawVectorParser() {
     }
 
-    /**
-     * Parse the output of the Redis VEMB command with the RAW option and convert it to a {@link RawVector} object.
-     * <p>
-     * The VEMB command with RAW option returns an array with the following elements:
-     * <ol>
-     * <li>The quantization type as a string</li>
-     * <li>A binary blob containing the raw vector data</li>
-     * <li>The L2 norm of the vector before normalization</li>
-     * <li>The quantization range (only for Q8 quantization)</li>
-     * </ol>
-     *
-     * @param dynamicData output of VEMB command with RAW option
-     * @return a {@link RawVector} instance containing the parsed information
-     * @throws IllegalArgumentException if the input data is null, empty, or has an invalid format
-     */
     @Override
     public RawVector parse(ComplexData dynamicData) {
-        List<Object> data = verifyStructure(dynamicData);
-
-        // Parse the quantization type
-        String quantTypeStr = data.get(0).toString();
-        QuantizationType quantType = parseQuantizationType(quantTypeStr);
-
-        // Parse the raw vector data
-        ByteBuffer vectorData = parseVectorData(data.get(1));
-
-        // Parse the L2 norm
-        Double beforeNormalization = parseDouble(data.get(2));
-
-        // Parse the quantization range (only for Q8)
-        Double quantizationRange = null;
-        if (quantType == QuantizationType.Q8 && data.size() > 3) {
-            quantizationRange = parseDouble(data.get(3));
-        }
-
-        return new RawVector(quantType, vectorData, beforeNormalization, quantizationRange);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,23 +62,19 @@ public class RawVectorParser implements ComplexDataParser<RawVector> {
         if (vembOutput == null) {
             throw new IllegalArgumentException("Failed while parsing VEMB RAW: vembOutput must not be null");
         }
-
         List<Object> data;
         try {
             data = vembOutput.getDynamicList();
         } catch (UnsupportedOperationException e) {
             throw new IllegalArgumentException("Failed while parsing VEMB RAW: vembOutput must be a list", e);
         }
-
         if (data == null || data.isEmpty()) {
             throw new IllegalArgumentException("Failed while parsing VEMB RAW: data must not be null or empty");
         }
-
         // VEMB RAW returns at least 3 elements: quantization type, vector data, and L2 norm
         if (data.size() < 3) {
             throw new IllegalArgumentException("Failed while parsing VEMB RAW: data must contain at least 3 elements");
         }
-
         return data;
     }
 
@@ -163,7 +125,7 @@ public class RawVectorParser implements ComplexDataParser<RawVector> {
      * @return the corresponding {@link QuantizationType} enum value, or null if the string does not match any known type
      */
     private QuantizationType parseQuantizationType(String quantTypeStr) {
-        switch (quantTypeStr.toLowerCase()) {
+        switch(quantTypeStr.toLowerCase()) {
             case INT8:
                 return QuantizationType.Q8;
             case FLOAT32:
@@ -174,5 +136,4 @@ public class RawVectorParser implements ComplexDataParser<RawVector> {
                 return null;
         }
     }
-
 }

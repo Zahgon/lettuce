@@ -21,7 +21,6 @@ package io.lettuce.core.output;
 
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -46,32 +45,26 @@ public class BooleanListOutput<K, V> extends CommandOutput<K, V, List<Boolean>> 
 
     @Override
     public void set(long integer) {
-        subscriber.onNext(output, (integer == 1) ? Boolean.TRUE : Boolean.FALSE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(boolean value) {
-        subscriber.onNext(output, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        if (!initialized) {
-            output = OutputFactory.newList(count);
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSubscriber(Subscriber<Boolean> subscriber) {
-        LettuceAssert.notNull(subscriber, "Subscriber must not be null");
-        this.subscriber = subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Subscriber<Boolean> getSubscriber() {
-        return subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

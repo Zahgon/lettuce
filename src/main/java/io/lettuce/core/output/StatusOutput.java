@@ -21,7 +21,6 @@ package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -41,7 +40,6 @@ public class StatusOutput<K, V> extends CommandOutput<K, V, String> {
 
     @Override
     public void set(ByteBuffer bytes) {
-        output = OK.equals(bytes) ? "OK" : decodeString(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -2,7 +2,6 @@ package io.lettuce.core.dynamic.support;
 
 import java.lang.reflect.*;
 import java.util.*;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -33,326 +32,110 @@ class TypeDiscoverer<S> implements TypeInformation<S> {
      * @param typeVariableMap must not be {@code null}.
      */
     protected TypeDiscoverer(Type type, Map<TypeVariable<?>, Type> typeVariableMap) {
-
         LettuceAssert.notNull(type, "Type must not be null");
         LettuceAssert.notNull(typeVariableMap, "TypeVariableMap must not be null");
-
         this.type = type;
         this.typeVariableMap = typeVariableMap;
         this.hashCode = 17 + (31 * type.hashCode()) + (31 * typeVariableMap.hashCode());
     }
 
-    /**
-     * Returns the type variable map.
-     *
-     * @return
-     */
     public Map<TypeVariable<?>, Type> getTypeVariableMap() {
-        return typeVariableMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates {@link TypeInformation} for the given {@link Type}.
-     *
-     * @param fieldType
-     * @return
-     */
     @SuppressWarnings({ "rawtypes", "unchecked", "deprecation" })
     protected TypeInformation<?> createInfo(Type fieldType) {
-
-        if (fieldType.equals(this.type)) {
-            return this;
-        }
-
-        if (fieldType instanceof Class) {
-            return new ClassTypeInformation((Class<?>) fieldType);
-        }
-
-        Class<S> resolveType = resolveClass(fieldType);
-        Map<TypeVariable, Type> variableMap = new HashMap<TypeVariable, Type>();
-        variableMap.putAll(GenericTypeResolver.getTypeVariableMap(resolveType));
-
-        if (fieldType instanceof ParameterizedType) {
-
-            ParameterizedType parameterizedType = (ParameterizedType) fieldType;
-
-            TypeVariable<Class<S>>[] typeParameters = resolveType.getTypeParameters();
-            Type[] arguments = parameterizedType.getActualTypeArguments();
-
-            for (int i = 0; i < typeParameters.length; i++) {
-                variableMap.put(typeParameters[i], arguments[i]);
-            }
-
-            return new ParametrizedTypeInformation(parameterizedType, this, variableMap);
-        }
-
-        if (fieldType instanceof TypeVariable) {
-            TypeVariable<?> variable = (TypeVariable<?>) fieldType;
-            return new TypeVariableTypeInformation(variable, type, this, variableMap);
-        }
-
-        if (fieldType instanceof GenericArrayType) {
-            return new GenericArrayTypeInformation((GenericArrayType) fieldType, this, variableMap);
-        }
-
-        if (fieldType instanceof WildcardType) {
-
-            WildcardType wildcardType = (WildcardType) fieldType;
-            return new WildcardTypeInformation(wildcardType, variableMap);
-        }
-
-        throw new IllegalArgumentException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resolves the given type into a plain {@link Class}.
-     *
-     * @param type
-     * @return
-     */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected Class<S> resolveClass(Type type) {
-
-        Map<TypeVariable, Type> map = new HashMap<TypeVariable, Type>();
-        map.putAll(getTypeVariableMap());
-
-        return (Class<S>) ResolvableType.forType(type, new TypeVariableMapVariableResolver(map)).resolve(Object.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Resolves the given type into a {@link Type}.
-     *
-     * @param type
-     * @return
-     */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected Type resolveType(Type type) {
-
-        Map<TypeVariable, Type> map = new HashMap<>();
-        map.putAll(getTypeVariableMap());
-
-        return ResolvableType.forType(type, new TypeVariableMapVariableResolver(map)).getType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TypeInformation<?>> getParameterTypes(Constructor<?> constructor) {
-
-        LettuceAssert.notNull(constructor, "Constructor must not be null!");
-
-        Type[] types = constructor.getGenericParameterTypes();
-        List<TypeInformation<?>> result = new ArrayList<TypeInformation<?>>(types.length);
-
-        for (Type parameterType : types) {
-            result.add(createInfo(parameterType));
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<S> getType() {
-
-        if (resolvedType == null) {
-            this.resolvedType = resolveClass(type);
-        }
-
-        return this.resolvedType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getGenericType() {
-        return resolveType(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClassTypeInformation<?> getRawTypeInformation() {
-        return ClassTypeInformation.from(getType()).getRawTypeInformation();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TypeInformation<?> getActualType() {
-
-        if (isMap()) {
-            return getMapValueType();
-        }
-
-        if (isCollectionLike()) {
-            return getComponentType();
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isMap() {
-        return Map.class.isAssignableFrom(getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TypeInformation<?> getMapValueType() {
-
-        if (!valueTypeResolved) {
-            this.valueType = doGetMapValueType();
-            this.valueTypeResolved = true;
-        }
-
-        return this.valueType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected TypeInformation<?> doGetMapValueType() {
-
-        if (isMap()) {
-            return getTypeArgument(Map.class, 1);
-        }
-
-        List<TypeInformation<?>> arguments = getTypeArguments();
-
-        if (arguments.size() > 1) {
-            return arguments.get(1);
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCollectionLike() {
-
-        Class<?> rawType = getType();
-
-        if (rawType.isArray() || Iterable.class.equals(rawType)) {
-            return true;
-        }
-
-        return Collection.class.isAssignableFrom(rawType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final TypeInformation<?> getComponentType() {
-
-        if (!componentTypeResolved) {
-            this.componentType = doGetComponentType();
-            this.componentTypeResolved = true;
-        }
-
-        return this.componentType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected TypeInformation<?> doGetComponentType() {
-
-        Class<S> rawType = getType();
-
-        if (rawType.isArray()) {
-            return createInfo(rawType.getComponentType());
-        }
-
-        if (isMap()) {
-            return getTypeArgument(Map.class, 0);
-        }
-
-        if (Iterable.class.isAssignableFrom(rawType)) {
-            return getTypeArgument(Iterable.class, 0);
-        }
-
-        List<TypeInformation<?>> arguments = getTypeArguments();
-
-        if (arguments.size() > 0) {
-            return arguments.get(0);
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TypeInformation<?> getReturnType(Method method) {
-
-        return createInfo(method.getGenericReturnType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TypeInformation<?>> getParameterTypes(Method method) {
-
-        LettuceAssert.notNull(method, "Method most not be null!");
-
-        Type[] types = method.getGenericParameterTypes();
-        List<TypeInformation<?>> result = new ArrayList<TypeInformation<?>>(types.length);
-
-        for (Type parameterType : types) {
-            result.add(createInfo(parameterType));
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TypeInformation<?> getSuperTypeInformation(Class<?> superType) {
-
-        Class<?> rawType = getType();
-
-        if (!superType.isAssignableFrom(rawType)) {
-            return null;
-        }
-
-        if (getType().equals(superType)) {
-            return this;
-        }
-
-        List<Type> candidates = new ArrayList<Type>();
-
-        Type genericSuperclass = rawType.getGenericSuperclass();
-        if (genericSuperclass != null) {
-            candidates.add(genericSuperclass);
-        }
-        candidates.addAll(Arrays.asList(rawType.getGenericInterfaces()));
-
-        for (Type candidate : candidates) {
-
-            TypeInformation<?> candidateInfo = createInfo(candidate);
-
-            if (superType.equals(candidateInfo.getType())) {
-                return candidateInfo;
-            } else {
-                TypeInformation<?> nestedSuperType = candidateInfo.getSuperTypeInformation(superType);
-                if (nestedSuperType != null) {
-                    return nestedSuperType;
-                }
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TypeInformation<?>> getTypeArguments() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAssignableFrom(TypeInformation<?> target) {
-        return target.getSuperTypeInformation(getType()).equals(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TypeInformation<?> getTypeArgument(Class<?> bound, int index) {
-
-        Class<?>[] arguments = GenericTypeResolver.resolveTypeArguments(getType(), bound);
-
-        if (arguments == null) {
-            return getSuperTypeInformation(bound) instanceof ParametrizedTypeInformation ? ClassTypeInformation.OBJECT : null;
-        }
-
-        return createInfo(arguments[index]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-
-        if (obj == this) {
-            return true;
-        }
-
-        if (obj == null) {
-            return false;
-        }
-
-        if (!this.getClass().equals(obj.getClass())) {
-            return false;
-        }
-
-        TypeDiscoverer<?> that = (TypeDiscoverer<?>) obj;
-
-        return this.type.equals(that.type) && this.typeVariableMap.equals(that.typeVariableMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return hashCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings({ "serial", "rawtypes" })
@@ -366,15 +149,12 @@ class TypeDiscoverer<S> implements TypeInformation<S> {
 
         @Override
         public ResolvableType resolveVariable(TypeVariable<?> variable) {
-            Type type = this.typeVariableMap.get(variable);
-            return (type != null ? ResolvableType.forType(type) : null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object getSource() {
-            return this.typeVariableMap;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

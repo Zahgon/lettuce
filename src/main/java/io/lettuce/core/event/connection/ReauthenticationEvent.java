@@ -28,7 +28,6 @@ public class ReauthenticationEvent implements AuthenticationEvent {
 
     @Override
     public String getEpId() {
-        return epId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

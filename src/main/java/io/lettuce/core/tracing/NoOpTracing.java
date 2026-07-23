@@ -20,7 +20,6 @@
 package io.lettuce.core.tracing;
 
 import io.lettuce.core.protocol.RedisCommand;
-
 import java.net.SocketAddress;
 
 /**
@@ -39,37 +38,37 @@ enum NoOpTracing implements Tracing, TraceContextProvider, TracerProvider {
 
     @Override
     public TraceContext getTraceContext() {
-        return TraceContext.EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tracer getTracer() {
-        return NoOpTracer.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TracerProvider getTracerProvider() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TraceContextProvider initialTraceContextProvider() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEnabled() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean includeCommandArgsInSpanTags() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Endpoint createEndpoint(SocketAddress socketAddress) {
-        return NOOP_ENDPOINT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class NoOpTracer extends Tracer {
@@ -78,14 +77,13 @@ enum NoOpTracing implements Tracing, TraceContextProvider, TracerProvider {
 
         @Override
         public Span nextSpan(TraceContext traceContext) {
-            return NoOpSpan.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Span nextSpan() {
-            return NoOpSpan.INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public static class NoOpSpan extends Tracer.Span {
@@ -94,38 +92,37 @@ enum NoOpTracing implements Tracing, TraceContextProvider, TracerProvider {
 
         @Override
         public Tracer.Span start(RedisCommand<?, ?, ?> command) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Tracer.Span name(String name) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Tracer.Span annotate(String value) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Tracer.Span tag(String key, String value) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Tracer.Span error(Throwable throwable) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Tracer.Span remoteEndpoint(Tracing.Endpoint endpoint) {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void finish() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

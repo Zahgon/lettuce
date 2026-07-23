@@ -12,17 +12,16 @@ public class RedisConnectionStateAdapter implements RedisConnectionStateListener
 
     @Override
     public void onRedisConnected(RedisChannelHandler<?, ?> connection, SocketAddress socketAddress) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onRedisDisconnected(RedisChannelHandler<?, ?> connection) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onRedisExceptionCaught(RedisChannelHandler<?, ?> connection, Throwable cause) {
-        // empty adapter method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

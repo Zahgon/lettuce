@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.json.arguments;
 
 import io.lettuce.core.CompositeArgument;
@@ -40,28 +39,13 @@ public class JsonMsetArgs<K, V> implements CompositeArgument {
         this.element = element;
     }
 
-    /**
-     * Return the key associated with this {@link JsonMsetArgs}.
-     */
     public K getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (key != null) {
-            args.addKey((K) key);
-        }
-
-        if (path != null) {
-            args.add(path.toString());
-        }
-
-        if (element != null) {
-            args.add(element.asByteBuffer().array());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

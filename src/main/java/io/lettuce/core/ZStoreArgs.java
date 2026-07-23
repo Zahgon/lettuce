@@ -59,57 +59,25 @@ public class ZStoreArgs extends ZAggregateArgs {
             return new ZStoreArgs().weights(toDoubleArray(weights));
         }
 
-        /**
-         * Creates new {@link ZStoreArgs} setting {@literal WEIGHTS}.
-         *
-         * @return new {@link ZStoreArgs} with {@literal WEIGHTS} set.
-         * @see ZStoreArgs#weights(double...)
-         */
         public static ZStoreArgs weights(double... weights) {
-            return new ZStoreArgs().weights(weights);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ZStoreArgs} setting {@literal AGGREGATE SUM}.
-         *
-         * @return new {@link ZStoreArgs} with {@literal AGGREGATE SUM} set.
-         * @see ZStoreArgs#sum()
-         */
         public static ZStoreArgs sum() {
-            return new ZStoreArgs().sum();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ZStoreArgs} setting {@literal AGGREGATE MIN}.
-         *
-         * @return new {@link ZStoreArgs} with {@literal AGGREGATE MIN} set.
-         * @see ZStoreArgs#sum()
-         */
         public static ZStoreArgs min() {
-            return new ZStoreArgs().min();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ZStoreArgs} setting {@literal AGGREGATE MAX}.
-         *
-         * @return new {@link ZStoreArgs} with {@literal AGGREGATE MAX} set.
-         * @see ZStoreArgs#sum()
-         */
         public static ZStoreArgs max() {
-            return new ZStoreArgs().max();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ZStoreArgs} setting {@literal AGGREGATE COUNT}.
-         *
-         * @return new {@link ZStoreArgs} with {@literal AGGREGATE COUNT} set.
-         * @see ZStoreArgs#count()
-         * @since 7.6
-         */
         public static ZStoreArgs count() {
-            return new ZStoreArgs().count();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -121,84 +89,40 @@ public class ZStoreArgs extends ZAggregateArgs {
      */
     @Deprecated
     public static ZStoreArgs weights(long[] weights) {
-
         LettuceAssert.notNull(weights, "Weights must not be null");
-
         return new ZStoreArgs().weights(toDoubleArray(weights));
     }
 
-    /**
-     * Specify a multiplication factor for each input sorted set.
-     *
-     * @param weights must not be {@code null}.
-     * @return {@code this} {@link ZStoreArgs}.
-     */
     @Override
     public ZStoreArgs weights(double... weights) {
-
-        super.weights(weights);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Aggregate scores of elements existing across multiple sets by summing up.
-     *
-     * @return {@code this} {@link ZStoreArgs}.
-     */
     @Override
     public ZStoreArgs sum() {
-
-        super.sum();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Aggregate scores of elements existing across multiple sets by using the lowest score.
-     *
-     * @return {@code this} {@link ZStoreArgs}.
-     */
     @Override
     public ZStoreArgs min() {
-
-        super.min();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Aggregate scores of elements existing across multiple sets by using the highest score.
-     *
-     * @return {@code this} {@link ZStoreArgs}.
-     */
     @Override
     public ZStoreArgs max() {
-
-        super.max();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Aggregate scores of elements existing across multiple sets by using the number of input sets that contain each element.
-     * When {@code COUNT} is specified, the scores in the input sets are ignored. {@code WEIGHTS} are not ignored: the score of
-     * each element becomes the sum of the weights specified for the input sets that contain it (defaulting to {@code 1} per set
-     * when {@code WEIGHTS} is not provided).
-     *
-     * @return {@code this} {@link ZStoreArgs}.
-     * @since 7.6
-     */
     @Override
     public ZStoreArgs count() {
-
-        super.count();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static double[] toDoubleArray(long[] weights) {
-
         double[] result = new double[weights.length];
         for (int i = 0; i < weights.length; i++) {
             result[i] = weights[i];
         }
         return result;
     }
-
 }

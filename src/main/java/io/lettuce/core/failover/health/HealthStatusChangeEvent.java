@@ -26,15 +26,14 @@ public class HealthStatusChangeEvent {
     }
 
     public RedisURI getEndpoint() {
-        return endpoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HealthStatus getOldStatus() {
-        return oldStatus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HealthStatus getNewStatus() {
-        return newStatus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

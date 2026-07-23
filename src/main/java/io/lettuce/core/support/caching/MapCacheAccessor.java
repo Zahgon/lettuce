@@ -20,17 +20,16 @@ class MapCacheAccessor<K, V> implements CacheAccessor<K, V> {
 
     @Override
     public V get(K key) {
-        return map.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void put(K key, V value) {
-        map.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void evict(K key) {
-        map.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

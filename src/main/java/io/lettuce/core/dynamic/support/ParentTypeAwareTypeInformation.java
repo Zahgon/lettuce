@@ -22,7 +22,6 @@ abstract class ParentTypeAwareTypeInformation<S> extends TypeDiscoverer<S> {
      * @param map must not be {@code null}.
      */
     protected ParentTypeAwareTypeInformation(Type type, TypeDiscoverer<?> parent, Map<TypeVariable<?>, Type> map) {
-
         super(type, mergeMaps(parent, map));
         this.parent = parent;
     }
@@ -35,47 +34,24 @@ abstract class ParentTypeAwareTypeInformation<S> extends TypeDiscoverer<S> {
      * @return
      */
     private static Map<TypeVariable<?>, Type> mergeMaps(TypeDiscoverer<?> parent, Map<TypeVariable<?>, Type> map) {
-
         Map<TypeVariable<?>, Type> typeVariableMap = new HashMap<TypeVariable<?>, Type>();
         typeVariableMap.putAll(map);
         typeVariableMap.putAll(parent.getTypeVariableMap());
-
         return typeVariableMap;
     }
 
     @Override
     protected TypeInformation<?> createInfo(Type fieldType) {
-
-        if (parent.getType().equals(fieldType)) {
-            return parent;
-        }
-
-        return super.createInfo(fieldType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-
-        if (!super.equals(obj)) {
-            return false;
-        }
-
-        if (!this.getClass().equals(obj.getClass())) {
-            return false;
-        }
-
-        ParentTypeAwareTypeInformation<?> that = (ParentTypeAwareTypeInformation<?>) obj;
-        return this.parent == null ? that.parent == null : this.parent.equals(that.parent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-
-        if (this.hashCode == 0) {
-            this.hashCode = super.hashCode() + 31 * parent.hashCode();
-        }
-
-        return this.hashCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

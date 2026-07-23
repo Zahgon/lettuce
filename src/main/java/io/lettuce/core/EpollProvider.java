@@ -11,11 +11,7 @@ package io.lettuce.core;
 @Deprecated
 public class EpollProvider {
 
-    /**
-     * @return {@code true} if epoll is available.
-     */
     public static boolean isAvailable() {
-        return io.lettuce.core.resource.EpollProvider.isAvailable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

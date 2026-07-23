@@ -33,7 +33,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import io.lettuce.core.MaintNotificationsConfig.EndpointTypeSource;
 import io.lettuce.core.api.BaseRedisClient;
 import reactor.core.publisher.Mono;
@@ -118,7 +117,6 @@ public abstract class AbstractRedisClient implements BaseRedisClient {
      *        resources and keep track of them.
      */
     protected AbstractRedisClient(ClientResources clientResources) {
-
         if (clientResources == null) {
             this.sharedResources = false;
             this.clientResources = DefaultClientResources.create();
@@ -126,318 +124,130 @@ public abstract class AbstractRedisClient implements BaseRedisClient {
             this.sharedResources = true;
             this.clientResources = clientResources;
         }
-
         this.channels = new DefaultChannelGroup(this.clientResources.eventExecutorGroup().next());
     }
 
     protected int getChannelCount() {
-        return channels.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link ClientOptions} which are valid for that client. Connections inherit the current options at the moment
-     * the connection is created. Changes to options will not affect existing connections.
-     *
-     * @return the {@link ClientOptions} for this client
-     */
     public ClientOptions getOptions() {
-        return clientOptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the {@link ClientOptions} for the client.
-     *
-     * @param clientOptions client options for the client and connections that are created after setting the options
-     */
     protected void setOptions(ClientOptions clientOptions) {
-        LettuceAssert.notNull(clientOptions, "ClientOptions must not be null");
-        this.clientOptions = clientOptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link ClientResources} which are used with that client.
-     *
-     * @return the {@link ClientResources} for this client.
-     * @since 6.0
-     *
-     */
     public ClientResources getResources() {
-        return clientResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected int getResourceCount() {
-        return closeableResources.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a listener for the RedisConnectionState. The listener is notified every time a connect/disconnect/IO exception
-     * happens. The listeners are not bound to a specific connection, so every time a connection event happens on any
-     * connection, the listener will be notified. The corresponding netty channel handler (async connection) is passed on the
-     * event.
-     *
-     * @param listener must not be {@code null}.
-     */
     @Override
     public void addListener(RedisConnectionStateListener listener) {
-
-        LettuceAssert.notNull(listener, "RedisConnectionStateListener must not be null");
-        connectionEvents.addListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Removes a listener.
-     *
-     * @param listener must not be {@code null}.
-     */
     @Override
     public void removeListener(RedisConnectionStateListener listener) {
-
-        LettuceAssert.notNull(listener, "RedisConnectionStateListener must not be null");
-        connectionEvents.removeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a listener for Redis Command events. The listener is notified on each command start/success/failure.
-     *
-     * @param listener must not be {@code null}.
-     * @since 6.1
-     */
     @Override
     public void addListener(CommandListener listener) {
-
-        LettuceAssert.notNull(listener, "CommandListener must not be null");
-        commandListeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Removes a listener.
-     *
-     * @param listener must not be {@code null}.
-     * @since 6.1
-     */
     @Override
     public void removeListener(CommandListener listener) {
-
-        LettuceAssert.notNull(listener, "CommandListener must not be null");
-        commandListeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<CommandListener> getCommandListeners() {
-        return commandListeners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Populate connection builder with necessary resources.
-     *
-     * @param socketAddressSupplier address supplier for initial connect and re-connect
-     * @param connectionBuilder connection builder to configure the connection
-     * @param redisURI URI of the Redis instance
-     */
-    protected void connectionBuilder(Mono<SocketAddress> socketAddressSupplier, ConnectionBuilder connectionBuilder,
-            RedisURI redisURI) {
-        connectionBuilder(socketAddressSupplier, connectionBuilder, connectionEvents, redisURI);
+    protected void connectionBuilder(Mono<SocketAddress> socketAddressSupplier, ConnectionBuilder connectionBuilder, RedisURI redisURI) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Populate connection builder with necessary resources.
-     *
-     * @param socketAddressSupplier address supplier for initial connect and re-connect
-     * @param connectionBuilder connection builder to configure the connection
-     * @param connectionEvents connection events dispatcher
-     * @param redisURI URI of the Redis instance
-     * @since 6.2
-     */
-    protected void connectionBuilder(Mono<SocketAddress> socketAddressSupplier, ConnectionBuilder connectionBuilder,
-            ConnectionEvents connectionEvents, RedisURI redisURI) {
-
-        Bootstrap redisBootstrap = new Bootstrap();
-        redisBootstrap.option(ChannelOption.ALLOCATOR, ByteBufAllocator.DEFAULT);
-
-        connectionBuilder.bootstrap(redisBootstrap);
-        connectionBuilder.apply(redisURI);
-        connectionBuilder.configureBootstrap(!LettuceStrings.isEmpty(redisURI.getSocket()), this::getEventLoopGroup);
-        connectionBuilder.channelGroup(channels).connectionEvents(connectionEvents == this.connectionEvents ? connectionEvents
-                : ConnectionEvents.of(this.connectionEvents, connectionEvents));
-        connectionBuilder.socketAddressSupplier(socketAddressSupplier);
+    protected void connectionBuilder(Mono<SocketAddress> socketAddressSupplier, ConnectionBuilder connectionBuilder, ConnectionEvents connectionEvents, RedisURI redisURI) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void channelType(ConnectionBuilder connectionBuilder, ConnectionPoint connectionPoint) {
-
-        LettuceAssert.notNull(connectionPoint, "ConnectionPoint must not be null");
-
-        boolean domainSocket = LettuceStrings.isNotEmpty(connectionPoint.getSocket());
-        connectionBuilder.bootstrap().group(getEventLoopGroup(
-                domainSocket ? NativeTransports.eventLoopGroupClass(true) : Transports.eventLoopGroupClass()));
-
-        if (connectionPoint.getSocket() != null) {
-            NativeTransports.assertDomainSocketAvailable();
-            connectionBuilder.bootstrap().channel(NativeTransports.domainSocketChannelClass());
-        } else {
-            connectionBuilder.bootstrap().channel(Transports.socketChannelClass());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private EventLoopGroup getEventLoopGroup(Class<? extends EventLoopGroup> eventLoopGroupClass) {
-
-        for (;;) {
+        for (; ; ) {
             if (!eventLoopGroupCas.compareAndSet(EVENTLOOP_ACQ_INACTIVE, EVENTLOOP_ACQ_ACTIVE)) {
                 continue;
             }
-
             try {
-
-                return eventLoopGroups.computeIfAbsent(eventLoopGroupClass,
-                        it -> clientResources.eventLoopGroupProvider().allocate(it));
+                return eventLoopGroups.computeIfAbsent(eventLoopGroupClass, it -> clientResources.eventLoopGroupProvider().allocate(it));
             } finally {
                 eventLoopGroupCas.set(EVENTLOOP_ACQ_INACTIVE);
             }
         }
     }
 
-    /**
-     * Retrieve the connection from {@link ConnectionFuture}. Performs a blocking {@link ConnectionFuture#get()} to synchronize
-     * the channel/connection initialization. Any exception is rethrown as {@link RedisConnectionException}.
-     *
-     * @param connectionFuture must not be null.
-     * @param <T> Connection type.
-     * @return the connection.
-     * @throws RedisConnectionException in case of connection failures.
-     * @since 4.4
-     */
     protected <T> T getConnection(ConnectionFuture<T> connectionFuture) {
-
-        try {
-            return connectionFuture.get();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw RedisConnectionException.create(connectionFuture.getRemoteAddress(), e);
-        } catch (Exception e) {
-            throw RedisConnectionException.create(connectionFuture.getRemoteAddress(), Exceptions.unwrap(e));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve the connection from {@link ConnectionFuture}. Performs a blocking {@link ConnectionFuture#get()} to synchronize
-     * the channel/connection initialization. Any exception is rethrown as {@link RedisConnectionException}.
-     *
-     * @param connectionFuture must not be null.
-     * @param <T> Connection type.
-     * @return the connection.
-     * @throws RedisConnectionException in case of connection failures.
-     * @since 5.0
-     */
     protected <T> T getConnection(CompletableFuture<T> connectionFuture) {
-
-        try {
-            return connectionFuture.get();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw RedisConnectionException.create(e);
-        } catch (Exception e) {
-            throw RedisConnectionException.create(Exceptions.unwrap(e));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Connect and initialize a channel from {@link ConnectionBuilder}.
-     *
-     * @param connectionBuilder must not be {@code null}.
-     * @return the {@link ConnectionFuture} to synchronize the connection process.
-     * @since 4.4
-     */
     @SuppressWarnings("unchecked")
-    protected <K, V, T extends RedisChannelHandler<K, V>> ConnectionFuture<T> initializeChannelAsync(
-            ConnectionBuilder connectionBuilder) {
-
-        Mono<SocketAddress> socketAddressSupplier = connectionBuilder.socketAddress();
-
-        if (clientResources.eventExecutorGroup().isShuttingDown()) {
-            throw new IllegalStateException("Cannot connect, Event executor group is terminated.");
-        }
-
-        CompletableFuture<SocketAddress> socketAddressFuture = new CompletableFuture<>();
-        CompletableFuture<Channel> channelReadyFuture = new CompletableFuture<>();
-
-        String uriString = connectionBuilder.getRedisURI().toString();
-
-        EventRecorder.getInstance().record(new ConnectionCreatedEvent(uriString, connectionBuilder.endpoint().getId()));
-        EventRecorder.RecordableEvent event = EventRecorder.getInstance()
-                .start(new ConnectEvent(uriString, connectionBuilder.endpoint().getId()));
-
-        channelReadyFuture.whenComplete((channel, throwable) -> {
-            event.record();
-        });
-
-        socketAddressSupplier.doOnError(socketAddressFuture::completeExceptionally).doOnNext(socketAddressFuture::complete)
-                .subscribe(redisAddress -> {
-
-                    if (channelReadyFuture.isCancelled()) {
-                        return;
-                    }
-                    initializeChannelAsync0(connectionBuilder, channelReadyFuture, redisAddress);
-                }, channelReadyFuture::completeExceptionally);
-
-        return new DefaultConnectionFuture<>(socketAddressFuture,
-                channelReadyFuture.thenApply(channel -> (T) connectionBuilder.connection()));
+    protected <K, V, T extends RedisChannelHandler<K, V>> ConnectionFuture<T> initializeChannelAsync(ConnectionBuilder connectionBuilder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void initializeChannelAsync0(ConnectionBuilder connectionBuilder, CompletableFuture<Channel> channelReadyFuture,
-            SocketAddress redisAddress) {
-
+    private void initializeChannelAsync0(ConnectionBuilder connectionBuilder, CompletableFuture<Channel> channelReadyFuture, SocketAddress redisAddress) {
         logger.debug("Connecting to Redis at {}", redisAddress);
-
         Bootstrap redisBootstrap = connectionBuilder.bootstrap();
-
         ChannelInitializer<Channel> initializer = connectionBuilder.build(redisAddress);
         redisBootstrap.handler(initializer);
-
         clientResources.nettyCustomizer().afterBootstrapInitialized(redisBootstrap);
         ChannelFuture connectFuture = redisBootstrap.connect(redisAddress);
-
         channelReadyFuture.whenComplete((c, t) -> {
-
             if (t instanceof CancellationException) {
                 connectFuture.cancel(true);
             }
         });
-
         connectFuture.addListener(future -> {
-
             Channel channel = connectFuture.channel();
             if (!future.isSuccess()) {
-
                 Throwable cause = future.cause();
                 Throwable detail = channel.attr(ConnectionBuilder.INIT_FAILURE).get();
-
                 if (detail != null) {
                     detail.addSuppressed(cause);
                     cause = detail;
                 }
-
                 logger.debug("Connecting to Redis at {}: {}", redisAddress, cause);
                 connectionBuilder.endpoint().initialState();
                 channelReadyFuture.completeExceptionally(cause);
                 return;
             }
-
             RedisHandshakeHandler handshakeHandler = channel.pipeline().get(RedisHandshakeHandler.class);
-
             if (handshakeHandler == null) {
                 channelReadyFuture.completeExceptionally(new IllegalStateException("RedisHandshakeHandler not registered"));
                 return;
             }
-
             handshakeHandler.channelInitialized().whenComplete((success, throwable) -> {
-
                 if (throwable == null) {
-
                     logger.debug("Connecting to Redis at {}: Success", redisAddress);
                     RedisChannelHandler<?, ?> connection = connectionBuilder.connection();
                     connection.registerCloseables(closeableResources, connection);
                     channelReadyFuture.complete(channel);
                     return;
                 }
-
                 logger.debug("Connecting to Redis at {}, initialization: {}", redisAddress, throwable);
                 connectionBuilder.endpoint().initialState();
                 channelReadyFuture.completeExceptionally(throwable);
@@ -445,108 +255,41 @@ public abstract class AbstractRedisClient implements BaseRedisClient {
         });
     }
 
-    /**
-     * Shutdown this client and close all open connections once this method is called. Once all connections are closed, the
-     * associated {@link ClientResources} are shut down/released gracefully considering quiet time and the shutdown timeout. The
-     * client should be discarded after calling shutdown. The shutdown is executed without quiet time and a timeout of 2
-     * {@link TimeUnit#SECONDS}.
-     *
-     * @see EventExecutorGroup#shutdownGracefully(long, long, TimeUnit)
-     */
     @Override
     public void shutdown() {
-        shutdown(0, 2, TimeUnit.SECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Shutdown this client and close all open connections once this method is called. Once all connections are closed, the
-     * associated {@link ClientResources} are shut down/released gracefully considering quiet time and the shutdown timeout. The
-     * client should be discarded after calling shutdown.
-     *
-     * @param quietPeriod the quiet period to allow the executor gracefully shut down.
-     * @param timeout the maximum amount of time to wait until the backing executor is shutdown regardless if a task was
-     *        submitted during the quiet period.
-     * @since 5.0
-     * @see EventExecutorGroup#shutdownGracefully(long, long, TimeUnit)
-     */
     @Override
     public void shutdown(Duration quietPeriod, Duration timeout) {
-        shutdown(quietPeriod.toNanos(), timeout.toNanos(), TimeUnit.NANOSECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Shutdown this client and close all open connections once this method is called. Once all connections are closed, the
-     * associated {@link ClientResources} are shut down/released gracefully considering quiet time and the shutdown timeout. The
-     * client should be discarded after calling shutdown.
-     *
-     * @param quietPeriod the quiet period to allow the executor gracefully shut down.
-     * @param timeout the maximum amount of time to wait until the backing executor is shutdown regardless if a task was
-     *        submitted during the quiet period.
-     * @param timeUnit the unit of {@code quietPeriod} and {@code timeout}.
-     * @see EventExecutorGroup#shutdownGracefully(long, long, TimeUnit)
-     */
     @Override
     public void shutdown(long quietPeriod, long timeout, TimeUnit timeUnit) {
-
-        try {
-            shutdownAsync(quietPeriod, timeout, timeUnit).get();
-        } catch (Exception e) {
-            throw Exceptions.bubble(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Shutdown this client and close all open connections asynchronously. Once all connections are closed, the associated
-     * {@link ClientResources} are shut down/released gracefully considering quiet time and the shutdown timeout. The client
-     * should be discarded after calling shutdown. The shutdown is executed without quiet time and a timeout of 2
-     * {@link TimeUnit#SECONDS}.
-     *
-     * @since 4.4
-     * @see EventExecutorGroup#shutdownGracefully(long, long, TimeUnit)
-     */
     @Override
     public CompletableFuture<Void> shutdownAsync() {
-        return shutdownAsync(0, 2, TimeUnit.SECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Shutdown this client and close all open connections asynchronously. Once all connections are closed, the associated
-     * {@link ClientResources} are shut down/released gracefully considering quiet time and the shutdown timeout. The client
-     * should be discarded after calling shutdown.
-     *
-     * @param quietPeriod the quiet period to allow the executor gracefully shut down.
-     * @param timeout the maximum amount of time to wait until the backing executor is shutdown regardless if a task was
-     *        submitted during the quiet period.
-     * @param timeUnit the unit of {@code quietPeriod} and {@code timeout}.
-     * @since 4.4
-     * @see EventExecutorGroup#shutdownGracefully(long, long, TimeUnit)
-     */
     @Override
     public CompletableFuture<Void> shutdownAsync(long quietPeriod, long timeout, TimeUnit timeUnit) {
-
-        if (shutdown.compareAndSet(false, true)) {
-
-            logger.debug("Initiate shutdown ({}, {}, {})", quietPeriod, timeout, timeUnit);
-            return closeResources().thenCompose((value) -> closeClientResources(quietPeriod, timeout, timeUnit));
-        }
-
-        return CompletableFuture.completedFuture(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CompletableFuture<Void> closeResources() {
-
         List<CompletionStage<Void>> closeFutures = new ArrayList<>();
         List<Closeable> closeableResources = new ArrayList<>(this.closeableResources);
-
         for (Closeable closeableResource : closeableResources) {
-
             if (closeableResource instanceof AsyncCloseable) {
-
                 closeFutures.add(((AsyncCloseable) closeableResource).closeAsync());
             } else {
                 try {
@@ -557,27 +300,21 @@ public abstract class AbstractRedisClient implements BaseRedisClient {
             }
             this.closeableResources.remove(closeableResource);
         }
-
         for (Channel c : channels.toArray(new Channel[0])) {
-
             if (c == null) {
                 continue;
             }
-
             ChannelPipeline pipeline = c.pipeline();
-
             ConnectionWatchdog commandHandler = pipeline.get(ConnectionWatchdog.class);
             if (commandHandler != null) {
                 commandHandler.setListenOnChannelInactive(false);
             }
         }
-
         try {
             closeFutures.add(Futures.toCompletionStage(channels.close()));
         } catch (Exception e) {
             logger.debug("Cannot close channels", e);
         }
-
         return Futures.allOf(closeFutures);
     }
 
@@ -588,8 +325,7 @@ public abstract class AbstractRedisClient implements BaseRedisClient {
             groupCloseFutures.add(Futures.toCompletionStage(groupCloseFuture));
         } else {
             for (EventLoopGroup eventExecutors : eventLoopGroups.values()) {
-                Future<?> groupCloseFuture = clientResources.eventLoopGroupProvider().release(eventExecutors, quietPeriod,
-                        timeout, timeUnit);
+                Future<?> groupCloseFuture = clientResources.eventLoopGroupProvider().release(eventExecutors, quietPeriod, timeout, timeUnit);
                 groupCloseFutures.add(Futures.toCompletionStage(groupCloseFuture));
             }
         }
@@ -597,16 +333,6 @@ public abstract class AbstractRedisClient implements BaseRedisClient {
     }
 
     protected RedisHandshake createHandshake(ConnectionState state) {
-        EndpointTypeSource source = null;
-        if (clientOptions.getMaintNotificationsConfig().maintNotificationsEnabled()) {
-            LettuceAssert.notNull(clientOptions.getMaintNotificationsConfig().getEndpointTypeSource(),
-                    "Address type source must not be null");
-
-            source = clientOptions.getMaintNotificationsConfig().getEndpointTypeSource();
-        }
-
-        return new RedisHandshake(clientOptions.getConfiguredProtocolVersion(), clientOptions.isPingBeforeActivateConnection(),
-                state, source);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

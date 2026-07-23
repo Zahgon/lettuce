@@ -22,19 +22,11 @@ class ConvertingCommand implements ExecutableCommand {
 
     @Override
     public Object execute(Object[] parameters) throws ExecutionException, InterruptedException {
-
-        Object result = delegate.execute(parameters);
-
-        if (delegate.getCommandMethod().getReturnType().isAssignableFrom(result.getClass())) {
-            return result;
-        }
-
-        return conversionService.convert(result, delegate.getCommandMethod().getReturnType().getRawClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandMethod getCommandMethod() {
-        return delegate.getCommandMethod();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

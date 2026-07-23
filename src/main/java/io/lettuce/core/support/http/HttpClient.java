@@ -9,7 +9,6 @@ package io.lettuce.core.support.http;
 import io.lettuce.core.SslOptions;
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.internal.AsyncCloseable;
-
 import java.io.Closeable;
 import java.io.IOException;
 import java.net.URI;
@@ -86,7 +85,7 @@ public interface HttpClient extends Closeable {
      * Shutdown this client.
      *
      * The shutdown is executed without quiet time and a timeout of 2 {@link TimeUnit#SECONDS}.
-     * 
+     *
      * @see #shutdown(long, long, TimeUnit)
      */
     void shutdown();
@@ -147,7 +146,6 @@ public interface HttpClient extends Closeable {
          */
         @Override
         CompletableFuture<Void> closeAsync();
-
     }
 
     /**
@@ -177,7 +175,6 @@ public interface HttpClient extends Closeable {
          * @return the first header value, or {@code null} if the header is not present.
          */
         String getHeader(CharSequence name);
-
     }
 
     /**
@@ -205,22 +202,12 @@ public interface HttpClient extends Closeable {
          */
         SslOptions getSslOptions();
 
-        /**
-         * Creates a new {@link Builder} for {@link ConnectionConfig}.
-         *
-         * @return a new {@link Builder}.
-         */
         static Builder builder() {
-            return new DefaultConnectionConfig.Builder();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates a default {@link ConnectionConfig} with standard timeout values.
-         *
-         * @return a default {@link ConnectionConfig}.
-         */
         static ConnectionConfig defaults() {
-            return DefaultConnectionConfig.DEFAULTS;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -258,9 +245,7 @@ public interface HttpClient extends Closeable {
              * @return the {@link ConnectionConfig}.
              */
             ConnectionConfig build();
-
         }
-
     }
 
     /**
@@ -272,7 +257,6 @@ public interface HttpClient extends Closeable {
          * HTTP GET method.
          */
         GET
-
     }
 
     /**
@@ -337,14 +321,8 @@ public interface HttpClient extends Closeable {
          */
         String getUri();
 
-        /**
-         * Creates a new GET request builder.
-         *
-         * @param path the request path, must not be {@code null}.
-         * @return a new request builder.
-         */
         static RequestBuilder get(String path) {
-            return DefaultRequestBuilder.get(path);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -392,9 +370,6 @@ public interface HttpClient extends Closeable {
              * @return the constructed request.
              */
             Request build();
-
         }
-
     }
-
 }

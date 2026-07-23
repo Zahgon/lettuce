@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -51,43 +50,26 @@ public class ListOfGenericMapsOutput<K, V> extends CommandOutput<K, V, List<Map<
 
     @Override
     public void set(ByteBuffer bytes) {
-        nested.set(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete(int depth) {
-        if (counts.size() > 0) {
-            int expectedSize = counts.get(0);
-
-            if (nested.get().size() == expectedSize) {
-                counts.remove(0);
-                output.add(new LinkedHashMap<>(nested.get()));
-                nested.get().clear();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        nested.multi(count);
-
-        if (mapCount == -1) {
-            mapCount = count;
-        } else {
-            // div 2 because of key value pair counts twice
-            counts.add(count / 2);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(long integer) {
-        nested.set(integer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        nested.set(number);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -2,7 +2,6 @@ package io.lettuce.core.protocol;
 
 import java.nio.charset.Charset;
 import java.util.Collection;
-
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandler;
@@ -36,54 +35,24 @@ public class CommandEncoder extends MessageToByteEncoder<Object> {
 
     @Override
     protected ByteBuf allocateBuffer(ChannelHandlerContext ctx, Object msg, boolean preferDirect) throws Exception {
-
-        if (msg instanceof Collection) {
-
-            if (preferDirect) {
-                return ctx.alloc().ioBuffer(((Collection) msg).size() * 16);
-            } else {
-                return ctx.alloc().heapBuffer(((Collection) msg).size() * 16);
-            }
-        }
-
-        if (preferDirect) {
-            return ctx.alloc().ioBuffer();
-        } else {
-            return ctx.alloc().heapBuffer();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     protected void encode(ChannelHandlerContext ctx, Object msg, ByteBuf out) throws Exception {
-
-        out.touch("CommandEncoder.encode(…)");
-        if (msg instanceof RedisCommand) {
-            RedisCommand<?, ?, ?> command = (RedisCommand<?, ?, ?>) msg;
-            encode(ctx, out, command);
-        }
-
-        if (msg instanceof Collection) {
-            Collection<RedisCommand<?, ?, ?>> commands = (Collection<RedisCommand<?, ?, ?>>) msg;
-            for (RedisCommand<?, ?, ?> command : commands) {
-                encode(ctx, out, command);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void encode(ChannelHandlerContext ctx, ByteBuf out, RedisCommand<?, ?, ?> command) {
-
         try {
             out.markWriterIndex();
             command.encode(out);
         } catch (Throwable e) {
             ctx.close();
-            logger.error("{} Cannot encode command. Closing the connection as the connection state may be out of sync.",
-                    logPrefix(ctx.channel()), e);
-            throw new EncoderException(
-                    "Cannot encode command. Closing the connection as the connection state may be out of sync.", e);
+            logger.error("{} Cannot encode command. Closing the connection as the connection state may be out of sync.", logPrefix(ctx.channel()), e);
+            throw new EncoderException("Cannot encode command. Closing the connection as the connection state may be out of sync.", e);
         }
-
         if (debugEnabled) {
             logger.debug("{} writing command {}", logPrefix(ctx.channel()), command);
             if (traceEnabled) {
@@ -97,5 +66,4 @@ public class CommandEncoder extends MessageToByteEncoder<Object> {
         buffer.append('[').append(ChannelLogDescriptor.logDescriptor(channel)).append(']');
         return buffer.toString();
     }
-
 }

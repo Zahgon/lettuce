@@ -2,7 +2,6 @@ package io.lettuce.core.masterreplica;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-
 import io.lettuce.core.RedisException;
 import io.lettuce.core.models.role.RedisNodeDescription;
 
@@ -24,15 +23,7 @@ interface TopologyProvider {
      */
     List<RedisNodeDescription> getNodes();
 
-    /**
-     * Lookup nodes asynchronously within the topology.
-     *
-     * @return list of {@link RedisNodeDescription} instances
-     * @throws RedisException on errors that occurred during the lookup
-     * @since 5.1
-     */
     default CompletableFuture<List<RedisNodeDescription>> getNodesAsync() {
-        return CompletableFuture.completedFuture(getNodes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

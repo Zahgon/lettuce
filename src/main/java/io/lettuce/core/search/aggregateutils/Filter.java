@@ -20,7 +20,7 @@ import io.lettuce.core.protocol.CommandKeyword;
  * <h3>Example Usage:</h3>
  *
  * <pre>
- * 
+ *
  * {
  *     &#64;code
  *     // Filter by numeric comparison
@@ -51,22 +51,12 @@ public class Filter<K, V> implements PostProcessingOperation<K, V> {
         this.expression = expression;
     }
 
-    /**
-     * Static factory method to create a Filter instance.
-     *
-     * @param expression the filter expression
-     * @param <K> Key type
-     * @param <V> Value type
-     * @return new Filter instance
-     */
     public static <K, V> Filter<K, V> of(V expression) {
-        return new Filter<>(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void build(CommandArgs<K, V> args) {
-        args.add(CommandKeyword.FILTER);
-        args.addValue(expression);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

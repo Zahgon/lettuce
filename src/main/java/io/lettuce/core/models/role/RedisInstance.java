@@ -9,7 +9,6 @@ package io.lettuce.core.models.role;
 public interface RedisInstance {
 
     /**
-     *
      * @return Redis instance role, see {@link io.lettuce.core.models.role.RedisInstance.Role}
      */
     Role getRole();
@@ -23,75 +22,53 @@ public interface RedisInstance {
 
             @Override
             public boolean isMaster() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean isUpstream() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
-        @Deprecated
+        }
+        , @Deprecated
         SLAVE {
 
             @Override
             public boolean isReplica() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
-        UPSTREAM {
+        }
+        , UPSTREAM {
 
             @Override
             public boolean isMaster() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean isUpstream() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
-        REPLICA {
+        }
+        , REPLICA {
 
             @Override
             public boolean isReplica() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
+        }
+        , SENTINEL;
 
-        },
-
-        SENTINEL;
-
-        /**
-         * @return {@code true} if the role indicates that the role is a replication source.
-         * @since 6.0
-         */
         public boolean isMaster() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return {@code true} if the role indicates that the role is a replication source.
-         * @since 6.1
-         */
         public boolean isUpstream() {
-            return isMaster();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return {@code true} if the role indicates that the role is a replicated node (replica).
-         * @since 6.0
-         */
         public boolean isReplica() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

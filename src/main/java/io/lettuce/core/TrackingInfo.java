@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core;
 
 import java.util.ArrayList;
@@ -31,7 +30,7 @@ public class TrackingInfo {
 
     /**
      * Constructor
-     * 
+     *
      * @param flags a {@link Set} of {@link TrackingFlag}s that the command returned
      * @param redirect the client ID used for notification redirection, -1 when none
      * @param prefixes a {@link List} of key prefixes for which notifications are sent to the client
@@ -44,45 +43,31 @@ public class TrackingInfo {
         this.prefixes.addAll(prefixes);
     }
 
-    /**
-     * @return set of all the {@link TrackingFlag}s currently enabled on the client connection
-     */
     public Set<TrackingFlag> getFlags() {
-        return Collections.unmodifiableSet(flags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the client ID used for notification redirection, -1 when none
-     */
     public long getRedirect() {
-        return redirect;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return a {@link List} of key prefixes for which notifications are sent to the client
-     */
     public List<String> getPrefixes() {
-        return Collections.unmodifiableList(prefixes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "TrackingInfo{" + "flags=" + flags + ", redirect=" + redirect + ", prefixes=" + prefixes + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (o == null || getClass() != o.getClass())
-            return false;
-        TrackingInfo that = (TrackingInfo) o;
-        return redirect == that.redirect && Objects.equals(flags, that.flags) && Objects.equals(prefixes, that.prefixes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(flags, redirect, prefixes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,37 +114,8 @@ public class TrackingInfo {
          */
         BROKEN_REDIRECT;
 
-        /**
-         * Convert a given {@link String} flag to the corresponding {@link TrackingFlag}
-         * 
-         * @param flag a {@link String} representation of the flag
-         * @return the resulting {@link TrackingFlag} or {@link IllegalArgumentException} if unrecognized
-         */
         public static TrackingFlag from(String flag) {
-            switch (flag.toLowerCase()) {
-                case "off":
-                    return OFF;
-                case "on":
-                    return ON;
-                case "bcast":
-                    return BCAST;
-                case "optin":
-                    return OPTIN;
-                case "optout":
-                    return OPTOUT;
-                case "caching-yes":
-                    return CACHING_YES;
-                case "caching-no":
-                    return CACHING_NO;
-                case "noloop":
-                    return NOLOOP;
-                case "broken_redirect":
-                    return BROKEN_REDIRECT;
-                default:
-                    throw new RuntimeException("Unsupported flag: " + flag);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

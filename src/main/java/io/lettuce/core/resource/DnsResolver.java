@@ -12,14 +12,8 @@ import java.net.UnknownHostException;
  */
 public interface DnsResolver {
 
-    /**
-     * Non-resolving {@link DnsResolver}. Returns an empty {@link InetAddress} to indicate an unresolved address.
-     *
-     * @since 5.1
-     * @see java.net.InetSocketAddress#createUnresolved(String, int)
-     */
     static DnsResolver unresolved() {
-        return DnsResolvers.UNRESOLVED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -33,5 +27,4 @@ public interface DnsResolver {
      *         {@link InetAddress} instance
      */
     InetAddress[] resolve(String host) throws UnknownHostException;
-
 }

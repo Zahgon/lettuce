@@ -1,7 +1,6 @@
 package io.lettuce.core.masterreplica;
 
 import static io.lettuce.core.masterreplica.ReplicaUtils.*;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -16,7 +15,6 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Function;
-
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import io.lettuce.core.ConnectionFuture;
@@ -60,117 +58,29 @@ class MasterReplicaConnectionProvider<K, V> {
 
     private ReadFrom readFrom;
 
-    MasterReplicaConnectionProvider(RedisClient redisClient, RedisCodec<K, V> redisCodec, RedisURI initialRedisUri,
-            Map<RedisURI, StatefulRedisConnection<K, V>> initialConnections) {
-
+    MasterReplicaConnectionProvider(RedisClient redisClient, RedisCodec<K, V> redisCodec, RedisURI initialRedisUri, Map<RedisURI, StatefulRedisConnection<K, V>> initialConnections) {
         this.initialRedisUri = initialRedisUri;
-
-        Function<ConnectionKey, CompletionStage<StatefulRedisConnection<K, V>>> connectionFactory = new DefaultConnectionFactory(
-                redisClient, redisCodec);
-
+        Function<ConnectionKey, CompletionStage<StatefulRedisConnection<K, V>>> connectionFactory = new DefaultConnectionFactory(redisClient, redisCodec);
         this.connectionProvider = new AsyncConnectionProvider<>(connectionFactory);
-
         for (Map.Entry<RedisURI, StatefulRedisConnection<K, V>> entry : initialConnections.entrySet()) {
             connectionProvider.register(toConnectionKey(entry.getKey()), entry.getValue());
         }
     }
 
-    /**
-     * Retrieve a {@link StatefulRedisConnection} by the intent. {@link ConnectionIntent#WRITE} intentions use the master
-     * connection, {@link ConnectionIntent#READ} intentions lookup one or more read candidates using the {@link ReadFrom}
-     * setting.
-     *
-     * @param intent command intent
-     * @return the connection.
-     */
     public StatefulRedisConnection<K, V> getConnection(ConnectionIntent intent) {
-
-        if (debugEnabled) {
-            logger.debug("getConnection(" + intent + ")");
-        }
-
-        try {
-            return getConnectionAsync(intent).get();
-        } catch (Exception e) {
-            throw Exceptions.bubble(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve a {@link StatefulRedisConnection} by the intent. {@link ConnectionIntent#WRITE} intentions use the master
-     * connection, {@link ConnectionIntent#READ} intentions lookup one or more read candidates using the {@link ReadFrom}
-     * setting.
-     *
-     * @param intent command intent
-     * @return the connection.
-     * @throws RedisException if the host is not part of the cluster
-     */
     public CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(ConnectionIntent intent) {
-
-        if (debugEnabled) {
-            logger.debug("getConnectionAsync(" + intent + ")");
-        }
-
-        if (readFrom != null && intent == ConnectionIntent.READ) {
-            List<RedisNodeDescription> selection = readFrom.select(new ReadFrom.Nodes() {
-
-                @Override
-                public List<RedisNodeDescription> getNodes() {
-                    return knownNodes;
-                }
-
-                @Override
-                public Iterator<RedisNodeDescription> iterator() {
-                    return knownNodes.iterator();
-                }
-
-            });
-
-            if (selection.isEmpty()) {
-                throw new RedisException(String.format("Cannot determine a node to read (Known nodes: %s) with setting %s",
-                        knownNodes, readFrom));
-            }
-
-            if (selection.size() == 1) {
-                return getConnection(selection.get(0));
-            }
-
-            try {
-
-                Flux<StatefulRedisConnection<K, V>> connections = Flux.empty();
-
-                for (RedisNodeDescription node : selection) {
-                    connections = connections.concatWith(Mono.fromFuture(getConnection(node)));
-                }
-
-                if (OrderingReadFromAccessor.isOrderSensitive(readFrom)) {
-                    return connections.filter(StatefulConnection::isOpen).next().switchIfEmpty(connections.next()).toFuture();
-                }
-
-                return connections.filter(StatefulConnection::isOpen).collectList().filter(it -> !it.isEmpty()).map(it -> {
-                    int index = ThreadLocalRandom.current().nextInt(it.size());
-                    return it.get(index);
-                }).switchIfEmpty(connections.next()).toFuture();
-            } catch (RuntimeException e) {
-                throw Exceptions.bubble(e);
-            }
-        }
-
-        return getConnection(getMaster());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected CompletableFuture<StatefulRedisConnection<K, V>> getConnection(RedisNodeDescription redisNodeDescription) {
-
-        RedisURI uri = redisNodeDescription.getUri();
-
-        return connectionProvider.getConnection(toConnectionKey(uri)).toCompletableFuture();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return number of connections.
-     */
     protected long getConnectionCount() {
-        return connectionProvider.getConnectionCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,16 +89,11 @@ class MasterReplicaConnectionProvider<K, V> {
      * @return Set of {@link ConnectionKey}s
      */
     private Set<ConnectionKey> getStaleConnectionKeys() {
-
         Map<ConnectionKey, StatefulRedisConnection<K, V>> map = new ConcurrentHashMap<>();
         connectionProvider.forEach(map::put);
-
         Set<ConnectionKey> stale = new HashSet<>();
-
         for (ConnectionKey connectionKey : map.keySet()) {
-
-            if (connectionKey.host != null
-                    && findNodeByHostAndPort(knownNodes, connectionKey.host, connectionKey.port) != null) {
+            if (connectionKey.host != null && findNodeByHostAndPort(knownNodes, connectionKey.host, connectionKey.port) != null) {
                 continue;
             }
             stale.add(connectionKey);
@@ -196,63 +101,25 @@ class MasterReplicaConnectionProvider<K, V> {
         return stale;
     }
 
-    /**
-     * Close stale connections.
-     */
     public void closeStaleConnections() {
-
-        logger.debug("closeStaleConnections() count before expiring: {}", getConnectionCount());
-
-        Set<ConnectionKey> stale = getStaleConnectionKeys();
-
-        for (ConnectionKey connectionKey : stale) {
-            connectionProvider.close(connectionKey);
-        }
-
-        logger.debug("closeStaleConnections() count after expiring: {}", getConnectionCount());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Close all connections.
-     */
     public void close() {
-        closeAsync().join();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Close all connections asynchronously.
-     *
-     * @since 5.1
-     */
     @SuppressWarnings("unchecked")
     public CompletableFuture<Void> closeAsync() {
-        return connectionProvider.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Flush pending commands on all connections.
-     *
-     * @see StatefulConnection#flushCommands()
-     */
     public void flushCommands() {
-        connectionProvider.forEach(StatefulConnection::flushCommands);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Disable or enable auto-flush behavior for all connections.
-     *
-     * @param autoFlush state of autoFlush.
-     * @see StatefulConnection#setAutoFlushCommands(boolean)
-     */
     public void setAutoFlushCommands(boolean autoFlush) {
-
-        stateLock.lock();
-        try {
-            this.autoFlushCommands = autoFlush;
-            connectionProvider.forEach(connection -> connection.setAutoFlushCommands(autoFlush));
-        } finally {
-            stateLock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,58 +127,25 @@ class MasterReplicaConnectionProvider<K, V> {
      */
     @Deprecated
     protected Collection<StatefulRedisConnection<K, V>> allConnections() {
-
         Set<StatefulRedisConnection<K, V>> set = ConcurrentHashMap.newKeySet();
         connectionProvider.forEach(set::add);
         return set;
     }
 
-    /**
-     * @param knownNodes
-     */
     public void setKnownNodes(Collection<RedisNodeDescription> knownNodes) {
-        stateLock.lock();
-        try {
-
-            this.knownNodes.clear();
-            this.knownNodes.addAll(knownNodes);
-
-            closeStaleConnections();
-        } finally {
-            stateLock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the current read-from setting.
-     */
     public ReadFrom getReadFrom() {
-        stateLock.lock();
-        try {
-            return readFrom;
-        } finally {
-            stateLock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReadFrom(ReadFrom readFrom) {
-        stateLock.lock();
-        try {
-            this.readFrom = readFrom;
-        } finally {
-            stateLock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RedisNodeDescription getMaster() {
-
-        for (RedisNodeDescription knownNode : knownNodes) {
-            if (knownNode.getRole().isUpstream()) {
-                return knownNode;
-            }
-        }
-
-        throw new RedisException(String.format("Master is currently unknown: %s", knownNodes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class DefaultConnectionFactory implements Function<ConnectionKey, CompletionStage<StatefulRedisConnection<K, V>>> {
@@ -327,24 +161,8 @@ class MasterReplicaConnectionProvider<K, V> {
 
         @Override
         public ConnectionFuture<StatefulRedisConnection<K, V>> apply(ConnectionKey key) {
-
-            RedisURI.Builder builder = RedisURI.builder(initialRedisUri).withHost(key.host).withPort(key.port);
-
-            ConnectionFuture<StatefulRedisConnection<K, V>> connectionFuture = redisClient.connectAsync(redisCodec,
-                    builder.build());
-
-            connectionFuture.thenAccept(connection -> {
-                stateLock.lock();
-                try {
-                    connection.setAutoFlushCommands(autoFlushCommands);
-                } finally {
-                    stateLock.unlock();
-                }
-            });
-
-            return connectionFuture;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static ConnectionKey toConnectionKey(RedisURI redisURI) {
@@ -367,26 +185,12 @@ class MasterReplicaConnectionProvider<K, V> {
 
         @Override
         public boolean equals(Object o) {
-            if (this == o)
-                return true;
-            if (!(o instanceof ConnectionKey))
-                return false;
-
-            ConnectionKey that = (ConnectionKey) o;
-
-            if (port != that.port)
-                return false;
-            return !(host != null ? !host.equals(that.host) : that.host != null);
-
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            int result = (host != null ? host.hashCode() : 0);
-            result = 31 * result + port;
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

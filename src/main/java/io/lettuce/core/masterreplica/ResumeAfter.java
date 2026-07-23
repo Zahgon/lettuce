@@ -1,7 +1,6 @@
 package io.lettuce.core.masterreplica;
 
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-
 import reactor.core.publisher.Mono;
 import io.lettuce.core.api.AsyncCloseable;
 
@@ -12,8 +11,7 @@ import io.lettuce.core.api.AsyncCloseable;
  */
 class ResumeAfter {
 
-    private static final AtomicIntegerFieldUpdater<ResumeAfter> UPDATER = AtomicIntegerFieldUpdater
-            .newUpdater(ResumeAfter.class, "closed");
+    private static final AtomicIntegerFieldUpdater<ResumeAfter> UPDATER = AtomicIntegerFieldUpdater.newUpdater(ResumeAfter.class, "closed");
 
     private final AsyncCloseable closeable;
 
@@ -29,47 +27,18 @@ class ResumeAfter {
     }
 
     public static ResumeAfter close(AsyncCloseable closeable) {
-        return new ResumeAfter(closeable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> Mono<T> thenEmit(T value) {
-
-        return Mono.defer(() -> {
-
-            if (firstCloseLatch()) {
-                return Mono.fromCompletionStage(closeable.closeAsync());
-            }
-
-            return Mono.empty();
-
-        }).then(Mono.just(value)).doFinally(s -> {
-
-            if (firstCloseLatch()) {
-                closeable.closeAsync();
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> Mono<T> thenError(Throwable t) {
-
-        return Mono.defer(() -> {
-
-            if (firstCloseLatch()) {
-                return Mono.fromCompletionStage(closeable.closeAsync());
-            }
-
-            return Mono.empty();
-
-        }).then(Mono.<T> error(t)).doFinally(s -> {
-
-            if (firstCloseLatch()) {
-                closeable.closeAsync();
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean firstCloseLatch() {
         return UPDATER.compareAndSet(ResumeAfter.this, ST_OPEN, ST_CLOSED);
     }
-
 }

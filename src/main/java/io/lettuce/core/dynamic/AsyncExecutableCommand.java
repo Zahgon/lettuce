@@ -2,7 +2,6 @@ package io.lettuce.core.dynamic;
 
 import java.time.Duration;
 import java.util.concurrent.ExecutionException;
-
 import io.lettuce.core.api.StatefulConnection;
 import io.lettuce.core.dynamic.domain.Timeout;
 import io.lettuce.core.dynamic.parameter.ExecutionSpecificParameters;
@@ -24,9 +23,7 @@ class AsyncExecutableCommand implements ExecutableCommand {
 
     private final StatefulConnection<Object, Object> connection;
 
-    AsyncExecutableCommand(CommandMethod commandMethod, CommandFactory commandFactory,
-            StatefulConnection<Object, Object> connection) {
-
+    AsyncExecutableCommand(CommandMethod commandMethod, CommandFactory commandFactory, StatefulConnection<Object, Object> connection) {
         this.commandMethod = commandMethod;
         this.commandFactory = commandFactory;
         this.connection = connection;
@@ -34,52 +31,15 @@ class AsyncExecutableCommand implements ExecutableCommand {
 
     @Override
     public Object execute(Object[] parameters) throws ExecutionException, InterruptedException {
-
-        RedisCommand<Object, Object, Object> command = commandFactory.createCommand(parameters);
-
-        return dispatchCommand(parameters, command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected Object dispatchCommand(Object[] arguments, RedisCommand<Object, Object, Object> command)
-            throws InterruptedException, java.util.concurrent.ExecutionException {
-
-        AsyncCommand<Object, Object, Object> asyncCommand = new AsyncCommand<>(command);
-
-        if (commandMethod.isFutureExecution()) {
-
-            RedisCommand<Object, Object, Object> dispatched = connection.dispatch(asyncCommand);
-
-            if (dispatched instanceof AsyncCommand) {
-                return dispatched;
-            }
-
-            return asyncCommand;
-        }
-
-        connection.dispatch(asyncCommand);
-
-        Duration timeout = connection.getTimeout();
-
-        if (commandMethod.getParameters() instanceof ExecutionSpecificParameters) {
-            ExecutionSpecificParameters executionSpecificParameters = (ExecutionSpecificParameters) commandMethod
-                    .getParameters();
-
-            if (executionSpecificParameters.hasTimeoutIndex()) {
-                Timeout timeoutArg = (Timeout) arguments[executionSpecificParameters.getTimeoutIndex()];
-                if (timeoutArg != null) {
-                    timeout = timeoutArg.getTimeout();
-                }
-            }
-        }
-
-        Futures.await(timeout, asyncCommand);
-
-        return asyncCommand.get();
+    protected Object dispatchCommand(Object[] arguments, RedisCommand<Object, Object, Object> command) throws InterruptedException, java.util.concurrent.ExecutionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandMethod getCommandMethod() {
-        return commandMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -14,78 +14,50 @@ public abstract class DecodeBufferPolicies {
 
         @Override
         public void afterPartialDecode(ByteBuf buffer) {
-            buffer.discardReadBytes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void afterCommandDecoded(ByteBuf buffer) {
-            buffer.discardReadBytes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void afterDecoding(ByteBuf buffer) {
-            buffer.discardReadBytes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     };
 
     private static final DecodeBufferPolicy ALWAYS_SOME = new DecodeBufferPolicy() {
 
         @Override
         public void afterPartialDecode(ByteBuf buffer) {
-            buffer.discardSomeReadBytes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void afterCommandDecoded(ByteBuf buffer) {
-            buffer.discardSomeReadBytes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void afterDecoding(ByteBuf buffer) {
-            buffer.discardSomeReadBytes();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     };
 
     private DecodeBufferPolicies() {
-
     }
 
-    /**
-     * Ratio-based discard policy that considers the capacity vs. usage of the aggregation buffer. This strategy optimizes for
-     * CPU usage vs. memory usage by considering the usage ratio. Higher values lead to more memory usage.
-     * <p>
-     * The ratio is calculated with {@code bufferUsageRatio/(1+bufferUsageRatio)} which gives 50% for a value of {@code 1}, 66%
-     * for {@code 2} and so on.
-     *
-     * @param bufferUsageRatio the buffer usage ratio. Must be between {@code 0} and {@code 2^31-1}, typically a value between 1
-     *        and 10 representing 50% to 90%.
-     * @return the new strategy object.
-     */
     public static DecodeBufferPolicy ratio(float bufferUsageRatio) {
-        return new RatioDecodeBufferPolicy(bufferUsageRatio);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@link DecodeBufferPolicy} that {@link ByteBuf#discardReadBytes() discards read bytes} after each decoding phase. This
-     * strategy has the most memory efficiency but also leads to more CPU pressure.
-     *
-     * @return the strategy object.
-     */
     public static DecodeBufferPolicy always() {
-        return ALWAYS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@link DecodeBufferPolicy} that {@link ByteBuf#discardSomeReadBytes() discards some read bytes} after each decoding
-     * phase. This strategy might discard some, all, or none of read bytes depending on its internal implementation to reduce
-     * overall CPU bandwidth consumption at the cost of potentially additional memory consumption.
-     *
-     * @return the strategy object.
-     */
     public static DecodeBufferPolicy alwaysSome() {
-        return ALWAYS_SOME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

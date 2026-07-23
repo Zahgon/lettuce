@@ -22,7 +22,6 @@ package io.lettuce.core.output;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.Set;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -43,22 +42,11 @@ public class ValueSetOutput<K, V> extends CommandOutput<K, V, Set<V>> {
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        // RESP 3 behavior
-        if (bytes == null && !initialized) {
-            return;
-        }
-
-        output.add(bytes == null ? null : codec.decodeValue(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        if (!initialized) {
-            output = OutputFactory.newSet(count);
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -20,14 +20,12 @@
 package io.lettuce.core.cluster;
 
 import static io.lettuce.core.cluster.NodeSelectionInvocationHandler.ExecutionModel.*;
-
 import java.lang.reflect.Proxy;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-
 import io.lettuce.core.GeoArgs;
 import io.lettuce.core.GeoWithin;
 import io.lettuce.core.RedisFuture;
@@ -52,8 +50,7 @@ import io.lettuce.core.pubsub.api.async.RedisPubSubAsyncCommands;
  * @author Mark Paluch
  * @since 5.0
  */
-public class RedisClusterPubSubAsyncCommandsImpl<K, V> extends RedisPubSubAsyncCommandsImpl<K, V>
-        implements RedisClusterPubSubAsyncCommands<K, V> {
+public class RedisClusterPubSubAsyncCommandsImpl<K, V> extends RedisPubSubAsyncCommandsImpl<K, V> implements RedisClusterPubSubAsyncCommands<K, V> {
 
     /**
      * Initialize a new connection.
@@ -67,56 +64,39 @@ public class RedisClusterPubSubAsyncCommandsImpl<K, V> extends RedisPubSubAsyncC
 
     @Override
     public StatefulRedisClusterPubSubConnectionImpl<K, V> getStatefulConnection() {
-        return (StatefulRedisClusterPubSubConnectionImpl<K, V>) super.getStatefulConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public PubSubAsyncNodeSelection<K, V> nodes(Predicate<RedisClusterNode> predicate) {
-
-        PubSubAsyncNodeSelection<K, V> selection = new StaticPubSubAsyncNodeSelection<>(getStatefulConnection(), predicate);
-
-        NodeSelectionInvocationHandler h = new NodeSelectionInvocationHandler((AbstractNodeSelection<?, ?, ?, ?>) selection,
-                RedisPubSubAsyncCommands.class, ASYNC);
-        return (PubSubAsyncNodeSelection<K, V>) Proxy.newProxyInstance(NodeSelectionSupport.class.getClassLoader(),
-                new Class<?>[] { NodeSelectionPubSubAsyncCommands.class, PubSubAsyncNodeSelection.class }, h);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static class StaticPubSubAsyncNodeSelection<K, V>
-            extends AbstractNodeSelection<RedisPubSubAsyncCommands<K, V>, NodeSelectionPubSubAsyncCommands<K, V>, K, V>
-            implements PubSubAsyncNodeSelection<K, V> {
+    private static class StaticPubSubAsyncNodeSelection<K, V> extends AbstractNodeSelection<RedisPubSubAsyncCommands<K, V>, NodeSelectionPubSubAsyncCommands<K, V>, K, V> implements PubSubAsyncNodeSelection<K, V> {
 
         private final List<RedisClusterNode> redisClusterNodes;
 
         private final ClusterDistributionChannelWriter writer;
 
         @SuppressWarnings("unchecked")
-        public StaticPubSubAsyncNodeSelection(StatefulRedisClusterPubSubConnection<K, V> globalConnection,
-                Predicate<RedisClusterNode> selector) {
-
+        public StaticPubSubAsyncNodeSelection(StatefulRedisClusterPubSubConnection<K, V> globalConnection, Predicate<RedisClusterNode> selector) {
             this.redisClusterNodes = globalConnection.getPartitions().stream().filter(selector).collect(Collectors.toList());
             writer = ((StatefulRedisClusterPubSubConnectionImpl) globalConnection).getClusterDistributionChannelWriter();
         }
 
         @Override
         protected CompletableFuture<RedisPubSubAsyncCommands<K, V>> getApi(RedisClusterNode redisClusterNode) {
-            return getConnection(redisClusterNode).thenApply(StatefulRedisPubSubConnection::async);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected List<RedisClusterNode> nodes() {
-            return redisClusterNodes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         protected CompletableFuture<StatefulRedisPubSubConnection<K, V>> getConnection(RedisClusterNode redisClusterNode) {
-
-            RedisURI uri = redisClusterNode.getUri();
-            AsyncClusterConnectionProvider async = (AsyncClusterConnectionProvider) writer.getClusterConnectionProvider();
-
-            return async.getConnectionAsync(ConnectionIntent.WRITE, uri.getHost(), uri.getPort())
-                    .thenApply(it -> (StatefulRedisPubSubConnection<K, V>) it);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

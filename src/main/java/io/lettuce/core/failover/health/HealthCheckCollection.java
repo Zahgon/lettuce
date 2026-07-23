@@ -2,7 +2,6 @@ package io.lettuce.core.failover.health;
 
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.annotations.Experimental;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -17,51 +16,32 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Ali Takavci
  * @author Ivo Gaydazhiev
  * @since 7.4
- **/
+ */
 class HealthCheckCollection {
 
     private final Map<RedisURI, HealthCheck> healthChecks = new ConcurrentHashMap<>();
 
     public HealthCheck add(HealthCheck healthCheck) {
-        return healthChecks.put(healthCheck.getEndpoint(), healthCheck);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HealthCheck[] addAll(HealthCheck[] healthChecks) {
-        HealthCheck[] old = new HealthCheck[healthChecks.length];
-        for (int i = 0; i < healthChecks.length; i++) {
-            old[i] = add(healthChecks[i]);
-        }
-        return old;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HealthCheck remove(RedisURI endpoint) {
-        HealthCheck old = healthChecks.remove(endpoint);
-        if (old != null) {
-            old.stop();
-        }
-        return old;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HealthCheck remove(HealthCheck healthCheck) {
-        HealthCheck[] temp = new HealthCheck[1];
-        healthChecks.computeIfPresent(healthCheck.getEndpoint(), (key, existing) -> {
-            if (existing == healthCheck) {
-                temp[0] = existing;
-                return null;
-            }
-            return existing;
-        });
-        return temp[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HealthCheck get(RedisURI endpoint) {
-        return healthChecks.get(endpoint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void close() {
-        for (HealthCheck healthCheck : healthChecks.values()) {
-            healthCheck.stop();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

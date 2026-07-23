@@ -51,15 +51,15 @@ public class StringMatchResult {
     }
 
     public String getMatchString() {
-        return matchString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<MatchedPosition> getMatches() {
-        return matches;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getLen() {
-        return len;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,17 +80,16 @@ public class StringMatchResult {
         }
 
         public Position getA() {
-            return a;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Position getB() {
-            return b;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getMatchLen() {
-            return matchLen;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -108,13 +107,11 @@ public class StringMatchResult {
         }
 
         public long getStart() {
-            return start;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getEnd() {
-            return end;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

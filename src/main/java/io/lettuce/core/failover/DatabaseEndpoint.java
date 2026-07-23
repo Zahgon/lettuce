@@ -1,7 +1,6 @@
 package io.lettuce.core.failover;
 
 import java.util.Collection;
-
 import io.lettuce.core.RedisException;
 import io.lettuce.core.protocol.RedisCommand;
 
@@ -38,25 +37,7 @@ interface DatabaseEndpoint {
      */
     <K, V, T> RedisCommand<K, V, T> write(RedisCommand<K, V, T> command);
 
-    /**
-     * Hand over the command queue to the target endpoint.
-     *
-     * @param target the target endpoint
-     */
     default void handOverCommandQueue(DatabaseEndpoint target) {
-        Collection<RedisCommand<?, ?, ?>> commands = this.drainCommands();
-
-        for (RedisCommand<?, ?, ?> queuedCommand : commands) {
-            if (queuedCommand == null || queuedCommand.isCancelled()) {
-                continue;
-            }
-
-            try {
-                target.write(queuedCommand);
-            } catch (RedisException e) {
-                queuedCommand.completeExceptionally(e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,9 +1,7 @@
 package io.lettuce.core.output;
 
 import static java.lang.Double.*;
-
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.KeyValue;
 import io.lettuce.core.ScoredValue;
 import io.lettuce.core.codec.RedisCodec;
@@ -28,28 +26,11 @@ public class KeyValueOfScoredValueOutput<K, V> extends CommandOutput<K, V, KeyVa
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        if (bytes != null) {
-            if (key == null) {
-                key = codec.decodeKey(bytes);
-                return;
-            }
-
-            if (value == null) {
-                value = codec.decodeValue(bytes);
-                return;
-            }
-
-            output = KeyValue.just(key, ScoredValue.just(parseDouble(decodeString(bytes)), value));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-
-        if (key != null && value != null) {
-            output = KeyValue.just(key, ScoredValue.just(number, value));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -15,8 +15,7 @@ public class ReconnectAttemptEvent extends ConnectionEventSupport {
 
     private final Duration delay;
 
-    public ReconnectAttemptEvent(String redisUri, String epId, SocketAddress local, SocketAddress remote, int attempt,
-            Duration delay) {
+    public ReconnectAttemptEvent(String redisUri, String epId, SocketAddress local, SocketAddress remote, int attempt, Duration delay) {
         super(redisUri, epId, null, local, remote);
         this.attempt = attempt;
         this.delay = delay;
@@ -28,18 +27,11 @@ public class ReconnectAttemptEvent extends ConnectionEventSupport {
         this.delay = Duration.ZERO;
     }
 
-    /**
-     * Returns the reconnect attempt counter for the connection. Zero-based counter, {@code 0} represents the first attempt. The
-     * counter is reset upon successful reconnect.
-     *
-     * @return the reconnect attempt counter for the connection. Zero-based counter, {@code 0} represents the first attempt.
-     */
     public int getAttempt() {
-        return attempt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration getDelay() {
-        return delay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

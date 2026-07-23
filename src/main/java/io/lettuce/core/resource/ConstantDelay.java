@@ -17,7 +17,6 @@ class ConstantDelay extends Delay {
 
     @Override
     public Duration createDelay(long attempt) {
-        return delay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,6 @@
 package io.lettuce.core.models.stream;
 
 import java.util.Map;
-
 import io.lettuce.core.Range;
 
 /**
@@ -19,58 +18,35 @@ public class PendingMessages {
     private final Map<String, Long> consumerMessageCount;
 
     public PendingMessages(long count, Range<String> messageIds, Map<String, Long> consumerMessageCount) {
-
         this.count = count;
         this.messageIds = messageIds;
         this.consumerMessageCount = consumerMessageCount;
     }
 
     public long getCount() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Range<String> getMessageIds() {
-        return messageIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Long> getConsumerMessageCount() {
-        return consumerMessageCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (!(o instanceof PendingMessages))
-            return false;
-
-        PendingMessages that = (PendingMessages) o;
-
-        if (count != that.count)
-            return false;
-        if (messageIds != null ? !messageIds.equals(that.messageIds) : that.messageIds != null)
-            return false;
-        return consumerMessageCount != null ? consumerMessageCount.equals(that.consumerMessageCount)
-                : that.consumerMessageCount == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = (int) (count ^ (count >>> 32));
-        result = 31 * result + (messageIds != null ? messageIds.hashCode() : 0);
-        result = 31 * result + (consumerMessageCount != null ? consumerMessageCount.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final StringBuffer sb = new StringBuffer();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [count=").append(count);
-        sb.append(", messageIds=").append(messageIds);
-        sb.append(", consumerMessageCount=").append(consumerMessageCount);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

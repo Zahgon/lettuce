@@ -23,15 +23,14 @@ class SentinelTopologyRefreshEvent implements Event {
     }
 
     public String getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getDelayMs() {
-        return delayMs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

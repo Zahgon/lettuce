@@ -6,7 +6,6 @@ import io.lettuce.core.protocol.CommandKeyword;
 import io.lettuce.core.protocol.ProtocolKeyword;
 
 /**
- *
  * Argument list builder for the Redis <a href="https://redis.io/commands/georadius">GEORADIUS</a> and
  * <a href="https://redis.io/commands/georadiusbymember">GEORADIUSBYMEMBER</a> commands.
  * <p>
@@ -39,175 +38,69 @@ public class GeoArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link GeoArgs} with {@literal WITHDIST} enabled.
-         *
-         * @return new {@link GeoArgs} with {@literal WITHDIST} enabled.
-         * @see GeoArgs#withDistance()
-         */
         public static GeoArgs distance() {
-            return new GeoArgs().withDistance();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link GeoArgs} with {@literal WITHCOORD} enabled.
-         *
-         * @return new {@link GeoArgs} with {@literal WITHCOORD} enabled.
-         * @see GeoArgs#withCoordinates()
-         */
         public static GeoArgs coordinates() {
-            return new GeoArgs().withCoordinates();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link GeoArgs} with {@literal WITHHASH} enabled.
-         *
-         * @return new {@link GeoArgs} with {@literal WITHHASH} enabled.
-         * @see GeoArgs#withHash()
-         */
         public static GeoArgs hash() {
-            return new GeoArgs().withHash();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link GeoArgs} with distance, coordinates and hash enabled.
-         *
-         * @return new {@link GeoArgs} with {@literal WITHDIST}, {@literal WITHCOORD}, {@literal WITHHASH} enabled.
-         * @see GeoArgs#withDistance()
-         * @see GeoArgs#withCoordinates()
-         * @see GeoArgs#withHash()
-         */
         public static GeoArgs full() {
-            return new GeoArgs().withDistance().withCoordinates().withHash();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link GeoArgs} with {@literal COUNT} set.
-         *
-         * @param count number greater 0.
-         * @return new {@link GeoArgs} with {@literal COUNT} set.
-         * @see GeoArgs#withCount(long)
-         */
         public static GeoArgs count(long count) {
-            return new GeoArgs().withCount(count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Request distance for results.
-     *
-     * @return {@code this} {@link GeoArgs}.
-     */
     public GeoArgs withDistance() {
-
-        withdistance = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Request coordinates for results.
-     *
-     * @return {@code this} {@link GeoArgs}.
-     */
     public GeoArgs withCoordinates() {
-
-        withcoordinates = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Request geohash for results.
-     *
-     * @return {@code this} {@link GeoArgs}.
-     */
     public GeoArgs withHash() {
-        withhash = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Limit results to {@code count} entries.
-     *
-     * @param count number greater 0.
-     * @return {@code this} {@link GeoArgs}.
-     */
     public GeoArgs withCount(long count) {
-        return withCount(count, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Limit results to {@code count} entries.
-     *
-     * @param count number greater 0.
-     * @param any whether to complete the command as soon as enough matches are found, so the results may not be the ones
-     *        closest to the specified point.
-     * @return {@code this} {@link GeoArgs}.
-     * @since 6.1
-     */
     public GeoArgs withCount(long count, boolean any) {
-
-        LettuceAssert.isTrue(count > 0, "Count must be greater 0");
-
-        this.count = count;
-        this.any = any;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return {@code true} if distance is requested.
-     */
     public boolean isWithDistance() {
-        return withdistance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return {@code true} if coordinates are requested.
-     */
     public boolean isWithCoordinates() {
-        return withcoordinates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return {@code true} if geohash is requested.
-     */
     public boolean isWithHash() {
-        return withhash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sort results ascending.
-     *
-     * @return {@code this}
-     */
     public GeoArgs asc() {
-        return sort(Sort.asc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sort results descending.
-     *
-     * @return {@code this}
-     */
     public GeoArgs desc() {
-        return sort(Sort.desc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sort results.
-     *
-     * @param sort sort order, must not be {@code null}
-     * @return {@code this}
-     */
     public GeoArgs sort(Sort sort) {
-
-        LettuceAssert.notNull(sort, "Sort must not be null");
-
-        this.sort = sort;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,16 +112,14 @@ public class GeoArgs implements CompositeArgument {
          * ascending.
          */
         asc,
-
         /**
          * descending.
          */
         desc,
-
         /**
          * no sort order.
          */
-        none;
+        none
     }
 
     /**
@@ -240,17 +131,14 @@ public class GeoArgs implements CompositeArgument {
          * meter.
          */
         m,
-
         /**
          * kilometer.
          */
         km,
-
         /**
          * feet.
          */
         ft,
-
         /**
          * mile.
          */
@@ -264,36 +152,11 @@ public class GeoArgs implements CompositeArgument {
 
         @Override
         public byte[] getBytes() {
-            return asBytes;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (withdistance) {
-            args.add("WITHDIST");
-        }
-
-        if (withhash) {
-            args.add("WITHHASH");
-        }
-
-        if (withcoordinates) {
-            args.add("WITHCOORD");
-        }
-
-        if (sort != null && sort != Sort.none) {
-            args.add(sort.name());
-        }
-
-        if (count != null) {
-            args.add(CommandKeyword.COUNT).add(count);
-
-            if (any) {
-                args.add("ANY");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

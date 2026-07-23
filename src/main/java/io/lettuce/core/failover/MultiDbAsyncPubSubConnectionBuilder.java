@@ -3,7 +3,6 @@ package io.lettuce.core.failover;
 import java.io.Closeable;
 import java.util.Collection;
 import java.util.Map;
-
 import io.lettuce.core.ConnectionFuture;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.codec.RedisCodec;
@@ -20,8 +19,7 @@ import io.lettuce.core.resource.ClientResources;
  * @param <V> the value type
  * @author Lettuce Contributors
  */
-class MultiDbAsyncPubSubConnectionBuilder<K, V> extends
-        AbstractRedisMultiDbConnectionBuilder<StatefulRedisMultiDbPubSubConnection<K, V>, StatefulRedisPubSubConnection<K, V>, K, V> {
+class MultiDbAsyncPubSubConnectionBuilder<K, V> extends AbstractRedisMultiDbConnectionBuilder<StatefulRedisMultiDbPubSubConnection<K, V>, StatefulRedisPubSubConnection<K, V>, K, V> {
 
     private final Collection<Closeable> closeableResources;
 
@@ -33,29 +31,18 @@ class MultiDbAsyncPubSubConnectionBuilder<K, V> extends
      * @param codec the codec for encoding/decoding keys and values
      * @param multiDbOptions the multi-database configuration
      */
-    MultiDbAsyncPubSubConnectionBuilder(MultiDbClientImpl client, ClientResources resources, RedisCodec<K, V> codec,
-            Collection<Closeable> closeableResources, MultiDbOptions multiDbOptions) {
+    MultiDbAsyncPubSubConnectionBuilder(MultiDbClientImpl client, ClientResources resources, RedisCodec<K, V> codec, Collection<Closeable> closeableResources, MultiDbOptions multiDbOptions) {
         super(client, resources, codec, multiDbOptions);
         this.closeableResources = closeableResources;
     }
 
     @Override
     protected ConnectionFuture<StatefulRedisPubSubConnection<K, V>> connectAsync(RedisCodec<K, V> codec, RedisURI uri) {
-        return client.connectPubSubAsync(codec, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected StatefulRedisMultiDbPubSubConnection<K, V> createMultiDbConnection(
-            RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> selected,
-            Map<RedisURI, RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>>> databases, RedisCodec<K, V> codec,
-            HealthStatusManager healthStatusManager,
-            RedisDatabaseDeferredCompletion<StatefulRedisPubSubConnection<K, V>> completion, MultiDbOptions multiDbOptions) {
-
-        StatefulRedisMultiDbPubSubConnectionImpl<K, V> connection = new StatefulRedisMultiDbPubSubConnectionImpl<>(selected,
-                databases, resources, codec, this::createRedisDatabaseAsync, healthStatusManager, completion, multiDbOptions);
-
-        connection.registerAsCloseable(closeableResources);
-        return connection;
+    protected StatefulRedisMultiDbPubSubConnection<K, V> createMultiDbConnection(RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> selected, Map<RedisURI, RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>>> databases, RedisCodec<K, V> codec, HealthStatusManager healthStatusManager, RedisDatabaseDeferredCompletion<StatefulRedisPubSubConnection<K, V>> completion, MultiDbOptions multiDbOptions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -32,22 +32,12 @@ package io.lettuce.core.dynamic.batch;
  */
 public abstract class CommandBatching {
 
-    /**
-     * Flush the command batch queue after adding a command to the batch queue.
-     *
-     * @return {@link CommandBatching} to flush the command batch queue after adding a command to the batch queue.
-     */
     public static CommandBatching flush() {
-        return FlushCommands.instance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Enqueue the command to the batch queue.
-     *
-     * @return {@link CommandBatching} to enqueue the command to the batch queue.
-     */
     public static CommandBatching queue() {
-        return QueueCommands.instance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,13 +50,9 @@ public abstract class CommandBatching {
         private FlushCommands() {
         }
 
-        /**
-         * @return a static instance of {@link FlushCommands}.
-         */
         public static CommandBatching instance() {
-            return INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -79,13 +65,8 @@ public abstract class CommandBatching {
         private QueueCommands() {
         }
 
-        /**
-         * @return a static instance of {@link QueueCommands}.
-         */
         public static QueueCommands instance() {
-            return INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search.arguments;
 
 /**
@@ -30,9 +29,9 @@ package io.lettuce.core.search.arguments;
  * <p>
  * Usage example:
  * </p>
- * 
+ *
  * <pre>
- * 
+ *
  * {
  *     &#64;code
  *     SearchArgs<String, String> args = SearchArgs.<String, String> builder().dialect(QueryDialects.DIALECT2).build();
@@ -65,7 +64,6 @@ public enum QueryDialects {
      * </p>
      */
     DIALECT1("1"),
-
     /**
      * Query dialect version 2 - enhanced query syntax with improved features.
      *
@@ -85,7 +83,6 @@ public enum QueryDialects {
      * </p>
      */
     DIALECT2("2"),
-
     /**
      * Query dialect version 3 - advanced query syntax with extended capabilities.
      *
@@ -106,7 +103,6 @@ public enum QueryDialects {
      * </p>
      */
     DIALECT3("3"),
-
     /**
      * Query dialect version 4 - latest query syntax with cutting-edge features.
      *
@@ -145,29 +141,8 @@ public enum QueryDialects {
         this.dialect = dialect;
     }
 
-    /**
-     * Returns the string representation of this query dialect.
-     *
-     * <p>
-     * This method returns the dialect version identifier that is sent to Redis Search when executing queries or aggregations.
-     * The returned string corresponds to the DIALECT parameter value used in Redis Search commands.
-     * </p>
-     *
-     * <p>
-     * Examples:
-     * </p>
-     * <ul>
-     * <li>{@code QueryDialects.DIALECT1.toString()} returns {@code "1"}</li>
-     * <li>{@code QueryDialects.DIALECT2.toString()} returns {@code "2"}</li>
-     * <li>{@code QueryDialects.DIALECT3.toString()} returns {@code "3"}</li>
-     * <li>{@code QueryDialects.DIALECT4.toString()} returns {@code "4"}</li>
-     * </ul>
-     *
-     * @return the string representation of the dialect version, never {@code null} or empty
-     */
     @Override
     public String toString() {
-        return dialect;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

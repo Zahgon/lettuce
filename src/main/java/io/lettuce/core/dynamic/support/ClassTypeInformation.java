@@ -7,7 +7,6 @@ import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
 import java.util.*;
 import java.util.Map.Entry;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.internal.LettuceClassUtils;
 
@@ -27,8 +26,7 @@ public class ClassTypeInformation<S> extends TypeDiscoverer<S> {
 
     public static final ClassTypeInformation<Object> OBJECT = new ClassTypeInformation(Object.class);
 
-    private static final Map<Class<?>, Reference<ClassTypeInformation<?>>> CACHE = Collections
-            .synchronizedMap(new WeakHashMap<Class<?>, Reference<ClassTypeInformation<?>>>());
+    private static final Map<Class<?>, Reference<ClassTypeInformation<?>>> CACHE = Collections.synchronizedMap(new WeakHashMap<Class<?>, Reference<ClassTypeInformation<?>>>());
 
     static {
         for (ClassTypeInformation<?> info : Arrays.asList(COLLECTION, LIST, SET, MAP, OBJECT)) {
@@ -38,51 +36,16 @@ public class ClassTypeInformation<S> extends TypeDiscoverer<S> {
 
     private final Class<S> type;
 
-    /**
-     * Simple factory method to easily create new instances of {@link ClassTypeInformation}.
-     *
-     * @param <S>
-     * @param type must not be {@code null}.
-     * @return
-     */
     public static <S> ClassTypeInformation<S> from(Class<S> type) {
-
-        LettuceAssert.notNull(type, "Type must not be null!");
-
-        Reference<ClassTypeInformation<?>> cachedReference = CACHE.get(type);
-        TypeInformation<?> cachedTypeInfo = cachedReference == null ? null : cachedReference.get();
-
-        if (cachedTypeInfo != null) {
-            return (ClassTypeInformation<S>) cachedTypeInfo;
-        }
-
-        ClassTypeInformation<S> result = new ClassTypeInformation<S>(type);
-        CACHE.put(type, new WeakReference<ClassTypeInformation<?>>(result));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a {@link TypeInformation} from the given method's return type.
-     *
-     * @param method must not be {@code null}.
-     * @return
-     */
     public static <S> TypeInformation<S> fromReturnTypeOf(Method method) {
-
-        LettuceAssert.notNull(method, "Method must not be null!");
-        return new ClassTypeInformation(method.getDeclaringClass()).createInfo(method.getGenericReturnType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a {@link TypeInformation} from the given method's parameter type.
-     *
-     * @param method must not be {@code null}.
-     * @return
-     */
     public static <S> TypeInformation<S> fromMethodParameter(Method method, int index) {
-
-        LettuceAssert.notNull(method, "Method must not be null!");
-        return new ClassTypeInformation(method.getDeclaringClass()).createInfo(method.getGenericParameterTypes()[index]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,47 +87,40 @@ public class ClassTypeInformation<S> extends TypeDiscoverer<S> {
 
     @SuppressWarnings("deprecation")
     private static Map<TypeVariable<?>, Type> getTypeVariableMap(Class<?> type, Collection<Type> visited) {
-
         if (visited.contains(type)) {
             return Collections.emptyMap();
         } else {
             visited.add(type);
         }
-
         Map<TypeVariable, Type> source = GenericTypeResolver.getTypeVariableMap(type);
         Map<TypeVariable<?>, Type> map = new HashMap<>(source.size());
-
         for (Entry<TypeVariable, Type> entry : source.entrySet()) {
-
             Type value = entry.getValue();
             map.put(entry.getKey(), entry.getValue());
-
             if (value instanceof Class) {
                 map.putAll(getTypeVariableMap((Class<?>) value, visited));
             }
         }
-
         return map;
     }
 
     @Override
     public Class<S> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClassTypeInformation<?> getRawTypeInformation() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAssignableFrom(TypeInformation<?> target) {
-        return getType().isAssignableFrom(target.getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return type.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -20,19 +20,18 @@ class RedisClusterNodeSnapshot extends RedisClusterNode {
     }
 
     Long getLatencyNs() {
-        return latencyNs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setLatencyNs(Long latencyNs) {
-        this.latencyNs = latencyNs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Integer getConnectedClients() {
-        return connectedClients;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setConnectedClients(Integer connectedClients) {
-        this.connectedClients = connectedClients;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

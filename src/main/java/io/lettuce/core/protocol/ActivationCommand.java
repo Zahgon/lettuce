@@ -12,20 +12,6 @@ class ActivationCommand<K, V, T> extends CommandWrapper<K, V, T> {
     }
 
     public static boolean isActivationCommand(RedisCommand<?, ?, ?> command) {
-
-        if (command instanceof ActivationCommand) {
-            return true;
-        }
-
-        while (command instanceof CommandWrapper) {
-            command = ((CommandWrapper<?, ?, ?>) command).getDelegate();
-
-            if (command instanceof ActivationCommand) {
-                return true;
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

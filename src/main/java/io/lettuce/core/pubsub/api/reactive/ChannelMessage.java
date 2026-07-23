@@ -12,7 +12,6 @@ public class ChannelMessage<K, V> {
     private final V message;
 
     /**
-     *
      * @param channel the channel
      * @param message the message
      */
@@ -21,20 +20,11 @@ public class ChannelMessage<K, V> {
         this.message = message;
     }
 
-    /**
-     *
-     * @return the channel
-     */
     public K getChannel() {
-        return channel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * @return the message
-     */
     public V getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

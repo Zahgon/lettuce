@@ -26,7 +26,6 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
-
 import io.lettuce.core.internal.ExceptionFactory;
 import io.lettuce.core.RedisCommandInterruptedException;
 import io.lettuce.core.RedisFuture;
@@ -44,12 +43,10 @@ import io.netty.buffer.ByteBuf;
  *
  * @author Mark Paluch
  */
-public class AsyncCommand<K, V, T> extends CompletableFuture<T>
-        implements RedisCommand<K, V, T>, RedisFuture<T>, CompleteableCommand<T>, DecoratedCommand<K, V, T> {
+public class AsyncCommand<K, V, T> extends CompletableFuture<T> implements RedisCommand<K, V, T>, RedisFuture<T>, CompleteableCommand<T>, DecoratedCommand<K, V, T> {
 
     @SuppressWarnings("rawtypes")
-    private static final AtomicIntegerFieldUpdater<AsyncCommand> COUNT_UPDATER = AtomicIntegerFieldUpdater
-            .newUpdater(AsyncCommand.class, "count");
+    private static final AtomicIntegerFieldUpdater<AsyncCommand> COUNT_UPDATER = AtomicIntegerFieldUpdater.newUpdater(AsyncCommand.class, "count");
 
     private final RedisCommand<K, V, T> command;
 
@@ -73,69 +70,28 @@ public class AsyncCommand<K, V, T> extends CompletableFuture<T>
         this.count = count;
     }
 
-    /**
-     * Wait up to the specified time for the command output to become available.
-     *
-     * @param timeout Maximum time to wait for a result.
-     * @param unit Unit of time for the timeout.
-     *
-     * @return true if the output became available.
-     */
     @Override
     public boolean await(long timeout, TimeUnit unit) {
-        try {
-            get(timeout, unit);
-            return true;
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new RedisCommandInterruptedException(e);
-        } catch (ExecutionException e) {
-            return true;
-        } catch (TimeoutException e) {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the object that holds this command's output.
-     *
-     * @return The command output object.
-     */
     @Override
     public CommandOutput<K, V, T> getOutput() {
-        return command.getOutput();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Mark this command complete and notify all waiting threads.
-     */
     @Override
     public void complete() {
-        if (COUNT_UPDATER.decrementAndGet(this) == 0) {
-            completeResult();
-            command.complete();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void completeResult() {
-        if (command.getOutput() == null) {
-            complete(null);
-        } else if (command.getOutput().hasError()) {
-            doCompleteExceptionally(ExceptionFactory.createExecutionException(command.getOutput().getError()));
-        } else {
-            complete(command.getOutput().get());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean completeExceptionally(Throwable ex) {
-        boolean result = false;
-
-        int ref = COUNT_UPDATER.get(this);
-        if (ref > 0 && COUNT_UPDATER.compareAndSet(this, ref, 0)) {
-            result = doCompleteExceptionally(ex);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean doCompleteExceptionally(Throwable ex) {
@@ -145,91 +101,66 @@ public class AsyncCommand<K, V, T> extends CompletableFuture<T>
 
     @Override
     public boolean cancel(boolean mayInterruptIfRunning) {
-        try {
-            command.cancel();
-            return super.cancel(mayInterruptIfRunning);
-        } finally {
-            COUNT_UPDATER.set(this, 0);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getError() {
-        return command.getOutput().getError();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandArgs<K, V> getArgs() {
-        return command.getArgs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [type=").append(getType());
-        sb.append(", output=").append(getOutput());
-        sb.append(", commandType=").append(command.getClass().getName());
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProtocolKeyword getType() {
-        return command.getType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void cancel() {
-        cancel(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void encode(ByteBuf buf) {
-        command.encode(buf);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setOutput(CommandOutput<K, V, T> output) {
-        command.setOutput(output);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onComplete(Consumer<? super T> action) {
-        thenAccept(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onComplete(BiConsumer<? super T, Throwable> action) {
-        whenComplete(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisCommand<K, V, T> getDelegate() {
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-
-        if (this == o)
-            return true;
-        if (!(o instanceof RedisCommand)) {
-            return false;
-        }
-
-        RedisCommand<?, ?, ?> left = CommandWrapper.unwrap(command);
-        RedisCommand<?, ?, ?> right = CommandWrapper.unwrap((RedisCommand<?, ?, ?>) o);
-
-        return left == right;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-
-        RedisCommand<?, ?, ?> toHash = CommandWrapper.unwrap(command);
-
-        return toHash != null ? toHash.hashCode() : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

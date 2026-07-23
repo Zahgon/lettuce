@@ -10,7 +10,6 @@ import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collector;
-
 import io.lettuce.core.cluster.api.async.AsyncExecutions;
 import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
 
@@ -20,8 +19,7 @@ import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
 class AsyncExecutionsImpl<T> implements AsyncExecutions<T> {
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    private static final AtomicReferenceFieldUpdater<AsyncExecutionsImpl<?>, CompletionStage> UPDATER = (AtomicReferenceFieldUpdater) AtomicReferenceFieldUpdater
-            .newUpdater(AsyncExecutionsImpl.class, CompletionStage.class, "publicStage");
+    private static final AtomicReferenceFieldUpdater<AsyncExecutionsImpl<?>, CompletionStage> UPDATER = (AtomicReferenceFieldUpdater) AtomicReferenceFieldUpdater.newUpdater(AsyncExecutionsImpl.class, CompletionStage.class, "publicStage");
 
     private final Map<RedisClusterNode, CompletableFuture<T>> executions;
 
@@ -29,78 +27,58 @@ class AsyncExecutionsImpl<T> implements AsyncExecutions<T> {
 
     @SuppressWarnings("unchecked")
     public AsyncExecutionsImpl(Map<RedisClusterNode, CompletionStage<? extends T>> executions) {
-
         Map<RedisClusterNode, CompletionStage<? extends T>> map = new HashMap<>(executions);
         this.executions = Collections.unmodifiableMap((Map) map);
     }
 
     @Override
     public Map<RedisClusterNode, CompletableFuture<T>> asMap() {
-        return executions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<CompletableFuture<T>> iterator() {
-        return asMap().values().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<RedisClusterNode> nodes() {
-        return executions.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<T> get(RedisClusterNode redisClusterNode) {
-        return executions.get(redisClusterNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public CompletableFuture<T>[] futures() {
-        return executions.values().toArray(new CompletableFuture[0]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <R, A> CompletionStage<R> thenCollect(Collector<? super T, A, R> collector) {
-
-        return publicStage().thenApply(items -> {
-
-            A container = collector.supplier().get();
-
-            BiConsumer<A, ? super T> accumulator = collector.accumulator();
-            items.forEach(item -> accumulator.accept(container, item));
-
-            if (collector.characteristics().contains(Collector.Characteristics.IDENTITY_FINISH)) {
-                return (R) container;
-            }
-
-            return collector.finisher().apply(container);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     private CompletionStage<List<T>> publicStage() {
-
         CompletionStage stage = UPDATER.get(this);
-
         if (stage == null) {
             stage = createPublicStage(this.executions);
             UPDATER.compareAndSet(this, null, stage);
         }
-
         return stage;
     }
 
     @SuppressWarnings("rawtypes")
     private CompletableFuture<List<T>> createPublicStage(Map<RedisClusterNode, CompletableFuture<T>> map) {
-
         return CompletableFuture.allOf(map.values().toArray(new CompletableFuture[0])).thenApply(ignore -> {
-
             List<T> results = new ArrayList<>(map.size());
             for (CompletionStage<? extends T> value : map.values()) {
                 results.add(value.toCompletableFuture().join());
             }
-
             return results;
         });
     }
@@ -108,206 +86,193 @@ class AsyncExecutionsImpl<T> implements AsyncExecutions<T> {
     // --------------------------------
     // delegate methods.
     // --------------------------------
-
     @Override
     public <U> CompletionStage<U> thenApply(Function<? super List<T>, ? extends U> fn) {
-        return publicStage().thenApply(fn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> CompletionStage<U> thenApplyAsync(Function<? super List<T>, ? extends U> fn) {
-        return publicStage().thenApplyAsync(fn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> CompletionStage<U> thenApplyAsync(Function<? super List<T>, ? extends U> fn, Executor executor) {
-        return publicStage().thenApplyAsync(fn, executor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> thenAccept(Consumer<? super List<T>> action) {
-        return publicStage().thenAccept(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> thenAcceptAsync(Consumer<? super List<T>> action) {
-        return publicStage().thenAcceptAsync(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> thenAcceptAsync(Consumer<? super List<T>> action, Executor executor) {
-        return publicStage().thenAcceptAsync(action, executor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> thenRun(Runnable action) {
-        return publicStage().thenRun(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> thenRunAsync(Runnable action) {
-        return publicStage().thenRunAsync(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> thenRunAsync(Runnable action, Executor executor) {
-        return publicStage().thenRunAsync(action, executor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U, V> CompletionStage<V> thenCombine(CompletionStage<? extends U> other,
-            BiFunction<? super List<T>, ? super U, ? extends V> fn) {
-        return publicStage().thenCombine(other, fn);
+    public <U, V> CompletionStage<V> thenCombine(CompletionStage<? extends U> other, BiFunction<? super List<T>, ? super U, ? extends V> fn) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U, V> CompletionStage<V> thenCombineAsync(CompletionStage<? extends U> other,
-            BiFunction<? super List<T>, ? super U, ? extends V> fn) {
-        return publicStage().thenCombineAsync(other, fn);
+    public <U, V> CompletionStage<V> thenCombineAsync(CompletionStage<? extends U> other, BiFunction<? super List<T>, ? super U, ? extends V> fn) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U, V> CompletionStage<V> thenCombineAsync(CompletionStage<? extends U> other,
-            BiFunction<? super List<T>, ? super U, ? extends V> fn, Executor executor) {
-        return publicStage().thenCombineAsync(other, fn, executor);
+    public <U, V> CompletionStage<V> thenCombineAsync(CompletionStage<? extends U> other, BiFunction<? super List<T>, ? super U, ? extends V> fn, Executor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U> CompletionStage<Void> thenAcceptBoth(CompletionStage<? extends U> other,
-            BiConsumer<? super List<T>, ? super U> action) {
-        return publicStage().thenAcceptBoth(other, action);
+    public <U> CompletionStage<Void> thenAcceptBoth(CompletionStage<? extends U> other, BiConsumer<? super List<T>, ? super U> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U> CompletionStage<Void> thenAcceptBothAsync(CompletionStage<? extends U> other,
-            BiConsumer<? super List<T>, ? super U> action) {
-        return publicStage().thenAcceptBothAsync(other, action);
+    public <U> CompletionStage<Void> thenAcceptBothAsync(CompletionStage<? extends U> other, BiConsumer<? super List<T>, ? super U> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U> CompletionStage<Void> thenAcceptBothAsync(CompletionStage<? extends U> other,
-            BiConsumer<? super List<T>, ? super U> action, Executor executor) {
-        return publicStage().thenAcceptBothAsync(other, action, executor);
+    public <U> CompletionStage<Void> thenAcceptBothAsync(CompletionStage<? extends U> other, BiConsumer<? super List<T>, ? super U> action, Executor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> runAfterBoth(CompletionStage<?> other, Runnable action) {
-        return publicStage().runAfterBoth(other, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> runAfterBothAsync(CompletionStage<?> other, Runnable action) {
-        return publicStage().runAfterBothAsync(other, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> runAfterBothAsync(CompletionStage<?> other, Runnable action, Executor executor) {
-        return publicStage().runAfterBothAsync(other, action, executor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> CompletionStage<U> applyToEither(CompletionStage<? extends List<T>> other, Function<? super List<T>, U> fn) {
-        return publicStage().applyToEither(other, fn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U> CompletionStage<U> applyToEitherAsync(CompletionStage<? extends List<T>> other,
-            Function<? super List<T>, U> fn) {
-        return publicStage().applyToEitherAsync(other, fn);
+    public <U> CompletionStage<U> applyToEitherAsync(CompletionStage<? extends List<T>> other, Function<? super List<T>, U> fn) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U> CompletionStage<U> applyToEitherAsync(CompletionStage<? extends List<T>> other, Function<? super List<T>, U> fn,
-            Executor executor) {
-        return publicStage().applyToEitherAsync(other, fn, executor);
+    public <U> CompletionStage<U> applyToEitherAsync(CompletionStage<? extends List<T>> other, Function<? super List<T>, U> fn, Executor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> acceptEither(CompletionStage<? extends List<T>> other, Consumer<? super List<T>> action) {
-        return publicStage().acceptEither(other, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> acceptEitherAsync(CompletionStage<? extends List<T>> other, Consumer<? super List<T>> action) {
-        return publicStage().acceptEitherAsync(other, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public CompletionStage<Void> acceptEitherAsync(CompletionStage<? extends List<T>> other, Consumer<? super List<T>> action,
-            Executor executor) {
-        return publicStage().acceptEitherAsync(other, action, executor);
+    public CompletionStage<Void> acceptEitherAsync(CompletionStage<? extends List<T>> other, Consumer<? super List<T>> action, Executor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> runAfterEither(CompletionStage<?> other, Runnable action) {
-        return publicStage().runAfterEither(other, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> runAfterEitherAsync(CompletionStage<?> other, Runnable action) {
-        return publicStage().runAfterEitherAsync(other, action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<Void> runAfterEitherAsync(CompletionStage<?> other, Runnable action, Executor executor) {
-        return publicStage().runAfterEitherAsync(other, action, executor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> CompletionStage<U> thenCompose(Function<? super List<T>, ? extends CompletionStage<U>> fn) {
-        return publicStage().thenCompose(fn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> CompletionStage<U> thenComposeAsync(Function<? super List<T>, ? extends CompletionStage<U>> fn) {
-        return publicStage().thenComposeAsync(fn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <U> CompletionStage<U> thenComposeAsync(Function<? super List<T>, ? extends CompletionStage<U>> fn,
-            Executor executor) {
-        return publicStage().thenComposeAsync(fn, executor);
+    public <U> CompletionStage<U> thenComposeAsync(Function<? super List<T>, ? extends CompletionStage<U>> fn, Executor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<List<T>> exceptionally(Function<Throwable, ? extends List<T>> fn) {
-        return publicStage().exceptionally(fn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<List<T>> whenComplete(BiConsumer<? super List<T>, ? super Throwable> action) {
-        return publicStage().whenComplete(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletionStage<List<T>> whenCompleteAsync(BiConsumer<? super List<T>, ? super Throwable> action) {
-        return publicStage().whenCompleteAsync(action);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public CompletionStage<List<T>> whenCompleteAsync(BiConsumer<? super List<T>, ? super Throwable> action,
-            Executor executor) {
-        return publicStage().whenCompleteAsync(action, executor);
+    public CompletionStage<List<T>> whenCompleteAsync(BiConsumer<? super List<T>, ? super Throwable> action, Executor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> CompletionStage<U> handle(BiFunction<? super List<T>, Throwable, ? extends U> fn) {
-        return publicStage().handle(fn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> CompletionStage<U> handleAsync(BiFunction<? super List<T>, Throwable, ? extends U> fn) {
-        return publicStage().handleAsync(fn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> CompletionStage<U> handleAsync(BiFunction<? super List<T>, Throwable, ? extends U> fn, Executor executor) {
-        return publicStage().handleAsync(fn, executor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<List<T>> toCompletableFuture() {
-        return publicStage().toCompletableFuture();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

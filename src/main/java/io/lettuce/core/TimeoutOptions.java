@@ -3,7 +3,6 @@ package io.lettuce.core;
 import java.io.Serializable;
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.RedisCommand;
 
@@ -38,49 +37,27 @@ public class TimeoutOptions implements Serializable {
 
     private final TimeoutSource source;
 
-    private TimeoutOptions(boolean timeoutCommands, boolean applyConnectionTimeout, TimeoutSource source,
-            Duration relaxedTimeout) {
-
+    private TimeoutOptions(boolean timeoutCommands, boolean applyConnectionTimeout, TimeoutSource source, Duration relaxedTimeout) {
         this.timeoutCommands = timeoutCommands;
         this.applyConnectionTimeout = applyConnectionTimeout;
         this.relaxedTimeout = relaxedTimeout;
         this.source = source;
     }
 
-    /**
-     * Returns a new {@link TimeoutOptions.Builder} to construct {@link TimeoutOptions}.
-     *
-     * @return a new {@link TimeoutOptions.Builder} to construct {@link TimeoutOptions}.
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new instance of {@link TimeoutOptions} with default settings.
-     *
-     * @return a new instance of {@link TimeoutOptions} with default settings.
-     */
     public static TimeoutOptions create() {
-        return builder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new instance of {@link TimeoutOptions} with enabled timeout applying default connection timeouts.
-     *
-     * @return a new instance of {@link TimeoutOptions} with enabled timeout applying default connection timeouts.
-     */
     public static TimeoutOptions enabled() {
-        return builder().timeoutCommands().connectionTimeout().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new instance of {@link TimeoutOptions} with enabled timeout applying a fixed {@link Duration timeout}.
-     *
-     * @return a new instance of {@link TimeoutOptions} with enabled timeout applying a fixed {@link Duration timeout}.
-     */
     public static TimeoutOptions enabled(Duration timeout) {
-        return builder().timeoutCommands().fixedTimeout(timeout).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,132 +73,49 @@ public class TimeoutOptions implements Serializable {
 
         private TimeoutSource source;
 
-        /**
-         * Enable command timeouts. Disabled by default, see {@link #DEFAULT_TIMEOUT_COMMANDS}.
-         *
-         * @return {@code this}
-         */
         public Builder timeoutCommands() {
-            return timeoutCommands(true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configure whether commands should timeout. Disabled by default, see {@link #DEFAULT_TIMEOUT_COMMANDS}.
-         *
-         * @param enabled {@code true} to enable timeout; {@code false} to disable timeouts.
-         * @return {@code this}
-         */
         public Builder timeoutCommands(boolean enabled) {
-
-            this.timeoutCommands = enabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Enable timeout relaxing during maintenance events.
-         * <p/>
-         * If the Redis server supports sending maintenance events, and the client is set up to use that by the
-         * {@link ClientOptions#getMaintNotificationsConfig()} option, the client would listen to notifications that the current
-         * endpoint is about to go down (as part of some maintenance activity, for example). In such cases, the driver could
-         * extend the existing timeout settings for newly issued commands, or such that are in flight, to make sure they do not
-         * time out during this process. These commands could be either a part of the offline buffer or waiting for a reply.
-         *
-         * @param duration {@link Duration} to relax timeouts proactively, must not be {@code null}.
-         * @return {@code this}
-         * @since 7.0
-         * @see ClientOptions#getMaintNotificationsConfig()
-         */
         public Builder relaxedTimeoutsDuringMaintenance(Duration duration) {
-            LettuceAssert.notNull(duration, "Duration must not be null");
-
-            this.relaxedTimeout = duration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set a fixed timeout for all commands.
-         *
-         * @param duration the timeout {@link Duration}, must not be {@code null}.
-         * @return {@code this}
-         */
         public Builder fixedTimeout(Duration duration) {
-
-            LettuceAssert.notNull(duration, "Duration must not be null");
-
-            return timeoutSource(new FixedTimeoutSource(duration.toNanos(), TimeUnit.NANOSECONDS));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configure a {@link TimeoutSource} that applies timeouts configured on the connection/client instance.
-         *
-         * @return {@code this}
-         */
         public Builder connectionTimeout() {
-            return timeoutSource(new DefaultTimeoutSource());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set a {@link TimeoutSource} to obtain the timeout value per {@link RedisCommand}.
-         *
-         * @param source the timeout source.
-         * @return {@code this}
-         */
         public Builder timeoutSource(TimeoutSource source) {
-
-            LettuceAssert.notNull(source, "TimeoutSource must not be null");
-
-            timeoutCommands(true);
-            this.applyConnectionTimeout = source instanceof DefaultTimeoutSource;
-            this.source = source;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Create a new instance of {@link TimeoutOptions}.
-         *
-         * @return new instance of {@link TimeoutOptions}
-         */
         public TimeoutOptions build() {
-
-            if (timeoutCommands) {
-                if (source == null) {
-                    throw new IllegalStateException("TimeoutSource is required for enabled timeouts");
-                }
-            }
-
-            return new TimeoutOptions(timeoutCommands, applyConnectionTimeout, source, relaxedTimeout);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * @return {@code true} if commands should time out.
-     */
     public boolean isTimeoutCommands() {
-        return timeoutCommands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return {@code true} to apply connection timeouts declared on connection level.
-     */
     public boolean isApplyConnectionTimeout() {
-        return applyConnectionTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the {@link Duration} to relax timeouts proactively, {@link #DISABLED_TIMEOUT} if disabled.
-     * @since 7.0
-     */
     public Duration getRelaxedTimeout() {
-        return relaxedTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the timeout source to determine the timeout for a {@link RedisCommand}. Can be {@code null} if
-     *         {@link #isTimeoutCommands()} is {@code false}.
-     */
     public TimeoutSource getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class DefaultTimeoutSource extends TimeoutSource {
@@ -230,9 +124,8 @@ public class TimeoutOptions implements Serializable {
 
         @Override
         public long getTimeout(RedisCommand<?, ?, ?> command) {
-            return timeout;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static class FixedTimeoutSource extends TimeoutSource {
@@ -242,21 +135,19 @@ public class TimeoutOptions implements Serializable {
         private final TimeUnit timeUnit;
 
         FixedTimeoutSource(long timeout, TimeUnit timeUnit) {
-
             this.timeout = timeout;
             this.timeUnit = timeUnit;
         }
 
         @Override
         public long getTimeout(RedisCommand<?, ?, ?> command) {
-            return timeout;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public TimeUnit getTimeUnit() {
-            return timeUnit;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -277,13 +168,8 @@ public class TimeoutOptions implements Serializable {
          */
         public abstract long getTimeout(RedisCommand<?, ?, ?> command);
 
-        /**
-         * @return the {@link TimeUnit} for the timeout.
-         */
         public TimeUnit getTimeUnit() {
-            return TimeUnit.MILLISECONDS;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

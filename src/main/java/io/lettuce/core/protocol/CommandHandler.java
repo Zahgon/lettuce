@@ -21,7 +21,6 @@ package io.lettuce.core.protocol;
 
 import static io.lettuce.core.ConnectionEvents.*;
 import static io.lettuce.core.protocol.MaintenanceAwareConnectionWatchdog.REBIND_ATTRIBUTE;
-
 import java.io.IOException;
 import java.net.SocketAddress;
 import java.nio.ByteBuffer;
@@ -35,7 +34,6 @@ import java.util.List;
 import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
-
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.RedisConnectionException;
 import io.lettuce.core.RedisException;
@@ -85,8 +83,7 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
      * have no better way to distinguish) and log them at DEBUG rather than WARN, since they are generally caused by unclean
      * client disconnects rather than an actual problem.
      */
-    static final Set<String> SUPPRESS_IO_EXCEPTION_MESSAGES = LettuceSets.unmodifiableSet("Connection reset by peer",
-            "Broken pipe", "Connection timed out");
+    static final Set<String> SUPPRESS_IO_EXCEPTION_MESSAGES = LettuceSets.unmodifiableSet("Connection reset by peer", "Broken pipe", "Connection timed out");
 
     private static final InternalLogger logger = InternalLoggerFactory.getInstance(CommandHandler.class);
 
@@ -146,11 +143,9 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
      * @param endpoint must not be {@code null}.
      */
     public CommandHandler(ClientOptions clientOptions, ClientResources clientResources, Endpoint endpoint) {
-
         LettuceAssert.notNull(clientOptions, "ClientOptions must not be null");
         LettuceAssert.notNull(clientResources, "ClientResources must not be null");
         LettuceAssert.notNull(endpoint, "RedisEndpoint must not be null");
-
         this.clientOptions = clientOptions;
         this.clientResources = clientResources;
         this.endpoint = endpoint;
@@ -158,312 +153,115 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
         this.latencyMetricsEnabled = commandLatencyRecorder.isEnabled();
         this.boundedQueues = clientOptions.getRequestQueueSize() != Integer.MAX_VALUE;
         this.stack = clientOptions.isUseHashIndexedQueue() ? new HashIndexedQueue<>() : new ArrayDeque<>();
-
         Tracing tracing = clientResources.tracing();
-
         this.tracingEnabled = tracing.isEnabled();
-
         this.decodeBufferPolicy = clientOptions.getDecodeBufferPolicy();
     }
 
     public Endpoint getEndpoint() {
-        return endpoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Queue<RedisCommand<?, ?, ?>> getStack() {
-        return stack;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setState(LifecycleState lifecycleState) {
-
-        if (this.lifecycleState != LifecycleState.CLOSED) {
-            this.lifecycleState = lifecycleState;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setReadBuffer(ByteBuf readBuffer) {
-        this.readBuffer = readBuffer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<RedisCommand<?, ?, ?>> drainQueue() {
-        return drainCommands(stack);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected LifecycleState getState() {
-        return lifecycleState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isClosed() {
-        return lifecycleState == LifecycleState.CLOSED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see io.netty.channel.ChannelInboundHandlerAdapter#channelRegistered(io.netty.channel.ChannelHandlerContext)
-     */
     @Override
     public void channelRegistered(ChannelHandlerContext ctx) throws Exception {
-
-        if (isClosed()) {
-            logger.debug("{} Dropping register for a closed channel", logPrefix());
-        }
-
-        channel = ctx.channel();
-
-        if (debugEnabled) {
-            logPrefix = null;
-            logger.debug("{} channelRegistered()", logPrefix());
-        }
-
-        logPrefix = null;
-        pristine = true;
-        fallbackCommand = null;
-
-        setState(LifecycleState.REGISTERED);
-
-        readBuffer = ctx.alloc().buffer(8192 * 8);
-        rsm = new RedisStateMachine();
-        ctx.fireChannelRegistered();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see io.netty.channel.ChannelInboundHandlerAdapter#channelUnregistered(io.netty.channel.ChannelHandlerContext)
-     */
     @Override
     public void channelUnregistered(ChannelHandlerContext ctx) throws Exception {
-
-        if (debugEnabled) {
-            logger.debug("{} channelUnregistered()", logPrefix());
-        }
-
-        if (channel != null && ctx.channel() != channel) {
-            logger.debug("{} My channel and ctx.channel mismatch. Propagating event to other listeners", logPrefix());
-            ctx.fireChannelUnregistered();
-            return;
-        }
-        channel = null;
-
-        if (readBuffer != null) {
-            readBuffer.release();
-        }
-
-        if (rsm != null) {
-            rsm.close();
-        }
-        rsm = null;
-
-        reset();
-
-        setState(LifecycleState.CLOSED);
-
-        ctx.fireChannelUnregistered();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see io.netty.channel.ChannelInboundHandlerAdapter#userEventTriggered(io.netty.channel.ChannelHandlerContext, Object)
-     */
     @Override
     public void userEventTriggered(ChannelHandlerContext ctx, Object evt) throws Exception {
-
-        if (evt == EnableAutoRead.INSTANCE) {
-            channel.config().setAutoRead(true);
-        } else if (evt instanceof Reset) {
-            reset();
-        }
-
-        super.userEventTriggered(ctx, evt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-
-        InternalLogLevel logLevel = InternalLogLevel.WARN;
-
-        if (!stack.isEmpty()) {
-            RedisCommand<?, ?, ?> command = stack.poll();
-            if (debugEnabled) {
-                logger.debug("{} Storing exception in {}", logPrefix(), command);
-            }
-            logLevel = InternalLogLevel.DEBUG;
-
-            try {
-                command.completeExceptionally(cause);
-            } catch (Exception ex) {
-                logger.warn("{} Unexpected exception during command completion exceptionally: {}", logPrefix, ex.toString(),
-                        ex);
-            }
-        }
-
-        if (channel == null || !channel.isActive() || !isConnected()) {
-
-            if (debugEnabled) {
-                logger.debug("{} Storing exception in connectionError", logPrefix());
-            }
-
-            logLevel = InternalLogLevel.DEBUG;
-            endpoint.notifyException(cause);
-        }
-
-        if (cause instanceof IOException && logLevel.ordinal() > InternalLogLevel.INFO.ordinal()) {
-            logLevel = InternalLogLevel.INFO;
-            if (SUPPRESS_IO_EXCEPTION_MESSAGES.contains(cause.getMessage())) {
-                logLevel = InternalLogLevel.DEBUG;
-            }
-        }
-
-        logger.log(logLevel, "{} Unexpected exception during request: {}", logPrefix, cause.toString(), cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see io.netty.channel.ChannelInboundHandlerAdapter#channelActive(io.netty.channel.ChannelHandlerContext)
-     */
     @Override
     public void channelActive(ChannelHandlerContext ctx) throws Exception {
-
-        if (debugEnabled) {
-            logger.debug("{} channelActive()", logPrefix());
-        }
-
-        setState(LifecycleState.CONNECTED);
-
-        tracedEndpoint = clientResources.tracing().createEndpoint(ctx.channel().remoteAddress());
-
-        endpoint.notifyChannelActive(ctx.channel());
-        super.channelActive(ctx);
-
-        if (debugEnabled) {
-            logger.debug("{} channelActive() done", logPrefix());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> List<T> drainCommands(Queue<T> source) {
-
         List<T> target = new ArrayList<>(source.size());
-
         T cmd;
         while ((cmd = source.poll()) != null) {
             target.add(cmd);
         }
-
         return target;
     }
 
-    /**
-     * @see io.netty.channel.ChannelInboundHandlerAdapter#channelInactive(io.netty.channel.ChannelHandlerContext)
-     */
     @Override
     public void channelInactive(ChannelHandlerContext ctx) throws Exception {
-
-        if (debugEnabled) {
-            logger.debug("{} channelInactive()", logPrefix());
-        }
-
-        if (channel != null && ctx.channel() != channel) {
-            logger.debug("{} My channel and ctx.channel mismatch. Propagating event to other listeners.", logPrefix());
-            super.channelInactive(ctx);
-            return;
-        }
-
-        tracedEndpoint = null;
-        setState(LifecycleState.DISCONNECTED);
-        setState(LifecycleState.DEACTIVATING);
-
-        endpoint.notifyChannelInactive(ctx.channel());
-        endpoint.notifyDrainQueuedCommands(this);
-
-        setState(LifecycleState.DEACTIVATED);
-
-        PristineFallbackCommand command = this.fallbackCommand;
-        if (isProtectedMode(command)) {
-            onProtectedMode(command.getOutput().getError());
-        }
-
-        if (debugEnabled) {
-            logger.debug("{} channelInactive() done", logPrefix());
-        }
-
-        super.channelInactive(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see io.netty.channel.ChannelDuplexHandler#write(io.netty.channel.ChannelHandlerContext, java.lang.Object,
-     *      io.netty.channel.ChannelPromise)
-     */
     @Override
     @SuppressWarnings("unchecked")
     public void write(ChannelHandlerContext ctx, Object msg, ChannelPromise promise) throws Exception {
-
-        if (debugEnabled) {
-            logger.debug("{} write(ctx, {}, promise)", logPrefix(), msg);
-        }
-
-        if (msg instanceof RedisCommand) {
-            writeSingleCommand(ctx, (RedisCommand<?, ?, ?>) msg, promise);
-            return;
-        }
-
-        if (msg instanceof List) {
-
-            List<RedisCommand<?, ?, ?>> batch = (List<RedisCommand<?, ?, ?>>) msg;
-
-            if (batch.size() == 1) {
-
-                writeSingleCommand(ctx, batch.get(0), promise);
-                return;
-            }
-
-            writeBatch(ctx, batch, promise);
-            return;
-        }
-
-        if (msg instanceof Collection) {
-            writeBatch(ctx, (Collection<RedisCommand<?, ?, ?>>) msg, promise);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void writeSingleCommand(ChannelHandlerContext ctx, RedisCommand<?, ?, ?> command, ChannelPromise promise) {
-
         if (!isWriteable(command)) {
             promise.trySuccess();
             return;
         }
-
         addToStack(command, promise);
-
         attachTracing(ctx, command);
-
         ctx.write(command, promise);
     }
 
     private void writeBatch(ChannelHandlerContext ctx, Collection<RedisCommand<?, ?, ?>> batch, ChannelPromise promise) {
-
         Collection<RedisCommand<?, ?, ?>> deduplicated = new LinkedHashSet<>(batch.size(), 1);
-
         for (RedisCommand<?, ?, ?> command : batch) {
-
             if (isWriteable(command) && !deduplicated.add(command)) {
                 deduplicated.remove(command);
-                command.completeExceptionally(
-                        new RedisException("Attempting to write duplicate command that is already enqueued: " + command));
+                command.completeExceptionally(new RedisException("Attempting to write duplicate command that is already enqueued: " + command));
             }
         }
-
         try {
             validateWrite(deduplicated.size());
         } catch (Exception e) {
-
             for (RedisCommand<?, ?, ?> redisCommand : deduplicated) {
                 redisCommand.completeExceptionally(e);
             }
-
             throw e;
         }
-
         for (RedisCommand<?, ?, ?> command : deduplicated) {
             attachTracing(ctx, command);
             addToStack(command, promise);
         }
-
         if (!deduplicated.isEmpty()) {
             ctx.write(deduplicated, promise);
         } else {
@@ -472,30 +270,22 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
     }
 
     private void attachTracing(ChannelHandlerContext ctx, RedisCommand<?, ?, ?> command) {
-
         if (!tracingEnabled || !(command instanceof CompleteableCommand)) {
             return;
         }
-
         TracedCommand<?, ?, ?> traced = CommandWrapper.unwrap(command, TracedCommand.class);
         TraceContextProvider provider = (traced == null ? clientResources.tracing().initialTraceContextProvider() : traced);
         Tracer tracer = clientResources.tracing().getTracerProvider().getTracer();
-
         if (provider != null) {
-
             TraceContext context = provider.getTraceContext();
-
             Tracer.Span span = tracer.nextSpan(context);
             span.name(command.getType().toString());
-
             if (tracedEndpoint != null) {
                 span.remoteEndpoint(tracedEndpoint);
             } else {
                 span.remoteEndpoint(clientResources.tracing().createEndpoint(ctx.channel().remoteAddress()));
             }
-
             span.start(command);
-
             if (traced != null) {
                 traced.setSpan(span);
             }
@@ -503,20 +293,15 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
     }
 
     private void addToStack(RedisCommand<?, ?, ?> command, ChannelPromise promise) {
-
         try {
-
             if (!ActivationCommand.isActivationCommand(command)) {
                 validateWrite(1);
             }
-
             if (command.getOutput() == null) {
                 // fire&forget commands are excluded from metrics and replies
                 complete(command);
             }
-
             RedisCommand<?, ?, ?> redisCommand = potentiallyWrapLatencyCommand(command);
-
             stack.add(redisCommand);
             if (!promise.isVoid()) {
                 promise.addListener(AddToStack.newInstance(stack, redisCommand));
@@ -528,16 +313,11 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
     }
 
     private void validateWrite(int commands) {
-
         if (usesBoundedQueues()) {
-
             // number of maintenance commands (AUTH, CLIENT SETNAME, SELECT, READONLY) should be allowed on top
             // of number of user commands to ensure the driver recovers properly from a disconnect
-
             if (stack.size() + commands > clientOptions.getRequestQueueSize())
-
-                throw new RedisException("Internal stack size exceeded: " + clientOptions.getRequestQueueSize()
-                        + ". Commands are not accepted until the stack size drops.");
+                throw new RedisException("Internal stack size exceeded: " + clientOptions.getRequestQueueSize() + ". Commands are not accepted until the stack size drops.");
         }
     }
 
@@ -550,195 +330,36 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
     }
 
     private RedisCommand<?, ?, ?> potentiallyWrapLatencyCommand(RedisCommand<?, ?, ?> command) {
-
         if (!latencyMetricsEnabled) {
             return command;
         }
-
         if (command instanceof WithLatency) {
-
             WithLatency withLatency = (WithLatency) command;
-
             withLatency.firstResponse(-1);
             withLatency.sent(nanoTime());
-
             return command;
         }
-
         LatencyMeteredCommand<?, ?, ?> latencyMeteredCommand = new LatencyMeteredCommand<>(command);
         latencyMeteredCommand.firstResponse(-1);
         latencyMeteredCommand.sent(nanoTime());
-
         return latencyMeteredCommand;
     }
 
-    /**
-     * @see io.netty.channel.ChannelInboundHandlerAdapter#channelRead(io.netty.channel.ChannelHandlerContext, java.lang.Object)
-     */
     @Override
     public void channelRead(ChannelHandlerContext ctx, Object msg) throws Exception {
-
-        ByteBuf input = (ByteBuf) msg;
-        input.touch("CommandHandler.read(…)");
-
-        if (!input.isReadable() || input.refCnt() == 0) {
-            logger.warn("{} Input not readable {}, {}", logPrefix(), input.isReadable(), input.refCnt());
-            return;
-        }
-
-        if (debugEnabled) {
-            logger.debug("{} Received: {} bytes, {} commands in the stack", logPrefix(), input.readableBytes(), stack.size());
-        }
-
-        try {
-            if (readBuffer == null || readBuffer.refCnt() < 1) {
-                logger.warn("{} Ignoring received data for closed or abandoned connection", logPrefix());
-                return;
-            }
-
-            if (debugEnabled && ctx.channel() != channel) {
-                logger.debug("{} Ignoring data for a non-registered channel {}", logPrefix(), ctx.channel());
-                return;
-            }
-
-            if (traceEnabled) {
-                logger.trace("{} Buffer: {}", logPrefix(), input.toString(Charset.defaultCharset()).trim());
-            }
-
-            readBuffer.touch("CommandHandler.read(…)");
-            readBuffer.writeBytes(input);
-
-            decode(ctx, readBuffer);
-        } finally {
-            input.release();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void decode(ChannelHandlerContext ctx, ByteBuf buffer) throws InterruptedException {
-
-        if (pristine) {
-
-            if (stack.isEmpty() && buffer.isReadable() && !isPushDecode(buffer)) {
-
-                if (debugEnabled) {
-                    logger.debug("{} Received response without a command context (empty stack)", logPrefix());
-                }
-
-                if (consumeResponse(buffer)) {
-                    pristine = false;
-                }
-
-                return;
-            }
-        }
-
-        while (canDecode(buffer)) {
-
-            if (isPushDecode(buffer)) {
-
-                if (pushOutput == null) {
-                    pushOutput = new PushOutput<>(ByteBufferCopyCodec.INSTANCE);
-                }
-
-                try {
-                    if (!decode(ctx, buffer, pushOutput)) {
-                        hasDecodeProgress = true;
-                        decodeBufferPolicy.afterPartialDecode(buffer);
-                        return;
-                    }
-
-                } catch (Throwable e) {
-                    ctx.close();
-                    throw e;
-                }
-
-                hasDecodeProgress = false;
-                PushOutput<ByteBuffer, ByteBuffer> output = pushOutput;
-                pushOutput = null;
-                notifyPushListeners(output);
-            } else {
-
-                RedisCommand<?, ?, ?> command = stack.peek();
-                if (debugEnabled) {
-                    logger.debug("{} Stack contains: {} commands", logPrefix(), stack.size());
-                }
-
-                pristine = false;
-
-                try {
-
-                    if (!decode(ctx, buffer, command)) {
-                        hasDecodeProgress = true;
-                        decodeBufferPolicy.afterPartialDecode(buffer);
-                        return;
-                    }
-                } catch (Throwable e) {
-                    ctx.close();
-                    throw e;
-                }
-
-                hasDecodeProgress = false;
-                if (isProtectedMode(command)) {
-                    onProtectedMode(command.getOutput().getError());
-                } else {
-
-                    if (canComplete(command)) {
-                        stack.poll();
-
-                        try {
-                            if (debugEnabled) {
-                                logger.debug("{} Completing command {}", logPrefix(), command);
-                            }
-                            complete(command);
-                        } catch (Throwable e) {
-                            logger.warn("{} Unexpected exception during request: {}", logPrefix, e.toString(), e);
-                            command.completeExceptionally(e);
-                        }
-                    }
-                }
-                afterDecode(ctx, command);
-            }
-        }
-
-        final boolean rebindInProgress = ctx.channel().hasAttr(REBIND_ATTRIBUTE)
-                && ctx.channel().attr(REBIND_ATTRIBUTE).get() != null
-                && ctx.channel().attr(REBIND_ATTRIBUTE).get().equals(RebindState.STARTED);
-
-        if (rebindInProgress) {
-            if (stack.isEmpty()) {
-                logger.info("{} Rebind completed at {}", logPrefix(), LocalTime.now());
-                ctx.channel().attr(REBIND_ATTRIBUTE).set(RebindState.COMPLETED);
-            } else {
-                if (debugEnabled) {
-                    logger.debug("{} Rebind in progress, {} commands remaining in the stack", logPrefix(), stack.size());
-                }
-            }
-        }
-
-        decodeBufferPolicy.afterDecoding(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void notifyPushListeners(PushMessage notification) {
-
-        Collection<PushListener> pushListeners = endpoint.getPushListeners();
-
-        try {
-            pushListeners.forEach(pushListener -> {
-                pushListener.onPushMessage(notification);
-            });
-        } catch (Exception e) {
-            logger.warn("PushListener.onPushMessage failed with " + e.toString(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Decoding hook: Can the buffer be decoded to a command.
-     *
-     * @param buffer
-     * @return
-     */
     protected boolean canDecode(ByteBuf buffer) {
-        return buffer.isReadable() && (isMessageDecode() || isPushDecode(buffer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isPushMessage(ByteBuf buffer) {
@@ -746,31 +367,19 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
     }
 
     protected boolean isPushDecode(ByteBuf buffer) {
-        return (!hasDecodeProgress && isPushMessage(buffer)) || pushOutput != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isMessageDecode() {
         return !stack.isEmpty();
     }
 
-    /**
-     * Decoding hook: Can the command be completed.
-     *
-     * @param command
-     * @return
-     */
     protected boolean canComplete(RedisCommand<?, ?, ?> command) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Decoding hook: Complete a command.
-     *
-     * @param command
-     * @see RedisCommand#complete()
-     */
     protected void complete(RedisCommand<?, ?, ?> command) {
-        command.complete();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -782,23 +391,17 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
      * @return
      */
     private boolean decode(ChannelHandlerContext ctx, ByteBuf buffer, RedisCommand<?, ?, ?> command) {
-
         if (latencyMetricsEnabled && command instanceof WithLatency) {
-
             WithLatency withLatency = (WithLatency) command;
             if (withLatency.getFirstResponse() == -1) {
                 withLatency.firstResponse(nanoTime());
             }
-
             if (!decode0(ctx, buffer, command)) {
                 return false;
             }
-
             recordLatency(withLatency, command);
-
             return true;
         }
-
         return decode0(ctx, buffer, command);
     }
 
@@ -815,57 +418,40 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
     }
 
     private boolean decode0(ChannelHandlerContext ctx, ByteBuf buffer, RedisCommand<?, ?, ?> command) {
-
         if (!decode(buffer, command, getCommandOutput(command))) {
-
             if (command instanceof DemandAware.Sink) {
-
                 DemandAware.Sink sink = (DemandAware.Sink) command;
                 sink.setSource(backpressureSource);
-
                 ctx.channel().config().setAutoRead(sink.hasDemand());
             }
-
             return false;
         }
-
         if (!ctx.channel().config().isAutoRead()) {
             ctx.channel().config().setAutoRead(true);
         }
-
         return true;
     }
 
     private boolean decode0(ChannelHandlerContext ctx, ByteBuf buffer, CommandOutput<?, ?, ?> pushOutput) {
-
         if (rsm != null && !rsm.decode(buffer, pushOutput, ctx::fireExceptionCaught)) {
             return false;
         }
-
         if (!ctx.channel().config().isAutoRead()) {
             ctx.channel().config().setAutoRead(true);
         }
-
         return true;
     }
 
-    /**
-     * Decoding hook: Retrieve {@link CommandOutput} for {@link RedisCommand} decoding.
-     *
-     * @param command
-     * @return
-     * @see RedisCommand#getOutput()
-     */
     protected CommandOutput<?, ?, ?> getCommandOutput(RedisCommand<?, ?, ?> command) {
-        return command.getOutput();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean decode(ByteBuf buffer, CommandOutput<?, ?, ?> output) {
-        return rsm != null && rsm.decode(buffer, output);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean decode(ByteBuf buffer, RedisCommand<?, ?, ?> command, CommandOutput<?, ?, ?> output) {
-        return rsm != null && rsm.decode(buffer, output, command::completeExceptionally);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -875,68 +461,47 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
      * @return {@code true} if the buffer decode was successful. {@code false} if the buffer was not decoded.
      */
     private boolean consumeResponse(ByteBuf buffer) {
-
         PristineFallbackCommand command = this.fallbackCommand;
-
         if (command == null || !command.isDone()) {
-
             if (debugEnabled) {
                 logger.debug("{} Consuming response using FallbackCommand", logPrefix());
             }
-
             if (command == null) {
                 command = new PristineFallbackCommand();
                 this.fallbackCommand = command;
             }
-
             if (!decode(buffer, command.getOutput())) {
                 return false;
             }
-
             if (isProtectedMode(command)) {
                 onProtectedMode(command.getOutput().getError());
             }
         }
-
         return true;
     }
 
     private boolean isProtectedMode(RedisCommand<?, ?, ?> command) {
-        return command != null && command.getOutput() != null && command.getOutput().hasError()
-                && RedisConnectionException.isProtectedMode(command.getOutput().getError());
+        return command != null && command.getOutput() != null && command.getOutput().hasError() && RedisConnectionException.isProtectedMode(command.getOutput().getError());
     }
 
     private void onProtectedMode(String message) {
-
         RedisConnectionException exception = new RedisConnectionException(message);
-
         endpoint.notifyException(exception);
-
         stack.forEach(cmd -> cmd.completeExceptionally(exception));
         stack.clear();
-
         if (channel != null) {
             channel.disconnect();
         }
     }
 
-    /**
-     * Hook method called after command completion.
-     *
-     * @param ctx
-     * @param command
-     */
     protected void afterDecode(ChannelHandlerContext ctx, RedisCommand<?, ?, ?> command) {
-        decodeBufferPolicy.afterCommandDecoded(readBuffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void recordLatency(WithLatency withLatency, RedisCommand<?, ?, ?> command) {
-
         if (withLatency != null && latencyMetricsEnabled && channel != null && remote() != null) {
-
             long firstResponseLatency = withLatency.getFirstResponse() - withLatency.getSent();
             long completionLatency = nanoTime() - withLatency.getSent();
-
             commandLatencyRecorder.recordCommandLatency(local(), remote(), command, firstResponseLatency, completionLatency);
         }
     }
@@ -953,29 +518,24 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
     }
 
     boolean isConnected() {
-        return lifecycleState.ordinal() >= LifecycleState.CONNECTED.ordinal()
-                && lifecycleState.ordinal() < LifecycleState.DISCONNECTED.ordinal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void reset() {
-
         resetInternals();
         cancelCommands("Reset", drainCommands(stack));
     }
 
     private void resetInternals() {
-
         if (rsm != null) {
             rsm.reset();
         }
-
         if (readBuffer != null && readBuffer.refCnt() > 0) {
             readBuffer.clear();
         }
     }
 
     private static void cancelCommands(String message, List<RedisCommand<?, ?, ?>> toCancel) {
-
         for (RedisCommand<?, ?, ?> cmd : toCancel) {
             if (cmd.getOutput() != null) {
                 cmd.getOutput().setError(message);
@@ -984,22 +544,15 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
         }
     }
 
-    /**
-     * @return the channel Id.
-     * @since 6.1
-     */
     public String getChannelId() {
-        return channel == null ? "unknown" : ChannelLogDescriptor.getId(channel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String logPrefix() {
-
         if (logPrefix != null) {
             return logPrefix;
         }
-
-        String buffer = "[" + ChannelLogDescriptor.logDescriptor(channel) + ", epid=" + endpoint.getId() + ", chid=0x"
-                + getCommandHandlerId() + ']';
+        String buffer = "[" + ChannelLogDescriptor.logDescriptor(channel) + ", epid=" + endpoint.getId() + ", chid=0x" + getCommandHandlerId() + ']';
         return logPrefix = buffer;
     }
 
@@ -1012,7 +565,16 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
     }
 
     public enum LifecycleState {
-        NOT_CONNECTED, REGISTERED, CONNECTED, ACTIVATING, ACTIVE, DISCONNECTED, DEACTIVATING, DEACTIVATED, CLOSED,
+
+        NOT_CONNECTED,
+        REGISTERED,
+        CONNECTED,
+        ACTIVATING,
+        ACTIVE,
+        DISCONNECTED,
+        DEACTIVATING,
+        DEACTIVATED,
+        CLOSED
     }
 
     /**
@@ -1022,17 +584,12 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
 
         @Override
         public void requestMore() {
-
-            if (isConnected() && !isClosed()) {
-                if (!channel.config().isAutoRead()) {
-                    channel.pipeline().fireUserEventTriggered(EnableAutoRead.INSTANCE);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     enum EnableAutoRead {
+
         INSTANCE
     }
 
@@ -1045,9 +602,8 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
 
             @Override
             protected AddToStack newObject(Handle<AddToStack> handle) {
-                return new AddToStack(handle);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         };
 
         private final Recycler.Handle<AddToStack> handle;
@@ -1060,45 +616,21 @@ public class CommandHandler extends ChannelDuplexHandler implements HasQueuedCom
             this.handle = handle;
         }
 
-        /**
-         * Allocate a new instance.
-         *
-         * @param stack
-         * @param command
-         * @return
-         */
         @SuppressWarnings("unchecked")
         static AddToStack newInstance(Queue<RedisCommand<?, ?, ?>> stack, RedisCommand<?, ?, ?> command) {
-
-            AddToStack entry = RECYCLER.get();
-
-            entry.stack = stack;
-            entry.command = command;
-
-            return entry;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         @Override
         public void operationComplete(Future<Void> future) {
-
-            try {
-                if (!future.isSuccess()) {
-                    stack.remove(command);
-                }
-            } finally {
-                recycle();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void recycle() {
-
             this.stack = null;
             this.command = null;
-
             handle.recycle(this);
         }
-
     }
-
 }

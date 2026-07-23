@@ -37,84 +37,41 @@ abstract class BaseIncrexArgs<T extends BaseIncrexArgs<T>> implements CompositeA
         return (T) this;
     }
 
-    /**
-     * Saturate the result on out-of-bounds: the value is clamped to the violated bound (or the implicit numeric-type limit when
-     * no explicit bound is set), and the second element of the reply reflects the actual applied increment. Without
-     * {@code SATURATE}, an out-of-bounds operation is silently rejected: the key value and TTL are unchanged and the reply is
-     * {@code [current_value, 0]}.
-     */
     public T saturate() {
-        this.saturate = true;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T ex(long seconds) {
-        this.ex = seconds;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T px(long milliseconds) {
-        this.px = milliseconds;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T exAt(long timestampSeconds) {
-        this.exAt = timestampSeconds;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T pxAt(long timestampMilliseconds) {
-        this.pxAt = timestampMilliseconds;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T persist() {
-        this.persist = true;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Apply the expiry only if the key does not already have one ({@code Expiry only if Not eXists}). If the key already has a
-     * TTL, the existing TTL is preserved.
-     */
     public T enx() {
-        this.enx = true;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        buildBounds(args);
-
-        if (saturate) {
-            args.add(CommandKeyword.SATURATE);
-        }
-
-        if (ex != null) {
-            args.add(CommandKeyword.EX).add(ex);
-        }
-        if (px != null) {
-            args.add(CommandKeyword.PX).add(px);
-        }
-        if (exAt != null) {
-            args.add(CommandKeyword.EXAT).add(exAt);
-        }
-        if (pxAt != null) {
-            args.add(CommandKeyword.PXAT).add(pxAt);
-        }
-        if (persist) {
-            args.add(CommandType.PERSIST);
-        }
-
-        if (enx) {
-            args.add(CommandKeyword.ENX);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Subclasses emit their typed {@code LBOUND}/{@code UBOUND} here.
      */
     protected abstract <K, V> void buildBounds(CommandArgs<K, V> args);
-
 }

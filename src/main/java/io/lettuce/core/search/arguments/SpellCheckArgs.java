@@ -8,7 +8,6 @@ package io.lettuce.core.search.arguments;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import io.lettuce.core.protocol.CommandArgs;
 import io.lettuce.core.protocol.CommandKeyword;
 
@@ -42,115 +41,45 @@ public class SpellCheckArgs<K, V> {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link SpellCheckArgs} setting {@literal DISTANCE}.
-         *
-         * @return new {@link SpellCheckArgs} with {@literal DISTANCE} set.
-         * @see SpellCheckArgs#distance(long)
-         */
         public static <K, V> SpellCheckArgs<K, V> distance(long distance) {
-            return new SpellCheckArgs<K, V>().distance(distance);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SpellCheckArgs} setting {@literal DIALECT}.
-         *
-         * @return new {@link SpellCheckArgs} with {@literal DIALECT} set.
-         * @see SpellCheckArgs#dialect(long)
-         */
         public static <K, V> SpellCheckArgs<K, V> dialect(long dialect) {
-            return new SpellCheckArgs<K, V>().dialect(dialect);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SpellCheckArgs} setting {@literal TERMS INCLUDE}.
-         *
-         * @return new {@link SpellCheckArgs} with {@literal TERMS INCLUDE} set.
-         * @see SpellCheckArgs#termsInclude(Object, Object[])
-         */
         @SafeVarargs
         public static <K, V> SpellCheckArgs<K, V> termsInclude(K dictionary, V... terms) {
-            return new SpellCheckArgs<K, V>().termsInclude(dictionary, terms);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link SpellCheckArgs} setting {@literal TERMS EXCLUDE}.
-         *
-         * @return new {@link SpellCheckArgs} with {@literal TERMS EXCLUDE} set.
-         * @see SpellCheckArgs#termsExclude(Object, Object[])
-         */
         @SafeVarargs
         public static <K, V> SpellCheckArgs<K, V> termsExclude(K dictionary, V... terms) {
-            return new SpellCheckArgs<K, V>().termsExclude(dictionary, terms);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Set maximum Levenshtein distance for spelling suggestions (default: 1, max: 4).
-     *
-     * @param distance the maximum distance.
-     * @return {@code this} {@link SpellCheckArgs}.
-     */
     public SpellCheckArgs<K, V> distance(long distance) {
-        this.distance = distance;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the dialect version under which to execute the query.
-     *
-     * @param dialect the dialect version.
-     * @return {@code this} {@link SpellCheckArgs}.
-     */
     public SpellCheckArgs<K, V> dialect(long dialect) {
-        this.dialect = dialect;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Include terms from a custom dictionary as potential spelling suggestions.
-     *
-     * @param dictionary the dictionary name.
-     * @param terms optional terms to include from the dictionary.
-     * @return {@code this} {@link SpellCheckArgs}.
-     */
     @SafeVarargs
     public final SpellCheckArgs<K, V> termsInclude(K dictionary, V... terms) {
-        this.termsClauses.add(new TermsClause<>(TermsClause.Type.INCLUDE, dictionary, terms));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Exclude terms from a custom dictionary from spelling suggestions.
-     *
-     * @param dictionary the dictionary name.
-     * @param terms optional terms to exclude from the dictionary.
-     * @return {@code this} {@link SpellCheckArgs}.
-     */
     @SafeVarargs
     public final SpellCheckArgs<K, V> termsExclude(K dictionary, V... terms) {
-        this.termsClauses.add(new TermsClause<>(TermsClause.Type.EXCLUDE, dictionary, terms));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Builds the arguments and appends them to the {@link CommandArgs}.
-     *
-     * @param args the command arguments to append to.
-     */
     public void build(CommandArgs<K, V> args) {
-        if (distance != null) {
-            args.add(CommandKeyword.DISTANCE).add(distance);
-        }
-
-        for (TermsClause<K, V> clause : termsClauses) {
-            clause.build(args);
-        }
-
-        if (dialect != null) {
-            args.add(CommandKeyword.DIALECT).add(dialect);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,6 +88,7 @@ public class SpellCheckArgs<K, V> {
     private static class TermsClause<K, V> {
 
         enum Type {
+
             INCLUDE, EXCLUDE
         }
 
@@ -176,14 +106,7 @@ public class SpellCheckArgs<K, V> {
         }
 
         void build(CommandArgs<K, V> args) {
-            args.add(CommandKeyword.TERMS).add(type.name()).addKey(dictionary);
-            if (terms != null) {
-                for (V term : terms) {
-                    args.addValue(term);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ScheduledExecutorService;
-
 import reactor.core.publisher.Mono;
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisConnectionException;
@@ -38,64 +37,30 @@ class MasterReplicaTopologyRefresh {
         this(new RedisClientNodeConnectionFactory(client), client.getResources().eventExecutorGroup(), topologyProvider);
     }
 
-    MasterReplicaTopologyRefresh(NodeConnectionFactory nodeConnectionFactory, ScheduledExecutorService eventExecutors,
-            TopologyProvider topologyProvider) {
-
+    MasterReplicaTopologyRefresh(NodeConnectionFactory nodeConnectionFactory, ScheduledExecutorService eventExecutors, TopologyProvider topologyProvider) {
         this.nodeConnectionFactory = nodeConnectionFactory;
         this.eventExecutors = eventExecutors;
         this.topologyProvider = topologyProvider;
     }
 
-    /**
-     * Load master replica nodes. Result contains an ordered list of {@link RedisNodeDescription}s. The sort key is the latency.
-     * Nodes with lower latency come first.
-     *
-     * @param seed collection of {@link RedisURI}s
-     * @return mapping between {@link RedisURI} and {@link Partitions}
-     */
     public Mono<List<RedisNodeDescription>> getNodes(RedisURI seed) {
-
-        CompletableFuture<List<RedisNodeDescription>> future = topologyProvider.getNodesAsync();
-
-        Mono<List<RedisNodeDescription>> initialNodes = Mono.fromFuture(future).doOnNext(nodes -> {
-            applyAuthenticationCredentials(nodes, seed);
-        });
-
-        return initialNodes.map(this::getConnections)
-                .flatMap(asyncConnections -> asyncConnections.asMono(seed.getTimeout(), eventExecutors))
-                .flatMap(connections -> {
-
-                    Requests requests = connections.requestPing();
-
-                    CompletionStage<List<RedisNodeDescription>> nodes = requests.getOrTimeout(seed.getTimeout(),
-                            eventExecutors);
-
-                    return Mono.fromCompletionStage(nodes).flatMap(it -> ResumeAfter.close(connections).thenEmit(it));
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
      * Establish connections asynchronously.
      */
     private AsyncConnections getConnections(Iterable<RedisNodeDescription> nodes) {
-
         List<RedisNodeDescription> nodeList = LettuceLists.newList(nodes);
         AsyncConnections connections = new AsyncConnections(nodeList);
-
         for (RedisNodeDescription node : nodeList) {
-
             RedisURI redisURI = node.getUri();
             String message = String.format("Unable to connect to %s", redisURI);
             try {
-                CompletableFuture<StatefulRedisConnection<String, String>> connectionFuture = nodeConnectionFactory
-                        .connectToNodeAsync(CODEC, redisURI);
-
+                CompletableFuture<StatefulRedisConnection<String, String>> connectionFuture = nodeConnectionFactory.connectToNodeAsync(CODEC, redisURI);
                 CompletableFuture<StatefulRedisConnection<String, String>> sync = new CompletableFuture<>();
-
                 connectionFuture.whenComplete((connection, throwable) -> {
-
                     if (throwable != null) {
-
                         if (throwable instanceof RedisConnectionException) {
                             if (logger.isDebugEnabled()) {
                                 logger.debug(throwable.getMessage(), throwable);
@@ -105,28 +70,23 @@ class MasterReplicaTopologyRefresh {
                         } else {
                             logger.warn(message, throwable);
                         }
-
                         sync.completeExceptionally(new RedisConnectionException(message, throwable));
                     } else {
                         connection.async().clientSetname("lettuce#MasterReplicaTopologyRefresh");
                         sync.complete(connection);
                     }
                 });
-
                 connections.addConnection(redisURI, sync);
             } catch (RuntimeException e) {
                 logger.warn(String.format(message, redisURI), e);
             }
         }
-
         return connections;
     }
 
     private static void applyAuthenticationCredentials(List<RedisNodeDescription> nodes, RedisURI seed) {
-
         for (RedisNodeDescription node : nodes) {
             node.getUri().applyAuthentication(seed);
         }
     }
-
 }

@@ -8,7 +8,6 @@ import java.util.Deque;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.codec.StringCodec;
 import io.lettuce.core.internal.LettuceFactories;
@@ -42,44 +41,37 @@ public class ObjectOutput<K, V> extends CommandOutput<K, V, Object> {
 
     @Override
     public void set(long integer) {
-
-        if (!initialized) {
-            output = new ArrayList<>();
-        }
-
-        setValue(integer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        setValue(number);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBigNumber(ByteBuffer bytes) {
-        setSingle(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(boolean value) {
-        setValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(ByteBuffer bytes) {
-        setValue(bytes == null ? null : codec.decodeValue(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSingle(ByteBuffer bytes) {
-        setValue(bytes == null ? null : StringCodec.UTF8.decodeValue(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     private void setValue(Object value) {
-
         if (output != null) {
-
             if (output instanceof Collection) {
                 ((Collection<Object>) output).add(value);
             } else if (output instanceof Map) {
@@ -92,8 +84,7 @@ public class ObjectOutput<K, V> extends CommandOutput<K, V, Object> {
                     hasCurrent = false;
                 }
             } else {
-                throw new IllegalStateException(
-                        String.format("Output %s is not a supported container type to append a response value", output));
+                throw new IllegalStateException(String.format("Output %s is not a supported container type to append a response value", output));
             }
         } else {
             output = value;
@@ -102,50 +93,20 @@ public class ObjectOutput<K, V> extends CommandOutput<K, V, Object> {
 
     @Override
     public void complete(int depth) {
-        if (depth > 0 && depth < this.depth) {
-            stack.pop();
-            output = stack.peek();
-            this.depth--;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        if (!initialized) {
-            output = OutputFactory.newList(Math.max(1, count));
-            push(output);
-            initialized = true;
-        } else {
-            List<Object> list = OutputFactory.newList(count);
-            setValue(list);
-            push(list);
-            output = list;
-        }
-
-        this.depth++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multiMap(int count) {
-
-        if (!initialized) {
-            output = new LinkedHashMap<>(count);
-            initialized = true;
-            push(output);
-        } else {
-
-            Map<Object, Object> map = new LinkedHashMap<>(count);
-            setValue(map);
-            push(map);
-            output = map;
-        }
-
-        this.depth++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void push(Object output) {
         stack.push(output);
     }
-
 }

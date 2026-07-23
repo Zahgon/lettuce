@@ -25,7 +25,6 @@ import java.util.concurrent.CompletionStage;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
-
 import io.lettuce.core.RedisFuture;
 
 /**
@@ -48,39 +47,30 @@ public class PipelinedRedisFuture<V> extends CompletableFuture<V> implements Red
         });
     }
 
-    public PipelinedRedisFuture(Map<?, ? extends CompletionStage<?>> executions,
-            Function<PipelinedRedisFuture<V>, V> converter) {
-
-        CompletableFuture.allOf(executions.values().toArray(new CompletableFuture<?>[0]))
-                .thenRun(() -> complete(converter.apply(this))).exceptionally(throwable -> {
-                    completeExceptionally(throwable);
-                    return null;
-                });
+    public PipelinedRedisFuture(Map<?, ? extends CompletionStage<?>> executions, Function<PipelinedRedisFuture<V>, V> converter) {
+        CompletableFuture.allOf(executions.values().toArray(new CompletableFuture<?>[0])).thenRun(() -> complete(converter.apply(this))).exceptionally(throwable -> {
+            completeExceptionally(throwable);
+            return null;
+        });
     }
 
     @Override
     public boolean complete(V value) {
-        boolean result = super.complete(value);
-        latch.countDown();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean completeExceptionally(Throwable ex) {
-
-        boolean value = super.completeExceptionally(ex);
-        latch.countDown();
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getError() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean await(long timeout, TimeUnit unit) throws InterruptedException {
-        return latch.await(timeout, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

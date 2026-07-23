@@ -40,13 +40,11 @@ public enum HealthStatus {
      * service.
      */
     UNKNOWN,
-
     /**
      * The endpoint is healthy and operating normally according to health check probes. Health checks are passing and the
      * endpoint is responding as expected.
      */
     HEALTHY,
-
     /**
      * The endpoint is unhealthy according to health check probes. Health checks are failing, indicating the endpoint is not
      * responding or not meeting health criteria.
@@ -54,7 +52,6 @@ public enum HealthStatus {
     UNHEALTHY;
 
     public boolean isHealthy() {
-        return this == HEALTHY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

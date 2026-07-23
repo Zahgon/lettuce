@@ -48,54 +48,17 @@ public class Base16 {
      * Utility constructor.
      */
     private Base16() {
-
     }
 
-    /**
-     * Encode bytes to base16 chars.
-     *
-     * @param src Bytes to encode.
-     * @param upper Use upper or lowercase chars.
-     *
-     * @return Encoded chars.
-     */
     public static char[] encode(byte[] src, boolean upper) {
-        char[] table = upper ? Base16.upper : Base16.lower;
-        char[] dst = new char[src.length * 2];
-
-        for (int si = 0, di = 0; si < src.length; si++) {
-            byte b = src[si];
-            dst[di++] = table[(b & 0xf0) >>> 4];
-            dst[di++] = table[(b & 0x0f)];
-        }
-
-        return dst;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create SHA1 digest from Lua script.
-     *
-     * @param script the script
-     * @return the Base16 encoded SHA1 value
-     */
     public static String digest(byte[] script) {
-        return digest(ByteBuffer.wrap(script));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create SHA1 digest from Lua script.
-     *
-     * @param script the script
-     * @return the Base16 encoded SHA1 value
-     */
     public static String digest(ByteBuffer script) {
-        try {
-            MessageDigest md = MessageDigest.getInstance("SHA1");
-            md.update(script);
-            return new String(Base16.encode(md.digest(), false));
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("JVM does not support SHA1");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

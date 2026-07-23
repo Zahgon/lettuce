@@ -22,8 +22,7 @@ public class DatabaseSwitchEvent implements Event {
 
     private final StatefulRedisMultiDbConnection<?, ?> source;
 
-    public DatabaseSwitchEvent(SwitchReason reason, RedisURI fromDb, RedisURI toDb,
-            StatefulRedisMultiDbConnection<?, ?> source) {
+    public DatabaseSwitchEvent(SwitchReason reason, RedisURI fromDb, RedisURI toDb, StatefulRedisMultiDbConnection<?, ?> source) {
         this.reason = reason;
         this.fromDb = fromDb;
         this.toDb = toDb;
@@ -31,31 +30,23 @@ public class DatabaseSwitchEvent implements Event {
     }
 
     public SwitchReason getReason() {
-        return reason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RedisURI getFromDb() {
-        return fromDb;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RedisURI getToDb() {
-        return toDb;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StatefulRedisMultiDbConnection<?, ?> getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [reason=").append(reason);
-        sb.append(", fromDb=").append(fromDb);
-        sb.append(", toDb=").append(toDb);
-        sb.append(", source=").append(source);
-        sb.append("]");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

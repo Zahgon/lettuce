@@ -2,7 +2,6 @@ package io.lettuce.core.metrics;
 
 import java.io.Serializable;
 import java.net.SocketAddress;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.ProtocolKeyword;
 
@@ -27,105 +26,45 @@ public class CommandLatencyId implements Serializable, Comparable<CommandLatency
         LettuceAssert.notNull(localAddress, "LocalAddress must not be null");
         LettuceAssert.notNull(remoteAddress, "RemoteAddress must not be null");
         LettuceAssert.notNull(commandType, "CommandType must not be null");
-
         this.localAddress = localAddress;
         this.remoteAddress = remoteAddress;
         this.commandType = commandType;
         this.commandName = commandType.toString();
     }
 
-    /**
-     * Create a new instance of {@link CommandLatencyId}.
-     *
-     * @param localAddress the local address
-     * @param remoteAddress the remote address
-     * @param commandType the command type
-     * @return a new instance of {@link CommandLatencyId}
-     */
-    public static CommandLatencyId create(SocketAddress localAddress, SocketAddress remoteAddress,
-            ProtocolKeyword commandType) {
-        return new CommandLatencyId(localAddress, remoteAddress, commandType);
+    public static CommandLatencyId create(SocketAddress localAddress, SocketAddress remoteAddress, ProtocolKeyword commandType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the local address.
-     *
-     * @return the local address
-     */
     public SocketAddress localAddress() {
-        return localAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the remote address.
-     *
-     * @return the remote address
-     */
     public SocketAddress remoteAddress() {
-        return remoteAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the command type.
-     *
-     * @return the command type
-     */
     public ProtocolKeyword commandType() {
-        return commandType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (!(o instanceof CommandLatencyId))
-            return false;
-
-        CommandLatencyId that = (CommandLatencyId) o;
-
-        if (!localAddress.equals(that.localAddress))
-            return false;
-        if (!remoteAddress.equals(that.remoteAddress))
-            return false;
-        return commandName.equals(that.commandName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = localAddress.hashCode();
-        result = 31 * result + remoteAddress.hashCode();
-        result = 31 * result + commandName.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(CommandLatencyId o) {
-
-        if (o == null) {
-            return -1;
-        }
-
-        int remoteResult = remoteAddress.toString().compareTo(o.remoteAddress.toString());
-        if (remoteResult != 0) {
-            return remoteResult;
-        }
-
-        int localResult = localAddress.toString().compareTo(o.localAddress.toString());
-        if (localResult != 0) {
-            return localResult;
-        }
-
-        return commandName.compareTo(o.commandName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("[").append(localAddress);
-        sb.append(" -> ").append(remoteAddress);
-        sb.append(", commandType=").append(commandType);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

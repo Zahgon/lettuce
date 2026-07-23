@@ -22,7 +22,6 @@ package io.lettuce.core;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
-
 import io.lettuce.core.internal.LettuceStrings;
 import io.lettuce.core.models.role.RedisNodeDescription;
 
@@ -126,40 +125,16 @@ public abstract class ReadFrom {
      */
     public static final ReadFrom ANY_REPLICA = new ReadFromImpl.ReadFromAnyReplica();
 
-    /**
-     * Setting to read from any node in the subnets.
-     *
-     * @param cidrNotations CIDR-block notation strings, e.g., "192.168.0.0/16", "2001:db8:abcd:0000::/52". Must not be
-     *        {@code null}.
-     * @return an instance of {@link ReadFromImpl.ReadFromSubnet}.
-     * @since 6.1
-     */
     public static ReadFrom subnet(String... cidrNotations) {
-        return new ReadFromImpl.ReadFromSubnet(cidrNotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Read from any node that has {@link RedisURI} matching with the given pattern.
-     *
-     * @param pattern regex pattern, e.g., {@code Pattern.compile(".*region-1.*")}. Must not be {@code null}.
-     * @return an instance of {@link ReadFromImpl.ReadFromRegex}.
-     * @since 6.1
-     */
     public static ReadFrom regex(Pattern pattern) {
-        return regex(pattern, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Read from any node that has {@link RedisURI} matching with the given pattern.
-     *
-     * @param pattern regex pattern, e.g., {@code Pattern.compile(".*region-1.*")}. Must not be {@code null}.
-     * @param orderSensitive {@code true} to attempt reads in the order of hosts returned by {@link ReadFrom#select(Nodes)};
-     *        {@code false} to apply randomization.
-     * @return an instance of {@link ReadFromImpl.ReadFromRegex}.
-     * @since 6.1
-     */
     public static ReadFrom regex(Pattern pattern, boolean orderSensitive) {
-        return new ReadFromImpl.ReadFromRegex(pattern, orderSensitive);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,87 +145,12 @@ public abstract class ReadFrom {
      */
     public abstract List<RedisNodeDescription> select(Nodes nodes);
 
-    /**
-     * Returns whether this {@link ReadFrom} requires ordering of the resulting {@link RedisNodeDescription nodes}.
-     *
-     * @return {@code true} if code using {@link ReadFrom} should retain ordering or {@code false} to allow reordering of
-     *         {@link RedisNodeDescription nodes}.
-     * @since 5.2
-     */
     protected boolean isOrderSensitive() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Retrieve the {@link ReadFrom} preset by name. For complex types like {@code subnet} or {@code regex}, the following
-     * syntax could be used {@code subnet:192.168.0.0/16,2001:db8:abcd:0000::/52} and {@code regex:.*region-1.*} respectively.
-     *
-     * @param name the case-insensitive name of the read from setting
-     * @return the {@link ReadFrom} preset
-     * @throws IllegalArgumentException if {@code name} is empty, {@code null} or the {@link ReadFrom} preset is unknown.
-     */
     public static ReadFrom valueOf(String name) {
-
-        if (LettuceStrings.isEmpty(name)) {
-            throw new IllegalArgumentException("Name must not be empty");
-        }
-
-        int index = name.indexOf(':');
-        if (index != -1) {
-            String type = name.substring(0, index);
-            String value = name.substring(index + 1);
-            if (LettuceStrings.isEmpty(value)) {
-                throw new IllegalArgumentException("Value must not be empty for the type '" + type + "'");
-            }
-            if (type.equalsIgnoreCase("subnet")) {
-                return subnet(value.split(","));
-            }
-            if (type.equalsIgnoreCase("regex")) {
-                try {
-                    return regex(Pattern.compile(value));
-                } catch (PatternSyntaxException ex) {
-                    throw new IllegalArgumentException("Value '" + value + "' is not a valid regular expression", ex);
-                }
-            }
-        }
-
-        if (name.equalsIgnoreCase("master")) {
-            return UPSTREAM;
-        }
-
-        if (name.equalsIgnoreCase("masterPreferred")) {
-            return UPSTREAM_PREFERRED;
-        }
-
-        if (name.equalsIgnoreCase("upstream")) {
-            return UPSTREAM;
-        }
-
-        if (name.equalsIgnoreCase("upstreamPreferred")) {
-            return UPSTREAM_PREFERRED;
-        }
-
-        if (name.equalsIgnoreCase("slave") || name.equalsIgnoreCase("replica")) {
-            return REPLICA;
-        }
-
-        if (name.equalsIgnoreCase("slavePreferred") || name.equalsIgnoreCase("replicaPreferred")) {
-            return REPLICA_PREFERRED;
-        }
-
-        if (name.equalsIgnoreCase("nearest") || name.equalsIgnoreCase("lowestLatency")) {
-            return LOWEST_LATENCY;
-        }
-
-        if (name.equalsIgnoreCase("any")) {
-            return ANY;
-        }
-
-        if (name.equalsIgnoreCase("anyReplica")) {
-            return ANY_REPLICA;
-        }
-
-        throw new IllegalArgumentException("ReadFrom " + name + " not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,10 +162,7 @@ public abstract class ReadFrom {
          * Returns the list of nodes that are applicable for the read operation. The list is ordered by latency.
          *
          * @return the collection of nodes that are applicable for reading.
-         *
          */
         List<RedisNodeDescription> getNodes();
-
     }
-
 }

@@ -13,7 +13,6 @@ import io.lettuce.core.output.ComplexDataParser;
 import io.lettuce.core.search.arguments.SearchArgs;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import java.nio.ByteBuffer;
 import java.util.List;
 import java.util.Map;
@@ -97,109 +96,44 @@ public class SearchReplyParser<K, V> implements ComplexDataParser<SearchReply<K,
         this.withIds = false;
     }
 
-    /**
-     * Parses Redis Search command response data into a structured {@link SearchReply} object. This method automatically detects
-     * the Redis protocol version (RESP2 or RESP3) and uses the appropriate parsing strategy.
-     *
-     * @param data the complex data structure returned by Redis containing the search results. Must not be {@code null}.
-     * @return a {@link SearchReply} containing the parsed search results. Never {@code null}. Returns an empty
-     *         {@link SearchReply} if parsing fails.
-     */
     @Override
     public SearchReply<K, V> parse(ComplexData data) {
-        try {
-            if (data.isList()) {
-                return new Resp2SearchResultsParser().parse(data);
-            }
-
-            return new Resp3SearchResultsParser().parse(data);
-        } catch (Exception e) {
-            LOG.warn("Unable to parse the result from Redis", e);
-            return new SearchReply<>();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class Resp2SearchResultsParser implements ComplexDataParser<SearchReply<K, V>> {
 
         @Override
         public SearchReply<K, V> parse(ComplexData data) {
-            final SearchReply<K, V> searchReply = new SearchReply<>();
-
-            final List<Object> resultsList = data.getDynamicList();
-
-            if (resultsList == null || resultsList.isEmpty()) {
-                return searchReply;
-            }
-
-            // Check if this is a cursor response (has 2 elements: results array and cursor id)
-            if (resultsList.size() == 2 && resultsList.get(1) instanceof Long) {
-                // This is a cursor response: [results_array, cursor_id]
-                List<Object> actualResults = ((ComplexData) resultsList.get(0)).getDynamicList();
-                Long cursorId = (Long) resultsList.get(1);
-
-                searchReply.setCursorId(cursorId);
-
-                if (actualResults == null || actualResults.isEmpty()) {
-                    return searchReply;
-                }
-
-                searchReply.setCount((Long) actualResults.get(0));
-
-                if (actualResults.size() == 1) {
-                    return searchReply;
-                }
-
-                // Parse the actual results
-                parseResults(searchReply, actualResults);
-            } else {
-                // Regular search response
-                searchReply.setCount((Long) resultsList.get(0));
-
-                if (resultsList.size() == 1) {
-                    return searchReply;
-                }
-
-                // Parse the results
-                parseResults(searchReply, resultsList);
-            }
-
-            return searchReply;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void parseResults(SearchReply<K, V> searchReply, List<Object> resultsList) {
-            for (int i = 1; i < resultsList.size();) {
-
+            for (int i = 1; i < resultsList.size(); ) {
                 K id = codec.decodeKey(StringCodec.UTF8.encodeKey("0"));
                 if (withIds) {
                     id = codec.decodeKey((ByteBuffer) resultsList.get(i));
                     i++;
                 }
-
                 final SearchReply.SearchResult<K, V> searchResult = new SearchReply.SearchResult<>(id);
-
                 if (withScores) {
                     searchResult.setScore(Double.parseDouble(StringCodec.UTF8.decodeKey((ByteBuffer) resultsList.get(i))));
                     i++;
                 }
-
                 if (withContent) {
                     ComplexData resultData = (ComplexData) resultsList.get(i);
                     List<Object> resultEntries = resultData.getDynamicList();
-
                     for (int idx = 0; idx < resultEntries.size(); idx += 2) {
                         K decodedKey = codec.decodeKey((ByteBuffer) resultEntries.get(idx));
                         Object value = resultEntries.get(idx + 1);
                         V decodedValue = value == null ? null : codec.decodeValue((ByteBuffer) value);
                         searchResult.addFields(decodedKey, decodedValue);
                     }
-
                     i++;
                 }
-
                 searchReply.addResult(searchResult);
             }
         }
-
     }
 
     class Resp3SearchResultsParser implements ComplexDataParser<SearchReply<K, V>> {
@@ -226,73 +160,7 @@ public class SearchReplyParser<K, V> implements ComplexDataParser<SearchReply<K,
 
         @Override
         public SearchReply<K, V> parse(ComplexData data) {
-            final SearchReply<K, V> searchReply = new SearchReply<>();
-
-            final Map<Object, Object> resultsMap = data.getDynamicMap();
-
-            if (resultsMap == null || resultsMap.isEmpty()) {
-                return searchReply;
-            }
-
-            // FIXME Parse attributes? ATTRIBUTES_KEY
-
-            // FIXME Parse format? FORMAT_KEY
-
-            if (resultsMap.containsKey(RESULTS_KEY)) {
-                ComplexData results = (ComplexData) resultsMap.get(RESULTS_KEY);
-
-                results.getDynamicList().forEach(result -> {
-                    ComplexData resultData = (ComplexData) result;
-                    Map<Object, Object> resultEntry = resultData.getDynamicMap();
-
-                    SearchReply.SearchResult<K, V> searchResult;
-                    if (resultEntry.containsKey(ID_KEY)) {
-                        final K id = codec.decodeKey((ByteBuffer) resultEntry.get(ID_KEY));
-                        searchResult = new SearchReply.SearchResult<>(id);
-                    } else {
-                        searchResult = new SearchReply.SearchResult<>();
-                    }
-
-                    if (resultEntry.containsKey(SCORE_KEY)) {
-                        if (resultEntry.get(SCORE_KEY) instanceof Double) {
-                            searchResult.setScore((Double) resultEntry.get(SCORE_KEY));
-                        } else {
-                            ComplexData scores = (ComplexData) resultEntry.get(SCORE_KEY);
-                            List<Object> scoresList = scores.getDynamicList();
-                            searchResult.setScore((Double) scoresList.get(0));
-                        }
-                    }
-
-                    if (resultEntry.containsKey(EXTRA_ATTRIBUTES_KEY)) {
-                        ComplexData extraAttributes = (ComplexData) resultEntry.get(EXTRA_ATTRIBUTES_KEY);
-                        extraAttributes.getDynamicMap().forEach((key, value) -> {
-                            K decodedKey = codec.decodeKey((ByteBuffer) key);
-                            V decodedValue = value == null ? null : codec.decodeValue((ByteBuffer) value);
-                            searchResult.addFields(decodedKey, decodedValue);
-                        });
-                    }
-                    searchReply.addResult(searchResult);
-                });
-            }
-
-            if (resultsMap.containsKey(TOTAL_RESULTS_KEY)) {
-                searchReply.setCount((Long) resultsMap.get(TOTAL_RESULTS_KEY));
-            }
-
-            if (resultsMap.containsKey(CURSOR_KEY)) {
-                searchReply.setCursorId((Long) resultsMap.get(CURSOR_KEY));
-            }
-
-            if (resultsMap.containsKey(WARNING_KEY)) {
-                ComplexData warning = (ComplexData) resultsMap.get(WARNING_KEY);
-                warning.getDynamicList().forEach(warningEntry -> {
-                    searchReply.addWarning(codec.decodeValue((ByteBuffer) warningEntry));
-                });
-            }
-
-            return searchReply;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

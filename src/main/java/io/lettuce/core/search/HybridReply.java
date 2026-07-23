@@ -7,7 +7,6 @@
 package io.lettuce.core.search;
 
 import io.lettuce.core.annotations.Experimental;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -47,82 +46,43 @@ public class HybridReply<K, V> {
         this.results = new ArrayList<>();
     }
 
-    /**
-     * @return the total number of matching documents reported by the server
-     */
     public long getTotalResults() {
-        return totalResults;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the total number of matching documents.
-     *
-     * @param totalResults the total number of results
-     */
     public void setTotalResults(long totalResults) {
-        this.totalResults = totalResults;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the execution time reported by the server in seconds (or {@code 0.0} if not available)
-     */
     public double getExecutionTime() {
-        return executionTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the execution time reported by the server.
-     *
-     * @param executionTime execution time in seconds
-     */
     public void setExecutionTime(double executionTime) {
-        this.executionTime = executionTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return an unmodifiable view of all results returned by the command. Each result is a map of field names to values.
-     */
     public List<Map<K, V>> getResults() {
-        return Collections.unmodifiableList(results);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a new result entry.
-     *
-     * @param result the result map to add
-     */
     public void addResult(Map<K, V> result) {
-        this.results.add(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return a read-only view of all warnings reported by the server
-     */
     public List<V> getWarnings() {
-        return Collections.unmodifiableList(warnings);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a warning message.
-     *
-     * @param warning the warning to add
-     */
     public void addWarning(V warning) {
-        this.warnings.add(warning);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the number of result entries
-     */
     public int size() {
-        return results.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return {@code true} if no results were returned
-     */
     public boolean isEmpty() {
-        return results.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -4,13 +4,11 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.output;
 
 import io.lettuce.core.codec.RedisCodec;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import java.nio.ByteBuffer;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -49,52 +47,16 @@ public class ValueDoubleMapOutput<K, V> extends CommandOutput<K, V, Map<V, Doubl
 
     @Override
     public void set(ByteBuffer bytes) {
-        if (outputError) {
-            return;
-        }
-
-        if (!hasKey) {
-            key = (bytes == null) ? null : codec.decodeValue(bytes);
-            hasKey = true;
-            return;
-        }
-
-        // RESP2 does not have a double type, so we are assuming we are parsing it now
-        try {
-            Double value = Double.parseDouble(decodeString(bytes));
-            output.put(key, value);
-            key = null;
-            hasKey = false;
-        } catch (NumberFormatException e) {
-            LOG.warn("Unable to fallback to parsing double from string, discarding the result");
-            output = new HashMap<>(0);
-            outputError = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        if (outputError) {
-            return;
-        }
-
-        if (hasKey) {
-            output.put(key, number);
-            key = null;
-            hasKey = false;
-            return;
-        }
-
-        LOG.warn("Expected bytes but got double, discarding the result");
-        output = new HashMap<>(0);
-        outputError = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-        if (output == null) {
-            output = new LinkedHashMap<>(count / 2, 1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

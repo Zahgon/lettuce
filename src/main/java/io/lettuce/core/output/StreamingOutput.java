@@ -39,16 +39,8 @@ public interface StreamingOutput<T> {
          */
         public abstract void onNext(T t);
 
-        /**
-         * Data notification sent by the {@link StreamingOutput}.
-         *
-         * @param outputTarget target
-         * @param t element
-         */
         public void onNext(Collection<T> outputTarget, T t) {
-            onNext(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

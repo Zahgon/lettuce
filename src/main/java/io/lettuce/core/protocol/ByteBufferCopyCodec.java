@@ -1,7 +1,6 @@
 package io.lettuce.core.protocol;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -15,22 +14,22 @@ enum ByteBufferCopyCodec implements RedisCodec<ByteBuffer, ByteBuffer> {
 
     @Override
     public ByteBuffer decodeKey(ByteBuffer bytes) {
-        return copy(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBuffer decodeValue(ByteBuffer bytes) {
-        return copy(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBuffer encodeKey(ByteBuffer key) {
-        return copy(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBuffer encodeValue(ByteBuffer value) {
-        return copy(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ByteBuffer copy(ByteBuffer source) {
@@ -39,5 +38,4 @@ enum ByteBufferCopyCodec implements RedisCodec<ByteBuffer, ByteBuffer> {
         copy.flip();
         return copy;
     }
-
 }

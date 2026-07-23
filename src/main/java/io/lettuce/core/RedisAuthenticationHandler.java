@@ -24,12 +24,10 @@ import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
 import reactor.core.Disposable;
 import reactor.core.publisher.Flux;
-
 import java.util.Collection;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.ReentrantLock;
-
 import static io.lettuce.core.protocol.CommandType.AUTH;
 import static io.lettuce.core.protocol.CommandType.DISCARD;
 import static io.lettuce.core.protocol.CommandType.EXEC;
@@ -66,122 +64,51 @@ public class RedisAuthenticationHandler<K, V> {
      * @param credentialsProvider the implementation of {@link RedisCredentialsProvider} to use
      * @param isPubSubConnection {@code true} if the connection is a pub/sub connection
      */
-    public RedisAuthenticationHandler(StatefulRedisConnectionImpl<K, V> connection,
-            RedisCredentialsProvider credentialsProvider, Boolean isPubSubConnection) {
+    public RedisAuthenticationHandler(StatefulRedisConnectionImpl<K, V> connection, RedisCredentialsProvider credentialsProvider, Boolean isPubSubConnection) {
         this.connection = connection;
         this.credentialsProvider = credentialsProvider;
         this.isPubSubConnection = isPubSubConnection;
     }
 
-    /**
-     * Creates a new {@link RedisAuthenticationHandler} if the connection supports re-authentication.
-     *
-     * @param connection the connection to authenticate
-     * @param credentialsProvider the implementation of {@link RedisCredentialsProvider} to use
-     * @param isPubSubConnection {@code true} if the connection is a pub/sub connection
-     * @param options the {@link ClientOptions} to use
-     * @return a new {@link RedisAuthenticationHandler} if the connection supports re-authentication, otherwise an
-     *         implementation of the {@link RedisAuthenticationHandler} that does nothing
-     * @since 6.6.0
-     * @see RedisCredentialsProvider
-     */
-    public static <K, V> RedisAuthenticationHandler<K, V> createHandler(StatefulRedisConnectionImpl<K, V> connection,
-            RedisCredentialsProvider credentialsProvider, Boolean isPubSubConnection, ClientOptions options) {
-
-        if (isSupported(options)) {
-
-            if (isPubSubConnection && options.getConfiguredProtocolVersion() == ProtocolVersion.RESP2) {
-                throw new RedisConnectionException(
-                        "Renewable credentials are not supported with RESP2 protocol on a pub/sub connection.");
-            }
-
-            return new RedisAuthenticationHandler<>(connection, credentialsProvider, isPubSubConnection);
-        }
-
-        return null;
+    public static <K, V> RedisAuthenticationHandler<K, V> createHandler(StatefulRedisConnectionImpl<K, V> connection, RedisCredentialsProvider credentialsProvider, Boolean isPubSubConnection, ClientOptions options) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new default {@link RedisAuthenticationHandler}.
-     * <p/>
-     * The default {@link RedisAuthenticationHandler} is used when re-authentication is not supported.
-     *
-     * @return a new {@link RedisAuthenticationHandler}
-     * @since 6.6.0
-     * @see RedisCredentialsProvider
-     */
     public static <K, V> RedisAuthenticationHandler<K, V> createDefaultAuthenticationHandler() {
-        return new DisabledAuthenticationHandler<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * This method subscribes to a stream of credentials provided by the `StreamingCredentialsProvider`.
-     * <p>
-     * Each time new credentials are received, the client is re-authenticated. The previous subscription, if any, is disposed of
-     * before setting the new subscription.
-     */
     public void subscribe() {
-        if (credentialsProvider == null || !credentialsProvider.supportsStreaming()) {
-            return;
-        }
-
-        if (!isSupportedConnection()) {
-            return;
-        }
-
-        Flux<RedisCredentials> credentialsFlux = credentialsProvider.credentials();
-
-        Disposable subscription = credentialsFlux.subscribe(this::onNext, this::onError, this::complete);
-
-        Disposable oldSubscription = credentialsSubscription.getAndSet(subscription);
-        if (oldSubscription != null && !oldSubscription.isDisposed()) {
-            oldSubscription.dispose();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Unsubscribes from the current credentials stream.
-     */
     public void unsubscribe() {
-        Disposable subscription = credentialsSubscription.getAndSet(null);
-        if (subscription != null && !subscription.isDisposed()) {
-            subscription.dispose();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void complete() {
-        log.debug("Credentials stream completed");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void onNext(RedisCredentials credentials) {
-        reauthenticate(credentials);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void onError(Throwable e) {
-        log.error("Credentials renew failed.", e);
-        publishReauthFailedEvent(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Performs re-authentication with the provided credentials.
-     *
-     * @param credentials the new credentials
-     */
     protected void reauthenticate(RedisCredentials credentials) {
-        setCredentials(credentials);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isSupportedConnection() {
-        if (isPubSubConnection && ProtocolVersion.RESP2 == connection.getConnectionState().getNegotiatedProtocolVersion()) {
-            log.warn("Renewable credentials are not supported with RESP2 protocol on a pub/sub connection.");
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isSupported(ClientOptions clientOptions) {
         LettuceAssert.notNull(clientOptions, "ClientOptions must not be null");
-        switch (clientOptions.getReauthenticateBehaviour()) {
+        switch(clientOptions.getReauthenticateBehaviour()) {
             case ON_NEW_CREDENTIALS:
                 return true;
             case DEFAULT:
@@ -190,131 +117,28 @@ public class RedisAuthenticationHandler<K, V> {
         }
     }
 
-    /**
-     * Post-processes the command after it is sent to the server.
-     * <p>
-     * If the command type is either {@link RedisCommand.Type#EXEC} or {@link RedisCommand.Type#DISCARD}, the transaction state
-     * is cleared and a check for deferred credentials is initiated.
-     * </p>
-     *
-     * @param toSend the command to post-process
-     */
     protected void postProcess(RedisCommand<K, V, ?> toSend) {
-        if (toSend.getType() == EXEC || toSend.getType() == DISCARD) {
-            inTransaction.set(false);
-            setCredentials(credentialsRef.getAndSet(null));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Post-processes a collection of dispatched commands after they are sent to the server.
-     * <p>
-     * This method checks if any of the dispatched commands indicate the completion of a transaction (via
-     * {@link RedisCommand.Type#EXEC} or {@link RedisCommand.Type#DISCARD}). If the transaction is complete, it clears the
-     * transaction state and initiates a check for deferred credentials.
-     * </p>
-     *
-     * @param dispatched the collection of dispatched commands to post-process
-     */
     protected void postProcess(Collection<? extends RedisCommand<K, V, ?>> dispatched) {
-        Boolean transactionComplete = null;
-        for (RedisCommand<K, V, ?> command : dispatched) {
-            if (command.getType() == EXEC || command.getType() == DISCARD) {
-                transactionComplete = true;
-            }
-            if (command.getType() == MULTI) {
-                transactionComplete = false;
-            }
-        }
-
-        if (transactionComplete != null) {
-            if (transactionComplete) {
-                inTransaction.set(false);
-                setCredentials(credentialsRef.getAndSet(null));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Marks that the current connection has started a transaction.
-     * <p>
-     * During transactions, any re-authentication attempts are deferred until the transaction ends.
-     */
     public void startTransaction() {
-        reAuthSafety.lock();
-        try {
-            inTransaction.set(true);
-        } finally {
-            reAuthSafety.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Marks that the current connection has ended the transaction.
-     * <p>
-     * After a transaction is completed, any deferred re-authentication attempts are dispatched.
-     */
     public void endTransaction() {
-        inTransaction.set(false);
-        setCredentials(credentialsRef.getAndSet(null));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Authenticates the current connection using the provided credentials.
-     * <p>
-     * Unlike using dispatch of {@link RedisAsyncCommands#auth}, this method defers the {@code AUTH} command if the connection
-     * is within an active transaction. The authentication command will only be dispatched after the enclosing {@code DISCARD}
-     * or {@code EXEC} command is executed, ensuring that authentication does not interfere with ongoing transactions.
-     * </p>
-     *
-     * @param credentials the {@link RedisCredentials} to authenticate the connection. If {@code null}, no action is performed.
-     *
-     *        <p>
-     *        <b>Behavior:</b>
-     *        <ul>
-     *        <li>If the provided credentials are {@code null}, the method exits immediately.</li>
-     *        <li>If a transaction is active (as indicated by {@code inTransaction}), the {@code AUTH} command is not dispatched
-     *        immediately but deferred until the transaction ends.</li>
-     *        <li>If no transaction is active, the {@code AUTH} command is dispatched immediately using the provided
-     *        credentials.</li>
-     *        </ul>
-     *        </p>
-     *
-     * @see RedisAsyncCommands#auth
-     */
     public void setCredentials(RedisCredentials credentials) {
-        if (credentials == null) {
-            return;
-        }
-        reAuthSafety.lock();
-        try {
-            credentialsRef.set(credentials);
-            if (!inTransaction.get()) {
-                dispatchAuth(credentialsRef.getAndSet(null));
-            }
-        } finally {
-            reAuthSafety.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void dispatchAuth(RedisCredentials credentials) {
-        if (credentials == null) {
-            return;
-        }
-
-        // dispatch directly to avoid AUTH preprocessing overrides credentials provider
-        RedisCommand<K, V, ?> auth = connection.getChannelWriter().write(authCommand(credentials));
-        if (auth instanceof CompleteableCommand) {
-            ((CompleteableCommand<?>) auth).onComplete((status, throwable) -> {
-                if (throwable != null) {
-                    log.error("Re-authentication failed {}.", getEpid(), throwable);
-                    publishReauthFailedEvent(throwable);
-                } else {
-                    log.info("Re-authentication succeeded {}.", getEpid());
-                    publishReauthEvent();
-                }
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private AsyncCommand<K, V, String> authCommand(RedisCredentials credentials) {
@@ -339,26 +163,22 @@ public class RedisAuthenticationHandler<K, V> {
     private String getEpid() {
         RedisChannelWriter writer = connection.getChannelWriter();
         while (!(writer instanceof Endpoint)) {
-
             if (writer instanceof CommandListenerWriter) {
                 writer = ((CommandListenerWriter) writer).getDelegate();
                 continue;
             }
-
             if (writer instanceof CommandExpiryWriter) {
                 writer = ((CommandExpiryWriter) writer).getDelegate();
                 continue;
             }
             return null;
         }
-
         return ((Endpoint) writer).getId();
     }
 
     private static final class DisabledAuthenticationHandler<K, V> extends RedisAuthenticationHandler<K, V> {
 
-        public DisabledAuthenticationHandler(StatefulRedisConnectionImpl<K, V> connection,
-                RedisCredentialsProvider credentialsProvider, Boolean isPubSubConnection) {
+        public DisabledAuthenticationHandler(StatefulRedisConnectionImpl<K, V> connection, RedisCredentialsProvider credentialsProvider, Boolean isPubSubConnection) {
             super(null, null, null);
         }
 
@@ -368,39 +188,37 @@ public class RedisAuthenticationHandler<K, V> {
 
         @Override
         protected void postProcess(RedisCommand<K, V, ?> toSend) {
-            // No-op
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected void postProcess(Collection<? extends RedisCommand<K, V, ?>> dispatched) {
-            // No-op
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void startTransaction() {
-            // No-op
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void endTransaction() {
-            // No-op
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setCredentials(RedisCredentials credentials) {
-            // No-op
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void unsubscribe() {
-            // No-op
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void subscribe() {
-            // No-op
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -8,21 +8,10 @@ import java.util.*;
 class OutputFactory {
 
     static <T> List<T> newList(int capacity) {
-
-        if (capacity < 1) {
-            return Collections.emptyList();
-        }
-
-        return new ArrayList<>(Math.max(1, capacity));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <V> Set<V> newSet(int capacity) {
-
-        if (capacity < 1) {
-            return Collections.emptySet();
-        }
-
-        return new LinkedHashSet<>(capacity, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search.arguments;
 
 import io.lettuce.core.protocol.CommandArgs;
@@ -26,14 +25,8 @@ public class SortByArgs<K> {
 
     private boolean withCount;
 
-    /**
-     * Used to build a new instance of the {@link SortByArgs}.
-     *
-     * @return a {@link SortByArgs.Builder} that provides the option to build up a new instance of the {@link SearchArgs}
-     * @param <K> the key type
-     */
     public static <K> SortByArgs.Builder<K> builder() {
-        return new SortByArgs.Builder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,63 +42,24 @@ public class SortByArgs<K> {
 
         private final SortByArgs<K> sortByArgs = new SortByArgs<>();
 
-        /**
-         * Add an attribute to sort by.
-         *
-         * @param attribute the attribute to sort by
-         * @return the instance of the current {@link SortByArgs.Builder} for the purpose of method chaining
-         */
         public SortByArgs.Builder<K> attribute(K attribute) {
-            sortByArgs.attribute = attribute;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sort in descending order. Default is ascending.
-         *
-         * @return the instance of the current {@link SortByArgs.Builder} for the purpose of method chaining
-         */
         public SortByArgs.Builder<K> descending() {
-            sortByArgs.isDescending = true;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Include the accurate counts for the query results with sorting. Default is disabled.
-         *
-         * @return the instance of the current {@link SortByArgs.Builder} for the purpose of method chaining
-         */
         public SortByArgs.Builder<K> withCount() {
-            sortByArgs.withCount = true;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Build the {@link SortByArgs}.
-         *
-         * @return the {@link SortByArgs}
-         */
         public SortByArgs<K> build() {
-            return sortByArgs;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Build a {@link CommandArgs} object that contains all the arguments.
-     *
-     * @param args the {@link CommandArgs} object
-     */
     public void build(CommandArgs<K, ?> args) {
-        args.add(CommandKeyword.SORTBY).addKey(attribute);
-
-        if (this.isDescending) {
-            args.add(CommandKeyword.DESC);
-        }
-
-        if (this.withCount) {
-            args.add(CommandKeyword.WITHCOUNT);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

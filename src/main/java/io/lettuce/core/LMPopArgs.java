@@ -35,47 +35,21 @@ public class LMPopArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link LMPopArgs} setting with {@code LEFT} direction.
-         *
-         * @return new {@link LMPopArgs} with args set.
-         */
         public static LMPopArgs left() {
-            return new LMPopArgs(CommandKeyword.LEFT, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link LMPopArgs} setting with {@code RIGHT} direction.
-         *
-         * @return new {@link LMPopArgs} with args set.
-         */
         public static LMPopArgs right() {
-            return new LMPopArgs(CommandKeyword.RIGHT, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Set the {@code count} of entries to return.
-     *
-     * @param count number greater 0.
-     * @return {@code this}
-     */
     public LMPopArgs count(long count) {
-
-        LettuceAssert.isTrue(count > 0, "Count must be greater 0");
-
-        this.count = count;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-        args.add(direction);
-
-        if (count != null) {
-            args.add(CommandKeyword.COUNT).add(count);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

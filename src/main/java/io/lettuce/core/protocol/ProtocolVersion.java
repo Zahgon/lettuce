@@ -12,19 +12,12 @@ public enum ProtocolVersion {
      * Redis 2 to Redis 5.
      */
     RESP2,
-
     /**
      * Redis 6.
      */
     RESP3;
 
-    /**
-     * Returns the newest supported protocol version.
-     *
-     * @return the newest supported protocol version.
-     */
     public static ProtocolVersion newestSupported() {
-        return RESP3;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

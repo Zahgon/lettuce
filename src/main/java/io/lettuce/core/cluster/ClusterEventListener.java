@@ -7,41 +7,26 @@ package io.lettuce.core.cluster;
  */
 interface ClusterEventListener {
 
-    /**
-     * Event callback if a command receives a {@literal ASK} redirection.
-     */
     default void onAskRedirection() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Event callback if a command receives a {@literal MOVED} redirection.
-     */
     default void onMovedRedirection() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Event callback if a connection tries to reconnect.
-     */
     default void onReconnectAttempt(int attempt) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Event callback if a command should be routed to a slot that is not covered.
-     *
-     * @since 5.2
-     */
     default void onUncoveredSlot(int slot) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Event callback if a connection is attempted to an unknown node.
-     *
-     * @since 5.1
-     */
     default void onUnknownNode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ClusterEventListener NO_OP = new ClusterEventListener() {
     };
-
 }

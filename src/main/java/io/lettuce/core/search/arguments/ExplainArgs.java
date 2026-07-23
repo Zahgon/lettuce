@@ -34,39 +34,16 @@ public class ExplainArgs<K, V> {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link ExplainArgs} setting {@literal DIALECT}.
-         *
-         * @return new {@link ExplainArgs} with {@literal DIALECT} set.
-         * @see ExplainArgs#dialect(QueryDialects)
-         */
         public static <K, V> ExplainArgs<K, V> dialect(QueryDialects dialect) {
-            return new ExplainArgs<K, V>().dialect(dialect);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Set the dialect version under which to execute the query. If not specified, the query executes under the default dialect
-     * version set during module initial loading or via FT.CONFIG SET command.
-     *
-     * @param dialect the dialect version.
-     * @return {@code this} {@link ExplainArgs}.
-     */
     public ExplainArgs<K, V> dialect(QueryDialects dialect) {
-        this.dialect = dialect;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Builds the arguments and appends them to the {@link CommandArgs}.
-     *
-     * @param args the command arguments to append to.
-     */
     public void build(CommandArgs<K, V> args) {
-        if (dialect != null) {
-            args.add("DIALECT").add(dialect.toString());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -20,40 +20,16 @@ import io.netty.util.internal.logging.InternalLoggerFactory;
  */
 public class Transports {
 
-    /**
-     * @return the default {@link EventLoopGroup} for socket transport that is compatible with {@link #socketChannelClass()}.
-     */
     public static Class<? extends EventLoopGroup> eventLoopGroupClass() {
-
-        if (NativeTransports.isAvailable()) {
-            return NativeTransports.eventLoopGroupClass();
-        }
-
-        return NioProvider.getResources().eventLoopGroupClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the default {@link Channel} for socket (network/TCP) transport.
-     */
     public static Class<? extends Channel> socketChannelClass() {
-
-        if (NativeTransports.isAvailable()) {
-            return NativeTransports.socketChannelClass();
-        }
-
-        return NioSocketChannel.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the default {@link DatagramChannel} for socket (network/UDP) transport.
-     */
     public static Class<? extends DatagramChannel> datagramChannelClass() {
-
-        if (NativeTransports.isAvailable()) {
-            return NativeTransports.datagramChannelClass();
-        }
-
-        return NioDatagramChannel.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,76 +40,38 @@ public class Transports {
         private static final InternalLogger transportsLogger = InternalLoggerFactory.getInstance(Transports.class);
 
         // Priority order must match DefaultEventLoopGroupProvider: Epoll > Kqueue > IOUring
-        static EventLoopResources RESOURCES = EpollProvider.isAvailable() ? EpollProvider.getResources()
-                : KqueueProvider.isAvailable() ? KqueueProvider.getResources() : IOUringProvider.getResources();
+        static EventLoopResources RESOURCES = EpollProvider.isAvailable() ? EpollProvider.getResources() : KqueueProvider.isAvailable() ? KqueueProvider.getResources() : IOUringProvider.getResources();
 
-        /**
-         * @return {@code true} if a native transport is available.
-         */
         static boolean isAvailable() {
-            if (EpollProvider.isAvailable() && IOUringProvider.isAvailable()) {
-                transportsLogger.warn("Both epoll and io_uring native transports are available, epoll has been prioritized.");
-            }
-            return EpollProvider.isAvailable() || KqueueProvider.isAvailable() || IOUringProvider.isAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return {@code true} if a native transport for domain sockets is available.
-         */
         public static boolean isDomainSocketSupported() {
-            return EpollProvider.isAvailable() || KqueueProvider.isAvailable();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return the native transport socket {@link Channel} class.
-         */
         static Class<? extends Channel> socketChannelClass() {
-            return RESOURCES.socketChannelClass();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return the native transport socket {@link DatagramChannel} class.
-         */
         static Class<? extends DatagramChannel> datagramChannelClass() {
-            return RESOURCES.datagramChannelClass();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return the native transport domain socket {@link Channel} class.
-         */
         public static Class<? extends Channel> domainSocketChannelClass() {
-            assertDomainSocketAvailable();
-            return EpollProvider.isAvailable() && IOUringProvider.isAvailable()
-                    ? EpollProvider.getResources().domainSocketChannelClass()
-                    : RESOURCES.domainSocketChannelClass();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return the native transport {@link EventLoopGroup} class. Defaults to TCP sockets. See
-         *         {@link #eventLoopGroupClass(boolean)} to request a specific EventLoopGroup for Domain Socket usage.
-         */
         public static Class<? extends EventLoopGroup> eventLoopGroupClass() {
-            return eventLoopGroupClass(false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return the native transport {@link EventLoopGroup} class.
-         * @param domainSocket {@code true} to indicate Unix Domain Socket usage, {@code false} otherwise.
-         * @since 6.3.3
-         */
         public static Class<? extends EventLoopGroup> eventLoopGroupClass(boolean domainSocket) {
-
-            return domainSocket && EpollProvider.isAvailable() && IOUringProvider.isAvailable()
-                    ? EpollProvider.getResources().eventLoopGroupClass()
-                    : RESOURCES.eventLoopGroupClass();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static void assertDomainSocketAvailable() {
-
-            LettuceAssert.assertState(NativeTransports.isDomainSocketSupported(),
-                    "A unix domain socket connection requires epoll or kqueue and neither is available");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

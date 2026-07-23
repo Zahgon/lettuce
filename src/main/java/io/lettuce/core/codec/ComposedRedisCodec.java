@@ -1,7 +1,6 @@
 package io.lettuce.core.codec;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -25,22 +24,21 @@ class ComposedRedisCodec<K, V> implements RedisCodec<K, V> {
 
     @Override
     public K decodeKey(ByteBuffer bytes) {
-        return keyCodec.decodeKey(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V decodeValue(ByteBuffer bytes) {
-        return valueCodec.decodeValue(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBuffer encodeKey(K key) {
-        return keyCodec.encodeKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBuffer encodeValue(V value) {
-        return valueCodec.encodeValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

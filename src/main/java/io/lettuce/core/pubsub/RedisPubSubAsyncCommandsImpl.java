@@ -21,7 +21,6 @@ package io.lettuce.core.pubsub;
 
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.RedisAsyncCommandsImpl;
 import io.lettuce.core.RedisFuture;
 import io.lettuce.core.codec.RedisCodec;
@@ -54,73 +53,72 @@ public class RedisPubSubAsyncCommandsImpl<K, V> extends RedisAsyncCommandsImpl<K
     @Override
     @SuppressWarnings("unchecked")
     public RedisFuture<Void> psubscribe(K... patterns) {
-        return (RedisFuture<Void>) dispatch(commandBuilder.psubscribe(patterns));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public RedisFuture<Void> punsubscribe(K... patterns) {
-        return (RedisFuture<Void>) dispatch(commandBuilder.punsubscribe(patterns));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public RedisFuture<Void> subscribe(K... channels) {
-        return (RedisFuture<Void>) dispatch(commandBuilder.subscribe(channels));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public RedisFuture<Void> unsubscribe(K... channels) {
-        return (RedisFuture<Void>) dispatch(commandBuilder.unsubscribe(channels));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<Long> publish(K channel, V message) {
-        return dispatch(commandBuilder.publish(channel, message));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<List<K>> pubsubChannels(K channel) {
-        return dispatch(commandBuilder.pubsubChannels(channel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<Map<K, Long>> pubsubNumsub(K... channels) {
-        return dispatch(commandBuilder.pubsubNumsub(channels));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<List<K>> pubsubShardChannels(K pattern) {
-        return dispatch(commandBuilder.pubsubShardChannels(pattern));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<Map<K, Long>> pubsubShardNumsub(K... shardChannels) {
-        return dispatch(commandBuilder.pubsubShardNumsub(shardChannels));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisFuture<Long> spublish(K shardChannel, V message) {
-        return dispatch(commandBuilder.spublish(shardChannel, message));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public RedisFuture<Void> ssubscribe(K... channels) {
-        return (RedisFuture<Void>) dispatch(commandBuilder.ssubscribe(channels));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public RedisFuture<Void> sunsubscribe(K... channels) {
-        return (RedisFuture<Void>) dispatch(commandBuilder.sunsubscribe(channels));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public StatefulRedisPubSubConnection<K, V> getStatefulConnection() {
-        return (StatefulRedisPubSubConnection<K, V>) super.getStatefulConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

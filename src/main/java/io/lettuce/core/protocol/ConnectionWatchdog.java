@@ -24,7 +24,6 @@ import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-
 import reactor.core.publisher.Mono;
 import reactor.util.function.Tuple2;
 import io.lettuce.core.ClientOptions;
@@ -116,11 +115,7 @@ public class ConnectionWatchdog extends ChannelInboundHandlerAdapter {
      * @param eventBus Event bus to emit reconnect events.
      * @param endpoint must not be {@code null}
      */
-    public ConnectionWatchdog(Delay reconnectDelay, ClientOptions clientOptions, Bootstrap bootstrap, Timer timer,
-            EventExecutorGroup reconnectWorkers, Mono<SocketAddress> socketAddressSupplier,
-            ReconnectionListener reconnectionListener, ConnectionFacade connectionFacade, EventBus eventBus,
-            Endpoint endpoint) {
-
+    public ConnectionWatchdog(Delay reconnectDelay, ClientOptions clientOptions, Bootstrap bootstrap, Timer timer, EventExecutorGroup reconnectWorkers, Mono<SocketAddress> socketAddressSupplier, ReconnectionListener reconnectionListener, ConnectionFacade connectionFacade, EventBus eventBus, Endpoint endpoint) {
         LettuceAssert.notNull(reconnectDelay, "Delay must not be null");
         LettuceAssert.notNull(clientOptions, "ClientOptions must not be null");
         LettuceAssert.notNull(bootstrap, "Bootstrap must not be null");
@@ -131,7 +126,6 @@ public class ConnectionWatchdog extends ChannelInboundHandlerAdapter {
         LettuceAssert.notNull(connectionFacade, "ConnectionFacade must not be null");
         LettuceAssert.notNull(eventBus, "EventBus must not be null");
         LettuceAssert.notNull(endpoint, "Endpoint must not be null");
-
         this.reconnectDelay = reconnectDelay;
         this.bootstrap = bootstrap;
         this.timer = timer;
@@ -141,147 +135,39 @@ public class ConnectionWatchdog extends ChannelInboundHandlerAdapter {
         this.eventBus = eventBus;
         this.redisUri = (String) bootstrap.config().attrs().get(ConnectionBuilder.REDIS_URI);
         this.epid = endpoint.getId();
-
         Mono<SocketAddress> wrappedSocketAddressSupplier = wrapSocketAddressSupplier(socketAddressSupplier);
-        this.reconnectionHandler = new ReconnectionHandler(clientOptions, bootstrap, wrappedSocketAddressSupplier, timer,
-                reconnectWorkers, connectionFacade);
-
+        this.reconnectionHandler = new ReconnectionHandler(clientOptions, bootstrap, wrappedSocketAddressSupplier, timer, reconnectWorkers, connectionFacade);
         resetReconnectDelay();
     }
 
     protected Mono<SocketAddress> wrapSocketAddressSupplier(Mono<SocketAddress> source) {
-        return source.doOnNext(addr -> remoteAddress = addr).onErrorResume(t -> {
-
-            if (logger.isDebugEnabled()) {
-                logger.warn("Cannot retrieve current address from socketAddressSupplier: " + t.toString()
-                        + ", reusing cached address " + remoteAddress, t);
-            } else {
-                logger.warn("Cannot retrieve current address from socketAddressSupplier: " + t.toString()
-                        + ", reusing cached address " + remoteAddress);
-            }
-
-            return Mono.just(remoteAddress);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void prepareClose() {
-
-        setListenOnChannelInactive(false);
-        setReconnectSuspended(true);
-
-        Timeout reconnectScheduleTimeout = this.reconnectScheduleTimeout;
-        if (reconnectScheduleTimeout != null && !reconnectScheduleTimeout.isCancelled()) {
-            reconnectScheduleTimeout.cancel();
-        }
-
-        reconnectionHandler.prepareClose();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void channelActive(ChannelHandlerContext ctx) throws Exception {
-
-        CommandHandler commandHandler = ctx.pipeline().get(CommandHandler.class);
-
-        reconnectSchedulerSync.set(false);
-        channel = ctx.channel();
-        reconnectScheduleTimeout = null;
-        logPrefix = null;
-        remoteAddress = channel.remoteAddress();
-        attempts = 0;
-        resetReconnectDelay();
-        logPrefix = null;
-        logger.debug("{} channelActive()", logPrefix());
-
-        super.channelActive(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void channelInactive(ChannelHandlerContext ctx) throws Exception {
-
-        logger.debug("{} channelInactive()", logPrefix());
-        if (!armed) {
-            logger.debug("{} ConnectionWatchdog not armed", logPrefix());
-            return;
-        }
-
-        channel = null;
-
-        if (listenOnChannelInactive && !reconnectionHandler.isReconnectSuspended()) {
-            scheduleReconnect();
-        } else {
-            logger.debug("{} Reconnect scheduling disabled", logPrefix(), ctx);
-        }
-
-        super.channelInactive(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Enable {@link ConnectionWatchdog} to listen for disconnected events.
-     */
     void arm() {
-        this.armed = true;
-        setListenOnChannelInactive(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Schedule reconnect if channel is not available/not active.
-     */
     public void scheduleReconnect() {
-
-        logger.debug("{} scheduleReconnect()", logPrefix());
-
-        if (!isEventLoopGroupActive()) {
-            logger.debug("isEventLoopGroupActive() == false");
-            return;
-        }
-
-        if (!isListenOnChannelInactive()) {
-            logger.debug("Skip reconnect scheduling, listener disabled");
-            return;
-        }
-
-        if ((channel == null || !channel.isActive()) && reconnectSchedulerSync.compareAndSet(false, true)) {
-
-            attempts++;
-            final int attempt = attempts;
-            Duration delay = reconnectDelay.createDelay(attempt);
-            int timeout = (int) delay.toMillis();
-            logger.debug("{} Reconnect attempt {}, delay {}ms", logPrefix(), attempt, timeout);
-
-            this.reconnectScheduleTimeout = timer.newTimeout(it -> {
-
-                reconnectScheduleTimeout = null;
-
-                if (!isEventLoopGroupActive()) {
-                    logger.warn("Cannot execute scheduled reconnect timer, reconnect workers are terminated");
-                    return;
-                }
-
-                reconnectWorkers.submit(() -> {
-                    ConnectionWatchdog.this.run(attempt, delay);
-                    return null;
-                });
-            }, timeout, TimeUnit.MILLISECONDS);
-
-            // Set back to null when ConnectionWatchdog#run runs earlier than reconnectScheduleTimeout's assignment.
-            if (!reconnectSchedulerSync.get()) {
-                reconnectScheduleTimeout = null;
-            }
-        } else {
-            logger.debug("{} Skipping scheduleReconnect() because I have an active channel", logPrefix());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Reconnect to the remote address that the closed channel was connected to. This creates a new {@link ChannelPipeline} with
-     * the same handler instances contained in the old channel's pipeline.
-     *
-     * @param attempt attempt counter
-     *
-     * @throws Exception when reconnection fails.
-     */
     public void run(int attempt) throws Exception {
-        run(attempt, Duration.ZERO);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,63 +180,46 @@ public class ConnectionWatchdog extends ChannelInboundHandlerAdapter {
      * @throws Exception when reconnection fails.
      */
     private void run(int attempt, Duration delay) throws Exception {
-
         reconnectSchedulerSync.set(false);
         reconnectScheduleTimeout = null;
-
         if (!isEventLoopGroupActive()) {
             logger.debug("isEventLoopGroupActive() == false");
             return;
         }
-
         if (!isListenOnChannelInactive()) {
             logger.debug("Skip reconnect scheduling, listener disabled");
             return;
         }
-
         if (isReconnectSuspended()) {
             logger.debug("Skip reconnect scheduling, reconnect is suspended");
             return;
         }
-
         boolean shouldLog = shouldLog();
-
         InternalLogLevel infoLevel = InternalLogLevel.INFO;
         InternalLogLevel warnLevel = InternalLogLevel.WARN;
-
         if (shouldLog) {
             lastReconnectionLogging = System.currentTimeMillis();
         } else {
             warnLevel = InternalLogLevel.DEBUG;
             infoLevel = InternalLogLevel.DEBUG;
         }
-
         InternalLogLevel warnLevelToUse = warnLevel;
-
         try {
             reconnectionListener.onReconnectAttempt(new ConnectionEvents.Reconnect(attempt));
             eventBus.publish(new ReconnectAttemptEvent(redisUri, epid, LocalAddress.ANY, remoteAddress, attempt, delay));
             logger.log(infoLevel, "Reconnecting, last destination was {}", remoteAddress);
-
             Tuple2<CompletableFuture<Channel>, CompletableFuture<SocketAddress>> tuple = reconnectionHandler.reconnect();
             CompletableFuture<Channel> future = tuple.getT1();
-
             future.whenComplete((c, t) -> {
-
                 if (c != null && t == null) {
                     return;
                 }
-
                 CompletableFuture<SocketAddress> remoteAddressFuture = tuple.getT2();
                 SocketAddress remote = remoteAddress;
-                if (remoteAddressFuture.isDone() && !remoteAddressFuture.isCompletedExceptionally()
-                        && !remoteAddressFuture.isCancelled()) {
+                if (remoteAddressFuture.isDone() && !remoteAddressFuture.isCompletedExceptionally() && !remoteAddressFuture.isCancelled()) {
                     remote = remoteAddressFuture.join();
                 }
-
-                String message = String.format("Cannot reconnect to [%s]: %s", remote,
-                        t.getMessage() != null ? t.getMessage() : t.toString());
-
+                String message = String.format("Cannot reconnect to [%s]: %s", remote, t.getMessage() != null ? t.getMessage() : t.toString());
                 if (ReconnectionHandler.isExecutionException(t)) {
                     if (logger.isDebugEnabled()) {
                         logger.debug(message, t);
@@ -360,9 +229,7 @@ public class ConnectionWatchdog extends ChannelInboundHandlerAdapter {
                 } else {
                     logger.log(warnLevelToUse, message, t);
                 }
-
                 eventBus.publish(new ReconnectFailedEvent(redisUri, epid, LocalAddress.ANY, remote, t, attempt));
-
                 if (!isReconnectSuspended()) {
                     scheduleReconnect();
                 }
@@ -374,11 +241,9 @@ public class ConnectionWatchdog extends ChannelInboundHandlerAdapter {
     }
 
     private boolean isEventLoopGroupActive() {
-
         if (!isEventLoopGroupActive(bootstrap.config().group()) || !isEventLoopGroupActive(reconnectWorkers)) {
             return false;
         }
-
         return true;
     }
 
@@ -387,39 +252,28 @@ public class ConnectionWatchdog extends ChannelInboundHandlerAdapter {
     }
 
     private boolean shouldLog() {
-
         long quietUntil = lastReconnectionLogging + LOGGING_QUIET_TIME_MS;
         return quietUntil <= System.currentTimeMillis();
     }
 
-    /**
-     * Enable event listener for disconnected events.
-     *
-     * @param listenOnChannelInactive {@code true} to listen for disconnected events.
-     */
     public void setListenOnChannelInactive(boolean listenOnChannelInactive) {
-        this.listenOnChannelInactive = listenOnChannelInactive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isListenOnChannelInactive() {
-        return listenOnChannelInactive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Suspend reconnection temporarily. Reconnect suspension will interrupt reconnection attempts.
-     *
-     * @param reconnectSuspended {@code true} to suspend reconnection
-     */
     public void setReconnectSuspended(boolean reconnectSuspended) {
-        reconnectionHandler.setReconnectSuspended(reconnectSuspended);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isReconnectSuspended() {
-        return reconnectionHandler.isReconnectSuspended();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ReconnectionHandler getReconnectionHandler() {
-        return reconnectionHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void resetReconnectDelay() {
@@ -429,13 +283,10 @@ public class ConnectionWatchdog extends ChannelInboundHandlerAdapter {
     }
 
     private String logPrefix() {
-
         if (logPrefix != null) {
             return logPrefix;
         }
-
         String buffer = "[" + ChannelLogDescriptor.logDescriptor(channel) + ", last known addr=" + remoteAddress + ']';
         return logPrefix = buffer;
     }
-
 }

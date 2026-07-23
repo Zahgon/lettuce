@@ -19,39 +19,26 @@ public class IncrexValue<T extends Number> {
         this.increment = increment;
     }
 
-    /**
-     * The key's value after the increment operation.
-     */
     public T getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The actual increment applied. May differ from the requested increment when {@code SATURATE} is active and the result is
-     * clamped to a bound.
-     */
     public T getIncrement() {
-        return increment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (!(o instanceof IncrexValue))
-            return false;
-        IncrexValue<?> that = (IncrexValue<?>) o;
-        return Objects.equals(value, that.value) && Objects.equals(increment, that.increment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(value, increment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "IncrexValue{value=" + value + ", increment=" + increment + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

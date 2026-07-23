@@ -5,7 +5,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
-
 import reactor.core.publisher.Mono;
 import io.lettuce.core.*;
 import io.lettuce.core.cluster.api.StatefulRedisClusterConnection;
@@ -25,18 +24,9 @@ class ClusterScanSupport {
     static final ScanCursorMapper<RedisFuture<KeyScanCursor<?>>> futureKeyScanCursorMapper = new ScanCursorMapper<RedisFuture<KeyScanCursor<?>>>() {
 
         @Override
-        public RedisFuture<KeyScanCursor<?>> map(List<String> nodeIds, String currentNodeId,
-                RedisFuture<KeyScanCursor<?>> cursor) {
-            return new PipelinedRedisFuture<>(cursor, new Function<KeyScanCursor<?>, KeyScanCursor<?>>() {
-
-                @Override
-                public KeyScanCursor<?> apply(KeyScanCursor<?> result) {
-                    return new ClusterKeyScanCursor<>(nodeIds, currentNodeId, result);
-                }
-
-            });
+        public RedisFuture<KeyScanCursor<?>> map(List<String> nodeIds, String currentNodeId, RedisFuture<KeyScanCursor<?>> cursor) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     };
 
     /**
@@ -45,84 +35,37 @@ class ClusterScanSupport {
     static final ScanCursorMapper<RedisFuture<StreamScanCursor>> futureStreamScanCursorMapper = new ScanCursorMapper<RedisFuture<StreamScanCursor>>() {
 
         @Override
-        public RedisFuture<StreamScanCursor> map(List<String> nodeIds, String currentNodeId,
-                RedisFuture<StreamScanCursor> cursor) {
-            return new PipelinedRedisFuture<>(cursor, new Function<StreamScanCursor, StreamScanCursor>() {
-
-                @Override
-                public StreamScanCursor apply(StreamScanCursor result) {
-                    return new ClusterStreamScanCursor(nodeIds, currentNodeId, result);
-                }
-
-            });
+        public RedisFuture<StreamScanCursor> map(List<String> nodeIds, String currentNodeId, RedisFuture<StreamScanCursor> cursor) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     };
 
     /**
      * Map a {@link Mono} of {@link KeyScanCursor} to a {@link Mono} of {@link ClusterKeyScanCursor}.
      */
-    static final ScanCursorMapper<Mono<KeyScanCursor<?>>> reactiveKeyScanCursorMapper = (nodeIds, currentNodeId,
-            cursor) -> cursor.map(keyScanCursor -> new ClusterKeyScanCursor<>(nodeIds, currentNodeId, keyScanCursor));
+    static final ScanCursorMapper<Mono<KeyScanCursor<?>>> reactiveKeyScanCursorMapper = (nodeIds, currentNodeId, cursor) -> cursor.map(keyScanCursor -> new ClusterKeyScanCursor<>(nodeIds, currentNodeId, keyScanCursor));
 
     /**
      * Map a {@link Mono} of {@link StreamScanCursor} to a {@link Mono} of {@link ClusterStreamScanCursor}.
      */
-    static final ScanCursorMapper<Mono<StreamScanCursor>> reactiveStreamScanCursorMapper = (nodeIds, currentNodeId,
-            cursor) -> cursor.map(new Function<StreamScanCursor, StreamScanCursor>() {
+    static final ScanCursorMapper<Mono<StreamScanCursor>> reactiveStreamScanCursorMapper = (nodeIds, currentNodeId, cursor) -> cursor.map(new Function<StreamScanCursor, StreamScanCursor>() {
 
-                @Override
-                public StreamScanCursor apply(StreamScanCursor streamScanCursor) {
-                    return new ClusterStreamScanCursor(nodeIds, currentNodeId, streamScanCursor);
-                }
+        @Override
+        public StreamScanCursor apply(StreamScanCursor streamScanCursor) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    });
 
-            });
-
-    /**
-     * Retrieve the cursor to continue the scan.
-     *
-     * @param scanCursor can be {@code null}.
-     * @return
-     */
     static ScanCursor getContinuationCursor(ScanCursor scanCursor) {
-        if (ScanCursor.INITIAL.equals(scanCursor)) {
-            return scanCursor;
-        }
-
-        assertClusterScanCursor(scanCursor);
-
-        ClusterScanCursor clusterScanCursor = (ClusterScanCursor) scanCursor;
-        if (clusterScanCursor.isScanOnCurrentNodeFinished()) {
-            return ScanCursor.INITIAL;
-        }
-
-        return scanCursor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <K, V> List<String> getNodeIds(StatefulRedisClusterConnection<K, V> connection, ScanCursor cursor) {
-        if (ScanCursor.INITIAL.equals(cursor)) {
-            List<String> nodeIds = getNodeIds(connection);
-
-            assertHasNodes(nodeIds);
-
-            return nodeIds;
-        }
-
-        assertClusterScanCursor(cursor);
-
-        ClusterScanCursor clusterScanCursor = (ClusterScanCursor) cursor;
-        return clusterScanCursor.getNodeIds();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static String getCurrentNodeId(ScanCursor cursor, List<String> nodeIds) {
-
-        if (ScanCursor.INITIAL.equals(cursor)) {
-            assertHasNodes(nodeIds);
-            return nodeIds.get(0);
-        }
-
-        assertClusterScanCursor(cursor);
-        return getNodeIdForNextScanIteration(nodeIds, (ClusterScanCursor) cursor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,35 +76,27 @@ class ClusterScanSupport {
      */
     private static List<String> getNodeIds(StatefulRedisClusterConnection<?, ?> connection) {
         List<String> nodeIds = new ArrayList<>();
-
         PartitionAccessor partitionAccessor = new PartitionAccessor(connection.getPartitions());
         for (RedisClusterNode redisClusterNode : partitionAccessor.getUpstream()) {
-
             if (connection.getReadFrom() != null) {
-
                 List<RedisNodeDescription> readCandidates = (List) partitionAccessor.getReadCandidates(redisClusterNode);
-
                 List<RedisNodeDescription> selection = connection.getReadFrom().select(new ReadFrom.Nodes() {
 
                     @Override
                     public List<RedisNodeDescription> getNodes() {
-                        return readCandidates;
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
 
                     @Override
                     public Iterator<RedisNodeDescription> iterator() {
-                        return readCandidates.iterator();
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
-
                 });
-
                 if (!selection.isEmpty()) {
-
                     int indexToUse = 0;
                     if (!OrderingReadFromAccessor.isOrderSensitive(connection.getReadFrom())) {
                         indexToUse = ThreadLocalRandom.current().nextInt(selection.size());
                     }
-
                     RedisClusterNode selectedNode = (RedisClusterNode) selection.get(indexToUse);
                     nodeIds.add(selectedNode.getNodeId());
                     continue;
@@ -177,18 +112,15 @@ class ClusterScanSupport {
             if (clusterKeyScanCursor.isFinished()) {
                 throw new IllegalStateException("Cluster scan is finished");
             }
-
             int nodeIndex = nodeIds.indexOf(clusterKeyScanCursor.getCurrentNodeId());
             return nodeIds.get(nodeIndex + 1);
         }
-
         return clusterKeyScanCursor.getCurrentNodeId();
     }
 
     private static void assertClusterScanCursor(ScanCursor cursor) {
         if (!(cursor instanceof ClusterScanCursor)) {
-            throw new IllegalArgumentException(
-                    "A scan in Redis Cluster mode requires to reuse the resulting cursor from the previous scan invocation");
+            throw new IllegalArgumentException("A scan in Redis Cluster mode requires to reuse the resulting cursor from the previous scan invocation");
         }
     }
 
@@ -199,19 +131,19 @@ class ClusterScanSupport {
     }
 
     static <K> ScanCursorMapper<RedisFuture<KeyScanCursor<K>>> asyncClusterKeyScanCursorMapper() {
-        return (ScanCursorMapper) futureKeyScanCursorMapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static ScanCursorMapper<RedisFuture<StreamScanCursor>> asyncClusterStreamScanCursorMapper() {
-        return futureStreamScanCursorMapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <K> ScanCursorMapper<Mono<KeyScanCursor<K>>> reactiveClusterKeyScanCursorMapper() {
-        return (ScanCursorMapper) reactiveKeyScanCursorMapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static ScanCursorMapper<Mono<StreamScanCursor>> reactiveClusterStreamScanCursorMapper() {
-        return reactiveStreamScanCursorMapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,7 +154,6 @@ class ClusterScanSupport {
     interface ScanCursorMapper<T> {
 
         T map(List<String> nodeIds, String currentNodeId, T cursor);
-
     }
 
     /**
@@ -237,7 +168,6 @@ class ClusterScanSupport {
         boolean isScanOnCurrentNodeFinished();
 
         boolean isFinished();
-
     }
 
     /**
@@ -260,7 +190,6 @@ class ClusterScanSupport {
             this.cursor = cursor;
             setCursor(cursor.getCursor());
             getKeys().addAll(cursor.getKeys());
-
             if (cursor.isFinished()) {
                 int nodeIndex = nodeIds.indexOf(currentNodeId);
                 if (nodeIndex == -1 || nodeIndex == nodeIds.size() - 1) {
@@ -271,18 +200,17 @@ class ClusterScanSupport {
 
         @Override
         public List<String> getNodeIds() {
-            return nodeIds;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getCurrentNodeId() {
-            return currentNodeId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isScanOnCurrentNodeFinished() {
-            return cursor.isFinished();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -303,7 +231,6 @@ class ClusterScanSupport {
             this.cursor = cursor;
             setCursor(cursor.getCursor());
             setCount(cursor.getCount());
-
             if (cursor.isFinished()) {
                 int nodeIndex = nodeIds.indexOf(currentNodeId);
                 if (nodeIndex == -1 || nodeIndex == nodeIds.size() - 1) {
@@ -314,18 +241,16 @@ class ClusterScanSupport {
 
         @Override
         public List<String> getNodeIds() {
-            return nodeIds;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getCurrentNodeId() {
-            return currentNodeId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isScanOnCurrentNodeFinished() {
-            return cursor.isFinished();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

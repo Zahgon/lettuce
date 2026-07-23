@@ -5,7 +5,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
-
 import io.lettuce.core.api.StatefulConnection;
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.dynamic.batch.BatchExecutor;
@@ -25,17 +24,14 @@ class BatchExecutableCommandLookupStrategy extends ExecutableCommandLookupStrate
 
     private final StatefulConnection<Object, Object> connection;
 
-    public BatchExecutableCommandLookupStrategy(List<RedisCodec<?, ?>> redisCodecs,
-            CommandOutputFactoryResolver commandOutputFactoryResolver, CommandMethodVerifier commandMethodVerifier,
-            Batcher batcher, StatefulConnection<Object, Object> connection) {
-
+    public BatchExecutableCommandLookupStrategy(List<RedisCodec<?, ?>> redisCodecs, CommandOutputFactoryResolver commandOutputFactoryResolver, CommandMethodVerifier commandMethodVerifier, Batcher batcher, StatefulConnection<Object, Object> connection) {
         super(redisCodecs, commandOutputFactoryResolver, commandMethodVerifier);
         this.batcher = batcher;
         this.connection = connection;
     }
 
     public static boolean supports(CommandMethod method) {
-        return method.isBatchExecution() || isForceFlush(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isForceFlush(CommandMethod method) {
@@ -44,43 +40,6 @@ class BatchExecutableCommandLookupStrategy extends ExecutableCommandLookupStrate
 
     @Override
     public ExecutableCommand resolveCommandMethod(CommandMethod method, RedisCommandsMetadata metadata) {
-
-        LettuceAssert.isTrue(!method.isReactiveExecution(),
-                () -> String.format("Command method %s not supported by this command lookup strategy", method));
-
-        ExecutionSpecificParameters parameters = (ExecutionSpecificParameters) method.getParameters();
-
-        if (parameters.hasTimeoutIndex()) {
-            throw new IllegalArgumentException(
-                    String.format("Timeout and batching is not supported, offending command method %s ", method));
-        }
-
-        if (isForceFlush(method)) {
-
-            return new ExecutableCommand() {
-
-                @Override
-                public Object execute(Object[] parameters) throws ExecutionException, InterruptedException {
-                    BatchExecutableCommand.synchronize(batcher.flush(), connection);
-                    return null;
-                }
-
-                @Override
-                public CommandMethod getCommandMethod() {
-                    return method;
-                }
-
-            };
-        }
-
-        if (method.isFutureExecution() || SYNCHRONOUS_RETURN_TYPES.contains(method.getReturnType().getRawClass())) {
-
-            CommandFactory commandFactory = super.resolveCommandFactory(method, metadata);
-            return new BatchExecutableCommand(method, commandFactory, batcher, connection);
-        }
-
-        throw new IllegalArgumentException(
-                String.format("Batching command method %s must declare either a Future or void return type", method));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

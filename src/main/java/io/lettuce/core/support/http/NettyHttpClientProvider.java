@@ -29,11 +29,8 @@ public class NettyHttpClientProvider implements HttpClientProvider {
     private static final int DEFAULT_HTTP_IO_THREADS;
 
     static {
-        int threads = Math.max(1, SystemPropertyUtil.getInt("io.lettuce.http.eventLoopThreads",
-                Math.max(MIN_HTTP_IO_THREADS, Runtime.getRuntime().availableProcessors())));
-
+        int threads = Math.max(1, SystemPropertyUtil.getInt("io.lettuce.http.eventLoopThreads", Math.max(MIN_HTTP_IO_THREADS, Runtime.getRuntime().availableProcessors())));
         DEFAULT_HTTP_IO_THREADS = threads;
-
         if (logger.isDebugEnabled()) {
             logger.debug("-Dio.lettuce.http.eventLoopThreads: {}", threads);
         }
@@ -41,24 +38,16 @@ public class NettyHttpClientProvider implements HttpClientProvider {
 
     @Override
     public HttpClient createHttpClient() {
-        ThreadFactory threadFactory = new DefaultThreadFactory("lettuce-http", true);
-        return new NettyHttpClient(DEFAULT_HTTP_IO_THREADS, threadFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAvailable() {
-        try {
-            // Check for netty-codec-http dependency which is required for NettyHttpClient
-            Class.forName("io.netty.handler.codec.http.HttpClientCodec");
-            return true;
-        } catch (ClassNotFoundException e) {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPriority() {
-        return 0; // Default priority
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -20,35 +20,15 @@ public interface RedisConnectionStateListener {
     default void onRedisConnected(RedisChannelHandler<?, ?> connection) {
     }
 
-    /**
-     * Event handler for successful connection event. Delegates by default to {@link #onRedisConnected(RedisChannelHandler)}.
-     *
-     * @param connection Source connection.
-     * @param socketAddress remote {@link SocketAddress}.
-     * @since 4.4
-     */
     default void onRedisConnected(RedisChannelHandler<?, ?> connection, SocketAddress socketAddress) {
-        onRedisConnected(connection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Event handler for disconnection event.
-     *
-     * @param connection Source connection.
-     */
     default void onRedisDisconnected(RedisChannelHandler<?, ?> connection) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     *
-     * Event handler for exceptions.
-     *
-     * @param connection Source connection.
-     *
-     * @param cause Caught exception.
-     */
     default void onRedisExceptionCaught(RedisChannelHandler<?, ?> connection, Throwable cause) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

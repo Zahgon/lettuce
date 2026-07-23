@@ -1,7 +1,6 @@
 package io.lettuce.core.event.connection;
 
 import java.net.SocketAddress;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -27,7 +26,6 @@ abstract class ConnectionEventSupport implements ConnectionEvent {
     ConnectionEventSupport(String redisUri, String epId, String channelId, SocketAddress local, SocketAddress remote) {
         LettuceAssert.notNull(local, "Local must not be null");
         LettuceAssert.notNull(remote, "Remote must not be null");
-
         this.redisUri = redisUri;
         this.epId = epId;
         this.channelId = channelId;
@@ -35,54 +33,28 @@ abstract class ConnectionEventSupport implements ConnectionEvent {
         this.remote = remote;
     }
 
-    /**
-     * Returns the local address.
-     *
-     * @return the local address
-     */
     public SocketAddress localAddress() {
-        return local;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the remote address.
-     *
-     * @return the remote address
-     */
     public SocketAddress remoteAddress() {
-        return remote;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the underlying Redis URI.
-     */
     String getRedisUri() {
-        return redisUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return endpoint identifier.
-     */
     String getEpId() {
-        return epId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return channel identifier.
-     */
     String getChannelId() {
-        return channelId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append(local);
-        sb.append(" -> ").append(remote);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

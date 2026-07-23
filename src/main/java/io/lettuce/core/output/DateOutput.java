@@ -20,7 +20,6 @@
 package io.lettuce.core.output;
 
 import java.util.Date;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -39,7 +38,6 @@ public class DateOutput<K, V> extends CommandOutput<K, V, Date> {
 
     @Override
     public void set(long time) {
-        output = new Date(time * 1000);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

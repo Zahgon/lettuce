@@ -1,7 +1,6 @@
 package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -22,9 +21,6 @@ public class KeyStreamingOutput<K, V> extends CommandOutput<K, V, Long> {
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        channel.onKey(bytes == null ? null : codec.decodeKey(bytes));
-        output = output.longValue() + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

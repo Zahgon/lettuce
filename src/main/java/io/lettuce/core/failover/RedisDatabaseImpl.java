@@ -4,10 +4,8 @@ import java.time.Clock;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.api.AsyncCloseable;
@@ -57,14 +55,11 @@ class RedisDatabaseImpl<C extends StatefulRedisConnection<?, ?>> implements Redi
      */
     private volatile long gracePeriodEndTime = 0;
 
-    public RedisDatabaseImpl(DatabaseConfig config, C connection, DatabaseEndpoint databaseEndpoint,
-            CircuitBreaker circuitBreaker, HealthCheck healthCheck) {
+    public RedisDatabaseImpl(DatabaseConfig config, C connection, DatabaseEndpoint databaseEndpoint, CircuitBreaker circuitBreaker, HealthCheck healthCheck) {
         this(config, connection, databaseEndpoint, circuitBreaker, healthCheck, Clock.systemUTC());
     }
 
-    public RedisDatabaseImpl(DatabaseConfig config, C connection, DatabaseEndpoint databaseEndpoint,
-            CircuitBreaker circuitBreaker, HealthCheck healthCheck, Clock clock) {
-
+    public RedisDatabaseImpl(DatabaseConfig config, C connection, DatabaseEndpoint databaseEndpoint, CircuitBreaker circuitBreaker, HealthCheck healthCheck, Clock clock) {
         this.id = config.getRedisURI().toString() + "-" + ID_COUNTER.getAndIncrement();
         this.redisURI = config.getRedisURI();
         this.weight = config.getWeight();
@@ -77,121 +72,78 @@ class RedisDatabaseImpl<C extends StatefulRedisConnection<?, ?>> implements Redi
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public float getWeight() {
-        return weight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setWeight(float weight) {
-        LettuceAssert.isTrue(weight > 0, "Weight must be greater than 0");
-        this.weight = weight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     C getConnection() {
-        return connection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisURI getRedisURI() {
-        return redisURI;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DatabaseEndpoint getDatabaseEndpoint() {
-        return databaseEndpoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CircuitBreaker getCircuitBreaker() {
-        return circuitBreaker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the health check for this database.
-     *
-     * @return the health check, or null if health checks are not configured
-     */
     public HealthCheck getHealthCheck() {
-        return healthCheck;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Void> closeAsync() {
-        CompletableFuture<Void> closeFuture = connection.closeAsync().whenComplete((v, t) -> {
-            circuitBreaker.close();
-        });
-        closeFuture.exceptionally(exc -> {
-            logger.error("Error while closing database :", exc);
-            return null;
-        });
-        return closeFuture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MetricsSnapshot getMetricsSnapshot() {
-        return circuitBreaker.getSnapshot();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HealthStatus getHealthCheckStatus() {
-        return healthCheck != null ? healthCheck.getStatus() : HealthStatus.HEALTHY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public State getCircuitBreakerState() {
-        return circuitBreaker.getCurrentState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isHealthy() {
-        return !isInGracePeriod() && getHealthCheckStatus().isHealthy() && getCircuitBreakerState().isClosed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isHealthyIgnoreGracePeriod() {
-        return getHealthCheckStatus().isHealthy() && getCircuitBreakerState().isClosed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Starts a grace period for this database. During the grace period, this database cannot be selected for failover or
-     * failback.
-     *
-     * @param durationMillis the duration of the grace period in milliseconds
-     */
     void startGracePeriod(Duration durationMillis) {
-        if (durationMillis.toMillis() > 0) {
-            long endTime = clock.millis() + durationMillis.toMillis();
-            // this is against a possible overflow
-            this.gracePeriodEndTime = endTime < 0 ? Long.MAX_VALUE : endTime;
-            logger.info("Started grace period of {}ms for database {}", durationMillis, getId());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if this database is currently in a grace period.
-     *
-     * @return {@code true} if the database is in a grace period, {@code false} otherwise
-     */
     boolean isInGracePeriod() {
-        long endTime = this.gracePeriodEndTime;
-        if (endTime == 0) {
-            return false;
-        }
-        boolean inGracePeriod = clock.millis() < endTime;
-        if (!inGracePeriod) {
-            // Grace period has ended, reset the end time
-            clearGracePeriod();
-            circuitBreaker.transitionTo(CircuitBreaker.State.CLOSED);
-        }
-        return inGracePeriod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Clears the grace period for this database.
-     */
     void clearGracePeriod() {
-        this.gracePeriodEndTime = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

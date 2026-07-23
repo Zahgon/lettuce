@@ -20,13 +20,11 @@ public class PartitionSelectorException extends PartitionException {
      * @param partitions read-only view of the current topology view.
      */
     public PartitionSelectorException(String msg, Partitions partitions) {
-
         super(msg);
         this.partitions = partitions;
     }
 
     public Partitions getPartitions() {
-        return partitions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

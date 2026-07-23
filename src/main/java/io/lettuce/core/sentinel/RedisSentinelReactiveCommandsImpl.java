@@ -22,7 +22,6 @@ package io.lettuce.core.sentinel;
 import java.net.SocketAddress;
 import java.util.Map;
 import java.util.function.Supplier;
-
 import io.lettuce.core.AbstractRedisReactiveCommands;
 import io.lettuce.core.ClientListArgs;
 import io.lettuce.core.KillArgs;
@@ -47,151 +46,139 @@ import reactor.core.publisher.Mono;
  * @author Mark Paluch
  * @since 3.0
  */
-public class RedisSentinelReactiveCommandsImpl<K, V> extends AbstractRedisReactiveCommands<K, V>
-        implements RedisSentinelReactiveCommands<K, V> {
+public class RedisSentinelReactiveCommandsImpl<K, V> extends AbstractRedisReactiveCommands<K, V> implements RedisSentinelReactiveCommands<K, V> {
 
     private final SentinelCommandBuilder<K, V> commandBuilder;
 
-    public RedisSentinelReactiveCommandsImpl(StatefulConnection<K, V> connection, RedisCodec<K, V> codec,
-            Supplier<JsonParser> parser) {
+    public RedisSentinelReactiveCommandsImpl(StatefulConnection<K, V> connection, RedisCodec<K, V> codec, Supplier<JsonParser> parser) {
         super(connection, codec, parser);
         commandBuilder = new SentinelCommandBuilder<K, V>(codec);
     }
 
     @Override
     public Mono<SocketAddress> getMasterAddrByName(K key) {
-        return createMono(() -> commandBuilder.getMasterAddrByKey(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Flux<Map<K, V>> masters() {
-        return createDissolvingFlux(commandBuilder::masters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Map<K, V>> master(K key) {
-        return createMono(() -> commandBuilder.master(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Flux<Map<K, V>> slaves(K key) {
-        return createDissolvingFlux(() -> commandBuilder.slaves(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Flux<Map<K, V>> replicas(K key) {
-        return createDissolvingFlux(() -> commandBuilder.replicas(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Long> reset(K key) {
-        return createMono(() -> commandBuilder.reset(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> failover(K key) {
-        return createMono(() -> commandBuilder.failover(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> monitor(K key, String ip, int port, int quorum) {
-        return createMono(() -> commandBuilder.monitor(key, ip, port, quorum));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> set(K key, String option, V value) {
-        return createMono(() -> commandBuilder.set(key, option, value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> remove(K key) {
-        return createMono(() -> commandBuilder.remove(key));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> ping() {
-        return createMono(commandBuilder::ping);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<K> clientGetname() {
-        return createMono(commandBuilder::clientGetname);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> clientSetname(K name) {
-        return createMono(() -> commandBuilder.clientSetname(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> clientSetinfo(String key, String value) {
-        return createMono(() -> commandBuilder.clientSetinfo(key, value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> clientKill(String addr) {
-        return createMono(() -> commandBuilder.clientKill(addr));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<Long> clientKill(KillArgs killArgs) {
-        return createMono(() -> commandBuilder.clientKill(killArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> clientPause(long timeout) {
-        return createMono(() -> commandBuilder.clientPause(timeout));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> clientList() {
-        return createMono(commandBuilder::clientList);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> clientList(ClientListArgs clientListArgs) {
-        return createMono(() -> commandBuilder.clientList(clientListArgs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> clientInfo() {
-        return createMono(commandBuilder::clientInfo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> info() {
-        return createMono(commandBuilder::info);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Mono<String> info(String section) {
-        return createMono(() -> commandBuilder.info(section));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public <T> Flux<T> dispatch(ProtocolKeyword type, CommandOutput<K, V, ?> output) {
-
-        LettuceAssert.notNull(type, "Command type must not be null");
-        LettuceAssert.notNull(output, "CommandOutput type must not be null");
-
-        return (Flux) createFlux(() -> new Command<>(type, output));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public <T> Flux<T> dispatch(ProtocolKeyword type, CommandOutput<K, V, ?> output, CommandArgs<K, V> args) {
-
-        LettuceAssert.notNull(type, "Command type must not be null");
-        LettuceAssert.notNull(output, "CommandOutput type must not be null");
-        LettuceAssert.notNull(args, "CommandArgs type must not be null");
-
-        return (Flux) createFlux(() -> new Command<>(type, output, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StatefulRedisSentinelConnection<K, V> getStatefulConnection() {
-        return (StatefulRedisSentinelConnection<K, V>) super.getConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

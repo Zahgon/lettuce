@@ -13,19 +13,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
-
 import io.lettuce.core.internal.LettuceAssert;
 import org.jetbrains.annotations.NotNull;
 
 /**
  * A queue implementation that supports O(1) removal of elements. The queue is backed by a hash map and a doubly linked list.
- * 
+ *
  * @author chenxiaofan
  */
 @SuppressWarnings("unchecked")
 public class HashIndexedQueue<E> extends AbstractQueue<E> {
 
-    private final Map<E, Object> map; // Object can be Node<E> or List<Node<E>>
+    // Object can be Node<E> or List<Node<E>>
+    private final Map<E, Object> map;
 
     private Node<E> head;
 
@@ -44,7 +44,6 @@ public class HashIndexedQueue<E> extends AbstractQueue<E> {
         Node(E value) {
             this.value = value;
         }
-
     }
 
     /**
@@ -57,75 +56,37 @@ public class HashIndexedQueue<E> extends AbstractQueue<E> {
 
     @Override
     public boolean add(E e) {
-        return offer(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean offer(E e) {
-        final Node<E> newNode = new Node<>(e);
-        if (tail == null) {
-            head = tail = newNode;
-        } else {
-            tail.next = newNode;
-            newNode.prev = tail;
-            tail = newNode;
-        }
-
-        if (!map.containsKey(e)) {
-            map.put(e, newNode);
-        } else {
-            Object current = map.get(e);
-            if (current instanceof Node) {
-                List<Node<E>> nodes = new ArrayList<>();
-                nodes.add((Node<E>) current);
-                nodes.add(newNode);
-                map.put(e, nodes);
-            } else {
-                ((List<Node<E>>) current).add(newNode);
-            }
-        }
-        size++;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public E poll() {
-        if (head == null) {
-            return null;
-        }
-        E value = head.value;
-        removeNodeFromMap(head);
-        head = head.next;
-        if (head == null) {
-            tail = null;
-        } else {
-            head.prev = null;
-        }
-        size--;
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public E peek() {
-        if (head == null) {
-            return null;
-        }
-        return head.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean remove(Object o) {
-        return removeFirstOccurrence(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(Object o) {
-        return map.containsKey(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public class Iterator implements java.util.Iterator<E> {
@@ -141,56 +102,34 @@ public class HashIndexedQueue<E> extends AbstractQueue<E> {
 
         @Override
         public boolean hasNext() {
-            return current != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public E next() {
-            if (!hasNext()) {
-                throw new NoSuchElementException();
-            }
-            E value = current.value;
-            prev = current;
-            current = current.next;
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void remove() {
-            if (prev != null) {
-                removeNodeFromMap(prev);
-                removeNode(prev);
-                size--;
-                // remove once
-                prev = null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @NotNull
     @Override
     public Iterator iterator() {
-        return new Iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeAll(Collection<?> c) {
-        boolean modified = false;
-        for (Object e : c) {
-            if (removeAllOccurrences(e)) {
-                modified = true;
-            }
-        }
-        return modified;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        head = null;
-        tail = null;
-        map.clear();
-        size = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean removeFirstOccurrence(Object element) {
@@ -262,5 +201,4 @@ public class HashIndexedQueue<E> extends AbstractQueue<E> {
             }
         }
     }
-
 }

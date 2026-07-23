@@ -21,9 +21,7 @@ class GenericArrayTypeInformation<S> extends ParentTypeAwareTypeInformation<S> {
      * @param parent must not be {@code null}.
      * @param typeVariableMap must not be {@code null}.
      */
-    protected GenericArrayTypeInformation(GenericArrayType type, TypeDiscoverer<?> parent,
-            Map<TypeVariable<?>, Type> typeVariableMap) {
-
+    protected GenericArrayTypeInformation(GenericArrayType type, TypeDiscoverer<?> parent, Map<TypeVariable<?>, Type> typeVariableMap) {
         super(type, parent, typeVariableMap);
         this.type = type;
     }
@@ -31,19 +29,16 @@ class GenericArrayTypeInformation<S> extends ParentTypeAwareTypeInformation<S> {
     @Override
     @SuppressWarnings("unchecked")
     public Class<S> getType() {
-        return (Class<S>) Array.newInstance(resolveClass(type.getGenericComponentType()), 0).getClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected TypeInformation<?> doGetComponentType() {
-
-        Type componentType = type.getGenericComponentType();
-        return createInfo(componentType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return type.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

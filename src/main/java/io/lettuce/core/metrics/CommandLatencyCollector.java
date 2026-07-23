@@ -3,7 +3,6 @@ package io.lettuce.core.metrics;
 import java.net.SocketAddress;
 import java.util.Collections;
 import java.util.Map;
-
 import io.lettuce.core.protocol.ProtocolKeyword;
 
 /**
@@ -17,17 +16,10 @@ import io.lettuce.core.protocol.ProtocolKeyword;
  * @author Mark Paluch
  * @since 3.4
  */
-public interface CommandLatencyCollector
-        extends MetricCollector<Map<CommandLatencyId, CommandMetrics>>, CommandLatencyRecorder {
+public interface CommandLatencyCollector extends MetricCollector<Map<CommandLatencyId, CommandMetrics>>, CommandLatencyRecorder {
 
-    /**
-     * Creates a new {@link CommandLatencyCollector} using {@link CommandLatencyCollectorOptions}.
-     *
-     * @param options must not be {@code null}.
-     * @return the {@link CommandLatencyCollector} using {@link CommandLatencyCollectorOptions}.
-     */
     static CommandLatencyCollector create(CommandLatencyCollectorOptions options) {
-        return new DefaultCommandLatencyCollector(options);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -39,29 +31,27 @@ public interface CommandLatencyCollector
      */
     @Deprecated
     static CommandLatencyCollector disabled() {
-
         return new CommandLatencyCollector() {
 
             @Override
-            public void recordCommandLatency(SocketAddress local, SocketAddress remote, ProtocolKeyword commandType,
-                    long firstResponseLatency, long completionLatency) {
+            public void recordCommandLatency(SocketAddress local, SocketAddress remote, ProtocolKeyword commandType, long firstResponseLatency, long completionLatency) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void shutdown() {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public Map<CommandLatencyId, CommandMetrics> retrieveMetrics() {
-                return Collections.emptyMap();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean isEnabled() {
-                return false;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         };
     }
-
 }

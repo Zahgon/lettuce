@@ -28,76 +28,28 @@ public class XGroupCreateArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link XGroupCreateArgs} and set {@literal MKSTREAM}.
-         *
-         * @return new {@link XGroupCreateArgs} with {@literal MKSTREAM} set.
-         * @see XGroupCreateArgs#mkstream(boolean)
-         */
         public static XGroupCreateArgs mkstream() {
-            return mkstream(true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link XGroupCreateArgs} and set {@literal MKSTREAM}.
-         *
-         * @param mkstream whether to apply {@literal MKSTREAM}.
-         * @return new {@link XGroupCreateArgs} with {@literal MKSTREAM} set.
-         * @see XGroupCreateArgs#mkstream(boolean)
-         */
         public static XGroupCreateArgs mkstream(boolean mkstream) {
-            return new XGroupCreateArgs().mkstream(mkstream);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link XGroupCreateArgs} and set {@literal ENTRIESREAD}.
-         *
-         * @param entriesRead number of read entries for lag tracking.
-         * @return new {@link XGroupCreateArgs} with {@literal ENTRIESREAD} set.
-         * @see XGroupCreateArgs#entriesRead(long)
-         * @since 6.2
-         */
         public static XGroupCreateArgs entriesRead(long entriesRead) {
-            return new XGroupCreateArgs().entriesRead(entriesRead);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Make a stream if it does not exists.
-     *
-     * @param mkstream whether to apply {@literal MKSTREAM}
-     * @return {@code this}
-     */
     public XGroupCreateArgs mkstream(boolean mkstream) {
-
-        this.mkstream = mkstream;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Configure the {@literal ENTRIESREAD} argument.
-     *
-     * @param entriesRead number of read entries for lag tracking.
-     *
-     * @return {@code this}
-     * @since 6.2
-     */
     public XGroupCreateArgs entriesRead(long entriesRead) {
-
-        this.entriesRead = entriesRead;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (mkstream) {
-            args.add("MKSTREAM");
-        }
-
-        if (entriesRead != null) {
-            args.add("ENTRIESREAD").add(entriesRead);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

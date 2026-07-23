@@ -4,7 +4,6 @@ import java.lang.invoke.MethodHandle;
 import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
 import io.lettuce.core.internal.DefaultMethods;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -23,20 +22,7 @@ public class DefaultMethodInvokingInterceptor implements MethodInterceptor {
 
     @Override
     public Object invoke(MethodInvocation invocation) throws Throwable {
-
-        Method method = invocation.getMethod();
-
-        if (!method.isDefault()) {
-            return invocation.proceed();
-        }
-
-        LettuceAssert.isTrue(invocation instanceof InvocationTargetProvider,
-                "Invocation must provide a target object via InvocationTargetProvider");
-
-        InvocationTargetProvider targetProvider = (InvocationTargetProvider) invocation;
-
-        return methodHandleCache.computeIfAbsent(method, DefaultMethodInvokingInterceptor::lookupMethodHandle)
-                .bindTo(targetProvider.getInvocationTarget()).invokeWithArguments(invocation.getArguments());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static MethodHandle lookupMethodHandle(Method method) {
@@ -46,5 +32,4 @@ public class DefaultMethodInvokingInterceptor implements MethodInterceptor {
             throw new IllegalArgumentException(e);
         }
     }
-
 }

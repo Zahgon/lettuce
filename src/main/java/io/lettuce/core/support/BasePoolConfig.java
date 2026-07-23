@@ -31,37 +31,21 @@ public abstract class BasePoolConfig {
     private final boolean testOnRelease;
 
     protected BasePoolConfig(boolean testOnCreate, boolean testOnAcquire, boolean testOnRelease) {
-
         this.testOnCreate = testOnCreate;
         this.testOnAcquire = testOnAcquire;
         this.testOnRelease = testOnRelease;
     }
 
-    /**
-     * Get the value for the {@code testOnCreate} configuration attribute for pools created with this configuration instance.
-     *
-     * @return the current setting of {@code testOnCreate} for this configuration instance.
-     */
     public boolean isTestOnCreate() {
-        return testOnCreate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the value for the {@code testOnAcquire} configuration attribute for pools created with this configuration instance.
-     *
-     * @return the current setting of {@code testOnAcquire} for this configuration instance.
-     */
     public boolean isTestOnAcquire() {
-        return testOnAcquire;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the value for the {@code testOnRelease} configuration attribute for pools created with this configuration instance.
-     *
-     * @return the current setting of {@code testOnRelease} for this configuration instance.
-     */
     public boolean isTestOnRelease() {
-        return testOnRelease;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,85 +62,28 @@ public abstract class BasePoolConfig {
         protected Builder() {
         }
 
-        /**
-         * Enables validation of objects before being returned from the acquire method. Validation is performed by the
-         * {@link AsyncObjectFactory#validate(Object)} method of the factory associated with the pool. If the object fails to
-         * validate, then acquire will fail.
-         *
-         * @return {@code this} {@link Builder}.
-         */
         public Builder testOnCreate() {
-            return testOnCreate(true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures whether objects created for the pool will be validated before being returned from the acquire method.
-         * Validation is performed by the {@link AsyncObjectFactory#validate(Object)} method of the factory associated with the
-         * pool. If the object fails to validate, then acquire will fail.
-         *
-         * @param testOnCreate {@code true} if newly created objects should be validated before being returned from the acquire
-         *        method. {@code true} to enable test on creation.
-         *
-         * @return {@code this} {@link Builder}.
-         */
         public Builder testOnCreate(boolean testOnCreate) {
-
-            this.testOnCreate = testOnCreate;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Enables validation of objects before being returned from the acquire method. Validation is performed by the
-         * {@link AsyncObjectFactory#validate(Object)} method of the factory associated with the pool. If the object fails to
-         * validate, it will be removed from the pool and destroyed, and a new attempt will be made to borrow an object from the
-         * pool.
-         *
-         * @return {@code this} {@link Builder}.
-         */
         public Builder testOnAcquire() {
-            return testOnAcquire(true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures whether objects acquired from the pool will be validated before being returned from the acquire method.
-         * Validation is performed by the {@link AsyncObjectFactory#validate(Object)} method of the factory associated with the
-         * pool. If the object fails to validate, it will be removed from the pool and destroyed, and a new attempt will be made
-         * to borrow an object from the pool.
-         *
-         * @param testOnAcquire {@code true} if objects should be validated before being returned from the acquire method.
-         * @return {@code this} {@link Builder}.
-         */
         public Builder testOnAcquire(boolean testOnAcquire) {
-
-            this.testOnAcquire = testOnAcquire;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Enables validation of objects when they are returned to the pool via the release method. Validation is performed by
-         * the {@link AsyncObjectFactory#validate(Object)} method of the factory associated with the pool. Returning objects
-         * that fail validation are destroyed rather then being returned the pool.
-         *
-         * @return {@code this} {@link Builder}.
-         */
         public Builder testOnRelease() {
-            return testOnRelease(true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures whether objects borrowed from the pool will be validated when they are returned to the pool via the
-         * release method. Validation is performed by the {@link AsyncObjectFactory#validate(Object)} method of the factory
-         * associated with the pool. Returning objects that fail validation are destroyed rather then being returned the pool.
-         *
-         * @param testOnRelease {@code true} if objects should be validated on return to the pool via the release method.
-         * @return {@code this} {@link Builder}.
-         */
         public Builder testOnRelease(boolean testOnRelease) {
-
-            this.testOnRelease = testOnRelease;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

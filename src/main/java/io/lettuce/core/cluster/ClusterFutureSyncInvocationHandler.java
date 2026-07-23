@@ -27,7 +27,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Predicate;
-
 import io.lettuce.core.RedisFuture;
 import io.lettuce.core.api.StatefulConnection;
 import io.lettuce.core.api.StatefulRedisConnection;
@@ -67,105 +66,44 @@ class ClusterFutureSyncInvocationHandler<K, V> extends AbstractInvocationHandler
 
     private final Object asyncApi;
 
-    private final Map<Method, Method> apiMethodCache = new ConcurrentHashMap<>(RedisClusterCommands.class.getMethods().length,
-            1);
+    private final Map<Method, Method> apiMethodCache = new ConcurrentHashMap<>(RedisClusterCommands.class.getMethods().length, 1);
 
     private final Map<Method, Method> connectionMethodCache = new ConcurrentHashMap<>(5, 1);
 
     private final Map<Method, MethodHandle> methodHandleCache = new ConcurrentHashMap<>(5, 1);
 
-    ClusterFutureSyncInvocationHandler(StatefulConnection<K, V> connection, Class<?> asyncCommandsInterface,
-            Class<?> nodeSelectionInterface, Class<?> nodeSelectionCommandsInterface, Object asyncApi) {
+    ClusterFutureSyncInvocationHandler(StatefulConnection<K, V> connection, Class<?> asyncCommandsInterface, Class<?> nodeSelectionInterface, Class<?> nodeSelectionCommandsInterface, Object asyncApi) {
         this.connection = connection;
-        this.timeoutProvider = new TimeoutProvider(() -> connection.getOptions().getTimeoutOptions(),
-                () -> connection.getTimeout().toNanos());
+        this.timeoutProvider = new TimeoutProvider(() -> connection.getOptions().getTimeoutOptions(), () -> connection.getTimeout().toNanos());
         this.asyncCommandsInterface = asyncCommandsInterface;
         this.nodeSelectionInterface = nodeSelectionInterface;
         this.nodeSelectionCommandsInterface = nodeSelectionCommandsInterface;
         this.asyncApi = asyncApi;
     }
 
-    /**
-     * @see AbstractInvocationHandler#handleInvocation(Object, Method, Object[])
-     */
     @Override
     protected Object handleInvocation(Object proxy, Method method, Object[] args) throws Throwable {
-
-        try {
-
-            if (method.isDefault()) {
-                return methodHandleCache.computeIfAbsent(method, ClusterFutureSyncInvocationHandler::lookupDefaultMethod)
-                        .bindTo(proxy).invokeWithArguments(args);
-            }
-
-            if (method.getName().equals("getConnection") && args.length > 0) {
-                return getConnection(method, args);
-            }
-
-            if (method.getName().equals("readonly") && args.length == 1) {
-                return nodes((Predicate<RedisClusterNode>) args[0], ConnectionIntent.READ, false);
-            }
-
-            if (method.getName().equals("nodes") && args.length == 1) {
-                return nodes((Predicate<RedisClusterNode>) args[0], ConnectionIntent.WRITE, false);
-            }
-
-            if (method.getName().equals("nodes") && args.length == 2) {
-                return nodes((Predicate<RedisClusterNode>) args[0], ConnectionIntent.WRITE, (Boolean) args[1]);
-            }
-
-            Method targetMethod = apiMethodCache.computeIfAbsent(method, key -> {
-
-                try {
-                    return asyncApi.getClass().getMethod(key.getName(), key.getParameterTypes());
-                } catch (NoSuchMethodException e) {
-                    throw new IllegalStateException(e);
-                }
-            });
-
-            Object result = targetMethod.invoke(asyncApi, args);
-
-            if (result instanceof RedisFuture) {
-                RedisFuture<?> command = (RedisFuture<?>) result;
-                if (!method.getName().equals("exec") && !method.getName().equals("multi")) {
-                    if (connection instanceof StatefulRedisConnection && ((StatefulRedisConnection) connection).isMulti()) {
-                        return null;
-                    }
-                }
-                return Futures.awaitOrCancel(command, getTimeoutNs(command), TimeUnit.NANOSECONDS);
-            }
-
-            return result;
-
-        } catch (InvocationTargetException e) {
-            throw e.getTargetException();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private long getTimeoutNs(RedisFuture<?> command) {
-
         if (command instanceof RedisCommand) {
             return timeoutProvider.getTimeoutNs((RedisCommand) command);
         }
-
         return connection.getTimeout().toNanos();
     }
 
     private Object getConnection(Method method, Object[] args) throws Exception {
-
         Method targetMethod = connectionMethodCache.computeIfAbsent(method, this::lookupMethod);
-
         Object result = targetMethod.invoke(connection, args);
         if (result instanceof StatefulRedisClusterConnection) {
             StatefulRedisClusterConnection<K, V> connection = (StatefulRedisClusterConnection<K, V>) result;
             return connection.sync();
         }
-
         if (result instanceof StatefulRedisConnection) {
             StatefulRedisConnection<K, V> connection = (StatefulRedisConnection<K, V>) result;
             return connection.sync();
         }
-
         throw new IllegalArgumentException("Cannot call method " + method);
     }
 
@@ -178,43 +116,14 @@ class ClusterFutureSyncInvocationHandler<K, V> extends AbstractInvocationHandler
     }
 
     protected Object nodes(Predicate<RedisClusterNode> predicate, ConnectionIntent connectionIntent, boolean dynamic) {
-
-        NodeSelectionSupport<RedisCommands<K, V>, ?> selection = null;
-
-        if (connection instanceof StatefulRedisClusterConnectionImpl) {
-
-            StatefulRedisClusterConnectionImpl<K, V> impl = (StatefulRedisClusterConnectionImpl<K, V>) connection;
-
-            if (dynamic) {
-                selection = new DynamicNodeSelection<RedisCommands<K, V>, Object, K, V>(
-                        impl.getClusterDistributionChannelWriter(), predicate, connectionIntent, StatefulRedisConnection::sync);
-            } else {
-
-                selection = new StaticNodeSelection<RedisCommands<K, V>, Object, K, V>(
-                        impl.getClusterDistributionChannelWriter(), predicate, connectionIntent, StatefulRedisConnection::sync);
-            }
-        }
-
-        if (connection instanceof StatefulRedisClusterPubSubConnectionImpl) {
-
-            StatefulRedisClusterPubSubConnectionImpl<K, V> impl = (StatefulRedisClusterPubSubConnectionImpl<K, V>) connection;
-            selection = new StaticNodeSelection<RedisCommands<K, V>, Object, K, V>(impl.getClusterDistributionChannelWriter(),
-                    predicate, connectionIntent, StatefulRedisConnection::sync);
-        }
-
-        NodeSelectionInvocationHandler h = new NodeSelectionInvocationHandler((AbstractNodeSelection<?, ?, ?, ?>) selection,
-                asyncCommandsInterface, timeoutProvider);
-        return Proxy.newProxyInstance(NodeSelectionSupport.class.getClassLoader(),
-                new Class<?>[] { nodeSelectionCommandsInterface, nodeSelectionInterface }, h);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static MethodHandle lookupDefaultMethod(Method method) {
-
         try {
             return DefaultMethods.lookupMethodHandle(method);
         } catch (ReflectiveOperationException e) {
             throw new IllegalArgumentException(e);
         }
     }
-
 }

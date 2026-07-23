@@ -25,7 +25,6 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.StreamMessage;
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.models.stream.ClaimedMessages;
@@ -69,66 +68,11 @@ public class ClaimedMessagesOutput<K, V> extends CommandOutput<K, V, ClaimedMess
 
     @Override
     public void set(ByteBuffer bytes) {
-        if (startId == null) {
-            startId = decodeString(bytes);
-            return;
-        }
-
-        if (id == null) {
-            id = decodeString(bytes);
-            return;
-        }
-
-        if (justId) {
-            return;
-        }
-
-        if (!hasKey) {
-            bodyReceived = true;
-            hasKey = true;
-
-            if (bytes == null) {
-                return;
-            }
-
-            key = codec.decodeKey(bytes);
-            return;
-        }
-
-        if (body == null) {
-            body = new LinkedHashMap<>();
-        }
-
-        body.put(key, bytes == null ? null : codec.decodeValue(bytes));
-        key = null;
-        hasKey = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete(int depth) {
-
-        if (depth == 3 && bodyReceived) {
-            messages.add(new StreamMessage<>(stream, id, body == null ? Collections.emptyMap() : body));
-            bodyReceived = false;
-            key = null;
-            hasKey = false;
-            body = null;
-            id = null;
-            hasId = false;
-        }
-
-        if (depth == 2 && justId) {
-            messages.add(new StreamMessage<>(stream, id, null));
-            key = null;
-            hasKey = false;
-            body = null;
-            id = null;
-            hasId = false;
-        }
-
-        if (depth == 0) {
-            output = new ClaimedMessages<>(startId, Collections.unmodifiableList(messages));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

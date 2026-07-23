@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search;
 
 import java.util.ArrayList;
@@ -64,94 +63,28 @@ public class AggregationReply<K, V> {
     public AggregationReply() {
     }
 
-    /**
-     * Returns the number of aggregation groups in this reply.
-     *
-     * <p>
-     * This value represents:
-     * </p>
-     * <ul>
-     * <li>For grouped aggregations: the number of distinct groups returned</li>
-     * <li>For non-grouped aggregations: typically 1, representing the entire result set</li>
-     * <li>For empty results: may be 0 or 1 depending on the aggregation type</li>
-     * </ul>
-     *
-     * <p>
-     * Note: This count may be different from {@code getReplies().size()} in some cases, particularly when dealing with
-     * cursor-based pagination where not all groups are returned in a single response.
-     * </p>
-     *
-     * @return the number of aggregation groups, typically a positive integer
-     */
     public long getAggregationGroups() {
-        return aggregationGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the list of search replies containing the aggregation results.
-     *
-     * <p>
-     * Each {@link SearchReply} in the list represents:
-     * </p>
-     * <ul>
-     * <li>For grouped aggregations: one aggregation group with its computed values</li>
-     * <li>For non-grouped aggregations: typically a single reply containing all results</li>
-     * <li>For cursor-based results: the current page of results</li>
-     * </ul>
-     *
-     * <p>
-     * The structure of each {@link SearchReply} depends on the aggregation operations performed:
-     * </p>
-     * <ul>
-     * <li>GROUP BY operations create separate replies for each group</li>
-     * <li>REDUCE operations add computed fields to each reply</li>
-     * <li>LOAD operations include specified fields in the results</li>
-     * <li>SORTBY operations determine the order of replies</li>
-     * </ul>
-     *
-     * <p>
-     * The returned list is mutable and reflects the current state of the aggregation results. Modifying this list will affect
-     * the aggregation reply.
-     * </p>
-     *
-     * @return a mutable list of {@link SearchReply} objects containing the aggregation results. Never {@code null}, but may be
-     *         empty if no results were found.
-     */
     public List<SearchReply<K, V>> getReplies() {
-        return replies;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the optional Cursor metadata for pagination and (in cluster) sticky routing, if applicable.
-     *
-     * <p>
-     * When {@code WITHCURSOR} is used and Redis returns a cursor, this method yields a {@link Cursor} containing the cursor id.
-     * In cluster mode, the cursor may additionally carry the node id on which the cursor resides for sticky FT.CURSOR READ/DEL
-     * routing.
-     * </p>
-     *
-     * @return an {@link Optional} with {@link Cursor} when a cursor was returned; otherwise an empty Optional.
-     */
     public Optional<Cursor> getCursor() {
-        return Optional.ofNullable(cursor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the {@link Cursor} metadata carried by this reply. Intended for post-parse stamping of node affinity (cluster mode)
-     * or attaching the server-returned cursor id (standalone).
-     */
     public void setCursor(Cursor cursor) {
-        if (this.cursor == null) {
-            this.cursor = cursor;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setGroupCount(long value) {
-        this.aggregationGroups = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void addSearchReply(SearchReply<K, V> searchReply) {
-        this.replies.add(searchReply);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,28 +101,20 @@ public class AggregationReply<K, V> {
             this.nodeId = nodeId;
         }
 
-        /** Create a new cursor handle with the given cursor id and optional creating node id. */
         public static Cursor of(long cursorId, String nodeId) {
-            return new Cursor(cursorId, nodeId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** Return the server-assigned cursor id for continued reads/deletes. */
         public long getCursorId() {
-            return cursorId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** Return the node id that created this cursor, if known (cluster routing). */
         public Optional<String> getNodeId() {
-            return Optional.ofNullable(nodeId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** Set the node id for this cursor (used for cluster-sticky routing). */
         public void setNodeId(String nodeId) {
-            if (this.nodeId == null) {
-                this.nodeId = nodeId;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

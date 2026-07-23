@@ -19,7 +19,6 @@ public class PendingMessage {
     private final long redeliveryCount;
 
     public PendingMessage(String id, String consumer, long msSinceLastDelivery, long redeliveryCount) {
-
         this.id = id;
         this.consumer = consumer;
         this.msSinceLastDelivery = msSinceLastDelivery;
@@ -27,62 +26,37 @@ public class PendingMessage {
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getConsumer() {
-        return consumer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getMsSinceLastDelivery() {
-        return msSinceLastDelivery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration getSinceLastDelivery() {
-        return Duration.ofMillis(getMsSinceLastDelivery());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getRedeliveryCount() {
-        return redeliveryCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (!(o instanceof PendingMessage))
-            return false;
-
-        PendingMessage that = (PendingMessage) o;
-
-        if (msSinceLastDelivery != that.msSinceLastDelivery)
-            return false;
-        if (redeliveryCount != that.redeliveryCount)
-            return false;
-        if (id != null ? !id.equals(that.id) : that.id != null)
-            return false;
-        return consumer != null ? consumer.equals(that.consumer) : that.consumer == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = id != null ? id.hashCode() : 0;
-        result = 31 * result + (consumer != null ? consumer.hashCode() : 0);
-        result = 31 * result + (int) (msSinceLastDelivery ^ (msSinceLastDelivery >>> 32));
-        result = 31 * result + (int) (redeliveryCount ^ (redeliveryCount >>> 32));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuffer sb = new StringBuffer();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [id='").append(id).append('\'');
-        sb.append(", consumer='").append(consumer).append('\'');
-        sb.append(", msSinceLastDelivery=").append(msSinceLastDelivery);
-        sb.append(", redeliveryCount=").append(redeliveryCount);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,6 @@
 package io.lettuce.core.dynamic;
 
 import java.util.Iterator;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.dynamic.parameter.MethodParametersAccessor;
 import io.lettuce.core.dynamic.support.ClassTypeInformation;
@@ -22,86 +21,52 @@ class CodecAwareMethodParametersAccessor implements MethodParametersAccessor {
     private final TypeContext typeContext;
 
     public CodecAwareMethodParametersAccessor(MethodParametersAccessor delegate, RedisCodec<?, ?> redisCodec) {
-
         LettuceAssert.notNull(delegate, "MethodParametersAccessor must not be null");
         LettuceAssert.notNull(redisCodec, "RedisCodec must not be null");
-
         this.delegate = delegate;
         this.typeContext = new TypeContext(redisCodec);
     }
 
     public CodecAwareMethodParametersAccessor(MethodParametersAccessor delegate, TypeContext typeContext) {
-
         LettuceAssert.notNull(delegate, "MethodParametersAccessor must not be null");
         LettuceAssert.notNull(typeContext, "TypeContext must not be null");
-
         this.delegate = delegate;
         this.typeContext = typeContext;
     }
 
     @Override
     public int getParameterCount() {
-        return delegate.getParameterCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object getBindableValue(int index) {
-        return delegate.getBindableValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isKey(int index) {
-
-        if (delegate.isValue(index)) {
-            return false;
-        }
-
-        if (delegate.isKey(index)) {
-            return true;
-        }
-
-        Object bindableValue = getBindableValue(index);
-
-        if (bindableValue != null && typeContext.keyType.getType().isAssignableFrom(bindableValue.getClass())) {
-            return true;
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isValue(int index) {
-
-        if (delegate.isKey(index)) {
-            return false;
-        }
-
-        if (delegate.isValue(index)) {
-            return true;
-        }
-
-        Object bindableValue = getBindableValue(index);
-
-        if (bindableValue != null && typeContext.valueType.getType().isAssignableFrom(bindableValue.getClass())) {
-            return true;
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<Object> iterator() {
-        return delegate.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int resolveParameterIndex(String name) {
-        return delegate.resolveParameterIndex(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isBindableNullValue(int index) {
-        return delegate.isBindableNullValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,15 +80,10 @@ class CodecAwareMethodParametersAccessor implements MethodParametersAccessor {
 
         @SuppressWarnings("rawtypes")
         public TypeContext(RedisCodec<?, ?> redisCodec) {
-
             LettuceAssert.notNull(redisCodec, "RedisCodec must not be null");
-
             ClassTypeInformation<? extends RedisCodec> typeInformation = ClassTypeInformation.from(redisCodec.getClass());
-
             this.keyType = typeInformation.getTypeArgument(RedisCodec.class, 0);
             this.valueType = typeInformation.getTypeArgument(RedisCodec.class, 1);
         }
-
     }
-
 }

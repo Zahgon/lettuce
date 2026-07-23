@@ -9,7 +9,6 @@ package io.lettuce.core.output;
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.json.JsonValue;
 import io.lettuce.core.json.JsonParser;
-
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
@@ -35,26 +34,11 @@ public class JsonValueListOutput<K, V> extends CommandOutput<K, V, List<JsonValu
 
     @Override
     public void set(ByteBuffer bytes) {
-        if (!initialized) {
-            multi(1);
-        }
-
-        ByteBuffer fetched = null;
-        if (bytes != null) {
-            fetched = ByteBuffer.allocate(bytes.remaining());
-            fetched.put(bytes);
-            fetched.flip();
-        }
-
-        output.add(parser.loadJsonValue(fetched));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-        if (!initialized) {
-            output = OutputFactory.newList(count);
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

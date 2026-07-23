@@ -29,7 +29,6 @@ public class StreamMessage<K, V> {
      * @param body map containing the message body.
      */
     public StreamMessage(K stream, String id, Map<K, V> body) {
-
         this.stream = stream;
         this.id = id;
         this.body = body;
@@ -48,7 +47,6 @@ public class StreamMessage<K, V> {
      * @since 7.1
      */
     public StreamMessage(K stream, String id, Map<K, V> body, long millisElapsedFromDelivery, long deliveredCount) {
-
         this.stream = stream;
         this.id = id;
         this.body = body;
@@ -57,68 +55,41 @@ public class StreamMessage<K, V> {
     }
 
     public K getStream() {
-        return stream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the message body. Can be {@code null} for commands that do not return the message body.
-     */
     public Map<K, V> getBody() {
-        return body;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the milliseconds since the last delivery of this message when CLAIM was used.
-     *         <ul>
-     *         <li>{@code null} when not applicable</li>
-     *         <li>{@code 0} means not claimed from the pending entries list (PEL)</li>
-     *         <li>{@code > 0} means claimed from the PEL</li>
-     *         </ul>
-     * @since 7.1
-     */
     public Long getMillisElapsedFromDelivery() {
-        return millisElapsedFromDelivery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the number of prior deliveries of this message when CLAIM was used:
-     *         <ul>
-     *         <li>{@code null} when not applicable</li>
-     *         <li>{@code 0} means not claimed from the pending entries list (PEL)</li>
-     *         <li>{@code > 0} means claimed from the PEL</li>
-     *         </ul>
-     * @since 7.1
-     */
     public Long getDeliveredCount() {
-        return deliveredCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isClaimed() {
-        return deliveredCount != null && deliveredCount > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (!(o instanceof StreamMessage))
-            return false;
-        StreamMessage<?, ?> that = (StreamMessage<?, ?>) o;
-        return Objects.equals(stream, that.stream) && Objects.equals(id, that.id) && Objects.equals(body, that.body);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(stream, id, body);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format("StreamMessage[%s:%s]%s", stream, id, body);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

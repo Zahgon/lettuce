@@ -6,7 +6,6 @@ import java.util.EnumSet;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
-
 import io.lettuce.core.codec.RedisCodec;
 
 /**
@@ -36,8 +35,7 @@ public class EnumSetOutput<K, V, E extends Enum<E>> extends CommandOutput<K, V, 
      * @param enumValuePreprocessor pre-processor for {@link String} values before looking up the enum value.
      * @param onUnknownValue fallback {@link Function} to be called when an enum value cannot be looked up.
      */
-    public EnumSetOutput(RedisCodec<K, V> codec, Class<E> enumClass, UnaryOperator<String> enumValuePreprocessor,
-            Function<String, E> onUnknownValue) {
+    public EnumSetOutput(RedisCodec<K, V> codec, Class<E> enumClass, UnaryOperator<String> enumValuePreprocessor, Function<String, E> onUnknownValue) {
         super(codec, Collections.emptySet());
         this.enumClass = enumClass;
         this.enumValuePreprocessor = enumValuePreprocessor;
@@ -46,27 +44,12 @@ public class EnumSetOutput<K, V, E extends Enum<E>> extends CommandOutput<K, V, 
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        if (bytes == null) {
-            return;
-        }
-
-        E enumConstant = resolve(enumValuePreprocessor.apply(decodeString(bytes)));
-
-        if (enumConstant == null) {
-            return;
-        }
-
-        output.add(enumConstant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        if (!initialized) {
-            output = EnumSet.noneOf(enumClass);
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private E resolve(String value) {
@@ -76,5 +59,4 @@ public class EnumSetOutput<K, V, E extends Enum<E>> extends CommandOutput<K, V, 
             return onUnknownValue.apply(value);
         }
     }
-
 }

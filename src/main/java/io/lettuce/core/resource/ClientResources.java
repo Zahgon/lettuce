@@ -21,7 +21,6 @@ package io.lettuce.core.resource;
 
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
-
 import io.lettuce.core.event.EventBus;
 import io.lettuce.core.event.EventPublisherOptions;
 import io.lettuce.core.metrics.CommandLatencyCollector;
@@ -63,33 +62,16 @@ import io.netty.util.concurrent.Future;
  */
 public interface ClientResources {
 
-    /**
-     * Create a new {@link ClientResources} using default settings.
-     *
-     * @return a new instance of default client resources.
-     */
     static ClientResources create() {
-        return DefaultClientResources.create();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new {@link ClientResources} using default settings.
-     *
-     * @param threadFactoryProvider provides a {@link java.util.concurrent.ThreadFactory} to create threads.
-     * @return a new instance of default client resources.
-     * @since 6.1.1
-     */
     static ClientResources create(ThreadFactoryProvider threadFactoryProvider) {
-        return DefaultClientResources.builder().threadFactoryProvider(threadFactoryProvider).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new {@link ClientResources} using default settings.
-     *
-     * @return a new instance of a default client resources.
-     */
     static Builder builder() {
-        return DefaultClientResources.builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -284,7 +266,6 @@ public interface ClientResources {
          * @return a new instance of {@link DefaultClientResources}.
          */
         ClientResources build();
-
     }
 
     /**
@@ -423,5 +404,4 @@ public interface ClientResources {
      * @since 5.1
      */
     Tracing tracing();
-
 }

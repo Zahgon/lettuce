@@ -2,19 +2,16 @@ package io.lettuce.core.masterreplica;
 
 import java.time.Duration;
 import java.util.function.Supplier;
-
 import io.lettuce.core.ReadFrom;
 import io.lettuce.core.StatefulRedisConnectionImpl;
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.json.JsonParser;
-
 import static io.lettuce.core.ClientOptions.DEFAULT_JSON_PARSER;
 
 /**
  * @author Mark Paluch
  */
-class StatefulRedisMasterReplicaConnectionImpl<K, V> extends StatefulRedisConnectionImpl<K, V>
-        implements StatefulRedisMasterReplicaConnection<K, V> {
+class StatefulRedisMasterReplicaConnectionImpl<K, V> extends StatefulRedisConnectionImpl<K, V> implements StatefulRedisMasterReplicaConnection<K, V> {
 
     /**
      * Initialize a new connection.
@@ -35,24 +32,22 @@ class StatefulRedisMasterReplicaConnectionImpl<K, V> extends StatefulRedisConnec
      * @param timeout Maximum time to wait for a response.
      * @param parser the JSON parser to use
      */
-    StatefulRedisMasterReplicaConnectionImpl(MasterReplicaChannelWriter writer, RedisCodec<K, V> codec, Duration timeout,
-            Supplier<JsonParser> parser) {
+    StatefulRedisMasterReplicaConnectionImpl(MasterReplicaChannelWriter writer, RedisCodec<K, V> codec, Duration timeout, Supplier<JsonParser> parser) {
         super(writer, NoOpPushHandler.INSTANCE, codec, timeout, parser);
     }
 
     @Override
     public void setReadFrom(ReadFrom readFrom) {
-        getChannelWriter().setReadFrom(readFrom);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReadFrom getReadFrom() {
-        return getChannelWriter().getReadFrom();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MasterReplicaChannelWriter getChannelWriter() {
-        return (MasterReplicaChannelWriter) super.getChannelWriter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -16,7 +16,6 @@ class ReconnectEventListener implements ReconnectionListener {
 
     @Override
     public void onReconnectAttempt(Reconnect reconnect) {
-        clusterEventListener.onReconnectAttempt(reconnect.getAttempt());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

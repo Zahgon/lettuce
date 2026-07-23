@@ -18,7 +18,6 @@ public class ScoredValueScanCursor<V> extends ScanCursor {
     }
 
     public List<ScoredValue<V>> getValues() {
-        return values;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

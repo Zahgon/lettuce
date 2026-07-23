@@ -21,7 +21,6 @@ package io.lettuce.core;
 
 import static io.lettuce.core.ClientOptions.DEFAULT_JSON_PARSER;
 import static io.lettuce.core.protocol.CommandType.*;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -29,7 +28,6 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
-
 import io.lettuce.core.api.StatefulRedisConnection;
 import io.lettuce.core.api.async.RedisAsyncCommands;
 import io.lettuce.core.api.push.PushListener;
@@ -82,8 +80,7 @@ public class StatefulRedisConnectionImpl<K, V> extends RedisChannelHandler<K, V>
      * @param codec Codec used to encode/decode keys and values.
      * @param timeout Maximum time to wait for a response.
      */
-    public StatefulRedisConnectionImpl(RedisChannelWriter writer, PushHandler pushHandler, RedisCodec<K, V> codec,
-            Duration timeout) {
+    public StatefulRedisConnectionImpl(RedisChannelWriter writer, PushHandler pushHandler, RedisCodec<K, V> codec, Duration timeout) {
         this(writer, pushHandler, codec, timeout, DEFAULT_JSON_PARSER);
     }
 
@@ -96,11 +93,8 @@ public class StatefulRedisConnectionImpl<K, V> extends RedisChannelHandler<K, V>
      * @param timeout Maximum time to wait for a response.
      * @param parser the parser to use for JSON commands.
      */
-    public StatefulRedisConnectionImpl(RedisChannelWriter writer, PushHandler pushHandler, RedisCodec<K, V> codec,
-            Duration timeout, Supplier<JsonParser> parser) {
-
+    public StatefulRedisConnectionImpl(RedisChannelWriter writer, PushHandler pushHandler, RedisCodec<K, V> codec, Duration timeout, Supplier<JsonParser> parser) {
         super(writer, timeout);
-
         this.pushHandler = pushHandler;
         this.codec = codec;
         this.parser = parser;
@@ -111,210 +105,81 @@ public class StatefulRedisConnectionImpl<K, V> extends RedisChannelHandler<K, V>
 
     @Override
     public RedisCodec<K, V> getCodec() {
-        return codec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisAsyncCommands<K, V> async() {
-        return async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new instance of {@link RedisCommands}. Can be overriden to extend.
-     *
-     * @return a new instance
-     */
     protected RedisCommands<K, V> newRedisSyncCommandsImpl() {
-        return syncHandler(async(), RedisCommands.class, RedisClusterCommands.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new instance of {@link RedisAsyncCommandsImpl}. Can be overriden to extend.
-     *
-     * @return a new instance
-     */
     protected RedisAsyncCommandsImpl<K, V> newRedisAsyncCommandsImpl() {
-        return new RedisAsyncCommandsImpl<>(this, codec, parser);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisReactiveCommands<K, V> reactive() {
-        return reactive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a new instance of {@link RedisReactiveCommandsImpl}. Can be overriden to extend.
-     *
-     * @return a new instance
-     */
     protected RedisReactiveCommandsImpl<K, V> newRedisReactiveCommandsImpl() {
-        return new RedisReactiveCommandsImpl<>(this, codec, parser);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisCommands<K, V> sync() {
-        return sync;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a new listener.
-     *
-     * @param listener Listener.
-     */
     @Override
     public void addListener(PushListener listener) {
-        pushHandler.addListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove an existing listener.
-     *
-     * @param listener Listener.
-     */
     @Override
     public void removeListener(PushListener listener) {
-        pushHandler.removeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isMulti() {
-        return multi != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> RedisCommand<K, V, T> dispatch(RedisCommand<K, V, T> command) {
-
-        RedisCommand<K, V, T> toSend = preProcessCommand(command);
-        RedisCommand<K, V, T> result = super.dispatch(toSend);
-        RedisCommand<K, V, T> finalCommand = postProcessCommand(result);
-
-        return finalCommand;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<RedisCommand<K, V, ?>> dispatch(Collection<? extends RedisCommand<K, V, ?>> commands) {
-
-        Collection<RedisCommand<K, V, ?>> sentCommands = preProcessCommands(commands);
-
-        Collection<RedisCommand<K, V, ?>> dispatchedCommands = super.dispatch(sentCommands);
-
-        return this.postProcessCommands(dispatchedCommands);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Collection<RedisCommand<K, V, ?>> postProcessCommands(Collection<RedisCommand<K, V, ?>> commands) {
-        authHandler.postProcess(commands);
-        return commands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected <T> RedisCommand<K, V, T> postProcessCommand(RedisCommand<K, V, T> command) {
-        authHandler.postProcess(command);
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Collection<RedisCommand<K, V, ?>> preProcessCommands(Collection<? extends RedisCommand<K, V, ?>> commands) {
-        List<RedisCommand<K, V, ?>> sentCommands = new ArrayList<>(commands.size());
-
-        commands.forEach(o -> {
-            RedisCommand<K, V, ?> preprocessed = preProcessCommand(o);
-            sentCommands.add(preprocessed);
-        });
-
-        return sentCommands;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // TODO [tihomir.mateev] Refactor to include as part of the Command interface
     // All these if statements clearly indicate this is a problem best solve by each command
     // (defining a pre and post processing behaviour of the command)
     protected <T> RedisCommand<K, V, T> preProcessCommand(RedisCommand<K, V, T> command) {
-
-        RedisCommand<K, V, T> local = command;
-        String commandType = command.getType().toString();
-
-        if (commandType.equals(AUTH.name())) {
-            local = attachOnComplete(local, status -> {
-                if ("OK".equals(status)) {
-
-                    List<char[]> args = CommandArgsAccessor.getCharArrayArguments(command.getArgs());
-
-                    if (!args.isEmpty()) {
-                        state.setUserNamePassword(args);
-                    } else {
-
-                        List<String> strings = CommandArgsAccessor.getStringArguments(command.getArgs());
-                        state.setUserNamePassword(strings.stream().map(String::toCharArray).collect(Collectors.toList()));
-                    }
-                }
-            });
-        }
-
-        if (commandType.equals(SELECT.name())) {
-            local = attachOnComplete(local, status -> {
-                if ("OK".equals(status)) {
-                    Long db = CommandArgsAccessor.getFirstInteger(command.getArgs());
-                    if (db != null) {
-                        state.setDb(db.intValue());
-                    }
-                }
-            });
-        }
-
-        if (commandType.equals(READONLY.name())) {
-            local = attachOnComplete(local, status -> {
-                if ("OK".equals(status)) {
-                    state.setReadOnly(true);
-                }
-            });
-        }
-
-        if (commandType.equals(READWRITE.name())) {
-            local = attachOnComplete(local, status -> {
-                if ("OK".equals(status)) {
-                    state.setReadOnly(false);
-                }
-            });
-        }
-
-        if (commandType.equals(DISCARD.name())) {
-            if (multi != null) {
-                multi.cancel();
-                multi = null;
-            }
-        }
-
-        if (commandType.equals(EXEC.name())) {
-            MultiOutput<K, V> multiOutput = this.multi;
-            this.multi = null;
-            if (multiOutput == null) {
-                multiOutput = new MultiOutput<>(codec);
-            }
-            local.setOutput((MultiOutput) multiOutput);
-        }
-
-        if (multi != null && !commandType.equals(MULTI.name()) && !commandType.equals(WATCH.name())) {
-            // ignore MULTI and WATCH commands nested in another MULTI
-            local = new TransactionalCommand<>(local);
-            multi.add(local);
-        }
-
-        if (commandType.equals(MULTI.name())) {
-            authHandler.startTransaction();
-            multi = (multi == null ? new MultiOutput<>(codec) : multi);
-
-            if (command instanceof CompleteableCommand) {
-                ((CompleteableCommand<?>) command).onComplete((ignored, e) -> {
-                    if (e != null) {
-                        multi = null;
-                        authHandler.endTransaction();
-                    }
-                });
-            }
-        }
-
-        return local;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> RedisCommand<K, V, T> attachOnComplete(RedisCommand<K, V, T> command, Consumer<T> consumer) {
-
         if (command instanceof CompleteableCommand) {
             CompleteableCommand<T> completeable = (CompleteableCommand<T>) command;
             completeable.onComplete(consumer);
@@ -328,35 +193,27 @@ public class StatefulRedisConnectionImpl<K, V> extends RedisChannelHandler<K, V>
      */
     @Deprecated
     public void setClientName(String clientName) {
-
         CommandArgs<String, String> args = new CommandArgs<>(StringCodec.UTF8).add(CommandKeyword.SETNAME).addValue(clientName);
-        AsyncCommand<String, String, String> async = new AsyncCommand<>(
-                new Command<>(CommandType.CLIENT, new StatusOutput<>(StringCodec.UTF8), args));
+        AsyncCommand<String, String, String> async = new AsyncCommand<>(new Command<>(CommandType.CLIENT, new StatusOutput<>(StringCodec.UTF8), args));
         state.setClientName(clientName);
-
         dispatch((RedisCommand) async);
     }
 
     public ConnectionState getConnectionState() {
-        return state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void activated() {
-        super.activated();
-        authHandler.subscribe();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deactivated() {
-        authHandler.unsubscribe();
-        super.deactivated();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAuthenticationHandler(RedisAuthenticationHandler<K, V> handler) {
-        if (handler != null) {
-            authHandler = handler;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

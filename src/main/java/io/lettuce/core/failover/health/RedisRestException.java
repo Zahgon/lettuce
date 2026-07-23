@@ -58,30 +58,16 @@ public class RedisRestException extends RuntimeException {
         this.responseBody = null;
     }
 
-    /**
-     * Returns the HTTP status code associated with this exception, or -1 if not applicable.
-     *
-     * @return the HTTP status code
-     */
     public int getStatusCode() {
-        return statusCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the HTTP response body associated with this exception, or null if not available.
-     *
-     * @return the HTTP response body
-     */
     public String getResponseBody() {
-        return responseBody;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        if (statusCode > 0) {
-            return super.toString() + " [HTTP " + statusCode + "]";
-        }
-        return super.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -51,8 +51,6 @@ class EqualJitterDelay extends ExponentialDelay {
 
     @Override
     public Duration createDelay(long attempt) {
-        long value = randomBetween(0, base * calculatePowerOfTwo(attempt));
-        return applyBounds(Duration.ofNanos(targetTimeUnit.toNanos(value)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

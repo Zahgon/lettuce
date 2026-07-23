@@ -67,54 +67,36 @@ class MetricsSnapshotImpl implements MetricsSnapshot {
 
     @Override
     public long getSuccessCount() {
-        return successCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getFailureCount() {
-        return failureCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getTotalCount() {
-        return successCount + failureCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getFailureRate() {
-        long total = getTotalCount();
-        if (total == 0) {
-            return 0.0;
-        }
-        return (failureCount * 100.0) / total;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double getSuccessRate() {
-        return 100.0 - getFailureRate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "MetricsSnapshot{" + "success=" + successCount + ", failure=" + failureCount + ", total=" + getTotalCount()
-                + ", failureRate=" + String.format("%.2f", getFailureRate()) + "%" + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        MetricsSnapshotImpl that = (MetricsSnapshotImpl) o;
-
-        if (successCount != that.successCount) {
-            return false;
-        }
-        return failureCount == that.failureCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

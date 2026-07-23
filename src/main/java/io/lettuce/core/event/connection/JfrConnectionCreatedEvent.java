@@ -24,11 +24,10 @@ class JfrConnectionCreatedEvent extends Event {
     }
 
     public String getRedisUri() {
-        return redisUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEpId() {
-        return epId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

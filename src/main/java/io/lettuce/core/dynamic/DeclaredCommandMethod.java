@@ -6,9 +6,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Future;
-
 import org.reactivestreams.Publisher;
-
 import io.lettuce.core.dynamic.batch.BatchExecutor;
 import io.lettuce.core.dynamic.parameter.ExecutionSpecificParameters;
 import io.lettuce.core.dynamic.parameter.Parameter;
@@ -56,155 +54,91 @@ public class DeclaredCommandMethod implements CommandMethod {
      * @param parameters must not be null.
      */
     private DeclaredCommandMethod(Method method, ExecutionSpecificParameters parameters) {
-
         LettuceAssert.notNull(method, "Method must not be null");
         LettuceAssert.notNull(parameters, "Parameters must not be null");
-
         this.method = method;
         this.returnType = ResolvableType.forMethodReturnType(method);
         this.parameters = parameters;
         this.futureExecution = Future.class.isAssignableFrom(getReturnType().getRawClass());
         this.reactiveExecution = ReactiveTypes.supports(getReturnType().getRawClass());
-
         Collections.addAll(arguments, method.getParameterTypes());
-
         ResolvableType actualReturnType = this.returnType;
-
         while (Future.class.isAssignableFrom(actualReturnType.getRawClass())) {
             ResolvableType[] generics = actualReturnType.getGenerics();
-
             if (generics.length != 1) {
                 break;
             }
-
             actualReturnType = generics[0];
         }
-
         this.actualReturnType = actualReturnType;
     }
 
-    /**
-     * Create a new {@link DeclaredCommandMethod} given a {@link Method}.
-     *
-     * @param method must not be null.
-     */
     public static CommandMethod create(Method method) {
-        return new DeclaredCommandMethod(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the method {@link Parameters}.
-     */
     @Override
     public Parameters<? extends Parameter> getParameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the {@link Method}.
-     */
     @Override
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return declared {@link Method} return {@link TypeInformation}.
-     */
     @Override
     public ResolvableType getReturnType() {
-        return returnType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the actual {@link Method} return {@link TypeInformation} after unwrapping.
-     */
     @Override
     public ResolvableType getActualReturnType() {
-        return actualReturnType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Lookup a method annotation.
-     *
-     * @param annotationClass the annotation class.
-     * @return the annotation object or {@code null} if not found.
-     */
     @Override
     public <A extends Annotation> A getAnnotation(Class<A> annotationClass) {
-        return method.getAnnotation(annotationClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param annotationClass the annotation class.
-     * @return {@code true} if the method is annotated with {@code annotationClass}.
-     */
     @Override
     public boolean hasAnnotation(Class<? extends Annotation> annotationClass) {
-        return method.getAnnotation(annotationClass) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the method name.
-     */
     @Override
     public String getName() {
-        return method.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return {@code true} if the method uses asynchronous execution declaring {@link Future} as result type.
-     */
     @Override
     public boolean isFutureExecution() {
-        return futureExecution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return {@code true} if the method uses reactive execution declaring {@link Publisher} as result type.
-     */
     @Override
     public boolean isReactiveExecution() {
-        return reactiveExecution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return {@code true} if the method defines a {@link io.lettuce.core.dynamic.batch.CommandBatching} argument.
-     */
     @Override
     public boolean isBatchExecution() {
-        return parameters.hasCommandBatchingIndex()
-                || (method.getName().equals("flush") && method.getDeclaringClass().equals(BatchExecutor.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (!(o instanceof DeclaredCommandMethod))
-            return false;
-
-        DeclaredCommandMethod that = (DeclaredCommandMethod) o;
-
-        if (method != null ? !method.equals(that.method) : that.method != null)
-            return false;
-        if (returnType != null ? !returnType.equals(that.returnType) : that.returnType != null)
-            return false;
-        return arguments != null ? arguments.equals(that.arguments) : that.arguments == null;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = method != null ? method.hashCode() : 0;
-        result = 31 * result + (returnType != null ? returnType.hashCode() : 0);
-        result = 31 * result + (arguments != null ? arguments.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return method.toGenericString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

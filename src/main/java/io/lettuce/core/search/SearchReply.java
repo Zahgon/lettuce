@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search;
 
 import java.util.ArrayList;
@@ -57,103 +56,44 @@ public class SearchReply<K, V> {
         this.cursorId = null;
     }
 
-    /**
-     * Gets the total number of matching documents.
-     * <p>
-     * This represents the total count of documents that match the search query, which may be larger than the number of results
-     * returned if LIMIT was used.
-     *
-     * @return the total number of matching documents
-     */
     public long getCount() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the total number of matching documents.
-     *
-     * @param count the total number of matching documents
-     */
     void setCount(long count) {
-        this.count = count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the list of search result documents.
-     * <p>
-     * Each result contains the document ID and optionally the document fields, score, payload, and sort keys depending on the
-     * search arguments used.
-     *
-     * @return an unmodifiable list of search result documents
-     */
     public List<SearchResult<K, V>> getResults() {
-        return Collections.unmodifiableList(results);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a search result document to the results list.
-     *
-     * @param result the search result document to add
-     */
     public void addResult(SearchResult<K, V> result) {
-        this.results.add(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the number of search result documents returned.
-     * <p>
-     * This may be different from {@link #getCount()} if LIMIT was used in the search.
-     *
-     * @return the number of search result documents returned
-     */
     public int size() {
-        return results.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the search results are empty.
-     *
-     * @return true if no search result documents were returned, false otherwise
-     */
     public boolean isEmpty() {
-        return results.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the cursor ID for paginated results.
-     * <p>
-     * This is only available when using cursor-based pagination with FT.AGGREGATE WITHCURSOR. A cursor ID of 0 indicates that
-     * there are no more results to fetch.
-     *
-     * @return the cursor ID, or null if cursor-based pagination is not being used
-     */
     public Long getCursorId() {
-        return cursorId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return a {@link List} of all the warnings generated during the execution of this search
-     */
     public List<V> getWarnings() {
-        return this.warnings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the cursor ID for paginated results.
-     *
-     * @param cursorId the cursor ID
-     */
     void setCursorId(Long cursorId) {
-        this.cursorId = cursorId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a new warning to the list of warnings
-     *
-     * @param v the warning to add
-     */
     void addWarning(V v) {
-        this.warnings.add(v);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,106 +127,44 @@ public class SearchReply<K, V> {
             this.id = null;
         }
 
-        /**
-         * Gets the document ID.
-         *
-         * @return the document ID
-         */
         public K getId() {
-            return id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Gets the document score.
-         * <p>
-         * This is only available if WITHSCORES was used in the search.
-         *
-         * @return the document score, or null if not available
-         */
         public Double getScore() {
-            return score;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the document score.
-         *
-         * @param score the document score
-         */
         void setScore(Double score) {
-            this.score = score;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Gets the document payload.
-         * <p>
-         * This is only available if WITHPAYLOADS was used in the search.
-         *
-         * @return the document payload, or null if not available
-         */
         public V getPayload() {
-            return payload;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the document payload.
-         *
-         * @param payload the document payload
-         */
         void setPayload(V payload) {
-            this.payload = payload;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Gets the sort key.
-         * <p>
-         * This is only available if WITHSORTKEYS was used in the search.
-         *
-         * @return the sort key, or null if not available
-         */
         public V getSortKey() {
-            return sortKey;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the sort key.
-         *
-         * @param sortKey the sort key
-         */
         void setSortKey(V sortKey) {
-            this.sortKey = sortKey;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Gets the document fields.
-         * <p>
-         * This contains the field names and values of the document. If NOCONTENT was used in the search, this will be null or
-         * empty.
-         *
-         * @return the document fields, or null if not available
-         */
         public Map<K, V> getFields() {
-            return fields;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds all the provided fields
-         *
-         * @param fields the document fields
-         */
         public void addFields(Map<K, V> fields) {
-            this.fields.putAll(fields);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds a single document field
-         *
-         * @param key the field name
-         * @param value the field value
-         */
         public void addFields(K key, V value) {
-            this.fields.put(key, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

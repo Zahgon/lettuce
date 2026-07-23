@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ExecutionException;
-
 import reactor.core.publisher.Mono;
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.RedisException;
@@ -60,78 +59,41 @@ class SentinelConnector<K, V> implements MasterReplicaConnector<K, V> {
 
     @Override
     public CompletableFuture<StatefulRedisMasterReplicaConnection<K, V>> connectAsync() {
-
-        TopologyProvider topologyProvider = new SentinelTopologyProvider(redisURI.getSentinelMasterId(), redisClient, redisURI);
-        SentinelTopologyRefresh sentinelTopologyRefresh = new SentinelTopologyRefresh(redisClient,
-                redisURI.getSentinelMasterId(), redisURI.getSentinels());
-
-        MasterReplicaTopologyRefresh refresh = new MasterReplicaTopologyRefresh(redisClient, topologyProvider);
-        MasterReplicaConnectionProvider<K, V> connectionProvider = new MasterReplicaConnectionProvider<>(redisClient, codec,
-                redisURI, Collections.emptyMap());
-
-        Runnable runnable = getTopologyRefreshRunnable(refresh, connectionProvider);
-
-        return refresh.getNodes(redisURI).flatMap(nodes -> {
-
-            if (nodes.isEmpty()) {
-                return Mono.error(new RedisException(String.format("Cannot determine topology from %s", redisURI)));
-            }
-
-            return initializeConnection(codec, sentinelTopologyRefresh, connectionProvider, runnable, nodes);
-        }).onErrorMap(ExecutionException.class, Throwable::getCause).toFuture();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Mono<StatefulRedisMasterReplicaConnection<K, V>> initializeConnection(RedisCodec<K, V> codec,
-            SentinelTopologyRefresh sentinelTopologyRefresh, MasterReplicaConnectionProvider<K, V> connectionProvider,
-            Runnable runnable, List<RedisNodeDescription> nodes) {
-
+    private Mono<StatefulRedisMasterReplicaConnection<K, V>> initializeConnection(RedisCodec<K, V> codec, SentinelTopologyRefresh sentinelTopologyRefresh, MasterReplicaConnectionProvider<K, V> connectionProvider, Runnable runnable, List<RedisNodeDescription> nodes) {
         connectionProvider.setKnownNodes(nodes);
-
-        MasterReplicaChannelWriter channelWriter = new MasterReplicaChannelWriter(connectionProvider,
-                redisClient.getResources(), redisClient.getOptions()) {
+        MasterReplicaChannelWriter channelWriter = new MasterReplicaChannelWriter(connectionProvider, redisClient.getResources(), redisClient.getOptions()) {
 
             @Override
             public CompletableFuture<Void> closeAsync() {
-                return CompletableFuture.allOf(super.closeAsync(), sentinelTopologyRefresh.closeAsync());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         };
-
-        StatefulRedisMasterReplicaConnectionImpl<K, V> connection = new StatefulRedisMasterReplicaConnectionImpl<>(
-                channelWriter, codec, redisURI.getTimeout(), redisClient.getOptions().getJsonParser());
+        StatefulRedisMasterReplicaConnectionImpl<K, V> connection = new StatefulRedisMasterReplicaConnectionImpl<>(channelWriter, codec, redisURI.getTimeout(), redisClient.getOptions().getJsonParser());
         connection.setOptions(redisClient.getOptions());
-
         CompletionStage<Void> bind = sentinelTopologyRefresh.bind(runnable);
-
         return Mono.fromCompletionStage(bind).onErrorResume(t -> {
             return ResumeAfter.close(connection).thenError(t);
         }).then(Mono.just(connection));
     }
 
-    private Runnable getTopologyRefreshRunnable(MasterReplicaTopologyRefresh refresh,
-            MasterReplicaConnectionProvider<K, V> connectionProvider) {
-
+    private Runnable getTopologyRefreshRunnable(MasterReplicaTopologyRefresh refresh, MasterReplicaConnectionProvider<K, V> connectionProvider) {
         return () -> {
             try {
-
                 LOG.debug("Refreshing topology");
                 refresh.getNodes(redisURI).subscribe(nodes -> {
-
                     EventRecorder.getInstance().record(new MasterReplicaTopologyChangedEvent(redisURI, nodes));
-
                     if (nodes.isEmpty()) {
                         LOG.warn("Topology refresh returned no nodes from {}", redisURI);
                     }
-
                     LOG.debug("New topology: {}", nodes);
                     connectionProvider.setKnownNodes(nodes);
-
                 }, t -> LOG.error("Error during background refresh", t));
-
             } catch (Exception e) {
                 LOG.error("Error during background refresh", e);
             }
         };
     }
-
 }

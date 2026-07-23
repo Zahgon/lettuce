@@ -20,7 +20,6 @@
 package io.lettuce.core.metrics;
 
 import java.util.concurrent.TimeUnit;
-
 import io.lettuce.core.internal.LettuceAssert;
 
 /**
@@ -68,47 +67,21 @@ public class DefaultCommandLatencyCollectorOptions implements CommandLatencyColl
         this.builder = builder;
     }
 
-    /**
-     * Create a new {@link DefaultCommandLatencyCollectorOptions} instance using default settings.
-     *
-     * @return a new instance of {@link DefaultCommandLatencyCollectorOptions} instance using default settings
-     */
     public static DefaultCommandLatencyCollectorOptions create() {
-        return builder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a {@link DefaultCommandLatencyCollectorOptions} instance with disabled event emission.
-     *
-     * @return a new instance of {@link DefaultCommandLatencyCollectorOptions} with disabled event emission
-     */
     public static DefaultCommandLatencyCollectorOptions disabled() {
-        return DISABLED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new {@link DefaultCommandLatencyCollectorOptions.Builder} to construct
-     * {@link DefaultCommandLatencyCollectorOptions}.
-     *
-     * @return a new {@link DefaultCommandLatencyCollectorOptions.Builder} to construct
-     *         {@link DefaultCommandLatencyCollectorOptions}.
-     */
     public static DefaultCommandLatencyCollectorOptions.Builder builder() {
-        return new DefaultCommandLatencyCollectorOptions.Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a builder to create new {@link DefaultCommandLatencyCollectorOptions} whose settings are replicated from the
-     * current {@link DefaultCommandLatencyCollectorOptions}.
-     *
-     * @return a a {@link CommandLatencyCollectorOptions.Builder} to create new {@link DefaultCommandLatencyCollectorOptions}
-     *         whose settings are replicated from the current {@link DefaultCommandLatencyCollectorOptions}
-     *
-     * @since 5.1
-     */
     @Override
     public DefaultCommandLatencyCollectorOptions.Builder mutate() {
-        return this.builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,152 +104,79 @@ public class DefaultCommandLatencyCollectorOptions implements CommandLatencyColl
         private Builder() {
         }
 
-        /**
-         * Disable the latency collector.
-         *
-         * @return this {@link Builder}.
-         */
         @Override
         public Builder disable() {
-            this.enabled = false;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Enable the latency collector.
-         *
-         * @return this {@link Builder}.
-         * @since 5.1
-         */
         @Override
         public Builder enable() {
-            this.enabled = true;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Use {@code LatencyUtils.SimplePauseDetector} to detect pauses. Defaults to no pause detector.
-         *
-         * @return this {@link DefaultCommandLatencyCollectorOptions.Builder}.
-         * @since 6.1.7
-         * @see org.LatencyUtils.SimplePauseDetector
-         */
         @Override
         public Builder usePauseDetector() {
-            this.usePauseDetector = true;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Do not detect pauses. Defaults to no pause detector.
-         *
-         * @return this {@link DefaultCommandLatencyCollectorOptions.Builder}.
-         * @since 6.1.7
-         */
         @Override
         public Builder useNoPauseDetector() {
-            this.usePauseDetector = false;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the target unit for the latencies. Defaults to {@link TimeUnit#MILLISECONDS}. See
-         * {@link DefaultCommandLatencyCollectorOptions#DEFAULT_TARGET_UNIT}.
-         *
-         * @param targetUnit the target unit, must not be {@code null}
-         * @return this {@link Builder}.
-         */
         @Override
         public Builder targetUnit(TimeUnit targetUnit) {
-            LettuceAssert.notNull(targetUnit, "TargetUnit must not be null");
-            this.targetUnit = targetUnit;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the emitted percentiles. Defaults to 50.0, 90.0, 95.0, 99.0, 99.9} . See
-         * {@link DefaultCommandLatencyCollectorOptions#DEFAULT_TARGET_PERCENTILES}.
-         *
-         * @param targetPercentiles the percentiles which should be emitted, must not be {@code null}
-         * @return this {@link Builder}.
-         */
         @Override
         public Builder targetPercentiles(double[] targetPercentiles) {
-            LettuceAssert.notNull(targetPercentiles, "TargetPercentiles must not be null");
-            this.targetPercentiles = targetPercentiles;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets whether the recorded latencies should be reset once the metrics event was emitted. Defaults to {@code true}. See
-         * {@link DefaultCommandLatencyCollectorOptions#DEFAULT_RESET_LATENCIES_AFTER_EVENT}.
-         *
-         * @param resetLatenciesAfterEvent {@code true} if the recorded latencies should be reset once the metrics event was
-         *        emitted
-         * @return this {@link Builder}.
-         */
         @Override
         public Builder resetLatenciesAfterEvent(boolean resetLatenciesAfterEvent) {
-            this.resetLatenciesAfterEvent = resetLatenciesAfterEvent;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Enables per connection metrics tracking insead of per host/port. If {@code true}, multiple connections to the same
-         * host/connection point will be recorded separately which allows to inspect every connection individually. If
-         * {@code false}, multiple connections to the same host/connection point will be recorded together. This allows a
-         * consolidated view on one particular service. Defaults to {@code false}. See
-         * {@link DefaultCommandLatencyCollectorOptions#DEFAULT_LOCAL_DISTINCTION}.
-         *
-         * @param localDistinction {@code true} if latencies are recorded distinct on local level (per connection)
-         * @return this {@link Builder}.
-         */
         @Override
         public Builder localDistinction(boolean localDistinction) {
-            this.localDistinction = localDistinction;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @return a new instance of {@link DefaultCommandLatencyCollectorOptions}.
-         */
         @Override
         public DefaultCommandLatencyCollectorOptions build() {
-            return new DefaultCommandLatencyCollectorOptions(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Override
     public TimeUnit targetUnit() {
-        return targetUnit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public double[] targetPercentiles() {
-        double[] result = new double[targetPercentiles.length];
-        System.arraycopy(targetPercentiles, 0, result, 0, targetPercentiles.length);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean resetLatenciesAfterEvent() {
-        return resetLatenciesAfterEvent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean localDistinction() {
-        return localDistinction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean usePauseDetector() {
-        return usePauseDetector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -4,11 +4,9 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.output;
 
 import io.lettuce.core.codec.RedisCodec;
-
 import java.nio.ByteBuffer;
 
 public class EncodedComplexOutput<K, V, T> extends ComplexOutput<K, V, T> {
@@ -25,23 +23,21 @@ public class EncodedComplexOutput<K, V, T> extends ComplexOutput<K, V, T> {
 
     @Override
     public void set(ByteBuffer bytes) {
-        data.storeObject(copy(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSingle(ByteBuffer bytes) {
-        data.storeObject(copy(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ByteBuffer copy(ByteBuffer source) {
         if (source == null) {
             return null;
         }
-
         ByteBuffer copy = ByteBuffer.allocate(source.remaining());
         copy.put(source);
         copy.flip();
         return copy;
     }
-
 }

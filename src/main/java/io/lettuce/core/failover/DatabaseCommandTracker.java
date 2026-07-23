@@ -2,10 +2,8 @@ package io.lettuce.core.failover;
 
 import java.util.Collection;
 import java.util.concurrent.atomic.AtomicReference;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import io.lettuce.core.RedisCommandTimeoutException;
 import io.lettuce.core.failover.api.RedisCircuitBreakerException;
 import io.lettuce.core.protocol.CommandHandler;
@@ -28,7 +26,6 @@ class DatabaseCommandTracker {
         <K, V, T> RedisCommand<K, V, T> writeOne(RedisCommand<K, V, T> command);
 
         <K, V> Collection<RedisCommand<K, V, ?>> writeMany(Collection<? extends RedisCommand<K, V, ?>> commands);
-
     }
 
     private final CommandWriter commandWriter;
@@ -42,8 +39,7 @@ class DatabaseCommandTracker {
     }
 
     public void bind(CircuitBreaker cb) {
-        circuitBreaker = cb;
-        registerHandlerToPipeline();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void registerHandlerToPipeline() {
@@ -52,11 +48,9 @@ class DatabaseCommandTracker {
             if (targetChannel == null || circuitBreaker == null) {
                 return;
             }
-
             if (channelRef.compareAndSet(targetChannel, null)) {
                 String commandHandlerName = targetChannel.pipeline().context(CommandHandler.class).name();
-                targetChannel.pipeline().addAfter(commandHandlerName, MultiDbOutboundHandler.HANDLER_NAME,
-                        new MultiDbOutboundHandler(circuitBreaker));
+                targetChannel.pipeline().addAfter(commandHandlerName, MultiDbOutboundHandler.HANDLER_NAME, new MultiDbOutboundHandler(circuitBreaker));
             }
         } catch (Exception e) {
             log.error("Failed to register MultiDbOutboundHandler to pipeline", e);
@@ -65,66 +59,19 @@ class DatabaseCommandTracker {
     }
 
     public void setChannel(Channel channel) {
-        channelRef.set(channel);
-        registerHandlerToPipeline();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void resetChannel(Channel channel) {
-        // remove/unbind tracker here
-        if (channel.pipeline().get(MultiDbOutboundHandler.class) != null) {
-            channel.pipeline().remove(MultiDbOutboundHandler.class);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <K, V, T> RedisCommand<K, V, T> write(RedisCommand<K, V, T> command) {
-
-        if (circuitBreaker == null) {
-            return commandWriter.writeOne(command);
-        }
-        if (!circuitBreaker.isClosed()) {
-            command.completeExceptionally(RedisCircuitBreakerException.INSTANCE);
-            return command;
-        }
-
-        RedisCommand<K, V, T> result;
-        try {
-            // Delegate to parent
-            result = commandWriter.writeOne(command);
-        } catch (Exception e) {
-            circuitBreaker.getGeneration().recordResult(e);
-            throw e;
-        }
-
-        CircuitBreakerGeneration generation = circuitBreaker.getGeneration();
-        // Attach completion callback to track success/failure
-        attachRecorder(generation, result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <K, V> Collection<RedisCommand<K, V, ?>> write(Collection<? extends RedisCommand<K, V, ?>> commands) {
-        if (circuitBreaker == null) {
-            return commandWriter.writeMany(commands);
-        }
-        if (!circuitBreaker.isClosed()) {
-            commands.forEach(c -> c.completeExceptionally(RedisCircuitBreakerException.INSTANCE));
-            return (Collection) commands;
-        }
-        Collection<RedisCommand<K, V, ?>> result;
-        try {
-            // Delegate to parent
-            result = commandWriter.writeMany(commands);
-        } catch (Exception e) {
-            // TODO: here not sure we should record exception for each command or just once for the batch
-            circuitBreaker.getGeneration().recordResult(e);
-            throw e;
-        }
-
-        // Attach completion callbacks to track success/failure for each command
-        CircuitBreakerGeneration generation = circuitBreaker.getGeneration();
-        for (RedisCommand<K, V, ?> command : result) {
-            attachRecorder(generation, command);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <K, V> void attachRecorder(CircuitBreakerGeneration generation, RedisCommand<K, V, ?> command) {
@@ -140,5 +87,4 @@ class DatabaseCommandTracker {
             });
         }
     }
-
 }

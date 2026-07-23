@@ -7,7 +7,6 @@
 package io.lettuce.core.search.aggregateutils;
 
 import java.nio.charset.StandardCharsets;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.protocol.ProtocolKeyword;
 
@@ -22,40 +21,53 @@ import io.lettuce.core.protocol.ProtocolKeyword;
 @Experimental
 public enum ReduceFunction implements ProtocolKeyword {
 
-    /** Count the number of records in the group. */
+    /**
+     * Count the number of records in the group.
+     */
     COUNT,
-
-    /** Count unique values of a field. */
+    /**
+     * Count unique values of a field.
+     */
     COUNT_DISTINCT,
-
-    /** Approximate count of unique values using HyperLogLog algorithm. */
+    /**
+     * Approximate count of unique values using HyperLogLog algorithm.
+     */
     COUNT_DISTINCTISH,
-
-    /** Sum all numeric values of a field. */
+    /**
+     * Sum all numeric values of a field.
+     */
     SUM,
-
-    /** Calculate the average of numeric values. */
+    /**
+     * Calculate the average of numeric values.
+     */
     AVG,
-
-    /** Find the minimum value. */
+    /**
+     * Find the minimum value.
+     */
     MIN,
-
-    /** Find the maximum value. */
+    /**
+     * Find the maximum value.
+     */
     MAX,
-
-    /** Calculate standard deviation. */
+    /**
+     * Calculate standard deviation.
+     */
     STDDEV,
-
-    /** Calculate quantile/percentile (e.g., median at 0.5). */
+    /**
+     * Calculate quantile/percentile (e.g., median at 0.5).
+     */
     QUANTILE,
-
-    /** Collect all values into a list. */
+    /**
+     * Collect all values into a list.
+     */
     TOLIST,
-
-    /** Get the first value in the group. */
+    /**
+     * Get the first value in the group.
+     */
     FIRST_VALUE,
-
-    /** Random sampling from the group. */
+    /**
+     * Random sampling from the group.
+     */
     RANDOM_SAMPLE;
 
     private final byte[] bytes;
@@ -66,7 +78,6 @@ public enum ReduceFunction implements ProtocolKeyword {
 
     @Override
     public byte[] getBytes() {
-        return bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

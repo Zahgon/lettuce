@@ -13,7 +13,7 @@ public interface LettuceObservationConvention extends ObservationConvention<Lett
 
     @Override
     default boolean supportsContext(Observation.Context context) {
-        return context instanceof LettuceObservationContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -21,5 +21,4 @@ public interface LettuceObservationConvention extends ObservationConvention<Lett
      *         captured in the observation spans and metric tags.
      */
     boolean includeCommandArgsInSpanTags();
-
 }

@@ -5,7 +5,6 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
-
 import io.lettuce.core.AbstractRedisReactiveCommands;
 import io.lettuce.core.RedisCommandExecutionException;
 import io.lettuce.core.api.StatefulConnection;
@@ -87,8 +86,7 @@ public class RedisCommandFactory {
 
     private final List<RedisCodec<?, ?>> redisCodecs = new ArrayList<>();
 
-    private CommandOutputFactoryResolver commandOutputFactoryResolver = new OutputRegistryCommandOutputFactoryResolver(
-            new OutputRegistry());
+    private CommandOutputFactoryResolver commandOutputFactoryResolver = new OutputRegistryCommandOutputFactoryResolver(new OutputRegistry());
 
     private boolean verifyCommandMethods = true;
 
@@ -108,10 +106,8 @@ public class RedisCommandFactory {
      * @param redisCodecs must not be {@code null}.
      */
     public RedisCommandFactory(StatefulConnection<?, ?> connection, Iterable<? extends RedisCodec<?, ?>> redisCodecs) {
-
         LettuceAssert.notNull(connection, "Redis Connection must not be null");
         LettuceAssert.notNull(redisCodecs, "Iterable of RedisCodec must not be null");
-
         this.connection = connection;
         this.redisCodecs.addAll(LettuceLists.newList(redisCodecs));
         this.commandMethodVerifier = new DefaultCommandMethodVerifier(getCommands(connection));
@@ -119,72 +115,33 @@ public class RedisCommandFactory {
 
     @SuppressWarnings("unchecked")
     private List<CommandDetail> getCommands(StatefulConnection<?, ?> connection) {
-
         List<Object> commands = Collections.emptyList();
         try {
             if (connection instanceof StatefulRedisConnection) {
                 commands = ((StatefulRedisConnection) connection).sync().command();
             }
-
             if (connection instanceof StatefulRedisClusterConnection) {
                 commands = ((StatefulRedisClusterConnection) connection).sync().command();
             }
         } catch (RedisCommandExecutionException e) {
             log.debug("Cannot obtain command metadata", e);
         }
-
         if (commands.isEmpty()) {
             setVerifyCommandMethods(false);
         }
-
         return CommandDetailParser.parse(commands);
     }
 
-    /**
-     * Set a {@link CommandOutputFactoryResolver}.
-     *
-     * @param commandOutputFactoryResolver must not be {@code null}.
-     */
     public void setCommandOutputFactoryResolver(CommandOutputFactoryResolver commandOutputFactoryResolver) {
-
-        LettuceAssert.notNull(commandOutputFactoryResolver, "CommandOutputFactoryResolver must not be null");
-
-        this.commandOutputFactoryResolver = commandOutputFactoryResolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Enables/disables command verification which checks the command name against Redis {@code COMMAND} and the argument count.
-     *
-     * @param verifyCommandMethods {@code true} to enable command verification (default) or {@code false} to disable command
-     *        verification.
-     */
     public void setVerifyCommandMethods(boolean verifyCommandMethods) {
-        this.verifyCommandMethods = verifyCommandMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a Redis Commands interface instance for the given interface.
-     *
-     * @param commandInterface must not be {@code null}.
-     * @param <T> command interface type.
-     * @return the implemented Redis Commands interface.
-     */
     public <T extends Commands> T getCommands(Class<T> commandInterface) {
-
-        LettuceAssert.notNull(commandInterface, "Redis Command Interface must not be null");
-
-        RedisCommandsMetadata metadata = new DefaultRedisCommandsMetadata(commandInterface);
-
-        InvocationProxyFactory factory = new InvocationProxyFactory();
-        factory.addInterface(commandInterface);
-
-        BatchAwareCommandLookupStrategy lookupStrategy = new BatchAwareCommandLookupStrategy(
-                new CompositeCommandLookupStrategy(), metadata);
-
-        factory.addInterceptor(new DefaultMethodInvokingInterceptor());
-        factory.addInterceptor(new CommandFactoryExecutorMethodInterceptor(metadata, lookupStrategy));
-
-        return factory.createProxy(commandInterface.getClassLoader());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,36 +154,21 @@ public class RedisCommandFactory {
 
         private final Map<Method, ExecutableCommand> commandMethods = new HashMap<>();
 
-        CommandFactoryExecutorMethodInterceptor(RedisCommandsMetadata redisCommandsMetadata,
-                ExecutableCommandLookupStrategy strategy) {
-
+        CommandFactoryExecutorMethodInterceptor(RedisCommandsMetadata redisCommandsMetadata, ExecutableCommandLookupStrategy strategy) {
             for (Method method : redisCommandsMetadata.getMethods()) {
-
-                ExecutableCommand executableCommand = strategy.resolveCommandMethod(DeclaredCommandMethod.create(method),
-                        redisCommandsMetadata);
+                ExecutableCommand executableCommand = strategy.resolveCommandMethod(DeclaredCommandMethod.create(method), redisCommandsMetadata);
                 commandMethods.put(method, executableCommand);
             }
         }
 
         @Override
         public Object invoke(MethodInvocation invocation) throws Throwable {
-
-            Method method = invocation.getMethod();
-            Object[] arguments = invocation.getArguments();
-
-            if (hasFactoryFor(method)) {
-
-                ExecutableCommand executableCommand = commandMethods.get(method);
-                return executableCommand.execute(arguments);
-            }
-
-            return invocation.proceed();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private boolean hasFactoryFor(Method method) {
             return commandMethods.containsKey(method);
         }
-
     }
 
     @SuppressWarnings({ "rawtypes", "unchecked" })
@@ -237,51 +179,32 @@ public class RedisCommandFactory {
         private final ReactiveExecutableCommandLookupStrategy reactive;
 
         CompositeCommandLookupStrategy() {
-
             CommandMethodVerifier verifier = verifyCommandMethods ? commandMethodVerifier : CommandMethodVerifier.NONE;
-
             AbstractRedisReactiveCommands reactive = getReactiveCommands();
-
             LettuceAssert.isTrue(reactive != null, "Reactive commands is null");
-
-            this.async = new AsyncExecutableCommandLookupStrategy(redisCodecs, commandOutputFactoryResolver, verifier,
-                    (StatefulConnection) connection);
-
-            this.reactive = new ReactiveExecutableCommandLookupStrategy(redisCodecs, commandOutputFactoryResolver, verifier,
-                    reactive);
+            this.async = new AsyncExecutableCommandLookupStrategy(redisCodecs, commandOutputFactoryResolver, verifier, (StatefulConnection) connection);
+            this.reactive = new ReactiveExecutableCommandLookupStrategy(redisCodecs, commandOutputFactoryResolver, verifier, reactive);
         }
 
         private AbstractRedisReactiveCommands getReactiveCommands() {
-
             Object reactive = null;
-
             if (connection instanceof StatefulRedisConnection) {
                 reactive = ((StatefulRedisConnection) connection).reactive();
             }
-
             if (connection instanceof StatefulRedisClusterConnection) {
                 reactive = ((StatefulRedisClusterConnection) connection).reactive();
             }
-
             if (reactive != null && Proxy.isProxyClass(reactive.getClass())) {
-
                 InvocationHandler invocationHandler = Proxy.getInvocationHandler(reactive);
                 reactive = ConnectionWrapping.unwrap(invocationHandler);
             }
-
             return (AbstractRedisReactiveCommands) reactive;
         }
 
         @Override
         public ExecutableCommand resolveCommandMethod(CommandMethod method, RedisCommandsMetadata metadata) {
-
-            if (method.isReactiveExecution()) {
-                return reactive.resolveCommandMethod(method, metadata);
-            }
-
-            return async.resolveCommandMethod(method, metadata);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @SuppressWarnings({ "rawtypes", "unchecked" })
@@ -299,21 +222,14 @@ public class RedisCommandFactory {
 
         private BatchExecutableCommandLookupStrategy batchingStrategy;
 
-        public BatchAwareCommandLookupStrategy(ExecutableCommandLookupStrategy fallbackStrategy,
-                RedisCommandsMetadata metadata) {
-
+        public BatchAwareCommandLookupStrategy(ExecutableCommandLookupStrategy fallbackStrategy, RedisCommandsMetadata metadata) {
             this.fallbackStrategy = fallbackStrategy;
             this.verifier = verifyCommandMethods ? commandMethodVerifier : CommandMethodVerifier.NONE;
-
             if (metadata.hasAnnotation(BatchSize.class)) {
-
                 BatchSize batchSize = metadata.getAnnotation(BatchSize.class);
-
                 this.globalBatching = true;
                 this.batchSize = batchSize.value();
-
             } else {
-
                 this.globalBatching = false;
                 this.batchSize = -1;
             }
@@ -321,21 +237,7 @@ public class RedisCommandFactory {
 
         @Override
         public ExecutableCommand resolveCommandMethod(CommandMethod method, RedisCommandsMetadata metadata) {
-
-            if (BatchExecutableCommandLookupStrategy.supports(method) || globalBatching) {
-
-                if (batcher == Batcher.NONE) {
-                    batcher = new SimpleBatcher((StatefulConnection) connection, Math.toIntExact(batchSize));
-                    batchingStrategy = new BatchExecutableCommandLookupStrategy(redisCodecs, commandOutputFactoryResolver,
-                            verifier, batcher, (StatefulConnection) connection);
-                }
-
-                return batchingStrategy.resolveCommandMethod(method, metadata);
-            }
-
-            return fallbackStrategy.resolveCommandMethod(method, metadata);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -2,7 +2,6 @@ package io.lettuce.core.failover.health;
 
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.annotations.Experimental;
-
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -39,77 +38,50 @@ public class HealthStatusManagerImpl implements HealthStatusManager, AutoCloseab
 
     @Override
     public void registerListener(HealthStatusListener listener) {
-        listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unregisterListener(HealthStatusListener listener) {
-        listeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void registerListener(RedisURI endpoint, HealthStatusListener listener) {
-        endpointListeners.computeIfAbsent(endpoint, k -> new CopyOnWriteArrayList<>()).add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unregisterListener(RedisURI endpoint, HealthStatusListener listener) {
-        endpointListeners.computeIfPresent(endpoint, (k, v) -> {
-            v.remove(listener);
-            return v;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void notifyListeners(HealthStatusChangeEvent eventArgs) {
-        endpointListeners.computeIfPresent(eventArgs.getEndpoint(), (k, v) -> {
-            for (HealthStatusListener listener : v) {
-                listener.onStatusChange(eventArgs);
-            }
-            return v;
-        });
-        for (HealthStatusListener listener : listeners) {
-            listener.onStatusChange(eventArgs);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HealthCheck add(RedisURI endpoint, HealthCheckStrategy strategy) {
-        HealthCheck hc = new HealthCheckImpl(endpoint, strategy);
-
-        // Register the manager as a listener to forward events to registered listeners
-        hc.addListener(this::notifyListeners);
-
-        HealthCheck old = healthChecks.add(hc);
-        hc.start();
-        if (old != null) {
-            old.stop();
-        }
-        return hc;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove(RedisURI endpoint) {
-        HealthCheck old = healthChecks.remove(endpoint);
-        if (old != null) {
-            old.stop();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HealthStatus getHealthStatus(RedisURI endpoint) {
-        HealthCheck healthCheck = healthChecks.get(endpoint);
-        return healthCheck != null ? healthCheck.getStatus() : HealthStatus.UNKNOWN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getMaxWaitFor(RedisURI endpoint) {
-        HealthCheck healthCheck = healthChecks.get(endpoint);
-        return healthCheck != null ? healthCheck.getMaxWaitFor() : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        healthChecks.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,6 @@
 package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.internal.LettuceStrings;
 import io.lettuce.core.ScanCursor;
 import io.lettuce.core.codec.RedisCodec;
@@ -22,19 +21,8 @@ public abstract class ScanOutput<K, V, T extends ScanCursor> extends CommandOutp
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        if (output.getCursor() == null) {
-            output.setCursor(decodeString(bytes));
-            if (LettuceStrings.isNotEmpty(output.getCursor()) && "0".equals(output.getCursor())) {
-                output.setFinished(true);
-            }
-            return;
-        }
-
-        setOutput(bytes);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract void setOutput(ByteBuffer bytes);
-
 }

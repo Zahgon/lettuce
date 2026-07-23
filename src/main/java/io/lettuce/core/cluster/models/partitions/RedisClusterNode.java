@@ -27,7 +27,6 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.IntConsumer;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.cluster.SlotHash;
 import io.lettuce.core.internal.LettuceAssert;
@@ -76,9 +75,7 @@ public class RedisClusterNode implements Serializable, RedisNodeDescription {
     public RedisClusterNode() {
     }
 
-    public RedisClusterNode(RedisURI uri, String nodeId, boolean connected, String slaveOf, long pingSentTimestamp,
-            long pongReceivedTimestamp, long configEpoch, List<Integer> slots, Set<NodeFlag> flags) {
-
+    public RedisClusterNode(RedisURI uri, String nodeId, boolean connected, String slaveOf, long pingSentTimestamp, long pongReceivedTimestamp, long configEpoch, List<Integer> slots, Set<NodeFlag> flags) {
         this.uri = uri;
         this.nodeId = nodeId;
         this.connected = connected;
@@ -87,14 +84,11 @@ public class RedisClusterNode implements Serializable, RedisNodeDescription {
         this.pongReceivedTimestamp = pongReceivedTimestamp;
         this.configEpoch = configEpoch;
         this.replOffset = -1;
-
         setSlotBits(slots);
         setFlags(flags);
     }
 
-    RedisClusterNode(RedisURI uri, String nodeId, boolean connected, String slaveOf, long pingSentTimestamp,
-            long pongReceivedTimestamp, long configEpoch, BitSet slots, Set<NodeFlag> flags) {
-
+    RedisClusterNode(RedisURI uri, String nodeId, boolean connected, String slaveOf, long pingSentTimestamp, long pongReceivedTimestamp, long configEpoch, BitSet slots, Set<NodeFlag> flags) {
         this.uri = uri;
         this.nodeId = nodeId;
         this.connected = connected;
@@ -103,20 +97,15 @@ public class RedisClusterNode implements Serializable, RedisNodeDescription {
         this.pongReceivedTimestamp = pongReceivedTimestamp;
         this.configEpoch = configEpoch;
         this.replOffset = -1;
-
         this.slots = new BitSet(SlotHash.SLOT_COUNT);
-
         if (slots != null) {
             this.slots.or(slots);
         }
-
         setFlags(flags);
     }
 
     public RedisClusterNode(RedisClusterNode redisClusterNode) {
-
         LettuceAssert.notNull(redisClusterNode, "RedisClusterNode must not be null");
-
         this.uri = redisClusterNode.uri;
         this.nodeId = redisClusterNode.nodeId;
         this.connected = redisClusterNode.connected;
@@ -126,395 +115,197 @@ public class RedisClusterNode implements Serializable, RedisNodeDescription {
         this.configEpoch = redisClusterNode.configEpoch;
         this.replOffset = redisClusterNode.replOffset;
         this.aliases.addAll(redisClusterNode.aliases);
-
         this.slots = new BitSet(SlotHash.SLOT_COUNT);
-
         if (redisClusterNode.slots != null) {
             this.slots.or(redisClusterNode.slots);
         }
-
         setFlags(redisClusterNode.flags);
     }
 
-    /**
-     * Create a new instance of {@link RedisClusterNode} by passing the {@code nodeId}
-     *
-     * @param nodeId the nodeId
-     * @return a new instance of {@link RedisClusterNode}
-     */
     public static RedisClusterNode of(String nodeId) {
-
-        LettuceAssert.notNull(nodeId, "NodeId must not be null");
-
-        RedisClusterNode redisClusterNode = new RedisClusterNode();
-        redisClusterNode.setNodeId(nodeId);
-
-        return redisClusterNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Clone {@code this} {@link RedisClusterNode}.
-     *
-     * @return a copy of {@code this} {@link RedisClusterNode}.
-     */
     @Override
     public RedisClusterNode clone() {
-        return new RedisClusterNode(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisURI getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the connection point details. Usually the host/ip/port where a particular Redis Cluster node server is running.
-     *
-     * @param uri the {@link RedisURI}, must not be {@code null}
-     */
     public void setUri(RedisURI uri) {
-
-        LettuceAssert.notNull(uri, "RedisURI must not be null");
-        this.uri = uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNodeId() {
-        return nodeId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets {@code nodeId}.
-     *
-     * @param nodeId the {@code nodeId}
-     */
     public void setNodeId(String nodeId) {
-        LettuceAssert.notNull(nodeId, "NodeId must not be null");
-        this.nodeId = nodeId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isConnected() {
-        return connected;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the {@code connected} flag. The {@code connected} flag describes whether the node which provided details about the
-     * node is connected to the particular {@link RedisClusterNode}.
-     *
-     * @param connected the {@code connected} flag
-     */
     public void setConnected(boolean connected) {
-        this.connected = connected;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSlaveOf() {
-        return slaveOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the replication source.
-     *
-     * @param slaveOf the replication source, can be {@code null}
-     */
     public void setSlaveOf(String slaveOf) {
-        this.slaveOf = slaveOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getPingSentTimestamp() {
-        return pingSentTimestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the last {@code pingSentTimestamp}.
-     *
-     * @param pingSentTimestamp the last {@code pingSentTimestamp}
-     */
     public void setPingSentTimestamp(long pingSentTimestamp) {
-        this.pingSentTimestamp = pingSentTimestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getPongReceivedTimestamp() {
-        return pongReceivedTimestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the last {@code pongReceivedTimestamp}.
-     *
-     * @param pongReceivedTimestamp the last {@code pongReceivedTimestamp}
-     */
     public void setPongReceivedTimestamp(long pongReceivedTimestamp) {
-        this.pongReceivedTimestamp = pongReceivedTimestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getConfigEpoch() {
-        return configEpoch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the {@code configEpoch}.
-     *
-     * @param configEpoch the {@code configEpoch}
-     */
     public void setConfigEpoch(long configEpoch) {
-        this.configEpoch = configEpoch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getReplOffset() {
-        return replOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the {@code replOffset}. Typically, obtained from {@code INFO REPLICATION master_repl_offset}. Can be {@code -1} in
-     * case it was not obtained from Redis or set in the data model.
-     *
-     * @param replOffset the {@code replOffset}
-     */
     public void setReplOffset(long replOffset) {
-        this.replOffset = replOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the slots as {@link List}. Note that this method creates a new {@link List} for each time it gets called.
-     *
-     * @return the slots as {@link List}.
-     */
     public List<Integer> getSlots() {
-
-        if (slots == null || slots.isEmpty()) {
-            return Collections.emptyList();
-        }
-
-        List<Integer> slots = new ArrayList<>();
-
-        for (int i = 0; i < SlotHash.SLOT_COUNT; i++) {
-
-            if (this.slots.get(i)) {
-                slots.add(i);
-            }
-        }
-
-        return slots;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if the node has no slots assigned.
-     *
-     * @return {@code true} if the slots field is null or empty, {@code false} otherwise.
-     */
     public boolean hasNoSlots() {
-        return slots == null || slots.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Performs the given action for each slot of this {@link RedisClusterNode} until all elements have been processed or the
-     * action throws an exception. Unless otherwise specified by the implementing class, actions are performed in the order of
-     * iteration (if an iteration order is specified). Exceptions thrown by the action are relayed to the caller.
-     *
-     * @param consumer
-     * @since 5.2
-     */
     public void forEachSlot(IntConsumer consumer) {
-
-        if (slots == null || slots.isEmpty()) {
-            return;
-        }
-
-        int length = this.slots.length();
-        for (int i = 0; i < length; i++) {
-
-            if (this.slots.get(i)) {
-                consumer.accept(i);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the list of slots for which this {@link RedisClusterNode} is the
-     * {@link io.lettuce.core.cluster.models.partitions.RedisClusterNode.NodeFlag#UPSTREAM}. The list is empty if this node is
-     * not a upstream or the node is not responsible for any slots at all.
-     *
-     * @param slots list of slots, must not be {@code null} but may be empty
-     */
     public void setSlots(List<Integer> slots) {
-
-        LettuceAssert.notNull(slots, "Slots must not be null");
-
-        setSlotBits(slots);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setSlots(BitSet slots) {
-        this.slots = slots;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setSlotBits(List<Integer> slots) {
-
         if (slots.isEmpty() && this.slots == null) {
             return;
         }
-
         if (this.slots == null) {
             this.slots = new BitSet(SlotHash.SLOT_COUNT);
         }
-
         this.slots.clear();
-
         for (Integer slot : slots) {
             this.slots.set(slot);
         }
     }
 
-    /**
-     * Return {@code true} if {@link RedisClusterNode the other node} contains the same slots as {@code this node}.
-     *
-     * @param other the node to compare with.
-     * @return {@code true} if {@link RedisClusterNode the other node} contains the same slots as {@code this node}.
-     */
     public boolean hasSameSlotsAs(RedisClusterNode other) {
-
-        if (this.slots == null && other.slots == null) {
-            return true;
-        }
-
-        if (this.slots == null || other.slots == null) {
-            return false;
-        }
-
-        return this.slots.equals(other.slots);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the {@link NodeFlag NodeFlags}.
-     *
-     * @return the {@link NodeFlag NodeFlags}.
-     */
     public Set<NodeFlag> getFlags() {
-        return flags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set of {@link io.lettuce.core.cluster.models.partitions.RedisClusterNode.NodeFlag node flags}.
-     *
-     * @param flags the set of node flags.
-     */
     public void setFlags(Set<NodeFlag> flags) {
-
-        this.flags.clear();
-        this.flags.addAll(flags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param nodeFlag the node flag
-     * @return true if the {@linkplain NodeFlag} is contained within the flags.
-     */
     public boolean is(NodeFlag nodeFlag) {
-
-        if (nodeFlag == NodeFlag.MASTER || nodeFlag == NodeFlag.UPSTREAM) {
-            return getFlags().contains(NodeFlag.MASTER) || getFlags().contains(NodeFlag.UPSTREAM);
-        }
-
-        if (nodeFlag == NodeFlag.SLAVE || nodeFlag == NodeFlag.REPLICA) {
-            return getFlags().contains(NodeFlag.SLAVE) || getFlags().contains(NodeFlag.REPLICA);
-        }
-
-        return getFlags().contains(nodeFlag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add an alias to {@link RedisClusterNode}.
-     *
-     * @param alias must not be {@code null}.
-     */
     public void addAlias(RedisURI alias) {
-
-        LettuceAssert.notNull(alias, "Alias URI must not be null");
-        this.aliases.add(alias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<RedisURI> getAliases() {
-        return aliases;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param slot the slot hash
-     * @return true if the slot is contained within the handled slots.
-     */
     public boolean hasSlot(int slot) {
-        return slot <= SlotHash.SLOT_COUNT && this.slots != null && this.slots.get(slot);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link RedisInstance.Role} of the Redis Cluster node based on the {@link #getFlags() flags}.
-     *
-     * @return the Redis Cluster node role
-     */
     @Override
     public Role getRole() {
-        return is(NodeFlag.UPSTREAM) ? Role.UPSTREAM : Role.REPLICA;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof RedisClusterNode)) {
-            return false;
-        }
-
-        RedisClusterNode that = (RedisClusterNode) o;
-
-        if (nodeId != null ? !nodeId.equals(that.nodeId) : that.nodeId != null) {
-            return false;
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return 31 * (nodeId != null ? nodeId.hashCode() : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [uri=").append(uri);
-        sb.append(", nodeId='").append(nodeId).append('\'');
-        sb.append(", connected=").append(connected);
-        sb.append(", slaveOf='").append(slaveOf).append('\'');
-        sb.append(", pingSentTimestamp=").append(pingSentTimestamp);
-        sb.append(", pongReceivedTimestamp=").append(pongReceivedTimestamp);
-        sb.append(", configEpoch=").append(configEpoch);
-        sb.append(", replOffset=").append(replOffset);
-        sb.append(", flags=").append(flags);
-        sb.append(", aliases=").append(aliases);
-        if (slots != null) {
-            sb.append(", slot count=").append(slots.cardinality());
-        }
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Redis Cluster node flags.
      */
     public enum NodeFlag {
-        NOFLAGS, MYSELF, //
 
+        //
+        NOFLAGS,
+        //
+        MYSELF,
         /**
          * Synonym for {@link #REPLICA}.
          */
         @Deprecated
         SLAVE,
-
-        REPLICA, //
-
+        //
+        REPLICA,
         /**
          * Synonym for {@link #UPSTREAM}.
          */
         @Deprecated
-        MASTER, UPSTREAM, //
-        EVENTUAL_FAIL, FAIL, HANDSHAKE, NOADDR, LOADING, ONLINE;
+        //
+        MASTER,
+        //
+        UPSTREAM,
+        EVENTUAL_FAIL,
+        FAIL,
+        HANDSHAKE,
+        NOADDR,
+        LOADING,
+        ONLINE
     }
-
 }

@@ -21,10 +21,8 @@ package io.lettuce.core.pubsub;
 
 import static io.lettuce.core.protocol.CommandKeyword.*;
 import static io.lettuce.core.protocol.CommandType.*;
-
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.output.CommandOutput;
@@ -54,86 +52,65 @@ class PubSubCommandBuilder<K, V> extends BaseRedisCommandBuilder<K, V> {
     }
 
     Command<K, V, Long> publish(K channel, V message) {
-        CommandArgs<K, V> args = new PubSubCommandArgs<>(codec).addKey(channel).addValue(message);
-        return createCommand(PUBLISH, new IntegerOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Command<K, V, List<K>> pubsubChannels(K pattern) {
-        CommandArgs<K, V> args = new PubSubCommandArgs<>(codec).add(CHANNELS).addKey(pattern);
-        return createCommand(PUBSUB, new KeyListOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     @SuppressWarnings({ "unchecked", "rawtypes" })
     final Command<K, V, Map<K, Long>> pubsubNumsub(K... channels) {
-        LettuceAssert.notEmpty(channels, "Channels " + MUST_NOT_BE_EMPTY);
-
-        CommandArgs<K, V> args = new PubSubCommandArgs<>(codec).add(NUMSUB).addKeys(channels);
-        return createCommand(PUBSUB, new MapOutput<>((RedisCodec) codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Command<K, V, List<K>> pubsubShardChannels(K pattern) {
-        CommandArgs<K, V> args = new PubSubCommandArgs<>(codec).add(SHARDCHANNELS).addKey(pattern);
-        return createCommand(PUBSUB, new KeyListOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     @SuppressWarnings({ "unchecked", "rawtypes" })
     final Command<K, V, Map<K, Long>> pubsubShardNumsub(K... shardChannels) {
-        LettuceAssert.notEmpty(shardChannels, "Shard channels " + MUST_NOT_BE_EMPTY);
-
-        CommandArgs<K, V> args = new PubSubCommandArgs<>(codec).add(SHARDNUMSUB).addKeys(shardChannels);
-        return createCommand(PUBSUB, new MapOutput<>((RedisCodec) codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     final Command<K, V, V> psubscribe(K... patterns) {
-        LettuceAssert.notEmpty(patterns, "Patterns " + MUST_NOT_BE_EMPTY);
-
-        return pubSubCommand(PSUBSCRIBE, new PubSubOutput<>(codec), patterns);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     final Command<K, V, V> punsubscribe(K... patterns) {
-        return pubSubCommand(PUNSUBSCRIBE, new PubSubOutput<>(codec), patterns);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Command<K, V, Long> spublish(K shardChannel, V message) {
-        CommandArgs<K, V> args = new CommandArgs<>(codec).addKey(shardChannel).addValue(message);
-        return createCommand(SPUBLISH, new IntegerOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     final Command<K, V, V> ssubscribe(K... shardChannels) {
-        LettuceAssert.notEmpty(shardChannels, "Shard channels " + MUST_NOT_BE_EMPTY);
-
-        CommandArgs<K, V> args = new CommandArgs<>(codec).addKeys(shardChannels);
-        return createCommand(SSUBSCRIBE, new PubSubOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     final Command<K, V, V> subscribe(K... channels) {
-        LettuceAssert.notEmpty(channels, "Channels " + MUST_NOT_BE_EMPTY);
-
-        return pubSubCommand(SUBSCRIBE, new PubSubOutput<>(codec), channels);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     final Command<K, V, V> sunsubscribe(K... shardChannels) {
-        LettuceAssert.notEmpty(shardChannels, "Shard channels " + MUST_NOT_BE_EMPTY);
-
-        CommandArgs<K, V> args = new CommandArgs<>(codec).addKeys(shardChannels);
-        return createCommand(SUNSUBSCRIBE, new PubSubOutput<>(codec), args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     final Command<K, V, V> unsubscribe(K... channels) {
-        return pubSubCommand(UNSUBSCRIBE, new PubSubOutput<>(codec), channels);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     final <T> Command<K, V, T> pubSubCommand(CommandType type, CommandOutput<K, V, T> output, K... keys) {
-        return new Command<>(type, output, new PubSubCommandArgs<>(codec).addKeys(keys));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

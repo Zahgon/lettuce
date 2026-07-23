@@ -33,12 +33,6 @@ class RawConnectionFactoryImpl implements RawConnectionFactory {
 
     @Override
     public StatefulRedisConnection<?, ?> create(RedisURI endpoint) {
-        client.setOptions(clientOptions);
-        try {
-            return client.connect(endpoint);
-        } finally {
-            client.resetOptions();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

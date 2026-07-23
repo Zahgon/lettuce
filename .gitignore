@@ -18,3 +18,7 @@ dependency-reduced-pom.xml
 *.java-version
 *.DS_Store
 .vscode*
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

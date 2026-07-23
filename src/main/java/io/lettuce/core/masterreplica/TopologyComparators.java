@@ -4,7 +4,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.models.role.RedisNodeDescription;
 
@@ -28,25 +27,8 @@ class TopologyComparators {
 
         @Override
         public int compare(RedisNodeDescription o1, RedisNodeDescription o2) {
-
-            Long latency1 = latencies.get(o1);
-            Long latency2 = latencies.get(o2);
-
-            if (latency1 != null && latency2 != null) {
-                return latency1.compareTo(latency2);
-            }
-
-            if (latency1 != null) {
-                return -1;
-            }
-
-            if (latency2 != null) {
-                return 1;
-            }
-
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -64,11 +46,10 @@ class TopologyComparators {
 
             @Override
             void sort(List<RedisNodeDescription> nodes, Comparator<? super RedisNodeDescription> latencyComparator) {
-                nodes.sort(latencyComparator);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Do not sort.
          */
@@ -76,11 +57,10 @@ class TopologyComparators {
 
             @Override
             void sort(List<RedisNodeDescription> nodes, Comparator<? super RedisNodeDescription> latencyComparator) {
-
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Randomize nodes.
          */
@@ -88,30 +68,15 @@ class TopologyComparators {
 
             @Override
             void sort(List<RedisNodeDescription> nodes, Comparator<? super RedisNodeDescription> latencyComparator) {
-                Collections.shuffle(nodes);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        };
+        }
+        ;
 
         abstract void sort(List<RedisNodeDescription> nodes, Comparator<? super RedisNodeDescription> latencyComparator);
 
-        /**
-         * @return determine {@link SortAction} and fall back to {@link SortAction#BY_LATENCY} if sort action cannot be
-         *         resolved.
-         */
         static SortAction getSortAction() {
-
-            String sortAction = System.getProperty("io.lettuce.core.topology.sort", BY_LATENCY.name());
-
-            for (SortAction action : values()) {
-                if (sortAction.equalsIgnoreCase(action.name())) {
-                    return action;
-                }
-            }
-
-            return BY_LATENCY;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

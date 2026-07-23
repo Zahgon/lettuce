@@ -26,10 +26,8 @@ import java.security.GeneralSecurityException;
 import java.time.Duration;
 import java.util.List;
 import java.util.function.Supplier;
-
 import javax.net.ssl.SSLEngine;
 import javax.net.ssl.SSLParameters;
-
 import io.lettuce.core.internal.HostAndPort;
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.resource.ClientResources;
@@ -56,64 +54,33 @@ public class SslConnectionBuilder extends ConnectionBuilder {
     private RedisURI redisURI;
 
     public SslConnectionBuilder ssl(RedisURI redisURI) {
-        this.redisURI = redisURI;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SslConnectionBuilder sslConnectionBuilder() {
-        return new SslConnectionBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check whether the {@link ChannelHandler} is a {@link SslChannelInitializer}.
-     *
-     * @param handler
-     * @return
-     * @since 6.0.8
-     */
     public static boolean isSslChannelInitializer(ChannelHandler handler) {
-        return handler instanceof SslChannelInitializer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create an updated {@link SslChannelInitializer} with the new {@link SocketAddress} in place.
-     *
-     * @param handler
-     * @param socketAddress
-     * @return
-     * @since 6.0.8
-     */
     public static ChannelHandler withSocketAddress(ChannelHandler handler, SocketAddress socketAddress) {
-
-        LettuceAssert.assertState(isSslChannelInitializer(handler), "handler must be SslChannelInitializer");
-
-        return ((SslChannelInitializer) handler).withHostAndPort(toHostAndPort(socketAddress));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<ChannelHandler> buildHandlers() {
-        LettuceAssert.assertState(redisURI != null, "RedisURI must not be null");
-        LettuceAssert.assertState(redisURI.isSsl(), "RedisURI is not configured for SSL (ssl is false)");
-
-        return super.buildHandlers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ChannelInitializer<Channel> build(SocketAddress socketAddress) {
-        return new SslChannelInitializer(this::buildHandlers, toHostAndPort(socketAddress), redisURI.getVerifyMode(),
-                redisURI.isStartTls(), clientResources(), clientOptions().getSslOptions());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static HostAndPort toHostAndPort(SocketAddress socketAddress) {
-
-        if (socketAddress instanceof InetSocketAddress) {
-
-            InetSocketAddress isa = (InetSocketAddress) socketAddress;
-
-            return HostAndPort.of(isa.getHostString(), isa.getPort());
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class SslChannelInitializer extends io.netty.channel.ChannelInitializer<Channel> {
@@ -130,9 +97,7 @@ public class SslConnectionBuilder extends ConnectionBuilder {
 
         private final SslOptions sslOptions;
 
-        public SslChannelInitializer(Supplier<List<ChannelHandler>> handlers, HostAndPort hostAndPort, SslVerifyMode verifyPeer,
-                boolean startTls, ClientResources clientResources, SslOptions sslOptions) {
-
+        public SslChannelInitializer(Supplier<List<ChannelHandler>> handlers, HostAndPort hostAndPort, SslVerifyMode verifyPeer, boolean startTls, ClientResources clientResources, SslOptions sslOptions) {
             this.handlers = handlers;
             this.hostAndPort = hostAndPort;
             this.verifyPeer = verifyPeer;
@@ -142,31 +107,17 @@ public class SslConnectionBuilder extends ConnectionBuilder {
         }
 
         ChannelHandler withHostAndPort(HostAndPort hostAndPort) {
-            return new SslChannelInitializer(handlers, hostAndPort, verifyPeer, startTls, clientResources, sslOptions);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected void initChannel(Channel channel) throws Exception {
-
-            SSLEngine sslEngine = initializeSSLEngine(channel.alloc());
-            SslHandler sslHandler = new SslHandler(sslEngine, startTls);
-            Duration sslHandshakeTimeout = sslOptions.getHandshakeTimeout();
-            sslHandler.setHandshakeTimeoutMillis(sslHandshakeTimeout.toMillis());
-
-            channel.pipeline().addLast(sslHandler);
-
-            for (ChannelHandler handler : handlers.get()) {
-                channel.pipeline().addLast(handler);
-            }
-
-            clientResources.nettyCustomizer().afterChannelInitialized(channel);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private SSLEngine initializeSSLEngine(ByteBufAllocator alloc) throws IOException, GeneralSecurityException {
-
             SSLParameters sslParams = sslOptions.createSSLParameters();
             SslContextBuilder sslContextBuilder = sslOptions.createSslContextBuilder();
-
             if (verifyPeer == SslVerifyMode.FULL) {
                 sslParams.setEndpointIdentificationAlgorithm("HTTPS");
             } else if (verifyPeer == SslVerifyMode.CA) {
@@ -174,23 +125,15 @@ public class SslConnectionBuilder extends ConnectionBuilder {
             } else if (verifyPeer == SslVerifyMode.NONE) {
                 sslContextBuilder.trustManager(InsecureTrustManagerFactory.INSTANCE);
             }
-
             SslContext sslContext = sslContextBuilder.build();
-
-            SSLEngine sslEngine = hostAndPort != null
-                    ? sslContext.newEngine(alloc, hostAndPort.getHostText(), hostAndPort.getPort())
-                    : sslContext.newEngine(alloc);
+            SSLEngine sslEngine = hostAndPort != null ? sslContext.newEngine(alloc, hostAndPort.getHostText(), hostAndPort.getPort()) : sslContext.newEngine(alloc);
             sslEngine.setSSLParameters(sslParams);
-
             return sslEngine;
         }
 
         @Override
         public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-            ctx.channel().attr(INIT_FAILURE).set(cause);
-            super.exceptionCaught(ctx, cause);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

@@ -24,7 +24,6 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
 import java.time.temporal.ChronoField;
-
 import io.lettuce.core.RedisBusyException;
 import io.lettuce.core.RedisCommandExecutionException;
 import io.lettuce.core.RedisCommandTimeoutException;
@@ -41,60 +40,25 @@ import io.lettuce.core.RedisReadOnlyException;
  */
 public abstract class ExceptionFactory {
 
-    private static final DateTimeFormatter MINUTES = new DateTimeFormatterBuilder().appendText(ChronoField.MINUTE_OF_DAY)
-            .appendLiteral(" minute(s)").toFormatter();
+    private static final DateTimeFormatter MINUTES = new DateTimeFormatterBuilder().appendText(ChronoField.MINUTE_OF_DAY).appendLiteral(" minute(s)").toFormatter();
 
-    private static final DateTimeFormatter SECONDS = new DateTimeFormatterBuilder().appendText(ChronoField.SECOND_OF_DAY)
-            .appendLiteral(" second(s)").toFormatter();
+    private static final DateTimeFormatter SECONDS = new DateTimeFormatterBuilder().appendText(ChronoField.SECOND_OF_DAY).appendLiteral(" second(s)").toFormatter();
 
-    private static final DateTimeFormatter MILLISECONDS = new DateTimeFormatterBuilder().appendText(ChronoField.MILLI_OF_DAY)
-            .appendLiteral(" millisecond(s)").toFormatter();
+    private static final DateTimeFormatter MILLISECONDS = new DateTimeFormatterBuilder().appendText(ChronoField.MILLI_OF_DAY).appendLiteral(" millisecond(s)").toFormatter();
 
     private ExceptionFactory() {
     }
 
-    /**
-     * Create a {@link RedisCommandTimeoutException} with a detail message given the timeout.
-     *
-     * @param timeout the timeout value.
-     * @return the {@link RedisCommandTimeoutException}.
-     */
     public static RedisCommandTimeoutException createTimeoutException(Duration timeout) {
-        return new RedisCommandTimeoutException(String.format("Command timed out after %s", formatTimeout(timeout)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a {@link RedisCommandTimeoutException} with a detail message given the message and timeout.
-     *
-     * @param message the detail message.
-     * @param timeout the timeout value.
-     * @return the {@link RedisCommandTimeoutException}.
-     */
     public static RedisCommandTimeoutException createTimeoutException(String message, Duration timeout) {
-        return new RedisCommandTimeoutException(
-                String.format("%s. Command timed out after %s", message, formatTimeout(timeout)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String formatTimeout(Duration duration) {
-
-        if (duration.isZero()) {
-            return "no timeout";
-        }
-
-        LocalTime time = LocalTime.MIDNIGHT.plus(duration);
-        if (isExactMinutes(duration)) {
-            return MINUTES.format(time);
-        }
-
-        if (isExactSeconds(duration)) {
-            return SECONDS.format(time);
-        }
-
-        if (isExactMillis(duration)) {
-            return MILLISECONDS.format(time);
-        }
-
-        return String.format("%d ns", duration.toNanos());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isExactMinutes(Duration duration) {
@@ -109,50 +73,11 @@ public abstract class ExceptionFactory {
         return duration.toNanos() % (1000 * 1000) == 0;
     }
 
-    /**
-     * Create a {@link RedisCommandExecutionException} with a detail message. Specific Redis error messages may create subtypes
-     * of {@link RedisCommandExecutionException}.
-     *
-     * @param message the detail message.
-     * @return the {@link RedisCommandExecutionException}.
-     */
     public static RedisCommandExecutionException createExecutionException(String message) {
-        return createExecutionException(message, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a {@link RedisCommandExecutionException} with a detail message and optionally a {@link Throwable cause}. Specific
-     * Redis error messages may create subtypes of {@link RedisCommandExecutionException}.
-     *
-     * @param message the detail message.
-     * @param cause the nested exception, may be {@code null}.
-     * @return the {@link RedisCommandExecutionException}.
-     */
     public static RedisCommandExecutionException createExecutionException(String message, Throwable cause) {
-
-        if (message != null) {
-
-            if (message.startsWith("BUSY")) {
-                return cause != null ? new RedisBusyException(message, cause) : new RedisBusyException(message);
-            }
-
-            if (message.startsWith("NOSCRIPT")) {
-                return cause != null ? new RedisNoScriptException(message, cause) : new RedisNoScriptException(message);
-            }
-
-            if (message.startsWith("LOADING")) {
-                return cause != null ? new RedisLoadingException(message, cause) : new RedisLoadingException(message);
-            }
-
-            if (message.startsWith("READONLY")) {
-                return cause != null ? new RedisReadOnlyException(message, cause) : new RedisReadOnlyException(message);
-            }
-
-            return cause != null ? new RedisCommandExecutionException(message, cause)
-                    : new RedisCommandExecutionException(message);
-        }
-
-        return new RedisCommandExecutionException(cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

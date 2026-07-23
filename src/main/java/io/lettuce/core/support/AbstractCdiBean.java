@@ -5,13 +5,11 @@ import java.lang.reflect.Type;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-
 import javax.enterprise.context.ApplicationScoped;
 import javax.enterprise.inject.Stereotype;
 import javax.enterprise.inject.spi.Bean;
 import javax.enterprise.inject.spi.BeanManager;
 import javax.enterprise.inject.spi.InjectionPoint;
-
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.resource.ClientResources;
 
@@ -31,8 +29,7 @@ abstract class AbstractCdiBean<T> implements Bean<T> {
 
     protected final String name;
 
-    public AbstractCdiBean(Bean<RedisURI> redisURIBean, Bean<ClientResources> clientResourcesBean, BeanManager beanManager,
-            Set<Annotation> qualifiers, String name) {
+    public AbstractCdiBean(Bean<RedisURI> redisURIBean, Bean<ClientResources> clientResourcesBean, BeanManager beanManager, Set<Annotation> qualifiers, String name) {
         this.redisURIBean = redisURIBean;
         this.clientResourcesBean = clientResourcesBean;
         this.beanManager = beanManager;
@@ -43,51 +40,41 @@ abstract class AbstractCdiBean<T> implements Bean<T> {
     @Override
     @SuppressWarnings("unchecked")
     public Set<Type> getTypes() {
-        return Collections.singleton(getBeanClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Annotation> getQualifiers() {
-        return qualifiers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Annotation> getScope() {
-        return ApplicationScoped.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Class<? extends Annotation>> getStereotypes() {
-        Set<Class<? extends Annotation>> stereotypes = new HashSet<>();
-
-        for (Annotation annotation : getQualifiers()) {
-            Class<? extends Annotation> annotationType = annotation.annotationType();
-            if (annotationType.isAnnotationPresent(Stereotype.class)) {
-                stereotypes.add(annotationType);
-            }
-        }
-
-        return stereotypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAlternative() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNullable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<InjectionPoint> getInjectionPoints() {
-        return Collections.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

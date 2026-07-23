@@ -23,7 +23,6 @@ import io.netty.util.concurrent.EventExecutorGroup;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
 import reactor.core.publisher.Mono;
-
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.nio.ByteBuffer;
@@ -75,85 +74,34 @@ public class MaintenanceAwareConnectionWatchdog extends ConnectionWatchdog imple
 
     private RebindAwareAddressSupplier rebindAwareAddressSupplier;
 
-    public MaintenanceAwareConnectionWatchdog(Delay reconnectDelay, ClientOptions clientOptions, Bootstrap bootstrap,
-            Timer timer, EventExecutorGroup reconnectWorkers, Mono<SocketAddress> socketAddressSupplier,
-            ReconnectionListener reconnectionListener, ConnectionFacade connectionFacade, EventBus eventBus,
-            Endpoint endpoint) {
-
-        super(reconnectDelay, clientOptions, bootstrap, timer, reconnectWorkers, socketAddressSupplier, reconnectionListener,
-                connectionFacade, eventBus, endpoint);
+    public MaintenanceAwareConnectionWatchdog(Delay reconnectDelay, ClientOptions clientOptions, Bootstrap bootstrap, Timer timer, EventExecutorGroup reconnectWorkers, Mono<SocketAddress> socketAddressSupplier, ReconnectionListener reconnectionListener, ConnectionFacade connectionFacade, EventBus eventBus, Endpoint endpoint) {
+        super(reconnectDelay, clientOptions, bootstrap, timer, reconnectWorkers, socketAddressSupplier, reconnectionListener, connectionFacade, eventBus, endpoint);
     }
 
     @Override
     public void channelActive(ChannelHandlerContext ctx) throws Exception {
-        super.channelActive(ctx);
-
-        this.channel = ctx.channel();
-
-        ChannelPipeline pipeline = ctx.channel().pipeline();
-        CommandHandler commandHandler = pipeline.get(CommandHandler.class);
-
-        if (!commandHandler.getEndpoint().getPushListeners().contains(this)) {
-            commandHandler.getEndpoint().addListener(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void channelReadComplete(ChannelHandlerContext ctx) throws Exception {
-        if (ctx.channel() != null && ctx.channel().isActive() && ctx.channel().hasAttr(REBIND_ATTRIBUTE)
-                && ctx.channel().attr(REBIND_ATTRIBUTE).get() == RebindState.COMPLETED) {
-            logger.debug("[{}]  Disconnecting at {}", ChannelLogDescriptor.logDescriptor(channel), LocalTime.now());
-            ctx.channel().close().awaitUninterruptibly();
-            notifyRebindCompleted();
-        }
-
-        super.channelReadComplete(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Mono<SocketAddress> wrapSocketAddressSupplier(Mono<SocketAddress> socketAddressSupplier) {
-        Mono<SocketAddress> source = super.wrapSocketAddressSupplier(socketAddressSupplier);
-        rebindAwareAddressSupplier = new RebindAwareAddressSupplier();
-        return rebindAwareAddressSupplier.wrappedSupplier(source);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onPushMessage(PushMessage message) {
-        String mType = message.getType();
-
-        if (REBIND_MESSAGE_TYPE.equals(mType)) {
-            logger.debug("Rebind requested");
-            final MovingEvent movingEvent = MovingEvent.from(message);
-            if (movingEvent != null) {
-                if (null == movingEvent.getEndpoint()) {
-                    logger.debug("[channel={}] Deferred Rebind requested. Rebinding to current endpoint after '{}'",
-                            channel.id(), movingEvent.getTime());
-                    channel.eventLoop().schedule(() -> rebind(movingEvent), movingEvent.getTime().toMillis() / 2,
-                            TimeUnit.MILLISECONDS);
-                } else {
-                    rebind(movingEvent);
-                }
-            }
-        } else if (MIGRATING_MESSAGE_TYPE.equals(mType)) {
-            logger.debug("[{}] Shard migration started", ChannelLogDescriptor.logDescriptor(channel));
-            notifyMigrateStarted(getMigratingShards(message));
-        } else if (MIGRATED_MESSAGE_TYPE.equals(mType)) {
-            logger.debug("[{}] Shard migration completed", ChannelLogDescriptor.logDescriptor(channel));
-            notifyMigrateCompleted(getMigratedShards(message));
-        } else if (FAILING_OVER_MESSAGE_TYPE.equals(mType)) {
-            logger.debug("[{}] Failover started", ChannelLogDescriptor.logDescriptor(channel));
-            notifyFailoverStarted(getFailingOverShards(message));
-        } else if (FAILED_OVER_MESSAGE_TYPE.equals(mType)) {
-            logger.debug("[{}] Failover completed", ChannelLogDescriptor.logDescriptor(channel));
-            notifyFailoverCompleted(getFailedOverShards(message));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void rebind(MovingEvent movingEvent) {
         logger.debug("[{}] Rebind to '{}'", ChannelLogDescriptor.logDescriptor(channel), movingEvent.getEndpoint());
         channel.attr(REBIND_ATTRIBUTE).set(RebindState.STARTED);
         rebindAwareAddressSupplier.rebind(movingEvent.getTime(), movingEvent.getEndpoint());
-
         ChannelPipeline pipeline = channel.pipeline();
         CommandHandler commandHandler = pipeline.get(CommandHandler.class);
         if (commandHandler.getStack().isEmpty()) {
@@ -167,59 +115,46 @@ public class MaintenanceAwareConnectionWatchdog extends ConnectionWatchdog imple
 
     private String getMigratingShards(PushMessage message) {
         List<Object> content = message.getContent();
-
         if (isInvalidMaintenanceEvent(content, 4))
             return null;
-
         return getShards(content, MIGRATING_SHARDS_INDEX, MIGRATING_MESSAGE_TYPE);
     }
 
     private String getMigratedShards(PushMessage message) {
         List<Object> content = message.getContent();
-
         if (isInvalidMaintenanceEvent(content, 3))
             return null;
-
         return getShards(content, MIGRATED_SHARDS_INDEX, MIGRATED_MESSAGE_TYPE);
     }
 
     private String getFailingOverShards(PushMessage message) {
         List<Object> content = message.getContent();
-
         if (isInvalidMaintenanceEvent(content, 4))
             return null;
-
         return getShards(content, FAILING_OVER_SHARDS_INDEX, FAILING_OVER_MESSAGE_TYPE);
     }
 
     private String getFailedOverShards(PushMessage message) {
         List<Object> content = message.getContent();
-
         if (isInvalidMaintenanceEvent(content, 3))
             return null;
-
         return getShards(content, FAILED_OVER_SHARDS_INDEX, FAILED_OVER_MESSAGE_TYPE);
     }
 
     private static boolean isInvalidMaintenanceEvent(List<Object> content, int expectedSize) {
         if (content.size() < expectedSize) {
-            logger.warn("Invalid maintenance message format, expected at least {} elements, got {}", expectedSize,
-                    content.size());
+            logger.warn("Invalid maintenance message format, expected at least {} elements, got {}", expectedSize, content.size());
             return true;
         }
-
         return false;
     }
 
     private static String getShards(List<Object> content, int shardsIndex, String maintenanceEvent) {
         Object shardsObject = content.get(shardsIndex);
-
         if (!(shardsObject instanceof ByteBuffer)) {
-            logger.warn("Invalid shards format, expected ByteBuffer, got {} for {} maintenance event",
-                    shardsObject != null ? shardsObject.getClass() : "null", maintenanceEvent);
+            logger.warn("Invalid shards format, expected ByteBuffer, got {} for {} maintenance event", shardsObject != null ? shardsObject.getClass() : "null", maintenanceEvent);
             return null;
         }
-
         return StringCodec.UTF8.decodeKey((ByteBuffer) shardsObject);
     }
 
@@ -244,64 +179,24 @@ public class MaintenanceAwareConnectionWatchdog extends ConnectionWatchdog imple
         }
 
         static MovingEvent from(PushMessage message) {
-            if (!REBIND_MESSAGE_TYPE.equals(message.getType())) {
-                return null;
-            }
-
-            List<Object> content = message.getContent();
-
-            if (content.size() != 4) {
-                logger.warn("Invalid re-bind message format, expected 4 elements, got {}", content.size());
-                return null;
-            }
-
-            try {
-                Long eventId = (Long) content.get(EVENT_ID_INDEX);
-                Long timeInSec = (Long) content.get(TIME_INDEX);
-                ByteBuffer addressBuffer = (ByteBuffer) content.get(ADDRESS_INDEX);
-
-                InetSocketAddress endpoint = null;
-                if (addressBuffer != null) {
-                    String addressAndPort = StringCodec.UTF8.decodeKey(addressBuffer);
-
-                    // Handle "none" option where endpoint is null
-                    if (addressAndPort != null && !"null".equals(addressAndPort)) {
-                        String[] parts = addressAndPort.split(":");
-                        String address = parts[0];
-                        int port = Integer.parseInt(parts[1]);
-                        endpoint = new InetSocketAddress(address, port);
-                    }
-                }
-
-                return new MovingEvent(eventId, Duration.ofSeconds(timeInSec), endpoint);
-            } catch (Exception e) {
-                logger.error("Invalid re-bind message format", e);
-                return null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Long getEventId() {
-            return eventId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public InetSocketAddress getEndpoint() {
-            return endpoint;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Duration getTime() {
-            return time;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Register a component that is aware of re-bind events. Such a component is going to be notified of re-bind events by
-     * calling their {@code onRebindStarted} and {@code onRebindCompleted} methods.
-     *
-     * @param component the component to register
-     */
     public void setMaintenanceEventListener(MaintenanceAwareComponent component) {
-        this.componentListeners.add(component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void notifyRebindCompleted() {
@@ -313,7 +208,7 @@ public class MaintenanceAwareConnectionWatchdog extends ConnectionWatchdog imple
      * <p>
      * A specific endpoint is going to move to another node within <time> seconds
      * </p>
-     * 
+     *
      * @param endpoint address of the target endpoint
      * @param time estimated time for the re-bind to complete
      */
@@ -362,12 +257,8 @@ public class MaintenanceAwareConnectionWatchdog extends ConnectionWatchdog imple
             }
 
             public String toString() {
-                StringBuilder sb = new StringBuilder();
-
-                return sb.append("State [cutoff=").append(cutoff).append(", rebindAddress=").append(rebindAddress).append("]")
-                        .toString();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         private final AtomicReference<State> state = new AtomicReference<>();
@@ -382,47 +273,12 @@ public class MaintenanceAwareConnectionWatchdog extends ConnectionWatchdog imple
             this.clock = clock;
         }
 
-        /**
-         * Set a new rebind address for the specified duration.
-         *
-         * @param duration the duration for which the rebind address should be used
-         * @param rebindAddress the address to which the connection should be re-bound
-         */
         public void rebind(Duration duration, SocketAddress rebindAddress) {
-            Instant newCutoff = clock.instant().plus(duration);
-            state.set(new State(newCutoff, rebindAddress));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Wrap the original supplier with a rebind-aware supplier.
-         *
-         * <p>
-         * The returned supplier will return the rebind address if a rebind is in progress and the current time is before the
-         * cutoff time set by the last call to {@link #rebind(Duration, SocketAddress)}. Otherwise, it will return the original
-         * address.
-         * </p>
-         *
-         * @param original the original supplier
-         * @return a new supplier that is aware of re-bind events
-         */
         public Mono<SocketAddress> wrappedSupplier(Mono<SocketAddress> original) {
-            return Mono.defer(() -> {
-                State current = state.get();
-                logger.debug("RebindAwareAddressSupplier rebind state: {}", state.get());
-                if (current != null && current.rebindAddress != null && clock.instant().isBefore(current.cutoff)) {
-                    logger.debug("RebindAwareAddressSupplier using rebind address: {}", state.get());
-                    return Mono.just(current.rebindAddress)
-                            .doOnSubscribe(s -> logger.debug("RebindAwareAddressSupplier subscribed to rebind address"))
-                            .doOnNext(address -> logger.debug("RebindAwareAddressSupplier rebind address: {}", address));
-                } else {
-                    logger.debug("RebindAwareAddressSupplier falling back to original.");
-                    state.compareAndSet(current, null);
-                    return original.doOnSubscribe(s -> logger.debug("RebindAwareAddressSupplier original to rebind address"))
-                            .doOnNext(address -> logger.debug("RebindAwareAddressSupplier original address: {}", address));
-                }
-            });
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

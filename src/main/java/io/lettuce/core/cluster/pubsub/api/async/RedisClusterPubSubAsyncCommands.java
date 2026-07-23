@@ -1,7 +1,6 @@
 package io.lettuce.core.cluster.pubsub.api.async;
 
 import java.util.function.Predicate;
-
 import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
 import io.lettuce.core.cluster.pubsub.StatefulRedisClusterPubSubConnection;
 import io.lettuce.core.pubsub.api.async.RedisPubSubAsyncCommands;
@@ -33,13 +32,8 @@ public interface RedisClusterPubSubAsyncCommands<K, V> extends RedisPubSubAsyncC
         return nodes(redisClusterNode -> redisClusterNode.is(RedisClusterNode.NodeFlag.UPSTREAM));
     }
 
-    /**
-     * Select all upstream nodes.
-     *
-     * @return API with asynchronous executed commands on a selection of upstream cluster nodes.
-     */
     default PubSubAsyncNodeSelection<K, V> upstream() {
-        return nodes(redisClusterNode -> redisClusterNode.is(RedisClusterNode.NodeFlag.UPSTREAM));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,8 +56,7 @@ public interface RedisClusterPubSubAsyncCommands<K, V> extends RedisPubSubAsyncC
      */
     @Deprecated
     default PubSubAsyncNodeSelection<K, V> slaves(Predicate<RedisClusterNode> predicate) {
-        return nodes(
-                redisClusterNode -> predicate.test(redisClusterNode) && redisClusterNode.is(RedisClusterNode.NodeFlag.REPLICA));
+        return nodes(redisClusterNode -> predicate.test(redisClusterNode) && redisClusterNode.is(RedisClusterNode.NodeFlag.REPLICA));
     }
 
     /**
@@ -77,25 +70,12 @@ public interface RedisClusterPubSubAsyncCommands<K, V> extends RedisPubSubAsyncC
         return nodes(redisClusterNode -> redisClusterNode.is(RedisClusterNode.NodeFlag.REPLICA));
     }
 
-    /**
-     * Select all replicas.
-     *
-     * @param predicate Predicate to filter nodes
-     * @return API with asynchronous executed commands on a selection of replica cluster nodes.
-     * @since 5.2
-     */
     default PubSubAsyncNodeSelection<K, V> replicas(Predicate<RedisClusterNode> predicate) {
-        return nodes(
-                redisClusterNode -> predicate.test(redisClusterNode) && redisClusterNode.is(RedisClusterNode.NodeFlag.REPLICA));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Select all known cluster nodes.
-     *
-     * @return API with asynchronous executed commands on a selection of all cluster nodes.
-     */
     default PubSubAsyncNodeSelection<K, V> all() {
-        return nodes(redisClusterNode -> true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,5 +85,4 @@ public interface RedisClusterPubSubAsyncCommands<K, V> extends RedisPubSubAsyncC
      * @return API with asynchronous executed commands on a selection of cluster nodes matching {@code predicate}
      */
     PubSubAsyncNodeSelection<K, V> nodes(Predicate<RedisClusterNode> predicate);
-
 }

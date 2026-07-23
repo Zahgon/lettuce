@@ -13,23 +13,8 @@ import java.net.SocketAddress;
 
 public class NetUtils {
 
-    /**
-     * Determine if the given {@link SocketAddress} represents a private IP address.
-     *
-     * @return {@code true} if the given {@link SocketAddress} represents a private IP address.
-     */
     public static boolean isPrivateIp(SocketAddress socketAddress) {
-        if (!(socketAddress instanceof InetSocketAddress)) {
-            return false;
-        }
-
-        InetAddress address = ((InetSocketAddress) socketAddress).getAddress();
-        if (address == null || address.isAnyLocalAddress()) {
-            return false;
-        }
-
-        return address.isLoopbackAddress() || address.isLinkLocalAddress() || address.isSiteLocalAddress()
-                || isUniqueLocalAddress(address);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // https://datatracker.ietf.org/doc/html/rfc4193
@@ -38,7 +23,7 @@ public class NetUtils {
             return false;
         }
         byte[] bytes = address.getAddress();
-        return (bytes[0] & (byte) 0xfe) == (byte) 0xfc; // fc00::/7
+        // fc00::/7
+        return (bytes[0] & (byte) 0xfe) == (byte) 0xfc;
     }
-
 }

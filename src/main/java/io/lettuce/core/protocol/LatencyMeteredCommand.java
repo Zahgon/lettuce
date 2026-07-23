@@ -20,34 +20,31 @@ class LatencyMeteredCommand<K, V, T> extends CommandWrapper<K, V, T> implements 
 
     @Override
     public void sent(long timeNs) {
-        sentNs = timeNs;
-        firstResponseNs = -1;
-        completedNs = -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void firstResponse(long timeNs) {
-        firstResponseNs = timeNs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void completed(long timeNs) {
-        completedNs = timeNs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getSent() {
-        return sentNs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getFirstResponse() {
-        return firstResponseNs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getCompleted() {
-        return completedNs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -8,7 +8,6 @@ package io.lettuce.core.array;
 
 import java.util.Collections;
 import java.util.Map;
-
 import io.lettuce.core.annotations.Experimental;
 
 /**
@@ -70,75 +69,39 @@ public class ArrayInfo {
         this.sliceSize = parseLong(map.get(SLICE_SIZE));
     }
 
-    /**
-     * Returns the raw server response map. Useful for accessing fields added in future server versions.
-     *
-     * @return an unmodifiable map of all fields returned by the server.
-     */
     public Map<String, Object> getInfo() {
-        return info;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the number of populated (non-empty) slots in the array, or {@code null} if not available.
-     */
     public Long getCount() {
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the logical length of the array (max index + 1), or {@code null} if not available.
-     */
     public Long getLen() {
-        return len;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the next index that will be used by {@code ARINSERT}, or {@code null} if not available.
-     */
     public Long getNextInsertIndex() {
-        return nextInsertIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the number of internal slices, or {@code null} if not available.
-     */
     public Long getSlices() {
-        return slices;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the size of the internal directory, or {@code null} if not available.
-     */
     public Long getDirectorySize() {
-        return directorySize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the number of super-directory entries, or {@code null} if not available.
-     */
     public Long getSuperDirEntries() {
-        return superDirEntries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the size of each internal slice (default 4096), or {@code null} if not available.
-     */
     public Long getSliceSize() {
-        return sliceSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Long parseLong(Object value) {
-        if (value instanceof Number) {
-            return ((Number) value).longValue();
-        } else if (value instanceof String) {
-            try {
-                return Long.parseLong((String) value);
-            } catch (NumberFormatException e) {
-                return null;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

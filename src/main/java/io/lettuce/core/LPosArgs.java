@@ -30,77 +30,29 @@ public class LPosArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new empty {@link LPosArgs}.
-         *
-         * @return new {@link LPosArgs}.
-         * @see LPosArgs#maxlen(long)
-         */
         public static LPosArgs empty() {
-            return new LPosArgs();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link LPosArgs} and setting {@literal MAXLEN}.
-         *
-         * @return new {@link LPosArgs} with {@literal MAXLEN} set.
-         * @see LPosArgs#maxlen(long)
-         */
         public static LPosArgs maxlen(long count) {
-            return new LPosArgs().maxlen(count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link LPosArgs} and setting {@literal RANK}.
-         *
-         * @return new {@link LPosArgs} with {@literal RANK} set.
-         * @see LPosArgs#rank(long)
-         */
         public static LPosArgs rank(long rank) {
-            return new LPosArgs().rank(rank);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Limit list scanning to {@code maxlen} entries.
-     *
-     * @param maxlen number greater 0.
-     * @return {@code this}
-     */
     public LPosArgs maxlen(long maxlen) {
-
-        LettuceAssert.isTrue(maxlen > 0, "Maxlen must be greater 0");
-
-        this.maxlen = maxlen;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Specify the rank of the first element to return, in case there are multiple matches.
-     *
-     * @param rank number.
-     * @return {@code this}
-     */
     public LPosArgs rank(long rank) {
-
-        this.rank = rank;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (maxlen != null) {
-
-            args.add(CommandKeyword.MAXLEN);
-            args.add(maxlen);
-        }
-
-        if (rank != null) {
-            args.add("RANK");
-            args.add(rank);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

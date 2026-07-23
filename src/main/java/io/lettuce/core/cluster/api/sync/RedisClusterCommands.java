@@ -22,7 +22,6 @@ package io.lettuce.core.cluster.api.sync;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.HotkeysArgs;
 import io.lettuce.core.HotkeysReply;
 import io.lettuce.core.MSetExArgs;
@@ -41,11 +40,7 @@ import io.lettuce.core.json.JsonParser;
  * @author Tihomir Mateev
  * @since 4.0
  */
-public interface RedisClusterCommands<K, V> extends BaseRedisCommands<K, V>, RedisAclCommands<K, V>,
-        RedisFunctionCommands<K, V>, RedisGeoCommands<K, V>, RedisHashCommands<K, V>, RedisHLLCommands<K, V>,
-        RedisKeyCommands<K, V>, RedisListCommands<K, V>, RedisScriptingCommands<K, V>, RedisServerCommands<K, V>,
-        RedisSetCommands<K, V>, RedisSortedSetCommands<K, V>, RedisStreamCommands<K, V>, RedisStringCommands<K, V>,
-        RedisJsonCommands<K, V>, RedisVectorSetCommands<K, V>, RediSearchCommands<K, V>, RedisArrayCommands<K, V> {
+public interface RedisClusterCommands<K, V> extends BaseRedisCommands<K, V>, RedisAclCommands<K, V>, RedisFunctionCommands<K, V>, RedisGeoCommands<K, V>, RedisHashCommands<K, V>, RedisHLLCommands<K, V>, RedisKeyCommands<K, V>, RedisListCommands<K, V>, RedisScriptingCommands<K, V>, RedisServerCommands<K, V>, RedisSetCommands<K, V>, RedisSortedSetCommands<K, V>, RedisStreamCommands<K, V>, RedisStringCommands<K, V>, RedisJsonCommands<K, V>, RedisVectorSetCommands<K, V>, RediSearchCommands<K, V>, RedisArrayCommands<K, V> {
 
     /**
      * Set the default timeout for operations. A zero timeout value indicates to not time out.
@@ -400,52 +395,23 @@ public interface RedisClusterCommands<K, V> extends BaseRedisCommands<K, V>, Red
      */
     Boolean msetex(Map<K, V> map, MSetExArgs args);
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default String hotkeysStart(HotkeysArgs args) {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default String hotkeysStop() {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default String hotkeysReset() {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * HOTKEYS commands are not supported on the cluster client. Use node selection API or target specific nodes via
-     * {@code getConnection(nodeId)}.
-     *
-     * @throws UnsupportedOperationException HOTKEYS is a node-specific command
-     */
     @Override
     default HotkeysReply hotkeysGet() {
-        throw new UnsupportedOperationException(
-                "HOTKEYS commands are not supported on cluster client. Use node selection API or target specific nodes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

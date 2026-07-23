@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
-
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.codec.StringCodec;
 import io.lettuce.core.internal.LettuceFactories;
@@ -54,65 +53,31 @@ public class NestedMultiOutput<K, V> extends CommandOutput<K, V, List<Object>> {
 
     @Override
     public void set(long integer) {
-
-        if (!initialized) {
-            output = new ArrayList<>();
-        }
-
-        output.add(integer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-
-        if (!initialized) {
-            output = new ArrayList<>();
-        }
-
-        output.add(number);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        if (!initialized) {
-            output = new ArrayList<>();
-        }
-
-        output.add(bytes == null ? null : codec.decodeValue(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSingle(ByteBuffer bytes) {
-
-        if (!initialized) {
-            output = new ArrayList<>();
-        }
-
-        output.add(bytes == null ? null : StringCodec.UTF8.decodeValue(bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete(int depth) {
-        if (depth > 0 && depth < this.depth) {
-            output = stack.pop();
-            this.depth--;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        if (!initialized) {
-            output = OutputFactory.newList(Math.max(1, count));
-            initialized = true;
-        }
-
-        List<Object> a = OutputFactory.newList(count);
-        output.add(a);
-        stack.push(output);
-        output = a;
-        this.depth++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

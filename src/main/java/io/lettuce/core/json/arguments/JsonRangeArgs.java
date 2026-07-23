@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.json.arguments;
 
 import io.lettuce.core.CompositeArgument;
@@ -48,69 +47,29 @@ public class JsonRangeArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link JsonRangeArgs} and sets the start index.
-         *
-         * @return new {@link JsonRangeArgs} with the start index set.
-         */
         public static JsonRangeArgs start(long start) {
-            return new JsonRangeArgs().start(start);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link JsonRangeArgs} and sets the end index.
-         *
-         * @return new {@link JsonRangeArgs} with the end index set.
-         */
         public static JsonRangeArgs stop(long stop) {
-            return new JsonRangeArgs().stop(stop);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link JsonRangeArgs} and sets default values.
-         * <p>
-         * The default start index is 0 and the default end index is 0.
-         *
-         * @return new {@link JsonRangeArgs} with the end index set.
-         */
         public static JsonRangeArgs defaults() {
-            return new JsonRangeArgs();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Set the start index.
-     *
-     * @return {@code this}.
-     */
     public JsonRangeArgs start(long start) {
-
-        this.start = start;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the end index.
-     *
-     * @return {@code this}.
-     */
     public JsonRangeArgs stop(long stop) {
-
-        this.stop = stop;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (start != DEFAULT_START_INDEX || stop != DEFAULT_END_INDEX) {
-            args.add(start);
-        }
-
-        if (stop != DEFAULT_END_INDEX) {
-            args.add(stop);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

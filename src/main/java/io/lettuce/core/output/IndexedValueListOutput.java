@@ -9,7 +9,6 @@ package io.lettuce.core.output;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
-
 import io.lettuce.core.array.IndexedValue;
 import io.lettuce.core.codec.RedisCodec;
 import io.lettuce.core.internal.LettuceAssert;
@@ -25,8 +24,7 @@ import io.lettuce.core.internal.LettuceAssert;
  * @author Aleksandar Todorov
  * @since 7.6
  */
-public class IndexedValueListOutput<K, V> extends CommandOutput<K, V, List<IndexedValue<V>>>
-        implements StreamingOutput<IndexedValue<V>> {
+public class IndexedValueListOutput<K, V> extends CommandOutput<K, V, List<IndexedValue<V>>> implements StreamingOutput<IndexedValue<V>> {
 
     private boolean initialized;
 
@@ -43,40 +41,26 @@ public class IndexedValueListOutput<K, V> extends CommandOutput<K, V, List<Index
 
     @Override
     public void set(long integer) {
-        currentIndex = integer;
-        hasIndex = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(ByteBuffer bytes) {
-        if (!initialized) {
-            multi(1);
-        }
-
-        if (hasIndex) {
-            V value = (bytes != null) ? codec.decodeValue(bytes) : null;
-            subscriber.onNext(output, new IndexedValue<>(currentIndex, value));
-            hasIndex = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-        if (!initialized) {
-            output = OutputFactory.newList(Math.max(1, count / 2));
-            initialized = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSubscriber(Subscriber<IndexedValue<V>> subscriber) {
-        LettuceAssert.notNull(subscriber, "Subscriber must not be null");
-        this.subscriber = subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Subscriber<IndexedValue<V>> getSubscriber() {
-        return subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

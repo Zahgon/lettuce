@@ -7,7 +7,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-
 import io.lettuce.core.internal.HostAndPort;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -29,9 +28,7 @@ public class RoleParser {
         roleMap.put("master", RedisInstance.Role.UPSTREAM);
         roleMap.put("slave", RedisInstance.Role.REPLICA);
         roleMap.put("sentinel", RedisInstance.Role.SENTINEL);
-
         ROLE_MAPPING = Collections.unmodifiableMap(roleMap);
-
         Map<String, RedisReplicaInstance.State> replicas = new HashMap<>();
         replicas.put("connect", RedisReplicaInstance.State.CONNECT);
         replicas.put("connected", RedisReplicaInstance.State.CONNECTED);
@@ -40,7 +37,6 @@ public class RoleParser {
         replicas.put("handshake", RedisReplicaInstance.State.HANDSHAKE);
         replicas.put("none", RedisReplicaInstance.State.NONE);
         replicas.put("unknown", RedisReplicaInstance.State.NONE);
-
         REPLICA_STATE_MAPPING = Collections.unmodifiableMap(replicas);
     }
 
@@ -48,113 +44,68 @@ public class RoleParser {
      * Utility constructor.
      */
     private RoleParser() {
-
     }
 
-    /**
-     * Parse the output of the Redis ROLE command and convert to a RedisInstance.
-     *
-     * @param roleOutput output of the Redis ROLE command.
-     * @return RedisInstance
-     */
     public static RedisInstance parse(List<?> roleOutput) {
-        LettuceAssert.isTrue(roleOutput != null && !roleOutput.isEmpty(), "Empty role output");
-        LettuceAssert.isTrue(roleOutput.get(0) instanceof String && ROLE_MAPPING.containsKey(roleOutput.get(0)),
-                () -> "First role element must be a string (any of " + ROLE_MAPPING.keySet() + ")");
-
-        RedisInstance.Role role = ROLE_MAPPING.get(roleOutput.get(0));
-
-        switch (role) {
-            case MASTER:
-            case UPSTREAM:
-                return parseUpstream(roleOutput);
-
-            case SLAVE:
-            case REPLICA:
-                return parseReplica(roleOutput);
-
-            case SENTINEL:
-                return parseSentinel(roleOutput);
-        }
-
-        return null;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static RedisInstance parseUpstream(List<?> roleOutput) {
-
         long replicationOffset = getUpstreamReplicationOffset(roleOutput);
         List<ReplicationPartner> replicas = getUpstreamReplicaReplicationPartners(roleOutput);
-
-        RedisMasterInstance redisUpstreamInstanceRole = new RedisMasterInstance(replicationOffset,
-                Collections.unmodifiableList(replicas));
+        RedisMasterInstance redisUpstreamInstanceRole = new RedisMasterInstance(replicationOffset, Collections.unmodifiableList(replicas));
         return redisUpstreamInstanceRole;
     }
 
     private static RedisInstance parseReplica(List<?> roleOutput) {
-
         Iterator<?> iterator = roleOutput.iterator();
-        iterator.next(); // skip first element
-
+        // skip first element
+        iterator.next();
         String ip = getStringFromIterator(iterator, "");
         long port = getLongFromIterator(iterator, 0);
-
         String stateString = getStringFromIterator(iterator, null);
         long replicationOffset = getLongFromIterator(iterator, 0);
-
         ReplicationPartner master = new ReplicationPartner(HostAndPort.of(ip, Math.toIntExact(port)), replicationOffset);
-
         RedisReplicaInstance.State state = REPLICA_STATE_MAPPING.get(stateString);
         if (state == null) {
             throw new IllegalStateException("Cannot resolve Replica State for \"" + stateString + "\"");
         }
-
         return new RedisReplicaInstance(master, state);
     }
 
     private static RedisInstance parseSentinel(List<?> roleOutput) {
-
         Iterator<?> iterator = roleOutput.iterator();
-        iterator.next(); // skip first element
-
+        // skip first element
+        iterator.next();
         List<String> monitoredMasters = getMonitoredUpstreams(iterator);
-
         return new RedisSentinelInstance(Collections.unmodifiableList(monitoredMasters));
     }
 
     private static List<String> getMonitoredUpstreams(Iterator<?> iterator) {
         List<String> monitoredUpstreams = new ArrayList<>();
-
         if (!iterator.hasNext()) {
             return monitoredUpstreams;
         }
-
         Object upstreams = iterator.next();
-
         if (!(upstreams instanceof Collection)) {
             return monitoredUpstreams;
         }
-
         for (Object upstream : (Collection) upstreams) {
             if (upstream instanceof String) {
                 monitoredUpstreams.add((String) upstream);
             }
         }
-
         return monitoredUpstreams;
     }
 
     private static List<ReplicationPartner> getUpstreamReplicaReplicationPartners(List<?> roleOutput) {
-
         List<ReplicationPartner> replicas = new ArrayList<>();
         if (roleOutput.size() > 2 && roleOutput.get(2) instanceof Collection) {
             Collection<?> segments = (Collection<?>) roleOutput.get(2);
-
             for (Object output : segments) {
                 if (!(output instanceof Collection<?>)) {
                     continue;
                 }
-
                 ReplicationPartner replicationPartner = getReplicationPartner((Collection<?>) output);
                 replicas.add(replicationPartner);
             }
@@ -163,13 +114,10 @@ public class RoleParser {
     }
 
     private static ReplicationPartner getReplicationPartner(Collection<?> segments) {
-
         Iterator<?> iterator = segments.iterator();
-
         String ip = getStringFromIterator(iterator, "");
         long port = getLongFromIterator(iterator, 0);
         long replicationOffset = getLongFromIterator(iterator, 0);
-
         return new ReplicationPartner(HostAndPort.of(ip, Math.toIntExact(port)), replicationOffset);
     }
 
@@ -179,7 +127,6 @@ public class RoleParser {
             if (object instanceof String) {
                 return Long.parseLong((String) object);
             }
-
             if (object instanceof Number) {
                 return ((Number) object).longValue();
             }
@@ -199,12 +146,10 @@ public class RoleParser {
 
     private static long getUpstreamReplicationOffset(List<?> roleOutput) {
         long replicationOffset = 0;
-
         if (roleOutput.size() > 1 && roleOutput.get(1) instanceof Number) {
             Number number = (Number) roleOutput.get(1);
             replicationOffset = number.longValue();
         }
         return replicationOffset;
     }
-
 }

@@ -23,7 +23,6 @@ import java.net.SocketAddress;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.ProtocolKeyword;
 import io.lettuce.core.protocol.RedisCommand;
@@ -64,43 +63,25 @@ public class MicrometerCommandLatencyRecorder implements CommandLatencyRecorder 
      * @param options
      */
     public MicrometerCommandLatencyRecorder(MeterRegistry meterRegistry, MicrometerOptions options) {
-
         LettuceAssert.notNull(meterRegistry, "MeterRegistry must not be null");
         LettuceAssert.notNull(options, "MicrometerOptions must not be null");
-
         this.meterRegistry = meterRegistry;
         this.options = options;
     }
 
     @Override
-    public void recordCommandLatency(SocketAddress local, SocketAddress remote, RedisCommand<?, ?, ?> redisCommand,
-            long firstResponseLatency, long completionLatency) {
-
-        if (isEnabled() && isCommandEnabled(redisCommand)) {
-            recordCommandLatency(local, remote, redisCommand.getType(), firstResponseLatency, completionLatency);
-        }
+    public void recordCommandLatency(SocketAddress local, SocketAddress remote, RedisCommand<?, ?, ?> redisCommand, long firstResponseLatency, long completionLatency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void recordCommandLatency(SocketAddress local, SocketAddress remote, ProtocolKeyword commandType,
-            long firstResponseLatency, long completionLatency) {
-
-        if (!isEnabled()) {
-            return;
-        }
-
-        CommandLatencyId commandLatencyId = createId(local, remote, commandType);
-
-        Timer firstResponseTimer = firstResponseTimers.computeIfAbsent(commandLatencyId, this::firstResponseTimer);
-        firstResponseTimer.record(firstResponseLatency, TimeUnit.NANOSECONDS);
-
-        Timer completionTimer = completionTimers.computeIfAbsent(commandLatencyId, this::completionTimer);
-        completionTimer.record(completionLatency, TimeUnit.NANOSECONDS);
+    public void recordCommandLatency(SocketAddress local, SocketAddress remote, ProtocolKeyword commandType, long firstResponseLatency, long completionLatency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEnabled() {
-        return options.isEnabled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isCommandEnabled(RedisCommand<?, ?, ?> redisCommand) {
@@ -112,35 +93,10 @@ public class MicrometerCommandLatencyRecorder implements CommandLatencyRecorder 
     }
 
     protected Timer completionTimer(CommandLatencyId commandLatencyId) {
-
-        Timer.Builder timer = Timer.builder(METRIC_COMPLETION)
-                .description("Latency between command send and command completion (complete response received")
-                .tag(LABEL_COMMAND, commandLatencyId.commandType().toString())
-                .tag(LABEL_LOCAL, commandLatencyId.localAddress().toString())
-                .tag(LABEL_REMOTE, commandLatencyId.remoteAddress().toString()).tags(options.tags());
-
-        if (options.isHistogram()) {
-            timer.publishPercentileHistogram().publishPercentiles(options.targetPercentiles())
-                    .minimumExpectedValue(options.minLatency()).maximumExpectedValue(options.maxLatency());
-        }
-
-        return timer.register(meterRegistry);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Timer firstResponseTimer(CommandLatencyId commandLatencyId) {
-
-        Timer.Builder timer = Timer.builder(METRIC_FIRST_RESPONSE)
-                .description("Latency between command send and first response (first response received)")
-                .tag(LABEL_COMMAND, commandLatencyId.commandType().toString())
-                .tag(LABEL_LOCAL, commandLatencyId.localAddress().toString())
-                .tag(LABEL_REMOTE, commandLatencyId.remoteAddress().toString()).tags(options.tags());
-
-        if (options.isHistogram()) {
-            timer.publishPercentileHistogram().publishPercentiles(options.targetPercentiles())
-                    .minimumExpectedValue(options.minLatency()).maximumExpectedValue(options.maxLatency());
-        }
-
-        return timer.register(meterRegistry);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

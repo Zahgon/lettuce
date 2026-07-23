@@ -4,13 +4,10 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.search.arguments;
 
 import io.lettuce.core.protocol.CommandArgs;
-
 import java.util.Optional;
-
 import static io.lettuce.core.protocol.CommandKeyword.*;
 
 /**
@@ -45,9 +42,8 @@ public class TextFieldArgs<K> extends FieldArgs<K> {
         }
 
         public String getMatcher() {
-            return matcher;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private Optional<Long> weight = Optional.empty();
@@ -58,72 +54,39 @@ public class TextFieldArgs<K> extends FieldArgs<K> {
 
     private boolean withSuffixTrie;
 
-    /**
-     * Create a new {@link TextFieldArgs} using the builder pattern.
-     * 
-     * @param <K> Key type
-     * @return a new {@link Builder}
-     */
     public static <K> Builder<K> builder() {
-        return new Builder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getFieldType() {
-        return "TEXT";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the weight of the field.
-     *
-     * @return the weight
-     */
     public Optional<Long> getWeight() {
-        return weight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if stemming is disabled.
-     *
-     * @return true if stemming is disabled
-     */
     public boolean isNoStem() {
-        return noStem;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the phonetic matcher.
-     *
-     * @return the phonetic matcher
-     */
     public Optional<PhoneticMatcher> getPhonetic() {
-        return phonetic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if suffix trie is enabled.
-     *
-     * @return true if suffix trie is enabled
-     */
     public boolean isWithSuffixTrie() {
-        return withSuffixTrie;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void buildTypeSpecificArgs(CommandArgs<K, ?> args) {
-        weight.ifPresent(w -> args.add(WEIGHT).add(w));
-        if (noStem) {
-            args.add(NOSTEM);
-        }
-        phonetic.ifPresent(p -> args.add(PHONETIC).add(p.getMatcher()));
-        if (withSuffixTrie) {
-            args.add(WITHSUFFIXTRIE);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builder for {@link TextFieldArgs}.
-     * 
+     *
      * @param <K> Key type
      */
     public static class Builder<K> extends FieldArgs.Builder<K, TextFieldArgs<K>, Builder<K>> {
@@ -132,65 +95,20 @@ public class TextFieldArgs<K> extends FieldArgs<K> {
             super(new TextFieldArgs<>());
         }
 
-        /**
-         * The weight of the field. Works with TEXT attributes, declares the importance of this attribute when calculating
-         * result accuracy. This is a multiplication factor. The default weight is 1.
-         *
-         * @param weight the weight of the field
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> weight(long weight) {
-            instance.weight = Optional.of(weight);
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * By default, the index applies stemming to TEXT fields. If you don't want to apply stemming to the field, you can use
-         * the NOSTEM argument. This may be ideal for things like proper names.
-         *
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> noStem() {
-            instance.noStem = true;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Phonetic matching is a feature that allows you to search for similar-sounding words. For example, a search for
-         * "Smith" will also return results for "Smyth". Phonetic matching is language-specific, and you can specify the
-         * language using the PHONETIC argument.
-         * <p/>
-         * The following languages are supported:
-         * <ul>
-         * <li>ENGLISH</li>
-         * <li>FRENCH</li>
-         * <li>PORTUGUESE</li>
-         * <li>SPANISH</li>
-         * </ul>
-         *
-         * @see <a href=
-         *      "https://redis.io/docs/latest/develop/interact/search-and-query/advanced-concepts/phonetic_matching/">Phonetic
-         *      Matching</a>
-         * @param matcher the phonetic matcher
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> phonetic(PhoneticMatcher matcher) {
-            instance.phonetic = Optional.of(matcher);
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * For TEXT attributes, keeps a suffix trie with all terms which match the suffix. It is used to optimize contains
-         * (*foo*) and suffix (*foo) queries. Otherwise, a brute-force search on the trie is performed. If the suffix trie
-         * exists for some fields, these queries will be disabled for other fields.
-         *
-         * @return the instance of the {@link Builder} for the purpose of method chaining
-         */
         public Builder<K> withSuffixTrie() {
-            instance.withSuffixTrie = true;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

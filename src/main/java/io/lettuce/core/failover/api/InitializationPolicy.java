@@ -21,6 +21,7 @@ import io.lettuce.core.annotations.Experimental;
 public interface InitializationPolicy {
 
     enum Decision {
+
         CONTINUE, SUCCESS, FAIL
     }
 
@@ -33,7 +34,6 @@ public interface InitializationPolicy {
         int getFailedConnections();
 
         int getPendingConnections();
-
     }
 
     /**
@@ -75,19 +75,8 @@ public interface InitializationPolicy {
 
             @Override
             public Decision evaluate(InitializationContext ctx) {
-                // Any failure means overall failure
-                if (ctx.getFailedConnections() > 0) {
-                    return Decision.FAIL;
-                }
-
-                // All connections completed successfully
-                if (ctx.getPendingConnections() == 0) {
-                    return Decision.SUCCESS;
-                }
-
-                return Decision.CONTINUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /*
@@ -99,28 +88,8 @@ public interface InitializationPolicy {
 
             @Override
             public Decision evaluate(InitializationContext ctx) {
-                int total = ctx.getPendingConnections() + ctx.getAvailableConnections() + ctx.getFailedConnections();
-                int required = (total / 2) + 1;
-
-                // Early success - majority reached
-                if (ctx.getAvailableConnections() >= required) {
-                    return Decision.SUCCESS;
-                }
-
-                // Early failure - impossible to reach majority
-                int maxPossibleAvailable = ctx.getAvailableConnections() + ctx.getPendingConnections();
-                if (maxPossibleAvailable < required) {
-                    return Decision.FAIL;
-                }
-
-                // Final evaluation - no more pending
-                if (ctx.getPendingConnections() == 0) {
-                    return ctx.getAvailableConnections() >= required ? Decision.SUCCESS : Decision.FAIL;
-                }
-
-                return Decision.CONTINUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /*
@@ -131,21 +100,8 @@ public interface InitializationPolicy {
 
             @Override
             public Decision evaluate(InitializationContext ctx) {
-                // Any success means overall success
-                if (ctx.getAvailableConnections() > 0) {
-                    return Decision.SUCCESS;
-                }
-
-                // All connections completed with failures
-                if (ctx.getPendingConnections() == 0) {
-                    return Decision.FAIL;
-                }
-
-                return Decision.CONTINUE;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
-
 }

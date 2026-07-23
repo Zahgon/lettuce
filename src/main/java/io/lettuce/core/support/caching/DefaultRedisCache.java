@@ -1,7 +1,6 @@
 package io.lettuce.core.support.caching;
 
 import java.util.List;
-
 import io.lettuce.core.api.StatefulRedisConnection;
 import io.lettuce.core.codec.RedisCodec;
 
@@ -24,30 +23,21 @@ class DefaultRedisCache<K, V> implements RedisCache<K, V> {
 
     @Override
     public V get(K key) {
-        return connection.sync().get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void put(K key, V value) {
-        connection.sync().set(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addInvalidationListener(java.util.function.Consumer<? super K> listener) {
-
-        connection.addListener(message -> {
-            if (message.getType().equals("invalidate")) {
-
-                List<Object> content = message.getContent(codec::decodeKey);
-                List<K> keys = (List<K>) content.get(1);
-                keys.forEach(listener);
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        connection.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

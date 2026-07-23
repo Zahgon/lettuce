@@ -3,7 +3,6 @@ package io.lettuce.core.pubsub;
 import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 import java.util.Deque;
-
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.api.push.PushMessage;
 import io.lettuce.core.codec.RedisCodec;
@@ -56,11 +55,8 @@ public class PubSubCommandHandler<K, V> extends CommandHandler {
      * @param codec Codec.
      * @param endpoint the Pub/Sub endpoint for Pub/Sub callback.
      */
-    public PubSubCommandHandler(ClientOptions clientOptions, ClientResources clientResources, RedisCodec<K, V> codec,
-            PubSubEndpoint<K, V> endpoint) {
-
+    public PubSubCommandHandler(ClientOptions clientOptions, ClientResources clientResources, RedisCodec<K, V> codec, PubSubEndpoint<K, V> endpoint) {
         super(clientOptions, clientResources, endpoint);
-
         this.endpoint = endpoint;
         this.codec = codec;
         this.decodeBufferPolicy = clientOptions.getDecodeBufferPolicy();
@@ -69,87 +65,28 @@ public class PubSubCommandHandler<K, V> extends CommandHandler {
 
     @Override
     public void channelInactive(ChannelHandlerContext ctx) throws Exception {
-
-        replay = null;
-        queue.clear();
-
-        super.channelInactive(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     protected void decode(ChannelHandlerContext ctx, ByteBuf buffer) throws InterruptedException {
-
-        if (output.type() != null && !output.isCompleted()) {
-
-            if (!super.decode(buffer, output)) {
-                decodeBufferPolicy.afterPartialDecode(buffer);
-                return;
-            }
-
-            RedisCommand<?, ?, ?> peek = getStack().peek();
-            canComplete(peek);
-            doNotifyMessage(output);
-            output = new PubSubOutput<>(codec);
-        }
-
-        if (!getStack().isEmpty() || isPushDecode(buffer)) {
-            super.decode(ctx, buffer);
-        }
-
-        ReplayOutput<K, V> replay;
-        while ((replay = queue.poll()) != null) {
-
-            replay.replay(output);
-            doNotifyMessage(output);
-            output = new PubSubOutput<>(codec);
-        }
-
-        while (super.getStack().isEmpty() && buffer.isReadable()) {
-
-            if (!super.decode(buffer, output)) {
-                decodeBufferPolicy.afterPartialDecode(buffer);
-                return;
-            }
-
-            doNotifyMessage(output);
-            output = new PubSubOutput<>(codec);
-        }
-
-        decodeBufferPolicy.afterDecoding(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean canDecode(ByteBuf buffer) {
-        return super.canDecode(buffer) && output.type() == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean canComplete(RedisCommand<?, ?, ?> command) {
-
-        if (isResp2PubSubMessage(replay)) {
-
-            queue.add(replay);
-            replay = null;
-            return false;
-        }
-
-        return super.canComplete(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void complete(RedisCommand<?, ?, ?> command) {
-
-        if (replay != null && command.getOutput() != null) {
-            try {
-                replay.replay(command.getOutput());
-            } catch (Exception e) {
-                command.completeExceptionally(e);
-            }
-            replay = null;
-        }
-
-        super.complete(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,122 +97,77 @@ public class PubSubCommandHandler<K, V> extends CommandHandler {
      * @return
      */
     private static boolean isResp2PubSubMessage(ResponseHeaderReplayOutput<?, ?> replay) {
-
         if (replay == null) {
             return false;
         }
-
         String firstElement = replay.firstElement;
         if (replay.multiCount != null && firstElement != null) {
-
             if (replay.multiCount == 3 && firstElement.equalsIgnoreCase(PubSubOutput.Type.message.name())) {
                 return true;
             }
-
             if (replay.multiCount == 4 && firstElement.equalsIgnoreCase(PubSubOutput.Type.pmessage.name())) {
                 return true;
             }
         }
-
         return false;
     }
 
     @Override
     protected CommandOutput<?, ?, ?> getCommandOutput(RedisCommand<?, ?, ?> command) {
-
-        if (getStack().isEmpty() || command.getOutput() == null) {
-            return super.getCommandOutput(command);
-        }
-
-        if (replay == null) {
-            replay = new ResponseHeaderReplayOutput<>();
-        }
-
-        return replay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void notifyPushListeners(PushMessage notification) {
-
-        if (PubSubOutput.Type.isPubSubType(notification.getType())) {
-
-            PubSubOutput.Type type = PubSubOutput.Type.valueOf(notification.getType());
-            RedisCommand<?, ?, ?> command = getStack().peek();
-
-            if (command != null && shouldCompleteCommand(type, command)) {
-                completeCommand(notification, command);
-            }
-
-            doNotifyMessage(toPubSubMessage(notification));
-        }
-
-        super.notifyPushListeners(notification);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean shouldCompleteCommand(PubSubOutput.Type type, RedisCommand<?, ?, ?> command) {
-
         String commandType = command.getType().toString();
-        switch (type) {
+        switch(type) {
             case subscribe:
                 return commandType.equalsIgnoreCase("SUBSCRIBE");
-
             case ssubscribe:
                 return commandType.equalsIgnoreCase("SSUBSCRIBE");
-
             case psubscribe:
                 return commandType.equalsIgnoreCase("PSUBSCRIBE");
-
             case unsubscribe:
                 return commandType.equalsIgnoreCase("UNSUBSCRIBE");
-
             case sunsubscribe:
                 return commandType.equalsIgnoreCase("SUNSUBSCRIBE");
-
             case punsubscribe:
                 return commandType.equalsIgnoreCase("PUNSUBSCRIBE");
         }
-
         return false;
     }
 
     private void completeCommand(PushMessage notification, RedisCommand<?, ?, ?> command) {
         CommandOutput<?, ?, ?> output = command.getOutput();
         for (Object value : notification.getContent()) {
-
             if (value instanceof Long) {
                 output.set((Long) value);
             } else {
                 output.set((ByteBuffer) value);
             }
         }
-
         getStack().poll().complete();
     }
 
     private PubSubMessage<K, V> toPubSubMessage(PushMessage notification) {
-
         PubSubOutput<K, V> output = new PubSubOutput<>(codec);
-
         for (Object argument : notification.getContent()) {
-
             if (argument instanceof Long) {
                 output.set((Long) argument);
             } else {
                 output.set((ByteBuffer) argument);
             }
         }
-
         return output;
     }
 
     @Override
     @SuppressWarnings("unchecked")
     protected void afterDecode(ChannelHandlerContext ctx, RedisCommand<?, ?, ?> command) {
-
-        super.afterDecode(ctx, command);
-
-        if (command.getOutput() instanceof PubSubOutput) {
-            doNotifyMessage((PubSubOutput) command.getOutput());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void doNotifyMessage(PubSubMessage<K, V> message) {
@@ -300,27 +192,12 @@ public class PubSubCommandHandler<K, V> extends CommandHandler {
 
         @Override
         public void set(ByteBuffer bytes) {
-
-            if (firstElement == null && bytes != null && bytes.remaining() > 0) {
-
-                bytes.mark();
-                firstElement = StringCodec.ASCII.decodeKey(bytes);
-                bytes.reset();
-            }
-
-            super.set(bytes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void multi(int count) {
-
-            if (multiCount == null) {
-                multiCount = count;
-            }
-
-            super.multi(count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

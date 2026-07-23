@@ -10,7 +10,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-
 import io.lettuce.core.annotations.Experimental;
 
 /**
@@ -76,12 +75,7 @@ public class HotkeysReply {
      * @param byCpuTimeUs top K keys by CPU time in microseconds (key -> microseconds).
      * @param byNetBytes top K keys by network bytes (key -> bytes).
      */
-    public HotkeysReply(boolean trackingActive, int sampleRatio, List<Range<Integer>> selectedSlots,
-            Long sampledCommandSelectedSlotsUs, Long allCommandsSelectedSlotsUs, Long allCommandsAllSlotsUs,
-            Long netBytesSampledCommandsSelectedSlots, Long netBytesAllCommandsSelectedSlots, Long netBytesAllCommandsAllSlots,
-            Long collectionStartTimeUnixMs, Long collectionDurationMs, Long totalCpuTimeUserMs, Long totalCpuTimeSysMs,
-            Long totalNetBytes, Map<String, Long> byCpuTimeUs, Map<String, Long> byNetBytes) {
-
+    public HotkeysReply(boolean trackingActive, int sampleRatio, List<Range<Integer>> selectedSlots, Long sampledCommandSelectedSlotsUs, Long allCommandsSelectedSlotsUs, Long allCommandsAllSlotsUs, Long netBytesSampledCommandsSelectedSlots, Long netBytesAllCommandsSelectedSlots, Long netBytesAllCommandsAllSlots, Long collectionStartTimeUnixMs, Long collectionDurationMs, Long totalCpuTimeUserMs, Long totalCpuTimeSysMs, Long totalNetBytes, Map<String, Long> byCpuTimeUs, Map<String, Long> byNetBytes) {
         this.trackingActive = trackingActive;
         this.sampleRatio = sampleRatio;
         this.selectedSlots = selectedSlots != null ? Collections.unmodifiableList(selectedSlots) : Collections.emptyList();
@@ -101,127 +95,81 @@ public class HotkeysReply {
     }
 
     public boolean isTrackingActive() {
-        return trackingActive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getSampleRatio() {
-        return sampleRatio;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the selected slot ranges for which hotkeys data was collected.
-     * <p>
-     * Redis groups consecutive slots into ranges. For example, if slots 0, 1, 2, and 100 were selected, Redis returns them as
-     * two entries: {@code [[0, 2], [100]]}. This method represents each entry as a {@link Range}:
-     * <ul>
-     * <li>Consecutive slots are represented as {@code Range.create(start, end)}, e.g., {@code Range.create(0, 2)}</li>
-     * <li>Single slots are represented as {@code Range.create(slot, slot)}, e.g., {@code Range.create(100, 100)}</li>
-     * </ul>
-     * To check if a range represents a single slot, compare
-     * {@code range.getLower().getValue().equals(range.getUpper().getValue())}.
-     *
-     * @return an unmodifiable list of slot ranges, or an empty list if all slots were selected (no filtering).
-     */
     public List<Range<Integer>> getSelectedSlots() {
-        return selectedSlots;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getSampledCommandSelectedSlotsUs() {
-        return sampledCommandSelectedSlotsUs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getAllCommandsSelectedSlotsUs() {
-        return allCommandsSelectedSlotsUs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getAllCommandsAllSlotsUs() {
-        return allCommandsAllSlotsUs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getNetBytesSampledCommandsSelectedSlots() {
-        return netBytesSampledCommandsSelectedSlots;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getNetBytesAllCommandsSelectedSlots() {
-        return netBytesAllCommandsSelectedSlots;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getNetBytesAllCommandsAllSlots() {
-        return netBytesAllCommandsAllSlots;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getCollectionStartTimeUnixMs() {
-        return collectionStartTimeUnixMs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getCollectionDurationMs() {
-        return collectionDurationMs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getTotalCpuTimeUserMs() {
-        return totalCpuTimeUserMs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getTotalCpuTimeSysMs() {
-        return totalCpuTimeSysMs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getTotalNetBytes() {
-        return totalNetBytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Long> getByCpuTimeUs() {
-        return byCpuTimeUs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Long> getByNetBytes() {
-        return byNetBytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof HotkeysReply)) {
-            return false;
-        }
-        HotkeysReply that = (HotkeysReply) o;
-        return trackingActive == that.trackingActive && sampleRatio == that.sampleRatio
-                && Objects.equals(selectedSlots, that.selectedSlots)
-                && Objects.equals(sampledCommandSelectedSlotsUs, that.sampledCommandSelectedSlotsUs)
-                && Objects.equals(allCommandsSelectedSlotsUs, that.allCommandsSelectedSlotsUs)
-                && Objects.equals(allCommandsAllSlotsUs, that.allCommandsAllSlotsUs)
-                && Objects.equals(netBytesSampledCommandsSelectedSlots, that.netBytesSampledCommandsSelectedSlots)
-                && Objects.equals(netBytesAllCommandsSelectedSlots, that.netBytesAllCommandsSelectedSlots)
-                && Objects.equals(netBytesAllCommandsAllSlots, that.netBytesAllCommandsAllSlots)
-                && Objects.equals(collectionStartTimeUnixMs, that.collectionStartTimeUnixMs)
-                && Objects.equals(collectionDurationMs, that.collectionDurationMs)
-                && Objects.equals(totalCpuTimeUserMs, that.totalCpuTimeUserMs)
-                && Objects.equals(totalCpuTimeSysMs, that.totalCpuTimeSysMs)
-                && Objects.equals(totalNetBytes, that.totalNetBytes) && Objects.equals(byCpuTimeUs, that.byCpuTimeUs)
-                && Objects.equals(byNetBytes, that.byNetBytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(trackingActive, sampleRatio, selectedSlots, sampledCommandSelectedSlotsUs,
-                allCommandsSelectedSlotsUs, allCommandsAllSlotsUs, netBytesSampledCommandsSelectedSlots,
-                netBytesAllCommandsSelectedSlots, netBytesAllCommandsAllSlots, collectionStartTimeUnixMs, collectionDurationMs,
-                totalCpuTimeUserMs, totalCpuTimeSysMs, totalNetBytes, byCpuTimeUs, byNetBytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "HotkeysReply{" + "trackingActive=" + trackingActive + ", sampleRatio=" + sampleRatio + ", selectedSlots="
-                + selectedSlots + ", sampledCommandSelectedSlotsUs=" + sampledCommandSelectedSlotsUs
-                + ", allCommandsSelectedSlotsUs=" + allCommandsSelectedSlotsUs + ", allCommandsAllSlotsUs="
-                + allCommandsAllSlotsUs + ", netBytesSampledCommandsSelectedSlots=" + netBytesSampledCommandsSelectedSlots
-                + ", netBytesAllCommandsSelectedSlots=" + netBytesAllCommandsSelectedSlots + ", netBytesAllCommandsAllSlots="
-                + netBytesAllCommandsAllSlots + ", collectionStartTimeUnixMs=" + collectionStartTimeUnixMs
-                + ", collectionDurationMs=" + collectionDurationMs + ", totalCpuTimeUserMs=" + totalCpuTimeUserMs
-                + ", totalCpuTimeSysMs=" + totalCpuTimeSysMs + ", totalNetBytes=" + totalNetBytes + ", byCpuTimeUs="
-                + byCpuTimeUs + ", byNetBytes=" + byNetBytes + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

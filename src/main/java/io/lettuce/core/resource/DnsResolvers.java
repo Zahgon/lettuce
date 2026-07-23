@@ -21,9 +21,8 @@ public enum DnsResolvers implements DnsResolver {
 
         @Override
         public InetAddress[] resolve(String host) throws UnknownHostException {
-            return new InetAddress[0];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
-    };
+    }
 
 }

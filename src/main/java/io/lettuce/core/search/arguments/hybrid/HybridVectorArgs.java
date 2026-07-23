@@ -9,7 +9,6 @@ package io.lettuce.core.search.arguments.hybrid;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
@@ -50,27 +49,27 @@ public class HybridVectorArgs<K, V> {
     }
 
     public static <K, V> Builder<K, V> builder() {
-        return new Builder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public K getFieldName() {
-        return fieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public V getVectorData() {
-        return vectorData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<VectorSearchMethod> getMethod() {
-        return Optional.ofNullable(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getFilters() {
-        return filters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<K> getScoreAlias() {
-        return Optional.ofNullable(scoreAlias);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder<K, V> {
@@ -85,111 +84,33 @@ public class HybridVectorArgs<K, V> {
 
         private K scoreAlias;
 
-        /**
-         * Set the vector field name.
-         *
-         * @param fieldName the field name (typically prefixed with '@')
-         * @return this builder
-         */
         public Builder<K, V> field(K fieldName) {
-            LettuceAssert.notNull(fieldName, "Field name must not be null");
-            this.fieldName = fieldName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the query vector parameter reference.
-         * <p>
-         * This should be a parameter name (e.g., "$vec") that references a vector passed via
-         * {@link HybridArgs.Builder#param(Object, byte[])}. The actual binary vector data must be provided in PARAMS.
-         * </p>
-         *
-         * @param vectorData the parameter reference (e.g., "$vec")
-         * @return this builder
-         */
         public Builder<K, V> vector(V vectorData) {
-            LettuceAssert.notNull(vectorData, "Vector data must not be null");
-            this.vectorData = vectorData;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the vector search method (KNN or RANGE).
-         *
-         * @param method the search method
-         * @return this builder
-         * @see Knn
-         * @see Range
-         */
         public Builder<K, V> method(VectorSearchMethod method) {
-            LettuceAssert.notNull(method, "Vector search method must not be null");
-            this.method = method;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Add a FILTER expression for pre-filtering documents before vector scoring.
-         *
-         * @param expression the filter expression (e.g., "@brand:{apple|samsung}")
-         * @return this builder
-         */
         public Builder<K, V> filter(String expression) {
-            LettuceAssert.notNull(expression, "Filter expression must not be null");
-            this.filters.add(expression);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set an alias for the vector distance field (normalized vector score).
-         *
-         * @param alias the field name to use for the normalized vector distance
-         * @return this builder
-         */
         public Builder<K, V> scoreAlias(K alias) {
-            LettuceAssert.notNull(alias, "Score alias must not be null");
-            this.scoreAlias = alias;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Build the {@link HybridVectorArgs} instance.
-         *
-         * @return the configured arguments
-         */
         public HybridVectorArgs<K, V> build() {
-            LettuceAssert.notNull(fieldName, "Field name must not be null");
-            LettuceAssert.notNull(vectorData, "Vector data must not be null");
-            return new HybridVectorArgs<>(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Build the VSIM clause arguments.
-     *
-     * @param args the {@link CommandArgs} to append to
-     */
     public void build(CommandArgs<K, V> args) {
-        args.add(CommandType.VSIM);
-        args.addKey(fieldName);
-        args.addValue(vectorData);
-
-        // Vector search method (KNN or RANGE) - optional
-        if (method != null) {
-            method.build(args);
-        }
-
-        // FILTER inside VSIM
-        for (String filter : filters) {
-            args.add(CommandKeyword.FILTER);
-            args.add(filter);
-        }
-
-        // YIELD_SCORE_AS for VSIM (normalized vector distance)
-        if (scoreAlias != null) {
-            args.add(CommandKeyword.YIELD_SCORE_AS);
-            args.addKey(scoreAlias);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,7 +130,6 @@ public class HybridVectorArgs<K, V> {
          * @param <V> value type
          */
         <K, V> void build(CommandArgs<K, V> args);
-
     }
 
     /**
@@ -234,46 +154,18 @@ public class HybridVectorArgs<K, V> {
             this.k = k;
         }
 
-        /**
-         * Static factory method to create a KNN search method.
-         *
-         * @param k number of nearest neighbors to return
-         * @return new KNN search method
-         */
         public static Knn of(int k) {
-            return new Knn(k);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the EF_RUNTIME parameter for HNSW search.
-         * <p>
-         * The EF_RUNTIME parameter controls the size of the dynamic candidate list during HNSW search. Higher values improve
-         * recall but increase search time.
-         * </p>
-         *
-         * @param efRuntime size of the dynamic candidate list for HNSW algorithm
-         * @return this KNN search method
-         */
         public Knn efRuntime(int efRuntime) {
-            LettuceAssert.isTrue(efRuntime > 0, "EF_RUNTIME must be positive");
-            this.efRuntime = efRuntime;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <K, V> void build(CommandArgs<K, V> args) {
-            args.add(CommandKeyword.KNN);
-            // Count of total items: K + value, optionally EF_RUNTIME + value
-            int itemCount = efRuntime != null ? 4 : 2;
-            args.add(itemCount);
-            args.add(CommandKeyword.K);
-            args.add(k);
-            if (efRuntime != null) {
-                args.add(CommandKeyword.EF_RUNTIME);
-                args.add(efRuntime);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -298,45 +190,17 @@ public class HybridVectorArgs<K, V> {
             this.radius = radius;
         }
 
-        /**
-         * Static factory method to create a Range search method.
-         *
-         * @param radius maximum distance from query vector
-         * @return new Range search method
-         */
         public static Range of(double radius) {
-            return new Range(radius);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the epsilon parameter for distance calculation tolerance.
-         * <p>
-         * The epsilon parameter provides a tolerance for the distance calculation.
-         * </p>
-         *
-         * @param epsilon tolerance for distance calculation
-         * @return this Range search method
-         */
         public Range epsilon(double epsilon) {
-            LettuceAssert.isTrue(epsilon > 0, "Epsilon must be positive");
-            this.epsilon = epsilon;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public <K, V> void build(CommandArgs<K, V> args) {
-            args.add(CommandKeyword.RANGE);
-            // Count of key-value pairs: 1 for RADIUS, +1 if EPSILON is present
-            int pairCount = epsilon != null ? 4 : 2;
-            args.add(pairCount);
-            args.add(CommandKeyword.RADIUS);
-            args.add(radius);
-            if (epsilon != null) {
-                args.add(CommandKeyword.EPSILON);
-                args.add(epsilon);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

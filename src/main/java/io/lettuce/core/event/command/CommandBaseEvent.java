@@ -1,7 +1,6 @@
 package io.lettuce.core.event.command;
 
 import java.util.Map;
-
 import io.lettuce.core.protocol.RedisCommand;
 
 /**
@@ -21,28 +20,16 @@ public abstract class CommandBaseEvent {
         this.context = context;
     }
 
-    /**
-     * @return the actual command.
-     */
     public RedisCommand<Object, Object, Object> getCommand() {
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return shared context.
-     */
     public Map<String, Object> getContext() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuffer sb = new StringBuffer();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [command=").append(command);
-        sb.append(", context=").append(context);
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

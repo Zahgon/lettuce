@@ -20,10 +20,8 @@
 package io.lettuce.core;
 
 import static io.lettuce.core.protocol.CommandKeyword.*;
-
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
-
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
 
@@ -55,107 +53,37 @@ public class ScanArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link ScanArgs} with {@literal LIMIT} set.
-         *
-         * @param count number of elements to scan
-         * @return new {@link ScanArgs} with {@literal LIMIT} set.
-         * @see ScanArgs#limit(long)
-         */
         public static ScanArgs limit(long count) {
-            return new ScanArgs().limit(count);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ScanArgs} with {@literal MATCH} set.
-         *
-         * @param matches the filter.
-         * @return new {@link ScanArgs} with {@literal MATCH} set.
-         * @see ScanArgs#match(String)
-         */
         public static ScanArgs matches(String matches) {
-            return new ScanArgs().match(matches);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link ScanArgs} with {@literal MATCH} set.
-         *
-         * @param matches the filter.
-         * @return new {@link ScanArgs} with {@literal MATCH} set.
-         * @since 6.0.4
-         * @see ScanArgs#match(byte[])
-         */
         public static ScanArgs matches(byte[] matches) {
-            return new ScanArgs().match(matches);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
-    /**
-     * Set the match filter. Uses {@link StandardCharsets#UTF_8 UTF-8} to encode {@code match}.
-     *
-     * @param match the filter, must not be {@code null}.
-     * @return {@literal this} {@link ScanArgs}.
-     */
     public ScanArgs match(String match) {
-        return match(match, StandardCharsets.UTF_8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the match filter along the given {@link Charset}.
-     *
-     * @param match the filter, must not be {@code null}.
-     * @param charset the charset for match, must not be {@code null}.
-     * @return {@literal this} {@link ScanArgs}.
-     * @since 6.0
-     */
     public ScanArgs match(String match, Charset charset) {
-
-        LettuceAssert.notNull(match, "Match must not be null");
-        LettuceAssert.notNull(charset, "Charset must not be null");
-
-        return match(match.getBytes(charset));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the match filter.
-     *
-     * @param match the filter, must not be {@code null}.
-     * @return {@literal this} {@link ScanArgs}.
-     * @since 6.0.4
-     */
     public ScanArgs match(byte[] match) {
-
-        LettuceAssert.notNull(match, "Match must not be null");
-
-        this.match = new byte[match.length];
-        System.arraycopy(match, 0, this.match, 0, match.length);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Limit the scan by count
-     *
-     * @param count number of elements to scan
-     * @return {@literal this} {@link ScanArgs}.
-     */
     public ScanArgs limit(long count) {
-
-        this.count = count;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-
-        if (match != null) {
-            args.add(MATCH).add(match);
-        }
-
-        if (count != null) {
-            args.add(COUNT).add(count);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

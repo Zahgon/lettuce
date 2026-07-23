@@ -9,7 +9,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-
 import io.lettuce.core.api.AsyncCloseable;
 import io.lettuce.core.api.StatefulConnection;
 import io.lettuce.core.internal.LettuceAssert;
@@ -36,8 +35,7 @@ public abstract class RedisChannelHandler<K, V> implements Closeable, Connection
     private static final InternalLogger logger = InternalLoggerFactory.getInstance(RedisChannelHandler.class);
 
     @SuppressWarnings("rawtypes")
-    private static final AtomicIntegerFieldUpdater<RedisChannelHandler> CLOSED = AtomicIntegerFieldUpdater
-            .newUpdater(RedisChannelHandler.class, "closed");
+    private static final AtomicIntegerFieldUpdater<RedisChannelHandler> CLOSED = AtomicIntegerFieldUpdater.newUpdater(RedisChannelHandler.class, "closed");
 
     private static final int ST_OPEN = 0;
 
@@ -72,272 +70,100 @@ public abstract class RedisChannelHandler<K, V> implements Closeable, Connection
      * @param timeout timeout value
      */
     public RedisChannelHandler(RedisChannelWriter writer, Duration timeout) {
-
         this.channelWriter = writer;
         this.clientResources = writer.getClientResources();
         this.tracingEnabled = clientResources.tracing().isEnabled();
-
         writer.setConnectionFacade(this);
         setTimeout(timeout);
     }
 
-    /**
-     * Add a listener for the {@link RedisConnectionStateListener}. The listener is notified every time a connect/disconnect/IO
-     * exception happens. The listener is called on the event loop thread so code within the listener methods must not block.
-     *
-     * @param listener must not be {@code null}.
-     * @since 6.2
-     */
     public void addListener(RedisConnectionStateListener listener) {
-
-        LettuceAssert.notNull(listener, "RedisConnectionStateListener must not be null");
-        this.connectionEvents.addListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Removes a listener.
-     *
-     * @param listener must not be {@code null}.
-     * @since 6.2
-     */
     public void removeListener(RedisConnectionStateListener listener) {
-
-        LettuceAssert.notNull(listener, "RedisConnectionStateListener must not be null");
-        this.connectionEvents.removeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the command timeout for this connection.
-     *
-     * @param timeout Command timeout.
-     * @since 5.0
-     */
     public void setTimeout(Duration timeout) {
-
-        LettuceAssert.notNull(timeout, "Timeout duration must not be null");
-        LettuceAssert.isTrue(!timeout.isNegative(), "Timeout duration must be greater or equal to zero");
-
-        this.timeout = timeout;
-
-        RedisChannelWriter writer = channelWriter;
-        if (writer instanceof CommandListenerWriter) {
-            writer = ((CommandListenerWriter) channelWriter).getDelegate();
-        }
-
-        if (writer instanceof CommandExpiryWriter) {
-            ((CommandExpiryWriter) writer).setTimeout(timeout);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Close the connection (synchronous).
-     */
     @Override
     public void close() {
-
-        if (debugEnabled) {
-            logger.debug("close()");
-        }
-
-        closeAsync().join();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Close the connection (asynchronous).
-     *
-     * @since 5.1
-     */
     public CompletableFuture<Void> closeAsync() {
-
-        if (debugEnabled) {
-            logger.debug("closeAsync()");
-        }
-
-        if (CLOSED.get(this) == ST_CLOSED) {
-            logger.warn("Connection is already closed");
-            return closeFuture;
-        }
-
-        if (CLOSED.compareAndSet(this, ST_OPEN, ST_CLOSED)) {
-
-            active = false;
-            CompletableFuture<Void> future = channelWriter.closeAsync();
-
-            future.whenComplete((v, t) -> {
-
-                closeEvents.fireEventClosed(this);
-                closeEvents = new CloseEvents();
-
-                if (t != null) {
-                    closeFuture.completeExceptionally(t);
-                } else {
-                    closeFuture.complete(v);
-                }
-            });
-        } else {
-            logger.warn("Connection is already closed (concurrently)");
-        }
-
-        return closeFuture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected <T> RedisCommand<K, V, T> dispatch(RedisCommand<K, V, T> cmd) {
-
-        if (debugEnabled) {
-            logger.debug("dispatching command {}", cmd);
-        }
-
-        if (tracingEnabled) {
-
-            RedisCommand<K, V, T> commandToSend = cmd;
-            TraceContextProvider provider = CommandWrapper.unwrap(cmd, TraceContextProvider.class);
-
-            if (provider == null) {
-                commandToSend = new TracedCommand<>(cmd,
-                        clientResources.tracing().initialTraceContextProvider().getTraceContext());
-            }
-
-            return channelWriter.write(commandToSend);
-        }
-
-        return channelWriter.write(cmd);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Collection<RedisCommand<K, V, ?>> dispatch(Collection<? extends RedisCommand<K, V, ?>> commands) {
-
-        if (debugEnabled) {
-            logger.debug("dispatching commands {}", commands);
-        }
-
-        if (tracingEnabled) {
-
-            Collection<RedisCommand<K, V, ?>> withTracer = new ArrayList<>(commands.size());
-
-            for (RedisCommand<K, V, ?> command : commands) {
-
-                RedisCommand<K, V, ?> commandToUse = command;
-                TraceContextProvider provider = CommandWrapper.unwrap(command, TraceContextProvider.class);
-                if (provider == null) {
-                    commandToUse = new TracedCommand<>(command,
-                            clientResources.tracing().initialTraceContextProvider().getTraceContext());
-                }
-
-                withTracer.add(commandToUse);
-            }
-
-            return channelWriter.write(withTracer);
-
-        }
-
-        return channelWriter.write(commands);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Register Closeable resources. Internal access only.
-     *
-     * @param registry registry of closeables
-     * @param closeables closeables to register
-     */
     public void registerCloseables(final Collection<Closeable> registry, Closeable... closeables) {
-
-        registry.addAll(Arrays.asList(closeables));
-
-        addListener(resource -> {
-            for (Closeable closeable : closeables) {
-                if (closeable == RedisChannelHandler.this) {
-                    continue;
-                }
-
-                try {
-                    if (closeable instanceof AsyncCloseable) {
-                        ((AsyncCloseable) closeable).closeAsync();
-                    } else {
-                        closeable.close();
-                    }
-                } catch (IOException e) {
-                    if (debugEnabled) {
-                        logger.debug(e.toString(), e);
-                    }
-                }
-            }
-
-            registry.removeAll(Arrays.asList(closeables));
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addListener(CloseEvents.CloseListener listener) {
-        closeEvents.addListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true if the connection is closed (final state in the connection lifecyle).
-     */
     public boolean isClosed() {
-        return CLOSED.get(this) == ST_CLOSED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Notification when the connection becomes active (connected).
-     */
     public void activated() {
-        active = true;
-        CLOSED.set(this, ST_OPEN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Notification when the connection becomes inactive (disconnected).
-     */
     public void deactivated() {
-        active = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return the channel writer
-     */
     public RedisChannelWriter getChannelWriter() {
-        return channelWriter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true if the connection is active and not closed.
-     */
     public boolean isOpen() {
-        return active;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConnectionEvents getConnectionEvents() {
-        return connectionEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClientOptions getOptions() {
-        return clientOptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClientResources getResources() {
-        return clientResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOptions(ClientOptions clientOptions) {
-        LettuceAssert.notNull(clientOptions, "ClientOptions must not be null");
-        this.clientOptions = clientOptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration getTimeout() {
-        return timeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     protected <T> T syncHandler(Object asyncApi, Class<?>... interfaces) {
-        FutureSyncInvocationHandler h = new FutureSyncInvocationHandler((StatefulConnection<?, ?>) this, asyncApi, interfaces);
-        return (T) Proxy.newProxyInstance(AbstractRedisClient.class.getClassLoader(), interfaces, h);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAutoFlushCommands(boolean autoFlush) {
-        getChannelWriter().setAutoFlushCommands(autoFlush);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void flushCommands() {
-        getChannelWriter().flushCommands();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

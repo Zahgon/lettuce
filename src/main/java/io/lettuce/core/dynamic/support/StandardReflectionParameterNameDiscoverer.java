@@ -14,30 +14,11 @@ public class StandardReflectionParameterNameDiscoverer implements ParameterNameD
 
     @Override
     public String[] getParameterNames(Method method) {
-        Parameter[] parameters = method.getParameters();
-        String[] parameterNames = new String[parameters.length];
-        for (int i = 0; i < parameters.length; i++) {
-            Parameter param = parameters[i];
-            if (!param.isNamePresent()) {
-                return null;
-            }
-            parameterNames[i] = param.getName();
-        }
-        return parameterNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] getParameterNames(Constructor<?> ctor) {
-        Parameter[] parameters = ctor.getParameters();
-        String[] parameterNames = new String[parameters.length];
-        for (int i = 0; i < parameters.length; i++) {
-            Parameter param = parameters[i];
-            if (!param.isNamePresent()) {
-                return null;
-            }
-            parameterNames[i] = param.getName();
-        }
-        return parameterNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -37,20 +37,20 @@ enum RedisObservation implements ObservationDocumentation {
 
         @Override
         public String getName() {
-            return "lettuce";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public KeyName[] getLowCardinalityKeyNames() {
-            return LowCardinalityCommandKeyNames.values();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public KeyName[] getHighCardinalityKeyNames() {
-            return HighCardinalityCommandKeyNames.values();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
-    };
+    }
+    ;
 
     /**
      * Enums related to low cardinality key names for Redis commands.
@@ -64,11 +64,10 @@ enum RedisObservation implements ObservationDocumentation {
 
             @Override
             public String asString() {
-                return "db.system";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Network transport.
          */
@@ -76,11 +75,10 @@ enum RedisObservation implements ObservationDocumentation {
 
             @Override
             public String asString() {
-                return "net.transport";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Name of the database host.
          */
@@ -88,11 +86,10 @@ enum RedisObservation implements ObservationDocumentation {
 
             @Override
             public String asString() {
-                return "net.peer.name";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Logical remote port number.
          */
@@ -100,11 +97,10 @@ enum RedisObservation implements ObservationDocumentation {
 
             @Override
             public String asString() {
-                return "net.peer.port";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Redis peer address.
          */
@@ -112,11 +108,10 @@ enum RedisObservation implements ObservationDocumentation {
 
             @Override
             public String asString() {
-                return "net.sock.peer.addr";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Redis peer port.
          */
@@ -124,11 +119,10 @@ enum RedisObservation implements ObservationDocumentation {
 
             @Override
             public String asString() {
-                return "net.sock.peer.port";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Redis user.
          */
@@ -136,11 +130,10 @@ enum RedisObservation implements ObservationDocumentation {
 
             @Override
             public String asString() {
-                return "db.user";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Redis database index.
          */
@@ -148,11 +141,10 @@ enum RedisObservation implements ObservationDocumentation {
 
             @Override
             public String asString() {
-                return "db.redis.database_index";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Redis command value.
          */
@@ -160,9 +152,8 @@ enum RedisObservation implements ObservationDocumentation {
 
             @Override
             public String asString() {
-                return "db.operation";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
     }
@@ -179,11 +170,10 @@ enum RedisObservation implements ObservationDocumentation {
 
             @Override
             public String asString() {
-                return "db.statement";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
-        },
-
+        }
+        ,
         /**
          * Redis error response.
          */
@@ -191,10 +181,9 @@ enum RedisObservation implements ObservationDocumentation {
 
             @Override
             public String asString() {
-                return "lettuce.command.error";
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-    }
 
+    }
 }

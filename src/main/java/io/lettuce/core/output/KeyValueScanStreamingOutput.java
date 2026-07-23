@@ -1,7 +1,6 @@
 package io.lettuce.core.output;
 
 import java.nio.ByteBuffer;
-
 import io.lettuce.core.StreamScanCursor;
 import io.lettuce.core.codec.RedisCodec;
 
@@ -28,19 +27,6 @@ public class KeyValueScanStreamingOutput<K, V> extends ScanOutput<K, V, StreamSc
 
     @Override
     protected void setOutput(ByteBuffer bytes) {
-
-        if (!hasKey) {
-            key = codec.decodeKey(bytes);
-            hasKey = true;
-            return;
-        }
-
-        V value = (bytes == null) ? null : codec.decodeValue(bytes);
-
-        channel.onKeyValue(key, value);
-        output.setCount(output.getCount() + 1);
-        key = null;
-        hasKey = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -54,47 +54,25 @@ public class LMoveArgs implements CompositeArgument {
         private Builder() {
         }
 
-        /**
-         * Creates new {@link LMoveArgs} setting with {@code LEFT} {@code LEFT} directions.
-         *
-         * @return new {@link LMoveArgs} with args set.
-         */
         public static LMoveArgs leftLeft() {
-            return new LMoveArgs(CommandKeyword.LEFT, CommandKeyword.LEFT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link LMoveArgs} setting with {@code LEFT} {@code RIGHT} directions.
-         *
-         * @return new {@link LMoveArgs} with args set.
-         */
         public static LMoveArgs leftRight() {
-            return new LMoveArgs(CommandKeyword.LEFT, CommandKeyword.RIGHT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link LMoveArgs} setting with {@code RIGHT} {@code LEFT} directions.
-         *
-         * @return new {@link LMoveArgs} with args set.
-         */
         public static LMoveArgs rightLeft() {
-            return new LMoveArgs(CommandKeyword.RIGHT, CommandKeyword.LEFT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Creates new {@link LMoveArgs} setting with {@code RIGHT} {@code RIGHT} directions.
-         *
-         * @return new {@link LMoveArgs} with args set.
-         */
         public static LMoveArgs rightRight() {
-            return new LMoveArgs(CommandKeyword.RIGHT, CommandKeyword.RIGHT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @Override
     public <K, V> void build(CommandArgs<K, V> args) {
-        args.add(source).add(destination);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

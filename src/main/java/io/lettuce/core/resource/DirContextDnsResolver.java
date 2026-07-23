@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Properties;
-
 import javax.naming.Context;
 import javax.naming.InitialContext;
 import javax.naming.NamingEnumeration;
@@ -17,7 +16,6 @@ import javax.naming.NamingException;
 import javax.naming.directory.Attribute;
 import javax.naming.directory.Attributes;
 import javax.naming.directory.InitialDirContext;
-
 import io.lettuce.core.internal.LettuceStrings;
 import io.lettuce.core.internal.LettuceAssert;
 
@@ -95,7 +93,6 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
      * @param properties custom properties for creating the context, must not be {@code null}.
      */
     public DirContextDnsResolver(boolean preferIpv4, boolean preferIpv6, Properties properties) {
-
         this.preferIpv4 = preferIpv4;
         this.preferIpv6 = preferIpv6;
         this.properties = properties;
@@ -103,7 +100,6 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
     }
 
     private DirContextDnsResolver(Properties properties, StackPreference stackPreference) {
-
         this.properties = new Properties(properties);
         this.preferIpv4 = stackPreference.preferIpv4;
         this.preferIpv6 = stackPreference.preferIpv6;
@@ -111,20 +107,15 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
     }
 
     private InitialDirContext createContext(Properties properties) {
-
         LettuceAssert.notNull(properties, "Properties must not be null");
-
         Properties hashtable = (Properties) properties.clone();
         hashtable.put(InitialContext.INITIAL_CONTEXT_FACTORY, CTX_FACTORY_NAME);
-
         if (!hashtable.containsKey(INITIAL_TIMEOUT)) {
             hashtable.put(INITIAL_TIMEOUT, DEFAULT_INITIAL_TIMEOUT);
         }
-
         if (!hashtable.containsKey(LOOKUP_RETRIES)) {
             hashtable.put(LOOKUP_RETRIES, DEFAULT_RETRIES);
         }
-
         try {
             return new InitialDirContext(hashtable);
         } catch (NamingException e) {
@@ -134,39 +125,12 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
 
     @Override
     public void close() throws IOException {
-        try {
-            context.close();
-        } catch (NamingException e) {
-            throw new IOException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Perform hostname to address resolution.
-     *
-     * @param host the hostname, must not be empty or {@code null}.
-     * @return array of one or more {@link InetAddress addresses}
-     * @throws UnknownHostException
-     */
     @Override
     public InetAddress[] resolve(String host) throws UnknownHostException {
-
-        if (ipStringToBytes(host) != null) {
-            return new InetAddress[] { InetAddress.getByAddress(ipStringToBytes(host)) };
-        }
-
-        List<InetAddress> inetAddresses = new ArrayList<>();
-        try {
-            resolve(host, inetAddresses);
-        } catch (NamingException e) {
-            throw new UnknownHostException(String.format("Cannot resolve %s to a hostname because of %s", host, e));
-        }
-
-        if (inetAddresses.isEmpty()) {
-            throw new UnknownHostException(String.format("Cannot resolve %s to a hostname", host));
-        }
-
-        return inetAddresses.toArray(new InetAddress[inetAddresses.size()]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,17 +142,13 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
      * @throws UnknownHostException
      */
     private void resolve(String hostname, List<InetAddress> inetAddresses) throws NamingException, UnknownHostException {
-
         if (preferIpv6 || (!preferIpv4 && !preferIpv6)) {
-
             inetAddresses.addAll(resolve(hostname, "AAAA"));
             inetAddresses.addAll(resolve(hostname, "A"));
         } else {
-
             inetAddresses.addAll(resolve(hostname, "A"));
             inetAddresses.addAll(resolve(hostname, "AAAA"));
         }
-
         if (inetAddresses.isEmpty()) {
             inetAddresses.addAll(resolveCname(hostname));
         }
@@ -203,18 +163,13 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
      */
     @SuppressWarnings("rawtypes")
     private List<InetAddress> resolveCname(String hostname) throws NamingException {
-
         List<InetAddress> inetAddresses = new ArrayList<>();
-
         Attributes attrs = context.getAttributes(hostname, new String[] { "CNAME" });
         Attribute attr = attrs.get("CNAME");
-
         if (attr != null && attr.size() > 0) {
             NamingEnumeration e = attr.getAll();
-
             while (e.hasMore()) {
                 String h = (String) e.next();
-
                 if (h.endsWith(".")) {
                     h = h.substring(0, h.lastIndexOf('.'));
                 }
@@ -223,13 +178,11 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
                     for (InetAddress inetAddress : resolved) {
                         inetAddresses.add(InetAddress.getByAddress(hostname, inetAddress.getAddress()));
                     }
-
                 } catch (UnknownHostException e1) {
                     // ignore
                 }
             }
         }
-
         return inetAddresses;
     }
 
@@ -244,44 +197,33 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
      */
     @SuppressWarnings("rawtypes")
     private List<InetAddress> resolve(String hostname, String attrName) throws NamingException, UnknownHostException {
-
         Attributes attrs = context.getAttributes(hostname, new String[] { attrName });
-
         List<InetAddress> inetAddresses = new ArrayList<>();
         Attribute attr = attrs.get(attrName);
-
         if (attr != null && attr.size() > 0) {
             NamingEnumeration e = attr.getAll();
-
             while (e.hasMore()) {
                 InetAddress inetAddress = InetAddress.getByName("" + e.next());
                 inetAddresses.add(InetAddress.getByAddress(hostname, inetAddress.getAddress()));
             }
         }
-
         return inetAddresses;
     }
 
     private static Properties getProperties(Iterable<String> dnsServers) {
-
         Properties properties = new Properties();
         StringBuffer providerUrl = new StringBuffer();
-
         for (String dnsServer : dnsServers) {
-
             LettuceAssert.isTrue(LettuceStrings.isNotEmpty(dnsServer), "DNS Server must not be empty");
             if (providerUrl.length() != 0) {
                 providerUrl.append(' ');
             }
             providerUrl.append(String.format("dns://%s", dnsServer));
         }
-
         if (providerUrl.length() == 0) {
             throw new IllegalArgumentException("DNS Servers must not be empty");
         }
-
         properties.put(Context.PROVIDER_URL, providerUrl.toString());
-
         return properties;
     }
 
@@ -295,41 +237,31 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
         final boolean preferIpv6;
 
         public StackPreference() {
-
             boolean preferIpv4 = false;
             boolean preferIpv6 = false;
-
             if (System.getProperty(PREFER_IPV4_KEY) == null && System.getProperty(PREFER_IPV6_KEY) == null) {
                 preferIpv4 = false;
                 preferIpv6 = false;
             }
-
             if (System.getProperty(PREFER_IPV4_KEY) == null && System.getProperty(PREFER_IPV6_KEY) != null) {
-
                 preferIpv6 = Boolean.getBoolean(PREFER_IPV6_KEY);
                 if (!preferIpv6) {
                     preferIpv4 = true;
                 }
             }
-
             if (System.getProperty(PREFER_IPV4_KEY) != null && System.getProperty(PREFER_IPV6_KEY) == null) {
-
                 preferIpv4 = Boolean.getBoolean(PREFER_IPV4_KEY);
                 if (!preferIpv4) {
                     preferIpv6 = true;
                 }
             }
-
             if (System.getProperty(PREFER_IPV4_KEY) != null && System.getProperty(PREFER_IPV6_KEY) != null) {
-
                 preferIpv4 = Boolean.getBoolean(PREFER_IPV4_KEY);
                 preferIpv6 = Boolean.getBoolean(PREFER_IPV6_KEY);
             }
-
             this.preferIpv4 = preferIpv4;
             this.preferIpv6 = preferIpv6;
         }
-
     }
 
     private static byte[] ipStringToBytes(String ipString) {
@@ -342,14 +274,15 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
                 hasDot = true;
             } else if (c == ':') {
                 if (hasDot) {
-                    return null; // Colons must not appear after dots.
+                    // Colons must not appear after dots.
+                    return null;
                 }
                 hasColon = true;
             } else if (Character.digit(c, 16) == -1) {
-                return null; // Everything else must be a decimal or hex digit.
+                // Everything else must be a decimal or hex digit.
+                return null;
             }
         }
-
         // Now decide which address family to parse.
         if (hasColon) {
             if (hasDot) {
@@ -375,7 +308,6 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
         } catch (NumberFormatException ex) {
             return null;
         }
-
         return i == IPV4_PART_COUNT ? bytes : null;
     }
 
@@ -385,30 +317,33 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
         if (parts.length < 3 || parts.length > IPV6_PART_COUNT + 1) {
             return null;
         }
-
         // Disregarding the endpoints, find "::" with nothing in between.
         // This indicates that a run of zeroes has been skipped.
         int skipIndex = -1;
         for (int i = 1; i < parts.length - 1; i++) {
             if (parts[i].length() == 0) {
                 if (skipIndex >= 0) {
-                    return null; // Can't have more than one ::
+                    // Can't have more than one ::
+                    return null;
                 }
                 skipIndex = i;
             }
         }
-
-        int partsHi; // Number of parts to copy from above/before the "::"
-        int partsLo; // Number of parts to copy from below/after the "::"
+        // Number of parts to copy from above/before the "::"
+        int partsHi;
+        // Number of parts to copy from below/after the "::"
+        int partsLo;
         if (skipIndex >= 0) {
             // If we found a "::", then check if it also covers the endpoints.
             partsHi = skipIndex;
             partsLo = parts.length - skipIndex - 1;
             if (parts[0].length() == 0 && --partsHi != 0) {
-                return null; // ^: requires ^::
+                // ^: requires ^::
+                return null;
             }
             if (parts[parts.length - 1].length() == 0 && --partsLo != 0) {
-                return null; // :$ requires ::$
+                // :$ requires ::$
+                return null;
             }
         } else {
             // Otherwise, allocate the entire address to partsHi. The endpoints
@@ -416,14 +351,12 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
             partsHi = parts.length;
             partsLo = 0;
         }
-
         // If we found a ::, then we must have skipped at least one part.
         // Otherwise, we must have exactly the right number of parts.
         int partsSkipped = IPV6_PART_COUNT - (partsHi + partsLo);
         if (!(skipIndex >= 0 ? partsSkipped >= 1 : partsSkipped == 0)) {
             return null;
         }
-
         // Now parse the hextets into a byte array.
         ByteBuffer rawBytes = ByteBuffer.allocate(2 * IPV6_PART_COUNT);
         try {
@@ -474,5 +407,4 @@ public class DirContextDnsResolver implements DnsResolver, Closeable {
         }
         return (short) hextet;
     }
-
 }

@@ -20,7 +20,6 @@
 package io.lettuce.core.cluster.api;
 
 import java.util.concurrent.CompletableFuture;
-
 import io.lettuce.core.ReadFrom;
 import io.lettuce.core.RedisChannelWriter;
 import io.lettuce.core.RedisException;
@@ -67,27 +66,8 @@ public interface StatefulRedisClusterConnection<K, V> extends StatefulConnection
      */
     RedisAdvancedClusterReactiveCommands<K, V> reactive();
 
-    /**
-     * Retrieve a connection to the specified cluster node using the {@code nodeId} suitable for {@link ConnectionIntent#WRITE
-     * write operations}. Host and port are looked up in the node list. This connection is bound to the node id. Once the
-     * cluster topology view is updated, the connection will try to reconnect the to the node with the specified {@code nodeId},
-     * that behavior can also lead to a closed connection once the node with the specified {@code nodeId} is no longer part of
-     * the cluster.
-     * <p>
-     * Do not close the connections. Otherwise, unpredictable behavior will occur. The nodeId must be part of the cluster and is
-     * validated against the current topology view in {@link io.lettuce.core.cluster.models.partitions.Partitions}.
-     * <p>
-     * Calling this method is equivalent to calling {@link #getConnection(String, ConnectionIntent)} with the
-     * {@code connectionIntent} parameter set to {@link ConnectionIntent#WRITE}
-     * <p>
-     * In contrast to the {@link StatefulRedisClusterConnection}, node-connections do not route commands to other cluster nodes.
-     *
-     * @param nodeId the node Id
-     * @return a connection to the requested cluster node
-     * @throws RedisException if the requested node identified by {@code nodeId} is not part of the cluster
-     */
     default StatefulRedisConnection<K, V> getConnection(String nodeId) {
-        return getConnection(nodeId, ConnectionIntent.WRITE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,28 +92,8 @@ public interface StatefulRedisClusterConnection<K, V> extends StatefulConnection
      */
     StatefulRedisConnection<K, V> getConnection(String nodeId, ConnectionIntent connectionIntent);
 
-    /**
-     * Retrieve asynchronously a connection to the specified cluster node using the {@code nodeId} suitable for
-     * {@link ConnectionIntent#WRITE write operations}. Host and port are looked up in the node list. This connection is bound
-     * to the node id. Once the cluster topology view is updated, the connection will try to reconnect the to the node with the
-     * specified {@code nodeId}, that behavior can also lead to a closed connection once the node with the specified
-     * {@code nodeId} is no longer part of the cluster.
-     * <p>
-     * Do not close the connections. Otherwise, unpredictable behavior will occur. The nodeId must be part of the cluster and is
-     * validated against the current topology view in {@link io.lettuce.core.cluster.models.partitions.Partitions}.
-     * <p>
-     * Calling this method is equivalent to calling {@link #getConnectionAsync(String, ConnectionIntent)} with the
-     * {@code connectionIntent} parameter set to {@link ConnectionIntent#WRITE}
-     * <p>
-     * In contrast to the {@link StatefulRedisClusterConnection}, node-connections do not route commands to other cluster nodes.
-     *
-     * @param nodeId the node Id
-     * @return {@link CompletableFuture} to indicate success or failure to connect to the requested cluster node.
-     * @throws RedisException if the requested node identified by {@code nodeId} is not part of the cluster
-     * @since 5.0
-     */
     default CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(String nodeId) {
-        return getConnectionAsync(nodeId, ConnectionIntent.WRITE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,26 +119,8 @@ public interface StatefulRedisClusterConnection<K, V> extends StatefulConnection
      */
     CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(String nodeId, ConnectionIntent connectionIntent);
 
-    /**
-     * Retrieve a connection to the specified cluster node using host and port suitable for {@link ConnectionIntent#WRITE write
-     * operations}. This connection is bound to a host and port. Updates to the cluster topology view can close the connection
-     * once the host, identified by {@code host} and {@code port}, are no longer part of the cluster.
-     * <p>
-     * Do not close the connections. Otherwise, unpredictable behavior will occur. Host and port connections are verified by
-     * default for cluster membership, see {@link ClusterClientOptions#isValidateClusterNodeMembership()}.
-     * <p>
-     * Calling this method is equivalent to calling {@link #getConnection(String, int, ConnectionIntent)} with the
-     * {@code connectionIntent} parameter set to {@link ConnectionIntent#WRITE}
-     * <p>
-     * In contrast to the {@link StatefulRedisClusterConnection}, node-connections do not route commands to other cluster nodes.
-     *
-     * @param host the host
-     * @param port the port
-     * @return a connection to the requested cluster node
-     * @throws RedisException if the requested node identified by {@code host} and {@code port} is not part of the cluster
-     */
     default StatefulRedisConnection<K, V> getConnection(String host, int port) {
-        return getConnection(host, port, ConnectionIntent.WRITE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,28 +142,8 @@ public interface StatefulRedisClusterConnection<K, V> extends StatefulConnection
      */
     StatefulRedisConnection<K, V> getConnection(String host, int port, ConnectionIntent connectionIntent);
 
-    /**
-     * Retrieve asynchronously a connection to the specified cluster node using host and port suitable for
-     * {@link ConnectionIntent#WRITE write operations}. This connection is bound to a host and port. Updates to the cluster
-     * topology view can close the connection once the host, identified by {@code host} and {@code port}, are no longer part of
-     * the cluster.
-     * <p>
-     * Do not close the connections. Otherwise, unpredictable behavior will occur. Host and port connections are verified by
-     * default for cluster membership, see {@link ClusterClientOptions#isValidateClusterNodeMembership()}.
-     * <p>
-     * Calling this method is equivalent to calling {@link #getConnectionAsync(String, int, ConnectionIntent)} with the
-     * {@code connectionIntent} parameter set to {@link ConnectionIntent#WRITE}
-     * <p>
-     * In contrast to the {@link StatefulRedisClusterConnection}, node-connections do not route commands to other cluster nodes.
-     *
-     * @param host the host
-     * @param port the port
-     * @return {@link CompletableFuture} to indicate success or failure to connect to the requested cluster node.
-     * @throws RedisException if the requested node identified by {@code host} and {@code port} is not part of the cluster
-     * @since 5.0
-     */
     default CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(String host, int port) {
-        return getConnectionAsync(host, port, ConnectionIntent.WRITE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,8 +163,7 @@ public interface StatefulRedisClusterConnection<K, V> extends StatefulConnection
      * @throws RedisException if the requested node identified by {@code host} and {@code port} is not part of the cluster
      * @since 6.2
      */
-    CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(String host, int port,
-            ConnectionIntent connectionIntent);
+    CompletableFuture<StatefulRedisConnection<K, V>> getConnectionAsync(String host, int port, ConnectionIntent connectionIntent);
 
     /**
      * Set from which nodes data is read. The setting is used as default for read operations on this connection. See the
@@ -284,5 +205,4 @@ public interface StatefulRedisClusterConnection<K, V> extends StatefulConnection
      * @since 6.0
      */
     void removeListener(RedisClusterPushListener listener);
-
 }

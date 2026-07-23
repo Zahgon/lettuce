@@ -61,15 +61,7 @@ public interface ToByteBufEncoder<K, V> {
      */
     int estimateSize(Object keyOrValue);
 
-    /**
-     * Returns {@code true} if {@link #estimateSize(Object)} returns exact size This is used as an optimization to reduce memory
-     * allocations when encoding data.
-     *
-     * @return {@code true} if {@link #estimateSize(Object)} returns exact size.
-     * @since 6.3.2
-     */
     default boolean isEstimateExact() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

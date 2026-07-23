@@ -42,26 +42,11 @@ public interface RedisCredentials {
      */
     boolean hasPassword();
 
-    /**
-     * Create a static {@link RedisCredentials} object from {@code username} and {@code password}.
-     *
-     * @param username can be {@code null}
-     * @param password can be {@code null}
-     * @return the static {@link RedisCredentials} object from {@code username} and {@code password}
-     */
     static RedisCredentials just(String username, CharSequence password) {
-        return new StaticRedisCredentials(username, password == null ? null : LettuceStrings.toCharArray(password));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a static {@link RedisCredentials} object from {@code username} and {@code password}.
-     *
-     * @param username can be {@code null}
-     * @param password can be {@code null}
-     * @return the static {@link RedisCredentials} object from {@code username} and {@code password}
-     */
     static RedisCredentials just(String username, char[] password) {
-        return new StaticRedisCredentials(username, password);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

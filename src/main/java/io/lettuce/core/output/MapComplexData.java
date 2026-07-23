@@ -4,7 +4,6 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.output;
 
 import java.util.Collections;
@@ -32,22 +31,16 @@ class MapComplexData extends ComplexData {
 
     @Override
     public void storeObject(Object value) {
-        if (key == null) {
-            key = value;
-        } else {
-            data.put(key, value);
-            key = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<Object, Object> getDynamicMap() {
-        return Collections.unmodifiableMap(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isMap() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -8,7 +8,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import io.lettuce.core.RedisConnectionException;
 import io.lettuce.core.internal.Futures;
 import io.lettuce.core.internal.LettuceAssert;
@@ -30,14 +29,11 @@ public class BoundedAsyncPool<T> extends BasePool implements AsyncPool<T> {
 
     private static final CompletableFuture<Void> COMPLETED = CompletableFuture.completedFuture(null);
 
-    private static final IllegalStateException POOL_SHUTDOWN = unknownStackTrace(
-            new IllegalStateException("AsyncPool is closed"), BoundedAsyncPool.class, "acquire()");
+    private static final IllegalStateException POOL_SHUTDOWN = unknownStackTrace(new IllegalStateException("AsyncPool is closed"), BoundedAsyncPool.class, "acquire()");
 
-    private static final NoSuchElementException POOL_EXHAUSTED = unknownStackTrace(new NoSuchElementException("Pool exhausted"),
-            BoundedAsyncPool.class, "acquire()");
+    private static final NoSuchElementException POOL_EXHAUSTED = unknownStackTrace(new NoSuchElementException("Pool exhausted"), BoundedAsyncPool.class, "acquire()");
 
-    private static final IllegalStateException NOT_PART_OF_POOL = unknownStackTrace(
-            new IllegalStateException("Returned object not currently part of this pool"), BoundedAsyncPool.class, "release()");
+    private static final IllegalStateException NOT_PART_OF_POOL = unknownStackTrace(new IllegalStateException("Returned object not currently part of this pool"), BoundedAsyncPool.class, "release()");
 
     public static final CompletableFuture<Object> COMPLETED_FUTURE = CompletableFuture.completedFuture(null);
 
@@ -86,91 +82,26 @@ public class BoundedAsyncPool<T> extends BasePool implements AsyncPool<T> {
      * @since 5.3.2
      */
     BoundedAsyncPool(AsyncObjectFactory<T> factory, BoundedPoolConfig poolConfig, boolean createIdle) {
-
         super(poolConfig);
-
         LettuceAssert.notNull(factory, "AsyncObjectFactory must not be null");
-
         this.maxTotal = poolConfig.getMaxTotal();
         this.maxIdle = poolConfig.getMaxIdle();
         this.minIdle = poolConfig.getMinIdle();
-
         this.factory = factory;
-
         this.cache = new ConcurrentLinkedQueue<>();
         this.all = new ConcurrentLinkedQueue<>();
-
         if (createIdle) {
             createIdle();
         }
     }
 
-    /**
-     * Create and initialize {@link BoundedAsyncPool} asynchronously.
-     *
-     * @param factory must not be {@code null}.
-     * @param poolConfig must not be {@code null}.
-     * @param <T> object type that is managed by the pool.
-     * @return a {@link CompletionStage} that completes with the {@link BoundedAsyncPool} when created and pre-initialized
-     *         successfully. Completes exceptionally if the pool initialization failed.
-     * @since 5.3.3
-     */
     public static <T> CompletionStage<BoundedAsyncPool<T>> create(AsyncObjectFactory<T> factory, BoundedPoolConfig poolConfig) {
-
-        BoundedAsyncPool<T> pool = new BoundedAsyncPool<>(factory, poolConfig, false);
-
-        CompletableFuture<BoundedAsyncPool<T>> future = new CompletableFuture<>();
-
-        pool.createIdle().whenComplete((v, throwable) -> {
-
-            if (throwable == null) {
-                future.complete(pool);
-            } else {
-                pool.closeAsync().whenComplete((v1, throwable1) -> {
-                    future.completeExceptionally(new RedisConnectionException("Could not create pool", throwable));
-                });
-            }
-        });
-
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("rawtypes")
     CompletableFuture<Void> createIdle() {
-
-        int potentialIdle = getMinIdle() - getIdle();
-        if (potentialIdle <= 0 || !isPoolActive()) {
-            return (CompletableFuture) COMPLETED_FUTURE;
-        }
-
-        long totalLimit = getAvailableCapacity();
-        int toCreate = Math.toIntExact(Math.min(Math.max(0, totalLimit), potentialIdle));
-
-        CompletableFuture[] futures = new CompletableFuture[toCreate];
-        for (int i = 0; i < toCreate; i++) {
-
-            if (getAvailableCapacity() <= 0) {
-
-                futures[i] = COMPLETED_FUTURE;
-                continue;
-            }
-
-            CompletableFuture<T> future = new CompletableFuture<>();
-            futures[i] = future;
-            makeObject0(future);
-
-            future.thenAccept(it -> {
-
-                if (isPoolActive()) {
-                    idleCount.incrementAndGet();
-                    cache.add(it);
-                } else {
-                    factory.destroy(it);
-                }
-            });
-        }
-
-        return CompletableFuture.allOf(futures);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private long getAvailableCapacity() {
@@ -179,132 +110,89 @@ public class BoundedAsyncPool<T> extends BasePool implements AsyncPool<T> {
 
     @Override
     public CompletableFuture<T> acquire() {
-
-        T object = cache.poll();
-
-        CompletableFuture<T> res = new CompletableFuture<>();
-        acquire0(object, res);
-
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void acquire0(T object, CompletableFuture<T> res) {
-
         if (object != null) {
-
             idleCount.decrementAndGet();
-
             if (isTestOnAcquire()) {
-
                 factory.validate(object).whenComplete((state, throwable) -> {
-
                     if (!isPoolActive()) {
                         res.completeExceptionally(POOL_SHUTDOWN);
                         return;
                     }
-
                     if (state != null && state) {
-
                         completeAcquire(res, object);
-
                         return;
                     }
-
                     destroy0(object).whenComplete((aVoid, th) -> makeObject0(res));
                 });
-
                 return;
             }
-
             if (isPoolActive()) {
                 completeAcquire(res, object);
             } else {
                 res.completeExceptionally(POOL_SHUTDOWN);
             }
-
             createIdle();
             return;
         }
-
         long objects = (long) (getObjectCount() + getCreationInProgress());
-
         if ((long) getActualMaxTotal() >= (objects + 1)) {
             makeObject0(res);
             return;
         }
-
         res.completeExceptionally(POOL_EXHAUSTED);
     }
 
     private void makeObject0(CompletableFuture<T> res) {
-
         long total = getObjectCount();
         long creations = objectsInCreationCount.incrementAndGet();
-
         if (((long) getActualMaxTotal()) < total + creations) {
-
             res.completeExceptionally(POOL_EXHAUSTED);
             objectsInCreationCount.decrementAndGet();
             return;
         }
-
         factory.create().whenComplete((o, t) -> {
-
             if (t != null) {
                 objectsInCreationCount.decrementAndGet();
                 res.completeExceptionally(new IllegalStateException("Cannot allocate object", t));
                 return;
             }
-
             if (isTestOnCreate()) {
-
                 factory.validate(o).whenComplete((state, throwable) -> {
-
                     try {
-
                         if (isPoolActive() && state != null && state) {
-
                             objectCount.incrementAndGet();
                             all.add(o);
-
                             completeAcquire(res, o);
                             return;
                         }
-
                         if (!isPoolActive()) {
                             rejectPoolClosed(res, o);
                             return;
                         }
-
-                        factory.destroy(o).whenComplete((v, th) -> res.completeExceptionally(
-                                new IllegalStateException("Cannot allocate object: Validation failed", throwable)));
+                        factory.destroy(o).whenComplete((v, th) -> res.completeExceptionally(new IllegalStateException("Cannot allocate object: Validation failed", throwable)));
                     } catch (Exception e) {
-                        factory.destroy(o).whenComplete((v, th) -> res.completeExceptionally(
-                                new IllegalStateException("Cannot allocate object: Validation failed", throwable)));
+                        factory.destroy(o).whenComplete((v, th) -> res.completeExceptionally(new IllegalStateException("Cannot allocate object: Validation failed", throwable)));
                     } finally {
                         objectsInCreationCount.decrementAndGet();
                     }
                 });
-
                 return;
             }
-
             try {
-
                 if (isPoolActive()) {
                     objectCount.incrementAndGet();
                     all.add(o);
-
                     completeAcquire(res, o);
                 } else {
                     rejectPoolClosed(res, o);
                 }
-
             } catch (Exception e) {
-
                 objectCount.decrementAndGet();
                 all.remove(o);
-
                 factory.destroy(o).whenComplete((v, th) -> res.completeExceptionally(e));
             } finally {
                 objectsInCreationCount.decrementAndGet();
@@ -313,7 +201,6 @@ public class BoundedAsyncPool<T> extends BasePool implements AsyncPool<T> {
     }
 
     private void completeAcquire(CompletableFuture<T> res, T o) {
-
         if (res.isCancelled()) {
             return0(o);
         } else {
@@ -322,59 +209,26 @@ public class BoundedAsyncPool<T> extends BasePool implements AsyncPool<T> {
     }
 
     private void rejectPoolClosed(CompletableFuture<T> res, T o) {
-
         factory.destroy(o);
         res.completeExceptionally(POOL_SHUTDOWN);
     }
 
     @Override
     public CompletableFuture<Void> release(T object) {
-
-        if (!all.contains(object)) {
-            return Futures.failed(NOT_PART_OF_POOL);
-        }
-
-        if (idleCount.get() >= getActualMaxIdle()) {
-            return destroy0(object);
-        }
-
-        if (isTestOnRelease()) {
-
-            CompletableFuture<Boolean> valid = factory.validate(object);
-            CompletableFuture<Void> res = new CompletableFuture<>();
-
-            valid.whenComplete((state1, throwable) -> {
-
-                if (state1 != null && state1) {
-                    return0(object).whenComplete((x, y) -> res.complete(null));
-                } else {
-                    destroy0(object).whenComplete((x, y) -> res.complete(null));
-                }
-            });
-
-            return res;
-        }
-
-        return return0(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CompletableFuture<Void> return0(T object) {
-
         int idleCount = this.idleCount.incrementAndGet();
-
         if (idleCount > getActualMaxIdle()) {
-
             this.idleCount.decrementAndGet();
             return destroy0(object);
         }
-
         cache.add(object);
-
         return COMPLETED;
     }
 
     private CompletableFuture<Void> destroy0(T object) {
-
         objectCount.decrementAndGet();
         all.remove(object);
         return factory.destroy(object);
@@ -382,121 +236,54 @@ public class BoundedAsyncPool<T> extends BasePool implements AsyncPool<T> {
 
     @Override
     public void clear() {
-        clearAsync().join();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Void> clearAsync() {
-
-        List<CompletableFuture<Void>> futures = new ArrayList<>(all.size());
-
-        T cached;
-        while ((cached = cache.poll()) != null) {
-            idleCount.decrementAndGet();
-            objectCount.decrementAndGet();
-            all.remove(cached);
-            futures.add(factory.destroy(cached));
-        }
-
-        return Futures.allOf(futures);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        closeAsync().join();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Void> closeAsync() {
-
-        if (!isPoolActive()) {
-            return closeFuture;
-        }
-
-        state = State.TERMINATING;
-
-        CompletableFuture<Void> clear = clearAsync();
-
-        state = State.TERMINATED;
-
-        clear.whenComplete((aVoid, throwable) -> {
-
-            if (throwable != null) {
-                closeFuture.completeExceptionally(throwable);
-            } else {
-                closeFuture.complete(aVoid);
-            }
-        });
-
-        return closeFuture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the maximum number of objects that can be allocated by the pool (checked out to clients, or idle awaiting
-     * checkout) at a given time. When negative, there is no limit to the number of objects that can be managed by the pool at
-     * one time.
-     *
-     * @return the cap on the total number of object instances managed by the pool. Unlimited max objects are capped at
-     *         {@link Integer#MAX_VALUE Integer#MAX_VALUE}.
-     * @see BoundedPoolConfig#getMaxTotal()
-     */
     public int getMaxTotal() {
-        return maxTotal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int getActualMaxTotal() {
         return maxOrActual(maxTotal);
     }
 
-    /**
-     * Returns the cap on the number of "idle" instances in the pool. If {@code maxIdle} is set too low on heavily loaded
-     * systems it is possible you will see objects being destroyed and almost immediately new objects being created. This is a
-     * result of the active threads momentarily returning objects faster than they are requesting them, causing the number of
-     * idle objects to rise above maxIdle. The best value for maxIdle for heavily loaded system will vary but the default is a
-     * good starting point.
-     *
-     * @return the maximum number of "idle" instances that can be held in the pool. Unlimited idle objects are capped at
-     *         {@link Integer#MAX_VALUE Integer#MAX_VALUE}.
-     * @see BoundedPoolConfig#getMaxIdle()
-     */
     public int getMaxIdle() {
-        return maxIdle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int getActualMaxIdle() {
         return maxOrActual(maxIdle);
     }
 
-    /**
-     * Returns the target for the minimum number of idle objects to maintain in the pool. If this is the case, an attempt is
-     * made to ensure that the pool has the required minimum number of instances during idle object eviction runs.
-     * <p>
-     * If the configured value of minIdle is greater than the configured value for {@code maxIdle} then the value of
-     * {@code maxIdle} will be used instead.
-     *
-     * @return The minimum number of objects.
-     * @see BoundedPoolConfig#getMinIdle()
-     */
     public int getMinIdle() {
-
-        int maxIdleSave = getActualMaxIdle();
-        if (this.minIdle > maxIdleSave) {
-            return maxIdleSave;
-        } else {
-            return minIdle;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getIdle() {
-        return idleCount.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getObjectCount() {
-        return objectCount.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCreationInProgress() {
-        return objectsInCreationCount.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isPoolActive() {
@@ -508,7 +295,7 @@ public class BoundedAsyncPool<T> extends BasePool implements AsyncPool<T> {
     }
 
     enum State {
-        ACTIVE, TERMINATING, TERMINATED;
-    }
 
+        ACTIVE, TERMINATING, TERMINATED
+    }
 }

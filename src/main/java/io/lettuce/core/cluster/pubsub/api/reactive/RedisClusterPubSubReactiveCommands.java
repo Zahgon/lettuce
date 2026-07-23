@@ -1,7 +1,6 @@
 package io.lettuce.core.cluster.pubsub.api.reactive;
 
 import java.util.function.Predicate;
-
 import io.lettuce.core.cluster.models.partitions.RedisClusterNode;
 import io.lettuce.core.cluster.pubsub.StatefulRedisClusterPubSubConnection;
 import io.lettuce.core.pubsub.api.reactive.RedisPubSubReactiveCommands;
@@ -35,13 +34,8 @@ public interface RedisClusterPubSubReactiveCommands<K, V> extends RedisPubSubRea
         return nodes(redisClusterNode -> redisClusterNode.is(RedisClusterNode.NodeFlag.UPSTREAM));
     }
 
-    /**
-     * Select all upstream nodes.
-     *
-     * @return API with reactive executed commands on a selection of upstream cluster nodes.
-     */
     default PubSubReactiveNodeSelection<K, V> upstream() {
-        return nodes(redisClusterNode -> redisClusterNode.is(RedisClusterNode.NodeFlag.UPSTREAM));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,39 +58,19 @@ public interface RedisClusterPubSubReactiveCommands<K, V> extends RedisPubSubRea
      */
     @Deprecated
     default PubSubReactiveNodeSelection<K, V> slaves(Predicate<RedisClusterNode> predicate) {
-        return nodes(
-                redisClusterNode -> predicate.test(redisClusterNode) && redisClusterNode.is(RedisClusterNode.NodeFlag.SLAVE));
+        return nodes(redisClusterNode -> predicate.test(redisClusterNode) && redisClusterNode.is(RedisClusterNode.NodeFlag.SLAVE));
     }
 
-    /**
-     * Select all replicas.
-     *
-     * @return API with reactive executed commands on a selection of replica cluster nodes.
-     * @since 5.2
-     */
     default PubSubReactiveNodeSelection<K, V> replicas() {
-        return nodes(redisClusterNode -> redisClusterNode.is(RedisClusterNode.NodeFlag.REPLICA));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Select all replicas.
-     *
-     * @param predicate Predicate to filter nodes
-     * @return API with reactive executed commands on a selection of replica cluster nodes.
-     * @since 5.2
-     */
     default PubSubReactiveNodeSelection<K, V> replicas(Predicate<RedisClusterNode> predicate) {
-        return nodes(
-                redisClusterNode -> predicate.test(redisClusterNode) && redisClusterNode.is(RedisClusterNode.NodeFlag.REPLICA));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Select all known cluster nodes.
-     *
-     * @return API with reactive executed commands on a selection of all cluster nodes.
-     */
     default PubSubReactiveNodeSelection<K, V> all() {
-        return nodes(redisClusterNode -> true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,5 +80,4 @@ public interface RedisClusterPubSubReactiveCommands<K, V> extends RedisPubSubRea
      * @return API with reactive executed commands on a selection of cluster nodes matching {@code predicate}
      */
     PubSubReactiveNodeSelection<K, V> nodes(Predicate<RedisClusterNode> predicate);
-
 }

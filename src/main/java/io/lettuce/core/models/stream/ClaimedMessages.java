@@ -20,7 +20,6 @@
 package io.lettuce.core.models.stream;
 
 import java.util.List;
-
 import io.lettuce.core.StreamMessage;
 
 /**
@@ -42,17 +41,15 @@ public class ClaimedMessages<K, V> {
      * @param messages
      */
     public ClaimedMessages(String id, List<StreamMessage<K, V>> messages) {
-
         this.id = id;
         this.messages = messages;
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<StreamMessage<K, V>> getMessages() {
-        return messages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

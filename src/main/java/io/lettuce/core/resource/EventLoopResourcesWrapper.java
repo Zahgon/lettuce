@@ -2,7 +2,6 @@ package io.lettuce.core.resource;
 
 import java.net.SocketAddress;
 import java.util.concurrent.ThreadFactory;
-
 import io.netty.channel.Channel;
 import io.netty.channel.EventLoopGroup;
 import io.netty.channel.socket.DatagramChannel;
@@ -26,44 +25,36 @@ class EventLoopResourcesWrapper implements EventLoopResources {
 
     @Override
     public boolean matches(Class<? extends EventExecutorGroup> type) {
-        verifier.run();
-        return delegate.matches(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends EventLoopGroup> eventLoopGroupClass() {
-        verifier.run();
-        return delegate.eventLoopGroupClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EventLoopGroup newEventLoopGroup(int nThreads, ThreadFactory threadFactory) {
-        verifier.run();
-        return delegate.newEventLoopGroup(nThreads, threadFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Channel> socketChannelClass() {
-        verifier.run();
-        return delegate.socketChannelClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends Channel> domainSocketChannelClass() {
-        verifier.run();
-        return delegate.domainSocketChannelClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends DatagramChannel> datagramChannelClass() {
-        verifier.run();
-        return delegate.datagramChannelClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SocketAddress newSocketAddress(String socketPath) {
-        verifier.run();
-        return delegate.newSocketAddress(socketPath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

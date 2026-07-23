@@ -19,11 +19,9 @@ package io.lettuce.core.failover;
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.concurrent.TimeUnit;
-
 import io.lettuce.core.RedisFuture;
 import io.lettuce.core.api.StatefulConnection;
 import io.lettuce.core.api.StatefulRedisConnection;
@@ -57,45 +55,20 @@ class MultiDbFutureSyncInvocationHandler extends AbstractInvocationHandler {
 
     MultiDbFutureSyncInvocationHandler(StatefulConnection<?, ?> connection, Object asyncApi, Class<?>[] interfaces) {
         this.connection = connection;
-        this.timeoutProvider = new TimeoutProvider(() -> connection.getOptions().getTimeoutOptions(),
-                () -> connection.getTimeout().toNanos());
+        this.timeoutProvider = new TimeoutProvider(() -> connection.getOptions().getTimeoutOptions(), () -> connection.getTimeout().toNanos());
         this.asyncApi = asyncApi;
         this.translator = MethodTranslator.of(asyncApi.getClass(), interfaces);
     }
 
     @Override
     protected Object handleInvocation(Object proxy, Method method, Object[] args) throws Throwable {
-
-        try {
-
-            Method targetMethod = this.translator.get(method);
-            Object result = targetMethod.invoke(asyncApi, args);
-
-            if (result instanceof RedisFuture<?>) {
-
-                RedisFuture<?> command = (RedisFuture<?>) result;
-
-                if (!isTxControlMethod(method.getName(), args) && isTransactionActive(connection)) {
-                    return null;
-                }
-
-                long timeout = getTimeoutNs(command);
-
-                return Futures.awaitOrCancel(command, timeout, TimeUnit.NANOSECONDS);
-            }
-
-            return result;
-        } catch (InvocationTargetException e) {
-            throw e.getTargetException();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private long getTimeoutNs(RedisFuture<?> command) {
-
         if (command instanceof RedisCommand) {
             return timeoutProvider.getTimeoutNs((RedisCommand) command);
         }
-
         return connection.getTimeout().toNanos();
     }
 
@@ -104,22 +77,15 @@ class MultiDbFutureSyncInvocationHandler extends AbstractInvocationHandler {
     }
 
     private static boolean isTxControlMethod(String methodName, Object[] args) {
-
-        if (methodName.equals("exec") || methodName.equals("multi") || methodName.equals("discard")
-                || methodName.equals("watch")) {
+        if (methodName.equals("exec") || methodName.equals("multi") || methodName.equals("discard") || methodName.equals("watch")) {
             return true;
         }
-
         if (methodName.equals("dispatch") && args.length > 0 && args[0] instanceof ProtocolKeyword) {
-
             ProtocolKeyword keyword = (ProtocolKeyword) args[0];
-            if (keyword.toString().equals(CommandType.MULTI.name()) || keyword.toString().equals(CommandType.EXEC.name())
-                    || keyword.toString().equals(CommandType.DISCARD.name())) {
+            if (keyword.toString().equals(CommandType.MULTI.name()) || keyword.toString().equals(CommandType.EXEC.name()) || keyword.toString().equals(CommandType.DISCARD.name())) {
                 return true;
             }
         }
-
         return false;
     }
-
 }

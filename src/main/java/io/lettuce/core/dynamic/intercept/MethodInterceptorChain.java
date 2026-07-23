@@ -26,52 +26,23 @@ abstract class MethodInterceptorChain {
         this.next = next;
     }
 
-    /**
-     * Create a {@link MethodInterceptorChain} from {@link MethodInterceptor}s. Chain elements are created eagerly by
-     * stack-walking {@code interceptors}. Make sure the {@link Iterable} does not exhaust the stack size.
-     *
-     * @param interceptors must not be {@code null}.
-     * @return the {@link MethodInterceptorChain} that is an entry point for method invocations.
-     */
     public static Head from(Iterable<? extends MethodInterceptor> interceptors) {
-        return new Head(next(interceptors.iterator()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static MethodInterceptorChain next(Iterator<? extends MethodInterceptor> iterator) {
         return iterator.hasNext() ? createContext(iterator, iterator.next()) : Tail.INSTANCE;
     }
 
-    private static MethodInterceptorChain createContext(Iterator<? extends MethodInterceptor> iterator,
-            MethodInterceptor interceptor) {
+    private static MethodInterceptorChain createContext(Iterator<? extends MethodInterceptor> iterator, MethodInterceptor interceptor) {
         return new MethodInterceptorContext(next(iterator), interceptor);
     }
 
-    /**
-     * Invoke a {@link Method} with its {@code args}.
-     *
-     * @param target must not be {@code null}.
-     * @param method must not be {@code null}.
-     * @param args must not be {@code null}.
-     * @return
-     * @throws Throwable
-     */
     public Object invoke(Object target, Method method, Object[] args) throws Throwable {
-
-        PooledMethodInvocation invocation = getInvocation(target, method, args, next);
-
-        try {
-            // JIT hint
-            if (next instanceof MethodInterceptorContext) {
-                return next.proceed(invocation);
-            }
-            return next.proceed(invocation);
-        } finally {
-            invocation.clear();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private PooledMethodInvocation getInvocation(Object target, Method method, Object[] args, MethodInterceptorChain next) {
-
         PooledMethodInvocation pooledMethodInvocation = pool.get();
         pooledMethodInvocation.initialize(target, method, args, next);
         return pooledMethodInvocation;
@@ -100,9 +71,8 @@ abstract class MethodInterceptorChain {
 
         @Override
         Object proceed(MethodInvocation invocation) throws Throwable {
-            return interceptor.invoke(invocation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -116,9 +86,8 @@ abstract class MethodInterceptorChain {
 
         @Override
         Object proceed(MethodInvocation invocation) throws Throwable {
-            return next.proceed(invocation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -134,9 +103,8 @@ abstract class MethodInterceptorChain {
 
         @Override
         Object proceed(MethodInvocation invocation) throws Throwable {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -148,59 +116,39 @@ abstract class MethodInterceptorChain {
 
         private Method method;
 
-        private Object args[];
+        private Object[] args;
 
         private MethodInterceptorChain current;
 
         PooledMethodInvocation() {
         }
 
-        /**
-         * Initialize state from the method call.
-         *
-         * @param target
-         * @param method
-         * @param args
-         * @param head
-         */
         public void initialize(Object target, Method method, Object[] args, MethodInterceptorChain head) {
-            this.target = target;
-            this.method = method;
-            this.args = args;
-            this.current = head;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Clear invocation state.
-         */
         public void clear() {
-            this.target = null;
-            this.method = null;
-            this.args = null;
-            this.current = null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object proceed() throws Throwable {
-            current = current.next;
-            return current.proceed(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object getInvocationTarget() {
-            return target;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Method getMethod() {
-            return method;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object[] getArguments() {
-            return args;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

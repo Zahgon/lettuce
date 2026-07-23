@@ -6,7 +6,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
-
 import io.lettuce.core.RedisFuture;
 import io.lettuce.core.RedisURI;
 import io.lettuce.core.annotations.Experimental;
@@ -31,9 +30,7 @@ import io.netty.util.internal.logging.InternalLoggerFactory;
  * @since 7.4
  */
 @Experimental
-class StatefulRedisMultiDbPubSubConnectionImpl<K, V>
-        extends StatefulRedisMultiDbConnectionImpl<StatefulRedisPubSubConnection<K, V>, K, V>
-        implements StatefulRedisMultiDbPubSubConnection<K, V> {
+class StatefulRedisMultiDbPubSubConnectionImpl<K, V> extends StatefulRedisMultiDbConnectionImpl<StatefulRedisPubSubConnection<K, V>, K, V> implements StatefulRedisMultiDbPubSubConnection<K, V> {
 
     private final Set<RedisPubSubListener<K, V>> pubSubListeners = ConcurrentHashMap.newKeySet();
 
@@ -51,128 +48,66 @@ class StatefulRedisMultiDbPubSubConnectionImpl<K, V>
      * @param completion the async completion handler for database initialization
      * @param multiDbOptions the multi-database configuration
      */
-    public StatefulRedisMultiDbPubSubConnectionImpl(RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> initialDatabase,
-            Map<RedisURI, RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>>> connections, ClientResources resources,
-            RedisCodec<K, V> codec, DatabaseFactory<StatefulRedisPubSubConnection<K, V>, K, V> connectionFactory,
-            HealthStatusManager healthStatusManager,
-            RedisDatabaseDeferredCompletion<StatefulRedisPubSubConnection<K, V>> completion, MultiDbOptions multiDbOptions) {
-        super(initialDatabase, connections, resources, codec, connectionFactory, healthStatusManager, completion,
-                multiDbOptions);
+    public StatefulRedisMultiDbPubSubConnectionImpl(RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> initialDatabase, Map<RedisURI, RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>>> connections, ClientResources resources, RedisCodec<K, V> codec, DatabaseFactory<StatefulRedisPubSubConnection<K, V>, K, V> connectionFactory, HealthStatusManager healthStatusManager, RedisDatabaseDeferredCompletion<StatefulRedisPubSubConnection<K, V>> completion, MultiDbOptions multiDbOptions) {
+        super(initialDatabase, connections, resources, codec, connectionFactory, healthStatusManager, completion, multiDbOptions);
     }
 
     @Override
     public void addListener(RedisPubSubListener<K, V> listener) {
-        doBySharedLock(() -> {
-            pubSubListeners.add(listener);
-            current.getConnection().addListener(listener);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeListener(RedisPubSubListener<K, V> listener) {
-        doBySharedLock(() -> {
-            pubSubListeners.remove(listener);
-            current.getConnection().removeListener(listener);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public RedisPubSubAsyncCommands<K, V> async() {
-        return (RedisPubSubAsyncCommands<K, V>) async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected RedisPubSubAsyncCommandsImpl<K, V> newRedisAsyncCommandsImpl() {
-        return new RedisPubSubAsyncCommandsImpl<>(this, codec);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedisPubSubCommands<K, V> sync() {
-        return (RedisPubSubCommands<K, V>) sync;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected RedisPubSubCommands<K, V> newRedisSyncCommandsImpl() {
-        return syncHandler(async(), RedisPubSubCommands.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public RedisPubSubReactiveCommands<K, V> reactive() {
-        return (RedisPubSubReactiveCommands<K, V>) reactive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected RedisPubSubReactiveCommandsImpl<K, V> newRedisReactiveCommandsImpl() {
-        return new RedisPubSubReactiveCommandsImpl<>(this, codec);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * In addition to the standard database switch behavior from the parent class, this method also:
-     * <ul>
-     * <li>Migrates all PubSub listeners from the old database connection to the new one</li>
-     * <li>Re-subscribes to all active channels, shard channels, and patterns on the new database</li>
-     * <li>Unsubscribes from the old database on a best-effort basis</li>
-     * </ul>
-     * <p>
-     * The subscription migration ensures that active PubSub subscriptions are maintained across database switches, providing
-     * seamless failover for PubSub operations.
-     *
-     * @see StatefulRedisMultiDbConnectionImpl#safeSwitch(RedisDatabaseImpl, boolean, SwitchReason)
-     * @see StatefulRedisMultiDbConnectionImpl#doOnSwitch(RedisDatabaseImpl, RedisDatabaseImpl)
-     **/
     @Override
-    protected void doOnSwitch(RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> fromDb,
-            RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> toDb) {
-
-        pubSubListeners.forEach(listener -> {
-            current.getConnection().addListener(listener);
-            fromDb.getConnection().removeListener(listener);
-        });
-
-        moveSubscriptions(fromDb, current);
+    protected void doOnSwitch(RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> fromDb, RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> toDb) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Move all PubSub subscriptions from one database to another.
-     * <p>
-     * This method migrates channel subscriptions, shard channel subscriptions, and pattern subscriptions from the source
-     * database to the target database. It re-subscribes to all active subscriptions on the new database and unsubscribes from
-     * the old database on a best-effort basis.
-     *
-     * @param fromDb the source database to move subscriptions from
-     * @param toDb the target database to move subscriptions to
-     */
     @SuppressWarnings("unchecked")
-    public void moveSubscriptions(RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> fromDb,
-            RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> toDb) {
-
-        PubSubEndpoint<K, V> fromEndpoint = (PubSubEndpoint<K, V>) fromDb.getDatabaseEndpoint();
-        StatefulRedisPubSubConnection<K, V> fromConn = (StatefulRedisPubSubConnection<K, V>) fromDb.getConnection();
-
-        if (fromEndpoint.hasChannelSubscriptions()) {
-            K[] channels = toArray(fromEndpoint.getChannels());
-            moveSubscriptions(channels, async()::subscribe, fromConn.async()::unsubscribe);
-        }
-
-        if (fromEndpoint.hasShardChannelSubscriptions()) {
-            K[] shardChannels = toArray(fromEndpoint.getShardChannels());
-            moveSubscriptions(shardChannels, async()::ssubscribe, fromConn.async()::sunsubscribe);
-        }
-
-        if (fromEndpoint.hasPatternSubscriptions()) {
-            K[] patterns = toArray(fromEndpoint.getPatterns());
-            moveSubscriptions(patterns, async()::psubscribe, fromConn.async()::punsubscribe);
-        }
+    public void moveSubscriptions(RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> fromDb, RedisDatabaseImpl<StatefulRedisPubSubConnection<K, V>> toDb) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void moveSubscriptions(K[] channels, Function<K[], RedisFuture<Void>> subscribeFunc,
-            Function<K[], RedisFuture<Void>> unsubscribeFunc) {
+    private void moveSubscriptions(K[] channels, Function<K[], RedisFuture<Void>> subscribeFunc, Function<K[], RedisFuture<Void>> unsubscribeFunc) {
         // Re-subscribe to new endpoint
         RedisFuture<Void> subscribeFuture = subscribeFunc.apply(channels);
         handlePubSubCommandError(subscribeFuture, "Re-subscribe failed: ");
-
         // Unsubscribe from old endpoint on best effort basis
         RedisFuture<Void> unsubscribeFuture = unsubscribeFunc.apply(channels);
         handlePubSubCommandError(unsubscribeFuture, "Unsubscribe from old endpoint failed (best effort): ");
@@ -191,5 +126,4 @@ class StatefulRedisMultiDbPubSubConnectionImpl<K, V>
         T[] array = (T[]) Array.newInstance(cls, c.size());
         return c.toArray(array);
     }
-
 }

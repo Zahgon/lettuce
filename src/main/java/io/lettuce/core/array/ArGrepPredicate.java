@@ -33,17 +33,14 @@ public class ArGrepPredicate {
          * Exact string match.
          */
         EXACT(CommandKeyword.EXACT),
-
         /**
          * Substring match.
          */
         MATCH(CommandKeyword.MATCH),
-
         /**
          * Glob-style pattern match.
          */
         GLOB(CommandKeyword.GLOB),
-
         /**
          * Regular expression match.
          */
@@ -55,15 +52,9 @@ public class ArGrepPredicate {
             this.keyword = keyword;
         }
 
-        /**
-         * Returns the corresponding {@link CommandKeyword}.
-         *
-         * @return the protocol keyword.
-         */
         public CommandKeyword getKeyword() {
-            return keyword;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private final Type type;
@@ -83,22 +74,11 @@ public class ArGrepPredicate {
         this.pattern = pattern;
     }
 
-    /**
-     * Gets the predicate type.
-     *
-     * @return the type.
-     */
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the pattern string.
-     *
-     * @return the pattern.
-     */
     public String getPattern() {
-        return pattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

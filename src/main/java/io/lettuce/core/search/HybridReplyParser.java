@@ -13,7 +13,6 @@ import io.lettuce.core.output.ComplexData;
 import io.lettuce.core.output.ComplexDataParser;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import java.nio.ByteBuffer;
 import java.util.HashMap;
 import java.util.List;
@@ -48,20 +47,7 @@ public class HybridReplyParser<K, V> implements ComplexDataParser<HybridReply<K,
 
     @Override
     public HybridReply<K, V> parse(ComplexData data) {
-        try {
-            HybridReply<K, V> hybridReply = new HybridReply<>();
-
-            if (data.isList()) {
-                parseResp2(data, hybridReply);
-            } else {
-                parseResp3(data, hybridReply);
-            }
-
-            return hybridReply;
-        } catch (Exception e) {
-            LOG.warn("Unable to parse FT.HYBRID result from Redis", e);
-            return new HybridReply<>();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parseResp2(ComplexData data, HybridReply<K, V> reply) {
@@ -78,13 +64,10 @@ public class HybridReplyParser<K, V> implements ComplexDataParser<HybridReply<K,
         for (int i = 0; i + 1 < list.size(); i += 2) {
             Object keyObj = list.get(i);
             Object valueObj = list.get(i + 1);
-
             if (!(keyObj instanceof ByteBuffer)) {
                 continue;
             }
-
             ByteBuffer keyBuffer = (ByteBuffer) keyObj;
-
             if (keyBuffer.equals(TOTAL_RESULTS_KEY)) {
                 if (valueObj instanceof Long) {
                     reply.setTotalResults((Long) valueObj);
@@ -135,12 +118,10 @@ public class HybridReplyParser<K, V> implements ComplexDataParser<HybridReply<K,
         if (resultsMap == null || resultsMap.isEmpty()) {
             return;
         }
-
         Object total = resultsMap.get(TOTAL_RESULTS_KEY);
         if (total instanceof Long) {
             reply.setTotalResults((Long) total);
         }
-
         Object executionTime = resultsMap.get(EXECUTION_TIME_KEY);
         if (executionTime instanceof Double) {
             reply.setExecutionTime((Double) executionTime);
@@ -152,7 +133,6 @@ public class HybridReplyParser<K, V> implements ComplexDataParser<HybridReply<K,
                 // leave default
             }
         }
-
         Object warnings = resultsMap.get(WARNINGS_KEY);
         if (warnings instanceof ComplexData) {
             ComplexData warningData = (ComplexData) warnings;
@@ -165,23 +145,19 @@ public class HybridReplyParser<K, V> implements ComplexDataParser<HybridReply<K,
                 }
             }
         }
-
         Object resultsObj = resultsMap.get(RESULTS_KEY);
         if (!(resultsObj instanceof ComplexData)) {
             return;
         }
-
         ComplexData results = (ComplexData) resultsObj;
         List<Object> rawResults = results.getDynamicList();
         if (rawResults == null || rawResults.isEmpty()) {
             return;
         }
-
         for (Object raw : rawResults) {
             if (!(raw instanceof ComplexData)) {
                 continue;
             }
-
             ComplexData resultData = (ComplexData) raw;
             Map<K, V> result = parseResultEntry(resultData);
             reply.addResult(result);
@@ -195,15 +171,12 @@ public class HybridReplyParser<K, V> implements ComplexDataParser<HybridReply<K,
         } catch (UnsupportedOperationException e) {
             entryMap = null;
         }
-
         Map<K, V> result = new HashMap<>();
-
         if (entryMap != null && !entryMap.isEmpty()) {
             entryMap.forEach((key, value) -> {
                 if (!(key instanceof ByteBuffer) || !(value instanceof ByteBuffer)) {
                     return;
                 }
-
                 K fieldKey = codec.decodeKey((ByteBuffer) key);
                 V fieldValue = codec.decodeValue((ByteBuffer) value);
                 result.put(fieldKey, fieldValue);
@@ -211,7 +184,6 @@ public class HybridReplyParser<K, V> implements ComplexDataParser<HybridReply<K,
         } else {
             addFieldsFromComplexData(resultData, result);
         }
-
         return result;
     }
 
@@ -222,7 +194,6 @@ public class HybridReplyParser<K, V> implements ComplexDataParser<HybridReply<K,
         } catch (UnsupportedOperationException e) {
             map = null;
         }
-
         if (map != null && !map.isEmpty()) {
             map.forEach((k, v) -> {
                 if (!(k instanceof ByteBuffer) || !(v instanceof ByteBuffer)) {
@@ -234,12 +205,10 @@ public class HybridReplyParser<K, V> implements ComplexDataParser<HybridReply<K,
             });
             return;
         }
-
         List<Object> list = data.getDynamicList();
         if (list == null || list.isEmpty()) {
             return;
         }
-
         for (int i = 0; i + 1 < list.size(); i += 2) {
             Object k = list.get(i);
             Object v = list.get(i + 1);
@@ -251,5 +220,4 @@ public class HybridReplyParser<K, V> implements ComplexDataParser<HybridReply<K,
             result.put(decodedKey, decodedValue);
         }
     }
-
 }

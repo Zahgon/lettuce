@@ -25,7 +25,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-
 import io.lettuce.core.event.command.CommandFailedEvent;
 import io.lettuce.core.event.command.CommandListener;
 import io.lettuce.core.event.command.CommandStartedEvent;
@@ -58,79 +57,52 @@ public class CommandListenerWriter implements RedisChannelWriter, Delegating<Red
         this.listener = new CommandListenerMulticaster(new ArrayList<>(listeners));
     }
 
-    /**
-     * Check whether the list of {@link CommandListener} is not empty.
-     *
-     * @param commandListeners must not be {@code null}.
-     * @return {@code true} if the list of {@link CommandListener} is not empty.
-     */
     public static boolean isSupported(List<CommandListener> commandListeners) {
-
-        LettuceAssert.notNull(commandListeners, "CommandListeners must not be null");
-
-        return !commandListeners.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V, T> RedisCommand<K, V, T> write(RedisCommand<K, V, T> command) {
-        long now = clock.millis();
-        CommandStartedEvent startedEvent = new CommandStartedEvent((RedisCommand<Object, Object, Object>) command, now);
-        listener.commandStarted(startedEvent);
-
-        return delegate.write(new RedisCommandListenerCommand<>(command, clock, startedEvent.getContext(), now, listener));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <K, V> Collection<RedisCommand<K, V, ?>> write(Collection<? extends RedisCommand<K, V, ?>> redisCommands) {
-
-        List<RedisCommandListenerCommand<K, V, ?>> listenedCommands = new ArrayList<>();
-        long now = clock.millis();
-
-        for (RedisCommand<K, V, ?> redisCommand : redisCommands) {
-
-            CommandStartedEvent startedEvent = new CommandStartedEvent((RedisCommand<Object, Object, Object>) redisCommand,
-                    now);
-            listener.commandStarted(startedEvent);
-            RedisCommandListenerCommand<K, V, ?> command = new RedisCommandListenerCommand<>(redisCommand, clock,
-                    startedEvent.getContext(), now, listener);
-            listenedCommands.add(command);
-        }
-
-        return delegate.write(listenedCommands);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        delegate.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Void> closeAsync() {
-        return delegate.closeAsync();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setConnectionFacade(ConnectionFacade connection) {
-        delegate.setConnectionFacade(connection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setAutoFlushCommands(boolean autoFlush) {
-        delegate.setAutoFlushCommands(autoFlush);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void flushCommands() {
-        delegate.flushCommands();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClientResources getClientResources() {
-        return delegate.getClientResources();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RedisChannelWriter getDelegate() {
-        return this.delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class RedisCommandListenerCommand<K, V, T> extends CommandWrapper<K, V, T> {
@@ -143,10 +115,8 @@ public class CommandListenerWriter implements RedisChannelWriter, Delegating<Red
 
         private final CommandListener listener;
 
-        public RedisCommandListenerCommand(RedisCommand<K, V, T> command, Clock clock, Map<String, Object> context,
-                long startedAt, CommandListener listener) {
+        public RedisCommandListenerCommand(RedisCommand<K, V, T> command, Clock clock, Map<String, Object> context, long startedAt, CommandListener listener) {
             super(command);
-
             this.clock = clock;
             this.context = context;
             this.startedAt = startedAt;
@@ -155,31 +125,18 @@ public class CommandListenerWriter implements RedisChannelWriter, Delegating<Red
 
         @Override
         protected void doOnComplete() {
-            if (getOutput().hasError()) {
-
-                CommandFailedEvent failedEvent = new CommandFailedEvent((RedisCommand<Object, Object, Object>) command, context,
-                        ExceptionFactory.createExecutionException(getOutput().getError()));
-                listener.commandFailed(failedEvent);
-            } else {
-                long now = clock.millis();
-                CommandSucceededEvent succeededEvent = new CommandSucceededEvent((RedisCommand<Object, Object, Object>) command,
-                        context, startedAt, now);
-                listener.commandSucceeded(succeededEvent);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected void doOnError(Throwable throwable) {
-            CommandFailedEvent failedEvent = new CommandFailedEvent((RedisCommand<Object, Object, Object>) command, context,
-                    throwable);
-            listener.commandFailed(failedEvent);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void cancel() {
-            super.cancel();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -198,25 +155,17 @@ public class CommandListenerWriter implements RedisChannelWriter, Delegating<Red
 
         @Override
         public void commandStarted(CommandStartedEvent event) {
-            for (CommandListener listener : listeners) {
-                listener.commandStarted(event);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void commandSucceeded(CommandSucceededEvent event) {
-            for (CommandListener listener : listeners) {
-                listener.commandSucceeded(event);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void commandFailed(CommandFailedEvent event) {
-            for (CommandListener listener : listeners) {
-                listener.commandFailed(event);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

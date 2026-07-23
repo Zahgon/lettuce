@@ -68,14 +68,7 @@ public interface HttpClientProvider {
      */
     boolean isAvailable();
 
-    /**
-     * Returns the priority of this provider. Higher priority providers are preferred over lower priority ones. The default
-     * Netty-based provider has priority 0.
-     *
-     * @return the priority of this provider.
-     */
     default int getPriority() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

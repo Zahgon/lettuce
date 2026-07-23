@@ -49,54 +49,31 @@ public class BoundedPoolConfig extends BasePoolConfig {
 
     private final int minIdle;
 
-    protected BoundedPoolConfig(boolean testOnCreate, boolean testOnAcquire, boolean testOnRelease, int maxTotal, int maxIdle,
-            int minIdle) {
-
+    protected BoundedPoolConfig(boolean testOnCreate, boolean testOnAcquire, boolean testOnRelease, int maxTotal, int maxIdle, int minIdle) {
         super(testOnCreate, testOnAcquire, testOnRelease);
-
         this.maxTotal = maxTotal;
         this.maxIdle = maxIdle;
         this.minIdle = minIdle;
     }
 
-    /**
-     * Create a new {@link Builder} for {@link BoundedPoolConfig}.
-     *
-     * @return a new {@link Builder} for {@link BoundedPoolConfig}.
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static BoundedPoolConfig create() {
-        return builder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the value for the {@code maxTotal} configuration attribute for pools created with this configuration instance.
-     *
-     * @return the current setting of {@code maxTotal} for this configuration instance.
-     */
     public int getMaxTotal() {
-        return maxTotal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the value for the {@code maxIdle} configuration attribute for pools created with this configuration instance.
-     *
-     * @return the current setting of {@code maxIdle} for this configuration instance.
-     */
     public int getMaxIdle() {
-        return maxIdle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the value for the {@code minIdle} configuration attribute for pools created with this configuration instance.
-     *
-     * @return the current setting of {@code minIdle} for this configuration instance.
-     */
     public int getMinIdle() {
-        return minIdle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,98 +92,48 @@ public class BoundedPoolConfig extends BasePoolConfig {
 
         @Override
         public Builder testOnCreate() {
-
-            super.testOnCreate();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder testOnCreate(boolean testOnCreate) {
-
-            super.testOnCreate(testOnCreate);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder testOnAcquire() {
-
-            super.testOnAcquire();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder testOnAcquire(boolean testOnAcquire) {
-
-            super.testOnAcquire(testOnAcquire);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder testOnRelease() {
-
-            super.testOnRelease();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder testOnRelease(boolean testOnRelease) {
-
-            super.testOnRelease(testOnRelease);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures the maximum number of objects that can be allocated by the pool (checked out to clients, or idle awaiting
-         * checkout) at a given time. When negative, there is no limit to the number of objects that can be managed by the pool
-         * at one time.
-         *
-         * @param maxTotal maximum number of objects that can be allocated by the pool.
-         * @return {@code this} {@link Builder}.
-         */
         public Builder maxTotal(int maxTotal) {
-
-            this.maxTotal = maxTotal;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the cap on the number of "idle" instances in the pool. If {@code maxIdle} is set too low on heavily loaded
-         * systems it is possible you will see objects being destroyed and almost immediately new objects being created. This is
-         * a result of the active threads momentarily returning objects faster than they are requesting them, causing the number
-         * of idle objects to rise above maxIdle. The best value for maxIdle for heavily loaded system will vary but the default
-         * is a good starting point.
-         *
-         * @param maxIdle the cap on the number of "idle" instances in the pool.
-         * @return {@code this} {@link Builder}.
-         */
         public Builder maxIdle(int maxIdle) {
-
-            this.maxIdle = maxIdle;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures the minimum number of idle objects to maintain in the pool. If this is the case, an attempt is made to
-         * ensure that the pool has the required minimum number of instances during idle object eviction runs.
-         *
-         * @param minIdle minimum number of idle objects to maintain in the pool.
-         * @return {@code this} {@link Builder}.
-         */
         public Builder minIdle(int minIdle) {
-
-            this.minIdle = minIdle;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Build a new {@link BasePoolConfig} object.
-         *
-         * @return a new {@link BasePoolConfig} object.
-         */
         public BoundedPoolConfig build() {
-            return new BoundedPoolConfig(testOnCreate, testOnAcquire, testOnRelease, maxTotal, maxIdle, minIdle);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

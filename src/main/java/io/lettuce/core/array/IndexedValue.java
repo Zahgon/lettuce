@@ -7,7 +7,6 @@
 package io.lettuce.core.array;
 
 import java.util.Objects;
-
 import io.lettuce.core.annotations.Experimental;
 
 /**
@@ -40,42 +39,26 @@ public class IndexedValue<V> {
         this.value = value;
     }
 
-    /**
-     * Gets the array index.
-     *
-     * @return the index.
-     */
     public long getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the value at the index.
-     *
-     * @return the value, may be {@code null}.
-     */
     public V getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o)
-            return true;
-        if (o == null || getClass() != o.getClass())
-            return false;
-        IndexedValue<?> that = (IndexedValue<?>) o;
-        return index == that.index && Objects.equals(value, that.value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "IndexedValue{" + "index=" + index + ", value=" + value + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

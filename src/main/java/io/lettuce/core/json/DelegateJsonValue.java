@@ -4,14 +4,12 @@
  *
  * Licensed under the MIT License.
  */
-
 package io.lettuce.core.json;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.lettuce.core.internal.LettuceAssert;
-
 import java.nio.ByteBuffer;
 
 /**
@@ -33,96 +31,78 @@ class DelegateJsonValue implements JsonValue {
 
     @Override
     public String toString() {
-        return node.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBuffer asByteBuffer() {
-        byte[] result = node.toString().getBytes();
-        return ByteBuffer.wrap(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isJsonArray() {
-        return node.isArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonArray asJsonArray() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isJsonObject() {
-        return node.isObject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonObject asJsonObject() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isString() {
-        return node.isTextual();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String asString() {
-        return node.isTextual() ? node.asText() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isNumber() {
-        return node.isNumber();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Boolean asBoolean() {
-
-        return node.isBoolean() ? node.asBoolean() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isBoolean() {
-        return node.isBoolean();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isNull() {
-        return node.isNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number asNumber() {
-        if (node.isNull()) {
-            return null;
-        }
-        return node.numberValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected JsonNode getNode() {
-        return node;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T toObject(Class<T> type) {
-        try {
-            return objectMapper.treeToValue(node, type);
-        } catch (IllegalArgumentException | JsonProcessingException e) {
-            throw new RedisJsonException("Unable to map the provided JsonValue to " + type.getName(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static JsonValue wrap(JsonNode root, ObjectMapper objectMapper) {
-        LettuceAssert.notNull(root, "Root must not be null");
-
-        if (root.isObject()) {
-            return new DelegateJsonObject(root, objectMapper);
-        } else if (root.isArray()) {
-            return new DelegateJsonArray(root, objectMapper);
-        }
-
-        return new DelegateJsonValue(root, objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

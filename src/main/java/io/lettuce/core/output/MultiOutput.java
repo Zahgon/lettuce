@@ -23,7 +23,6 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
-
 import io.lettuce.core.internal.ExceptionFactory;
 import io.lettuce.core.TransactionResult;
 import io.lettuce.core.codec.RedisCodec;
@@ -54,115 +53,55 @@ public class MultiOutput<K, V> extends CommandOutput<K, V, TransactionResult> {
     }
 
     public void add(RedisCommand<K, V, ?> cmd) {
-        queue.add(cmd);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void cancel() {
-        for (RedisCommand<K, V, ?> c : queue) {
-            c.complete();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(long integer) {
-        RedisCommand<K, V, ?> command = queue.peek();
-        if (command != null && command.getOutput() != null) {
-            command.getOutput().set(integer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSingle(ByteBuffer bytes) {
-        RedisCommand<K, V, ?> command = queue.peek();
-        if (command != null && command.getOutput() != null) {
-            command.getOutput().setSingle(bytes);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBigNumber(ByteBuffer bytes) {
-        RedisCommand<K, V, ?> command = queue.peek();
-        if (command != null && command.getOutput() != null) {
-            command.getOutput().setBigNumber(bytes);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(double number) {
-        RedisCommand<K, V, ?> command = queue.peek();
-        if (command != null && command.getOutput() != null) {
-            command.getOutput().set(number);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(ByteBuffer bytes) {
-
-        if (multi == null && bytes == null) {
-            discarded = true;
-            return;
-        }
-
-        RedisCommand<K, V, ?> command = queue.peek();
-        if (command != null && command.getOutput() != null) {
-            command.getOutput().set(bytes);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void multi(int count) {
-
-        if (multi == null) {
-            multi = count;
-        }
-        if (discarded == null) {
-            discarded = count == -1;
-        } else {
-            if (!queue.isEmpty()) {
-                queue.peek().getOutput().multi(count);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setError(ByteBuffer error) {
-
-        if (discarded == null) {
-            super.setError(error);
-            return;
-        }
-
-        CommandOutput<K, V, ?> output = queue.isEmpty() ? this : queue.peek().getOutput();
-        output.setError(decodeString(error));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete(int depth) {
-
-        if (queue.isEmpty()) {
-            return;
-        }
-
-        if (depth >= 1) {
-            RedisCommand<K, V, ?> cmd = queue.peek();
-            cmd.getOutput().complete(depth - 1);
-        }
-
-        if (depth == 1) {
-            RedisCommand<K, V, ?> cmd = queue.remove();
-            CommandOutput<K, V, ?> o = cmd.getOutput();
-            responses.add(!o.hasError() ? o.get() : ExceptionFactory.createExecutionException(o.getError()));
-            cmd.complete();
-        } else if (depth == 0 && !queue.isEmpty()) {
-            for (RedisCommand<K, V, ?> cmd : queue) {
-                cmd.complete();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TransactionResult get() {
-        return new DefaultTransactionResult(discarded == null ? false : discarded, responses);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

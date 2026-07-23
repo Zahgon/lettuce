@@ -1,7 +1,6 @@
 package io.lettuce.core.support;
 
 import static io.lettuce.core.support.ConnectionWrapping.HasTargetConnection;
-
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicReference;
@@ -9,7 +8,6 @@ import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-
 import org.apache.commons.pool2.BasePooledObjectFactory;
 import org.apache.commons.pool2.ObjectPool;
 import org.apache.commons.pool2.PooledObject;
@@ -17,7 +15,6 @@ import org.apache.commons.pool2.impl.DefaultPooledObject;
 import org.apache.commons.pool2.impl.GenericObjectPool;
 import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
 import org.apache.commons.pool2.impl.SoftReferenceObjectPool;
-
 import io.lettuce.core.ClientOptions;
 import io.lettuce.core.api.StatefulConnection;
 import io.lettuce.core.internal.LettuceAssert;
@@ -71,186 +68,36 @@ public abstract class ConnectionPoolSupport {
     private ConnectionPoolSupport() {
     }
 
-    /**
-     * Creates a new {@link GenericObjectPool} using the {@link Supplier}. Allocated instances are wrapped and must not be
-     * returned with {@link ObjectPool#returnObject(Object)}. By default, connections are validated by checking their
-     * {@link StatefulConnection#isOpen()} method.
-     *
-     * @param connectionSupplier must not be {@code null}.
-     * @param config must not be {@code null}.
-     * @param <T> connection type.
-     * @return the connection pool.
-     */
-    public static <T extends StatefulConnection<?, ?>> GenericObjectPool<T> createGenericObjectPool(
-            Supplier<T> connectionSupplier, GenericObjectPoolConfig<T> config) {
-        return createGenericObjectPool(connectionSupplier, config, true, (c) -> c.isOpen());
+    public static <T extends StatefulConnection<?, ?>> GenericObjectPool<T> createGenericObjectPool(Supplier<T> connectionSupplier, GenericObjectPoolConfig<T> config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new {@link GenericObjectPool} using the {@link Supplier}. Allocated instances are wrapped and must not be
-     * returned with {@link ObjectPool#returnObject(Object)}.
-     *
-     * @param connectionSupplier must not be {@code null}.
-     * @param config must not be {@code null}.
-     * @param validationPredicate a {@link Predicate} to help validate connections
-     * @param <T> connection type.
-     * @return the connection pool.
-     */
-    public static <T extends StatefulConnection<?, ?>> GenericObjectPool<T> createGenericObjectPool(
-            Supplier<T> connectionSupplier, GenericObjectPoolConfig<T> config, Predicate<T> validationPredicate) {
-        return createGenericObjectPool(connectionSupplier, config, true, validationPredicate);
+    public static <T extends StatefulConnection<?, ?>> GenericObjectPool<T> createGenericObjectPool(Supplier<T> connectionSupplier, GenericObjectPoolConfig<T> config, Predicate<T> validationPredicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new {@link GenericObjectPool} using the {@link Supplier}. By default, connections are validated by checking
-     * their {@link StatefulConnection#isOpen()} method.
-     *
-     * @param connectionSupplier must not be {@code null}.
-     * @param config must not be {@code null}.
-     * @param wrapConnections {@code false} to return direct connections that need to be returned to the pool using
-     *        {@link ObjectPool#returnObject(Object)}. {@code true} to return wrapped connections that are returned to the pool
-     *        when invoking {@link StatefulConnection#close()}.
-     * @param <T> connection type.
-     * @return the connection pool.
-     */
     @SuppressWarnings("unchecked")
-    public static <T extends StatefulConnection<?, ?>> GenericObjectPool<T> createGenericObjectPool(
-            Supplier<T> connectionSupplier, GenericObjectPoolConfig<T> config, boolean wrapConnections) {
-        return createGenericObjectPool(connectionSupplier, config, wrapConnections, (c) -> c.isOpen());
+    public static <T extends StatefulConnection<?, ?>> GenericObjectPool<T> createGenericObjectPool(Supplier<T> connectionSupplier, GenericObjectPoolConfig<T> config, boolean wrapConnections) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new {@link GenericObjectPool} using the {@link Supplier}.
-     *
-     * @param connectionSupplier must not be {@code null}.
-     * @param config must not be {@code null}.
-     * @param wrapConnections {@code false} to return direct connections that need to be returned to the pool using
-     *        {@link ObjectPool#returnObject(Object)}. {@code true} to return wrapped connections that are returned to the pool
-     *        when invoking {@link StatefulConnection#close()}.
-     * @param validationPredicate a {@link Predicate} to help validate connections
-     * @param <T> connection type.
-     * @return the connection pool.
-     */
     @SuppressWarnings("unchecked")
-    public static <T extends StatefulConnection<?, ?>> GenericObjectPool<T> createGenericObjectPool(
-            Supplier<T> connectionSupplier, GenericObjectPoolConfig<T> config, boolean wrapConnections,
-            Predicate<T> validationPredicate) {
-
-        LettuceAssert.notNull(connectionSupplier, "Connection supplier must not be null");
-        LettuceAssert.notNull(config, "GenericObjectPoolConfig must not be null");
-        LettuceAssert.notNull(validationPredicate, "Connection validator must not be null");
-
-        AtomicReference<Origin<T>> poolRef = new AtomicReference<>();
-
-        GenericObjectPool<T> pool = new GenericObjectPool<T>(
-                new RedisPooledObjectFactory<>(connectionSupplier, validationPredicate), config) {
-
-            @Override
-            public T borrowObject(Duration borrowMaxWaitDuration) throws Exception {
-                return wrapConnections
-                        ? ConnectionWrapping.wrapConnection(super.borrowObject(borrowMaxWaitDuration), poolRef.get())
-                        : super.borrowObject(borrowMaxWaitDuration);
-            }
-
-            @Override
-            public void returnObject(T obj) {
-
-                if (wrapConnections && obj instanceof HasTargetConnection) {
-                    super.returnObject((T) ((HasTargetConnection) obj).getTargetConnection());
-                    return;
-                }
-                super.returnObject(obj);
-            }
-
-        };
-
-        poolRef.set(new ObjectPoolWrapper<>(pool));
-
-        return pool;
+    public static <T extends StatefulConnection<?, ?>> GenericObjectPool<T> createGenericObjectPool(Supplier<T> connectionSupplier, GenericObjectPoolConfig<T> config, boolean wrapConnections, Predicate<T> validationPredicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new {@link SoftReferenceObjectPool} using the {@link Supplier}. Allocated instances are wrapped and must not be
-     * returned with {@link ObjectPool#returnObject(Object)}.
-     *
-     * @param connectionSupplier must not be {@code null}.
-     * @param <T> connection type.
-     * @return the connection pool.
-     */
-    public static <T extends StatefulConnection<?, ?>> SoftReferenceObjectPool<T> createSoftReferenceObjectPool(
-            Supplier<T> connectionSupplier) {
-        return createSoftReferenceObjectPool(connectionSupplier, true);
+    public static <T extends StatefulConnection<?, ?>> SoftReferenceObjectPool<T> createSoftReferenceObjectPool(Supplier<T> connectionSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new {@link SoftReferenceObjectPool} using the {@link Supplier}.
-     *
-     * @param connectionSupplier must not be {@code null}.
-     * @param wrapConnections {@code false} to return direct connections that need to be returned to the pool using
-     *        {@link ObjectPool#returnObject(Object)}. {@code true} to return wrapped connections that are returned to the pool
-     *        when invoking {@link StatefulConnection#close()}.
-     * @param <T> connection type.
-     * @return the connection pool.
-     */
     @SuppressWarnings("unchecked")
-    public static <T extends StatefulConnection<?, ?>> SoftReferenceObjectPool<T> createSoftReferenceObjectPool(
-            Supplier<T> connectionSupplier, boolean wrapConnections) {
-        return createSoftReferenceObjectPool(connectionSupplier, wrapConnections, (c) -> c.isOpen());
+    public static <T extends StatefulConnection<?, ?>> SoftReferenceObjectPool<T> createSoftReferenceObjectPool(Supplier<T> connectionSupplier, boolean wrapConnections) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new {@link SoftReferenceObjectPool} using the {@link Supplier}.
-     *
-     * @param connectionSupplier must not be {@code null}.
-     * @param wrapConnections {@code false} to return direct connections that need to be returned to the pool using
-     *        {@link ObjectPool#returnObject(Object)}. {@code true} to return wrapped connections that are returned to the pool
-     *        when invoking {@link StatefulConnection#close()}.
-     * @param validationPredicate a {@link Predicate} to help validate connections
-     * @param <T> connection type.
-     * @return the connection pool.
-     */
     @SuppressWarnings("unchecked")
-    public static <T extends StatefulConnection<?, ?>> SoftReferenceObjectPool<T> createSoftReferenceObjectPool(
-            Supplier<T> connectionSupplier, boolean wrapConnections, Predicate<T> validationPredicate) {
-
-        LettuceAssert.notNull(connectionSupplier, "Connection supplier must not be null");
-
-        AtomicReference<Origin<T>> poolRef = new AtomicReference<>();
-
-        SoftReferenceObjectPool<T> pool = new SoftReferenceObjectPool<T>(
-                new RedisPooledObjectFactory<>(connectionSupplier, validationPredicate)) {
-
-            private final Lock lock = new ReentrantLock();
-
-            @Override
-            public T borrowObject() throws Exception {
-                lock.lock();
-                try {
-                    return wrapConnections ? ConnectionWrapping.wrapConnection(super.borrowObject(), poolRef.get())
-                            : super.borrowObject();
-                } finally {
-                    lock.unlock();
-                }
-            }
-
-            @Override
-            public void returnObject(T obj) throws Exception {
-                lock.lock();
-                try {
-                    if (wrapConnections && obj instanceof HasTargetConnection) {
-                        super.returnObject((T) ((HasTargetConnection) obj).getTargetConnection());
-                        return;
-                    }
-                    super.returnObject(obj);
-                } finally {
-                    lock.unlock();
-                }
-            }
-
-        };
-        poolRef.set(new ObjectPoolWrapper<>(pool));
-
-        return pool;
+    public static <T extends StatefulConnection<?, ?>> SoftReferenceObjectPool<T> createSoftReferenceObjectPool(Supplier<T> connectionSupplier, boolean wrapConnections, Predicate<T> validationPredicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,24 +117,23 @@ public abstract class ConnectionPoolSupport {
 
         @Override
         public T create() throws Exception {
-            return connectionSupplier.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void destroyObject(PooledObject<T> p) throws Exception {
-            p.getObject().close();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public PooledObject<T> wrap(T obj) {
-            return new DefaultPooledObject<>(obj);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean validateObject(PooledObject<T> p) {
-            return this.validationPredicate.test(p.getObject());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static class ObjectPoolWrapper<T> implements Origin<T> {
@@ -302,15 +148,12 @@ public abstract class ConnectionPoolSupport {
 
         @Override
         public void returnObject(T o) throws Exception {
-            pool.returnObject(o);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CompletableFuture<Void> returnObjectAsync(T o) throws Exception {
-            pool.returnObject(o);
-            return COMPLETED;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

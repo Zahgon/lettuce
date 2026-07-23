@@ -7,7 +7,6 @@
 package io.lettuce.core.search.aggregateutils;
 
 import java.util.List;
-
 import io.lettuce.core.annotations.Experimental;
 import io.lettuce.core.internal.LettuceAssert;
 import io.lettuce.core.protocol.CommandArgs;
@@ -36,13 +35,8 @@ public abstract class Scorer {
         this.name = name;
     }
 
-    /**
-     * Get the scorer name.
-     *
-     * @return the scorer name
-     */
     public final String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,20 +46,7 @@ public abstract class Scorer {
      */
     protected abstract List<Object> getOwnArgs();
 
-    /**
-     * Build the SCORER arguments into the command.
-     * <p>
-     * Format: SCORER name [arg1] [arg2] ...
-     * </p>
-     *
-     * @param args the {@link CommandArgs} to append to
-     * @param <K> key type
-     * @param <V> value type
-     */
     public final <K, V> void build(CommandArgs<K, V> args) {
-        args.add(CommandKeyword.SCORER);
-        args.add(name);
-        getOwnArgs().forEach(args::add);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

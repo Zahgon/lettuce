@@ -2,7 +2,6 @@ package io.lettuce.core.output;
 
 import io.lettuce.core.IncrexValue;
 import io.lettuce.core.codec.RedisCodec;
-
 import java.nio.ByteBuffer;
 
 /**
@@ -22,13 +21,12 @@ public class IncrexLongOutput<K, V> extends CommandOutput<K, V, IncrexValue<Long
 
     @Override
     public void set(ByteBuffer bytes) {
-        long parsed = Long.parseLong(decodeString(bytes));
-        capture(parsed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void set(long integer) {
-        capture(integer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void capture(long value) {
@@ -39,5 +37,4 @@ public class IncrexLongOutput<K, V> extends CommandOutput<K, V, IncrexValue<Long
         }
         index++;
     }
-
 }

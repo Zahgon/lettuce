@@ -12,7 +12,6 @@ import io.lettuce.core.output.ComplexData;
 import io.lettuce.core.output.ComplexDataParser;
 import io.netty.util.internal.logging.InternalLogger;
 import io.netty.util.internal.logging.InternalLoggerFactory;
-
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,15 +46,7 @@ public class SpellCheckResultParser<K, V> implements ComplexDataParser<SpellChec
 
     @Override
     public SpellCheckResult<V> parse(ComplexData data) {
-        if (data == null) {
-            return new SpellCheckResult<>();
-        }
-
-        if (data.isList()) {
-            return new SpellCheckResp2Parser().parse(data);
-        }
-
-        return new SpellCheckResp3Parser().parse(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +54,7 @@ public class SpellCheckResultParser<K, V> implements ComplexDataParser<SpellChec
      * <p>
      * The parsing logic handles the nested array structure returned by FT.SPELLCHECK:
      * </p>
-     * 
+     *
      * <pre>
      * [
      *  "results" ->  "misspelled_term" -> [ "score1" => "suggestion1", ["score2", "suggestion2"],
@@ -77,54 +68,21 @@ public class SpellCheckResultParser<K, V> implements ComplexDataParser<SpellChec
 
         @Override
         public SpellCheckResult<V> parse(ComplexData data) {
-            SpellCheckResult<V> result = new SpellCheckResult<>();
-
-            if (data == null) {
-                return null;
-            }
-
-            Map<Object, Object> elements = data.getDynamicMap();
-            if (elements == null || elements.isEmpty() || !elements.containsKey(resultsKeyword)) {
-                LOG.warn("Failed while parsing FT.SPELLCHECK: data must contain a 'results' key");
-                return result;
-            }
-
-            ComplexData resultsData = (ComplexData) elements.get(resultsKeyword);
-            Map<Object, Object> resultsMap = resultsData.getDynamicMap();
-
-            // Go through each misspelled term, should contain three items itself
-            for (Object term : resultsMap.keySet()) {
-
-                // Key of the inner map is the misspelled term
-                V misspelledTerm = codec.decodeValue((ByteBuffer) term);
-
-                // Value of the inner map is the suggestions array
-                ComplexData termData = (ComplexData) resultsMap.get(term);
-                List<Object> suggestionsArray = termData.getDynamicList();
-
-                List<SpellCheckResult.Suggestion<V>> suggestions = parseSuggestions(suggestionsArray);
-                result.addMisspelledTerm(new SpellCheckResult.MisspelledTerm<>(misspelledTerm, suggestions));
-            }
-
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private List<SpellCheckResult.Suggestion<V>> parseSuggestions(List<Object> suggestionsArray) {
             List<SpellCheckResult.Suggestion<V>> suggestions = new ArrayList<>();
-
             for (Object suggestionObj : suggestionsArray) {
                 Map<Object, Object> suggestionMap = ((ComplexData) suggestionObj).getDynamicMap();
-
                 for (Object suggestion : suggestionMap.keySet()) {
                     double score = (double) suggestionMap.get(suggestion);
                     V suggestionValue = codec.decodeValue((ByteBuffer) suggestion);
                     suggestions.add(new SpellCheckResult.Suggestion<>(score, suggestionValue));
                 }
             }
-
             return suggestions;
         }
-
     }
 
     /**
@@ -132,7 +90,7 @@ public class SpellCheckResultParser<K, V> implements ComplexDataParser<SpellChec
      * <p>
      * The parsing logic handles the nested array structure returned by FT.SPELLCHECK:
      * </p>
-     * 
+     *
      * <pre>
      * [
      *   ["TERM", "misspelled_term", [["score1", "suggestion1"], ["score2", "suggestion2"]]],
@@ -146,67 +104,25 @@ public class SpellCheckResultParser<K, V> implements ComplexDataParser<SpellChec
 
         @Override
         public SpellCheckResult<V> parse(ComplexData data) {
-            SpellCheckResult<V> result = new SpellCheckResult<>();
-
-            List<Object> elements = data.getDynamicList();
-            if (elements == null || elements.isEmpty()) {
-                return result;
-            }
-
-            // Go through each misspelled term, should contain three items itself
-            for (Object element : elements) {
-                List<Object> termContents = ((ComplexData) element).getDynamicList();
-
-                if (termContents == null || termContents.size() != 3) {
-                    LOG.warn("Failed while parsing FT.SPELLCHECK: each term element must have 3 parts");
-                    continue;
-                }
-
-                // First element should be "TERM"
-                Object termMarker = termContents.get(0);
-                boolean isValidTermMarker = termKeyword.equals(termMarker) || "TERM".equals(termMarker);
-                if (!isValidTermMarker) {
-                    LOG.warn("Failed while parsing FT.SPELLCHECK: expected 'TERM' marker, got: " + termMarker);
-                    continue;
-                }
-
-                // Second element is the misspelled term
-                V misspelledTerm = decodeValue(termContents.get(1));
-
-                // Third element is the suggestions array
-                ComplexData suggestionsObj = (ComplexData) termContents.get(2);
-                List<Object> suggestionsArray = suggestionsObj.getDynamicList();
-                List<SpellCheckResult.Suggestion<V>> suggestions = parseSuggestions(suggestionsArray);
-
-                result.addMisspelledTerm(new SpellCheckResult.MisspelledTerm<>(misspelledTerm, suggestions));
-            }
-
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private List<SpellCheckResult.Suggestion<V>> parseSuggestions(List<Object> suggestionsArray) {
             List<SpellCheckResult.Suggestion<V>> suggestions = new ArrayList<>();
-
             for (Object suggestionObj : suggestionsArray) {
                 List<Object> suggestionData = ((ComplexData) suggestionObj).getDynamicList();
-
                 if (suggestionData.size() != 2) {
                     LOG.warn("Failed while parsing FT.SPELLCHECK: each suggestion must have 2 parts");
                     continue;
                 }
-
                 // First element is the score
                 double score = parseScore(suggestionData.get(0));
-
                 // Second element is the suggestion
                 V suggestion = decodeValue(suggestionData.get(1));
-
                 suggestions.add(new SpellCheckResult.Suggestion<>(score, suggestion));
             }
-
             return suggestions;
         }
-
     }
 
     /**
@@ -232,11 +148,9 @@ public class SpellCheckResultParser<K, V> implements ComplexDataParser<SpellChec
         if (scoreObj == null) {
             return 0.0;
         }
-
         if (scoreObj instanceof Number) {
             return ((Number) scoreObj).doubleValue();
         }
-
         if (scoreObj instanceof String) {
             try {
                 return Double.parseDouble((String) scoreObj);
@@ -244,7 +158,6 @@ public class SpellCheckResultParser<K, V> implements ComplexDataParser<SpellChec
                 return 0.0;
             }
         }
-
         if (scoreObj instanceof ByteBuffer) {
             try {
                 String scoreStr = StringCodec.UTF8.decodeValue((ByteBuffer) scoreObj);
@@ -253,8 +166,6 @@ public class SpellCheckResultParser<K, V> implements ComplexDataParser<SpellChec
                 return 0.0;
             }
         }
-
         return 0.0;
     }
-
 }
